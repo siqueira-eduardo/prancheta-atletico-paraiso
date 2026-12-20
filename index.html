@@ -2652,7 +2652,10 @@
       state.players = state.players.filter(p => p.id !== b.id);
       save();
     })();
-    aplicarFotosGrupo(); assignByPosition();
+    aplicarFotosGrupo();
+    // Jorge Isidio é meia (Eduardo, 20/12/2026)
+    { const j = state.players.find(p=>p.name==="Jorge Isidio"); if (j && j.pos!=="MEI") { j.pos="MEI"; j.posQ=false; save(); } }
+    assignByPosition();
     { const j = state.players.find(p=>p.name==="Jonatas"); if (j && j.pos==="A DEF") { j.pos="LD"; j.posQ=false; save(); } } if (!localStorage.getItem(KEY+"_seletiva2027")) { seedSeletiva2027(); localStorage.setItem(KEY+"_seletiva2027","1"); }
     renderAll();
     /* sempre abre no campo em tela cheia */
