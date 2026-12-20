@@ -444,6 +444,7 @@
               <button id="simPlayBtn" class="btn-green" type="button">▶ Play</button>
               <button id="simNextBtn" type="button" title="Próxima etapa">▶|</button>
               <button id="simLoopBtn" type="button">🔁</button>
+              <button id="matchSimBtn" class="btn-red" type="button">🎮 Simular partida</button>
               <select id="simSpeed" style="padding:4px 6px;font-size:11px">
                 <option value="0.5">0.5x</option>
                 <option value="1" selected>1x</option>
@@ -1519,6 +1520,87 @@
     $("simScrub").addEventListener("input", e => { stopSim(); sim.t = e.target.value/100; applySimT(sim.t); });
     $("simPrevBtn").addEventListener("click", () => { stopSim(); sim.t = Math.max(0, sim.t - 0.25); applySimT(sim.t); });
     $("simNextBtn").addEventListener("click", () => { stopSim(); sim.t = Math.min(1, sim.t + 0.25); applySimT(sim.t); });
+
+
+    // SIMULADOR DE PARTIDA (estilo Top Eleven): bonequinhos se movem, bola troca de pé, sai gol
+    const match = { on:false, raf:0, last:0, min:0, home:0, away:0, carrier:0, passT:0, from:null, to:null, pos:[], oppPos:[], shot:0 };
+    function matchReset() {
+      const slots = curForm().slots;
+      match.pos = slots.map(s => ({ x:s.x, y:s.y, hx:s.x, hy:s.y, tx:s.x, ty:s.y }));
+      match.oppPos = slots.map(s => ({ x:100-s.x, y:100-s.y, hx:100-s.x, hy:100-s.y, tx:100-s.x, ty:100-s.y }));
+      match.min = 0; match.home = 0; match.away = 0; match.carrier = Math.floor(slots.length/2);
+      match.from = null; match.to = null; match.passT = 0; match.shot = 0;
+    }
+    function matchHud() {
+      $("simPlayTitle").textContent = `🎮 Atlético ${match.home} × ${match.away} Adversário • ${Math.floor(match.min)}'`;
+    }
+    function matchTick(ts) {
+      if (!match.on) return;
+      const dt = Math.min(0.05, (ts - match.last)/1000) * (parseFloat($("simSpeed").value)||1);
+      match.last = ts; match.min += dt * 0.9;
+      const slots = curForm().slots, n = slots.length;
+      const attacking = match.carrier >= 0;
+      // jogadores vagam em volta da função, time sobe/desce junto com a bola
+      const shift = (ball.y - 50) * -0.18;
+      match.pos.forEach((p,i) => {
+        if (Math.random() < dt*0.5) { p.tx = Math.max(4,Math.min(96, p.hx + (Math.random()*16-8))); p.ty = Math.max(4,Math.min(96, p.hy + shift + (Math.random()*14-7))); }
+        p.x += (p.tx-p.x)*dt*1.6; p.y += (p.ty-p.y)*dt*1.6;
+      });
+      match.oppPos.forEach(p => {
+        if (Math.random() < dt*0.5) { p.tx = Math.max(4,Math.min(96, p.hx + (Math.random()*16-8))); p.ty = Math.max(4,Math.min(96, p.hy + shift*0.7 + (Math.random()*14-7))); }
+        p.x += (p.tx-p.x)*dt*1.6; p.y += (p.ty-p.y)*dt*1.6;
+      });
+      // bola: passe com atrito entre companheiros, avanço pro ataque, chute
+      if (match.to) {
+        match.passT += dt * 1.9;
+        const f = Math.min(1, match.passT), e = 1 - Math.pow(1-f, 2.2);
+        ball.x = match.from.x + (match.to.x-match.from.x)*e;
+        ball.y = match.from.y + (match.to.y-match.from.y)*e;
+        ball.rot = (ball.rot||0) + dt*420;
+        if (f >= 1) { match.from = null; match.to = null; }
+      } else if (Math.random() < dt*1.1) {
+        const pool = attacking ? match.pos : match.oppPos;
+        const cur = pool[Math.abs(match.carrier) % n];
+        const fwd = pool.map((p,i)=>({p,i})).filter(o => attacking ? o.p.y < cur.y + 14 : o.p.y > cur.y - 14);
+        const pick = fwd[Math.floor(Math.random()*fwd.length)] || {p:pool[0], i:0};
+        match.from = { x:ball.x, y:ball.y }; match.to = { x:pick.p.x, y:pick.p.y }; match.passT = 0;
+        match.carrier = attacking ? pick.i : -pick.i;
+        if (Math.random() < 0.10) { // perde a bola
+          match.carrier = attacking ? -Math.floor(Math.random()*n) : Math.floor(Math.random()*n);
+        }
+      }
+      // chute: perto do gol adversário (topo) ou do nosso (baixo)
+      if (!match.to && ball.y < 16 && attacking && Math.random() < dt*0.8) {
+        if (Math.random() < 0.45) { match.home++; toast(`⚽ GOL do Atlético! ${match.home} × ${match.away} aos ${Math.floor(match.min)}'`); if (navigator.vibrate) navigator.vibrate(120); }
+        else toast("🧤 Defesa do goleiro adversário!");
+        match.carrier = -Math.floor(n/2); ball.x = 50; ball.y = 50;
+      }
+      if (!match.to && ball.y > 84 && !attacking && Math.random() < dt*0.8) {
+        if (Math.random() < 0.45) { match.away++; toast(`⚽ Gol do adversário. ${match.home} × ${match.away} aos ${Math.floor(match.min)}'`); }
+        else toast("🧤 Defesa do nosso goleiro!");
+        match.carrier = Math.floor(n/2); ball.x = 50; ball.y = 50;
+      }
+      const nodes = document.querySelectorAll("#playersLayer .pino:not(.opp)");
+      nodes.forEach(node => { const p = match.pos[Number(node.dataset.idx)]; if (p) { node.style.left = p.x+"%"; node.style.top = p.y+"%"; } });
+      const oppNodes = document.querySelectorAll("#playersLayer .pino.opp");
+      oppNodes.forEach((node,i) => { const p = match.oppPos[i]; if (p) { node.style.left = p.x+"%"; node.style.top = p.y+"%"; } });
+      ball.z = 0; renderBall(); matchHud();
+      if (match.min >= 90) { stopMatchSim(); toast(`🏁 Fim de jogo: Atlético ${match.home} × ${match.away} Adversário`); return; }
+      match.raf = requestAnimationFrame(matchTick);
+    }
+    function stopMatchSim() {
+      match.on = false; cancelAnimationFrame(match.raf);
+      $("matchSimBtn").textContent = "🎮 Simular partida";
+      renderPlayersOnPitch(); renderPlaybook();
+    }
+    $("matchSimBtn").addEventListener("click", () => {
+      if (match.on) { stopMatchSim(); return; }
+      stopSim(); matchReset(); match.on = true; match.last = performance.now();
+      ball.x = 50; ball.y = 50;
+      $("matchSimBtn").textContent = "⏹ Parar simulação";
+      toast("🎮 Partida simulada rolando — 90 minutos em ~3 min. Velocidade no seletor ao lado.");
+      match.raf = requestAnimationFrame(matchTick);
+    });
 
     // GRAVADOR VISUAL DE JOGADAS
     $("recStartBtn").addEventListener("click", () => { rec.on = true; rec.steps = []; $("recBar").style.display="block"; $("recStepCount").textContent="0 etapas"; toast("Posicione os pinos + bola e clique + Etapa"); });
