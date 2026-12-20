@@ -336,9 +336,22 @@
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     footer { text-align: center; padding: 14px; font-size: 11px; color: var(--muted); border-top: 1px solid var(--border); }
+
+    /* MODO CAMPO CHEIO: abre no gramado, resto atrás do menu */
+    body.focus header.topbar, body.focus nav.tabs, body.focus #pane-campo aside,
+    body.focus #pane-campo .card-h, body.focus #pane-campo details,
+    body.focus #pane-campo .swap-banner, body.focus #dupAlertTop { display: none !important; }
+    body.focus main { padding: 0 !important; }
+    body.focus .campo-layout { display: block; }
+    body.focus #pane-campo .card { padding: 0; border: none; background: transparent; }
+    body.focus .pitch-wrap { height: 100dvh; max-height: none; aspect-ratio: auto; border: none; border-radius: 0; }
+    body.focus #simBar { position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 40; margin: 0; background: rgba(1,23,62,.94); }
+    #focusBar { position: fixed; top: 8px; left: 8px; right: 8px; z-index: 41; display: none; justify-content: space-between; pointer-events: none; }
+    body.focus #focusBar { display: flex; }
+    #focusBar button { pointer-events: auto; background: rgba(1,23,62,.94); color: #fff; border: 1px solid #c5020a; border-radius: 999px; padding: 10px 16px; font-weight: 900; font-size: 13px; }
   </style>
 </head>
-<body>
+<body class="focus">
 
   <!-- TOPO -->
   <header class="topbar">
@@ -377,6 +390,10 @@
     <button class="tab-btn" data-tab="mais" type="button" role="tab" aria-selected="false" aria-controls="pane-mais">⚙️ Mais</button>
   </nav>
 
+  <div id="focusBar">
+    <button id="focusMenuBtn" type="button">☰ Menu</button>
+    <button id="focusPlaysBtn" type="button">📋 Jogadas</button>
+  </div>
   <main>
     <!-- ABA 1: CAMPO / QUADRA -->
     <section id="pane-campo" class="pane active">
@@ -447,7 +464,7 @@
           </details>
 
           <!-- Controles simulador -->
-          <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:8px;padding:7px 9px;border-radius:10px;background:var(--card2);border:1px solid var(--border);font-size:11.5px">
+          <div id="simBar" style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:8px;padding:7px 9px;border-radius:10px;background:var(--card2);border:1px solid var(--border);font-size:11.5px">
             <strong id="simPlayTitle" style="color:var(--gold)">Jogada: —</strong>
             <div style="margin-left:auto;display:flex;flex-wrap:wrap;gap:4px;align-items:center">
               <button id="simPrevBtn" type="button" title="Etapa anterior">◀</button>
@@ -1704,6 +1721,18 @@
       aEl.href = URL.createObjectURL(file); aEl.download = "jogada-atletico.gif"; aEl.click();
       toast("🎞 GIF gerado! Manda no grupo do time.");
     });
+
+
+    // MODO CAMPO CHEIO
+    $("focusMenuBtn").addEventListener("click", () => document.body.classList.remove("focus"));
+    $("focusPlaysBtn").addEventListener("click", () => {
+      document.body.classList.remove("focus");
+      document.getElementById("playbookList").scrollIntoView({ behavior: "smooth" });
+    });
+    const focusBtn = document.createElement("button");
+    focusBtn.type = "button"; focusBtn.textContent = "⛶ Campo cheio";
+    focusBtn.addEventListener("click", () => { document.body.classList.add("focus"); window.scrollTo(0,0); });
+    document.querySelector(".top-controls").appendChild(focusBtn);
 
     // GRAVADOR VISUAL DE JOGADAS
     $("recStartBtn").addEventListener("click", () => { rec.on = true; rec.steps = []; $("recBar").style.display="block"; $("recStepCount").textContent="0 etapas"; toast("Posicione os pinos + bola e clique + Etapa"); });
