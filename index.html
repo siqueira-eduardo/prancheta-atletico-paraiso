@@ -672,6 +672,16 @@
         </div>
         <div id="rotationGrid" class="kpis"></div>
       </div>
+
+      <!-- HISTÓRICO DE PARTIDAS -->
+      <div class="card" style="margin-top:10px">
+        <div class="card-h">
+          <h2 class="card-t">📚 Histórico de Partidas</h2>
+          <button id="saveMatchBtn" class="btn-gold" type="button">🏁 Encerrar e salvar partida</button>
+        </div>
+        <div id="historyKpis" class="kpis"></div>
+        <div id="historyList" class="list" style="max-height:320px"></div>
+      </div>
     </section>
 
     <!-- ABA 6: EXPORTAR -->
@@ -988,6 +998,7 @@
           rotLimit: 15, timePlayed: {}, timeBench: {},
           rateio: { insc:0, transp:0, campo:0, outros:0, mode:"conf", manual:15, paid:{} }
         },
+        history: [],
         migLog: ["Base v7 carregada (22 fixos, sem Pompom e Alexandre)."]
       };
     }
@@ -1748,7 +1759,58 @@
       copyStr(txt, "Cobrança copiada para WhatsApp!");
     });
 
+    // HISTÓRICO DE PARTIDAS
+    function renderHistory() {
+      const hist = state.history || [];
+      const v = hist.filter(m => m.scoreH > m.scoreA).length;
+      const e = hist.filter(m => m.scoreH === m.scoreA).length;
+      const d = hist.length - v - e;
+      const gf = hist.reduce((s,m) => s + m.scoreH, 0);
+      const ga = hist.reduce((s,m) => s + m.scoreA, 0);
+      $("historyKpis").innerHTML = `
+        <div class="kpi"><b>${hist.length}</b><span>Jogos</span></div>
+        <div class="kpi"><b style="color:var(--green)">${v}V</b><span>Vitórias</span></div>
+        <div class="kpi"><b>${e}E</b><span>Empates</span></div>
+        <div class="kpi"><b style="color:var(--red)">${d}D</b><span>Derrotas</span></div>
+        <div class="kpi"><b>${gf}×${ga}</b><span>Gols pró × contra</span></div>`;
+      $("historyList").innerHTML = hist.map(m => `
+        <div class="row">
+          <span class="rpos">${m.scoreH > m.scoreA ? "🟢" : m.scoreH === m.scoreA ? "⚪" : "🔴"}</span>
+          <div class="rname"><strong>Atlético ${m.scoreH}×${m.scoreA} ${esc(m.opp)}</strong>
+            <div style="font-size:11px;color:var(--muted)">${esc(m.date)} • ${esc(m.modeLabel)}${m.events && m.events.length ? " • " + m.events.slice(0,4).map(ev => esc(ev.text)).join(" · ") : ""}</div>
+          </div>
+          <button type="button" title="Apagar do histórico" onclick="window._delMatch('${m.id}')">🗑</button>
+        </div>`).join("") || `<div style="font-size:11.5px;color:var(--muted)">Nenhuma partida salva ainda. Ao fim do jogo, toca em "Encerrar e salvar partida".</div>`;
+    }
+    window._delMatch = id => {
+      if (!confirm("Apagar esta partida do histórico?")) return;
+      state.history = (state.history || []).filter(m => m.id !== id);
+      save(); renderHistory(); toast("Partida apagada do histórico");
+    };
+    $("saveMatchBtn").addEventListener("click", () => {
+      const opp = getOpp();
+      const resumo = `Atlético ${state.day.scoreH}×${state.day.scoreA} ${opp ? opp.name : "Adversário"}`;
+      if (!confirm(`Salvar no histórico: ${resumo}? O placar e a súmula do Dia de Jogo serão zerados pra próxima partida.`)) return;
+      if (!Array.isArray(state.history)) state.history = [];
+      state.history.unshift({
+        id: "m_" + Date.now(),
+        date: new Date().toLocaleDateString("pt-BR"),
+        opp: opp ? opp.name : "Adversário",
+        mode: state.mode, modeLabel: MODES[state.mode].label,
+        scoreH: state.day.scoreH, scoreA: state.day.scoreA,
+        foulsH: state.day.foulsH, foulsA: state.day.foulsA,
+        events: JSON.parse(JSON.stringify(state.day.events || [])),
+        starters: curM().starterIds.map(id => { const p = getP(id); return p ? p.name : id; })
+      });
+      clearInterval(clk.timer); clk.timer = null;
+      state.day.scoreH = 0; state.day.scoreA = 0; state.day.foulsH = 0; state.day.foulsA = 0;
+      state.day.sec = 0; state.day.period = "1ºT"; state.day.events = [];
+      state.day.timePlayed = {}; state.day.timeBench = {};
+      save(); renderDay(); toast("Partida salva no histórico! 🏁");
+    });
+
     function renderDay() {
+      renderHistory();
       $("scoreHome").textContent = state.day.scoreH; $("scoreAway").textContent = state.day.scoreA;
       $("foulsHome").textContent = state.day.foulsH; $("foulsAway").textContent = state.day.foulsA;
       $("scoreAwayName").textContent = getOpp()?.name.toUpperCase() || "ADVERSÁRIO";
