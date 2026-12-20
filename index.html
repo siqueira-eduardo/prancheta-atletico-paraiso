@@ -2640,7 +2640,19 @@
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && clk.timer) manterTelaAcesa(); });
 
     fillFormSelect();
-    fundirHenrique(); aplicarFotosGrupo(); assignByPosition();
+    fundirHenrique();
+    // Jorge e Jorge Isidio são o mesmo (Eduardo, 20/12/2026)
+    (function fundirJorge(){
+      const a = state.players.find(p => p.name === "Jorge Isidio");
+      const b = state.players.find(p => p.name === "Jorge");
+      if (!a || !b) return;
+      const trocar = ids => (ids||[]).map(id => id === b.id ? a.id : id).filter((v,i,arr)=>arr.indexOf(v)===i);
+      Object.values(state.modes||{}).forEach(m => m.starterIds = trocar(m.starterIds));
+      (state.tournaments||[]).forEach(t => t.squadIds = trocar(t.squadIds));
+      state.players = state.players.filter(p => p.id !== b.id);
+      save();
+    })();
+    aplicarFotosGrupo(); assignByPosition();
     { const j = state.players.find(p=>p.name==="Jonatas"); if (j && j.pos==="A DEF") { j.pos="LD"; j.posQ=false; save(); } } if (!localStorage.getItem(KEY+"_seletiva2027")) { seedSeletiva2027(); localStorage.setItem(KEY+"_seletiva2027","1"); }
     renderAll();
     /* sempre abre no campo em tela cheia */
