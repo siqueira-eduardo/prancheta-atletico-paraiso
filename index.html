@@ -13,16 +13,16 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <style>
     :root {
-      --bg: #0b0f14;
-      --card: #121821;
-      --card2: #18202c;
-      --border: #232d3b;
+      --bg: #01173e;
+      --card: #0a2450;
+      --card2: #102f63;
+      --border: #1e3a6e;
       --text: #f8fafc;
-      --muted: #94a3b8;
-      --red: #dc2626;
+      --muted: #a8bdd9;
+      --red: #e01a22;
       --red-soft: rgba(220, 38, 38, .16);
-      --gold: #f59e0b;
-      --gold-soft: rgba(245, 158, 11, .16);
+      --gold: #ffffff;
+      --gold-soft: rgba(255, 255, 255, .14);
       --green: #22c55e;
       --cyan: #22d3ee;
       --cyan-soft: rgba(34, 211, 238, .14);
@@ -86,7 +86,7 @@
     .btn-ghost { background: transparent; border-color: var(--border); }
 
     /* HEADER */
-    .topbar {
+    .topbar { border-top: 6px solid; border-image: repeating-linear-gradient(90deg,#c5020a 0 26px,#ffffff 26px 52px) 1;
       position: sticky; top: 0; z-index: 60;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 8px; padding: 9px 12px; background: var(--card); border-bottom: 1px solid var(--border);
@@ -340,11 +340,7 @@
   <!-- TOPO -->
   <header class="topbar">
     <div class="brand">
-      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M32 4L56 14v17c0 14-11 24-24 29C19 55 8 45 8 31V14z" fill="#121821" stroke="#dc2626" stroke-width="3.5"/>
-        <path d="M32 13L47 20v11c0 9-7 16-15 20-8-4-15-11-15-20V20z" fill="#0b0f14" opacity=".9"/>
-        <text x="32" y="38" text-anchor="middle" fill="#f59e0b" font-size="18" font-weight="900">AP</text>
-      </svg>
+      <img src="escudo.jpg" alt="Escudo do Atlético Paraíso" width="38" height="44" style="border-radius:8px;object-fit:cover" />
       <div>
         <h1>Prancheta Tática Pro — Atlético Paraíso 2027 (v7)</h1>
         <div class="brand-meta">
