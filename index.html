@@ -316,6 +316,25 @@
     .score-num { font-size: 36px; font-weight: 900; line-height: 1; }
     .clock-num { font-size: 28px; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--gold); }
 
+    /* DIA DE JOGO: alvos de toque grandes para uso no campo, sob sol (V1) */
+    #pane-diajogo button { min-height: 44px; font-size: 14px; }
+    .sb-card { container-type: inline-size; }
+    .sb-nome { font-size: 12px; font-weight: 900; }
+    .sb-rotulo { font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .sb-acoes { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 8px; }
+    #pane-diajogo .sb-acoes .btn-gol { min-height: 48px; min-width: 76px; font-size: 16px; padding: 8px 14px; }
+    #pane-diajogo .sb-acoes .btn-menos { min-width: 44px; padding: 6px 0; font-size: 18px; opacity: .8; }
+    .sb-faltas { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 4px; }
+    #pane-diajogo .sb-faltas button { min-width: 44px; padding: 6px 0; font-size: 18px; }
+    .sb-faltas strong { min-width: 24px; font-size: 20px; }
+    .sb-clock { display: flex; gap: 8px; justify-content: center; margin-top: 8px; flex-wrap: wrap; }
+    #pane-diajogo .sb-clock button { min-height: 48px; min-width: 48px; font-size: 16px; }
+    /* Card estreito (celular): times lado a lado, cronômetro numa linha própria embaixo */
+    @container (max-width: 560px) {
+      .scoreboard { grid-template-columns: 1fr 1fr; }
+      .scoreboard > .sb-centro { grid-column: 1 / -1; order: 3; border-top: 1px solid var(--border); padding-top: 10px; }
+    }
+
     /* MODALS / PRELEÇÃO / TOAST */
     .modal-bg {
       position: fixed; inset: 0; background: rgba(0, 0, 0, .74); z-index: 140;
@@ -643,47 +662,51 @@
     <section id="pane-diajogo" class="pane">
       <div class="g2" style="margin-bottom:10px">
         <!-- PLACAR / CRONÔMETRO / FALTAS -->
-        <div class="card">
+        <div class="card sb-card">
           <div class="card-h">
             <h2 class="card-t">Placar, Cronômetro & Faltas</h2>
-            <select id="matchPeriod" style="padding:4px 7px;font-size:11.5px">
+            <select id="matchPeriod" aria-label="Período" style="padding:8px 10px;font-size:14px;min-height:44px">
               <option>1ºT</option><option>Intervalo</option><option>2ºT</option><option>Prorrogação</option>
             </select>
           </div>
           <div id="foulBanner"></div>
           <div class="scoreboard">
-            <div>
-              <div style="font-size:11px;font-weight:900;color:var(--gold)">ATLÉTICO PARAÍSO</div>
+            <div class="sb-time">
+              <div class="sb-nome" style="color:var(--gold)">ATLÉTICO PARAÍSO</div>
               <div class="score-num" id="scoreHome">0</div>
-              <div style="display:flex;justify-content:center;gap:4px;margin-top:4px">
-                <button type="button" onclick="window._score('h',-1)">-</button>
-                <button class="btn-green" type="button" onclick="window._score('h',1)">+Gol</button>
+              <div class="sb-acoes">
+                <button class="btn-menos" type="button" aria-label="Tirar gol do Atlético" onclick="window._score('h',-1)">−</button>
+                <button class="btn-green btn-gol" type="button" aria-label="Gol do Atlético" onclick="window._score('h',1)">+Gol</button>
               </div>
-              <div style="margin-top:6px;font-size:11px">Faltas: <strong id="foulsHome">0</strong>
-                <button type="button" style="padding:2px 6px" onclick="window._foul('h',-1)">-</button>
-                <button type="button" style="padding:2px 6px" onclick="window._foul('h',1)">+</button>
+              <div class="sb-rotulo">Faltas</div>
+              <div class="sb-faltas">
+                <button type="button" aria-label="Tirar falta do Atlético" onclick="window._foul('h',-1)">−</button>
+                <strong id="foulsHome">0</strong>
+                <button type="button" aria-label="Falta do Atlético" onclick="window._foul('h',1)">+</button>
               </div>
             </div>
-            <div>
+            <div class="sb-centro">
               <div class="clock-num" id="clockDisplay">00:00</div>
-              <div style="font-size:10px;color:var(--muted)" id="clockTarget">2×45 min</div>
-              <div style="display:flex;gap:4px;justify-content:center;margin-top:6px;flex-wrap:wrap">
-                <button id="clkStartBtn" class="btn-green" type="button">▶</button>
-                <button id="clkPauseBtn" type="button">⏸</button>
-                <button id="clkPlusBtn" type="button">+1m</button>
-                <button id="clkResetBtn" type="button">↺</button>
+              <div class="sb-rotulo" id="clockTarget">2×45 min</div>
+              <div class="sb-clock">
+                <button id="clkStartBtn" class="btn-green" type="button" aria-label="Iniciar cronômetro">▶</button>
+                <button id="clkPauseBtn" type="button" aria-label="Pausar cronômetro">⏸</button>
+                <button id="clkPlusBtn" type="button" aria-label="Mais um minuto">+1m</button>
+                <button id="clkResetBtn" type="button" aria-label="Zerar cronômetro">↺</button>
               </div>
             </div>
-            <div>
-              <div style="font-size:11px;font-weight:900;color:var(--muted)" id="scoreAwayName">ADVERSÁRIO</div>
+            <div class="sb-time">
+              <div class="sb-nome" style="color:var(--muted)" id="scoreAwayName">ADVERSÁRIO</div>
               <div class="score-num" id="scoreAway">0</div>
-              <div style="display:flex;justify-content:center;gap:4px;margin-top:4px">
-                <button type="button" onclick="window._score('a',-1)">-</button>
-                <button class="btn-red" type="button" onclick="window._score('a',1)">+Gol</button>
+              <div class="sb-acoes">
+                <button class="btn-menos" type="button" aria-label="Tirar gol do adversário" onclick="window._score('a',-1)">−</button>
+                <button class="btn-red btn-gol" type="button" aria-label="Gol do adversário" onclick="window._score('a',1)">+Gol</button>
               </div>
-              <div style="margin-top:6px;font-size:11px">Faltas: <strong id="foulsAway">0</strong>
-                <button type="button" style="padding:2px 6px" onclick="window._foul('a',-1)">-</button>
-                <button type="button" style="padding:2px 6px" onclick="window._foul('a',1)">+</button>
+              <div class="sb-rotulo">Faltas</div>
+              <div class="sb-faltas">
+                <button type="button" aria-label="Tirar falta do adversário" onclick="window._foul('a',-1)">−</button>
+                <strong id="foulsAway">0</strong>
+                <button type="button" aria-label="Falta do adversário" onclick="window._foul('a',1)">+</button>
               </div>
             </div>
           </div>
