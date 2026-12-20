@@ -1179,6 +1179,19 @@
     }
 
 
+
+    // Henrique e Henrique Look são a mesma pessoa (Eduardo, 20/12/2026)
+    function fundirHenrique() {
+      const a = state.players.find(p => p.name === "Henrique");
+      const b = state.players.find(p => p.name === "Henrique Look");
+      if (!a || !b) return;
+      const trocar = ids => (ids||[]).map(id => id === b.id ? a.id : id).filter((v,i,arr)=>arr.indexOf(v)===i);
+      Object.values(state.modes||{}).forEach(m => m.starterIds = trocar(m.starterIds));
+      (state.tournaments||[]).forEach(t => t.squadIds = trocar(t.squadIds));
+      state.players = state.players.filter(p => p.id !== b.id);
+      save();
+    }
+
     // SELETIVA 2027: campeonato + elenco definidos pelo Eduardo em 20/12/2026
     function seedSeletiva2027() {
       const nomes = ["Eugênio Goleiro","Bruno Elves","Dioney","Eduardo Siqueira","Jonatas","Riquelme","Biel","Kimzera","Enrique Magalhães","Daniel Araújo","Jó Alves","Glêyck Isidio","Jorge","Wesley Victor","Gabriel Honorato","Lukas Honorato","Chico","Carequinha","Jorge Isidio"];
@@ -1927,11 +1940,24 @@
     $("focusPlayersBtn").addEventListener("click", () => {
       const bench = getBenchIds();
       const sel = selId ? getP(selId) : null;
-      openDrawer(sel ? `Trocar ${sel.name} por quem?` : "👥 Banco — toque num titular no campo primeiro, depois escolha quem entra",
+      const ts = state.tournaments || [];
+      const seletor = `<div style="margin-bottom:10px;color:#fff;font-size:12px;font-weight:800">Elenco do campeonato:
+        <select id="focusTourn" style="width:100%;margin-top:4px;padding:10px;border-radius:8px;font-weight:800">
+        ${ts.map(t=>`<option value="${t.id}" ${t.id===state.activeTournamentId?"selected":""}>${esc(t.name)} (${(t.squadIds||[]).length} atletas)</option>`).join("")}
+        </select></div>`;
+      openDrawer(sel ? `Trocar ${sel.name} por quem?` : "👥 Banco — toque num titular no campo primeiro, depois escolha quem entra", seletor +
         bench.map(pid => { const p = getP(pid); if (!p) return "";
           return `<div class="play-item" data-fbench="${pid}" style="cursor:pointer;display:flex;justify-content:space-between;color:#fff">
             <span><strong>#${esc(p.num)} ${esc(p.name)}</strong> <span style="color:#a8bdd9">${esc(p.pos)}</span></span><span>⇄</span></div>`;
         }).join("") || "<p style='color:#fff'>Banco vazio</p>");
+      const ft = $("focusTourn");
+      if (ft) ft.addEventListener("change", () => {
+        state.activeTournamentId = ft.value;
+        const t = (state.tournaments||[]).find(x=>x.id===ft.value);
+        if (t && (t.squadIds||[]).length >= 11) curM().starterIds = t.squadIds.slice(0,11);
+        save(); closeDrawer(); renderAll();
+        toast("Elenco: " + (t ? t.name : ""));
+      });
       document.querySelectorAll("[data-fbench]").forEach(el => el.addEventListener("click", () => {
         if (!selId) { toast("Toque primeiro num titular no campo"); return; }
         swapIds(selId, el.dataset.fbench); selId = null; closeDrawer(); renderAll();
@@ -2574,7 +2600,7 @@
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && clk.timer) manterTelaAcesa(); });
 
     fillFormSelect();
-    if (!localStorage.getItem(KEY+"_seletiva2027")) { seedSeletiva2027(); localStorage.setItem(KEY+"_seletiva2027","1"); }
+    fundirHenrique(); if (!localStorage.getItem(KEY+"_seletiva2027")) { seedSeletiva2027(); localStorage.setItem(KEY+"_seletiva2027","1"); }
     renderAll();
     /* sempre abre no campo em tela cheia */
   })();
