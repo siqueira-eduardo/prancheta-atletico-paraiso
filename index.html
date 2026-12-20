@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0b0f14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -1016,6 +1016,7 @@
     let clk = { timer:null };
 
     const $ = id => document.getElementById(id);
+    const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
     const getP = id => state.players.find(p => p.id === id);
     const curM = () => state.modes[state.mode];
     const curForm = () => MODES[state.mode].forms[curM().form];
@@ -1091,7 +1092,7 @@
       const dups = findDupNumbers();
       const html = dups.map(([num, arr]) => `
         <div class="alert danger" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px">
-          <span>⚠️ Camisa duplicada <strong>#${num}</strong>: ${arr.map(x => x.name).join(", ")}</span>
+          <span>⚠️ Camisa duplicada <strong>#${num}</strong>: ${arr.map(x => esc(x.name)).join(", ")}</span>
           <button class="btn-red" type="button" onclick="window._fixDup('${num}')">Corrigir Camisa</button>
         </div>`).join("");
       $("dupAlertTop").innerHTML = html;
@@ -1178,13 +1179,13 @@
         [st[iA], st[iB]] = [st[iB], st[iA]];
       } else if (iA !== -1) {
         st[iA] = idB;
-        state.day.events.unshift({ min: fmtClock(state.day.sec), type:"Sub", text:`Saiu ${getP(idA)?.name} → Entrou ${getP(idB)?.name}` });
+        state.day.events.unshift({ min: fmtClock(state.day.sec), type:"Sub", text:`Saiu ${esc(getP(idA)?.name)} → Entrou ${esc(getP(idB)?.name)}` });
       } else if (iB !== -1) {
         st[iB] = idA;
-        state.day.events.unshift({ min: fmtClock(state.day.sec), type:"Sub", text:`Saiu ${getP(idB)?.name} → Entrou ${getP(idA)?.name}` });
+        state.day.events.unshift({ min: fmtClock(state.day.sec), type:"Sub", text:`Saiu ${esc(getP(idB)?.name)} → Entrou ${esc(getP(idA)?.name)}` });
       }
       save(); renderAll();
-      toast(`⇄ ${getP(idA)?.name} ↔ ${getP(idB)?.name}`);
+      toast(`⇄ ${esc(getP(idA)?.name)} ↔ ${esc(getP(idB)?.name)}`);
     }
 
     function clickSelect(pid) {
@@ -1237,9 +1238,9 @@
         el.dataset.idx = idx; el.dataset.id = pid;
         el.innerHTML = `
           <div class="pbox">
-            <div class="ptop"><span>${slots[idx].l}</span><span>${p.pos}</span></div>
+            <div class="ptop"><span>${slots[idx].l}</span><span>${esc(p.pos)}</span></div>
             <div class="pnum">${p.num||"?"}${state.plan.takers.captain===pid?'<span class="cap-b">C</span>':''}</div>
-            <div class="pname">${p.name}</div>
+            <div class="pname">${esc(p.name)}</div>
             <div class="ptags">${badgesHtml(p)}</div>
           </div>`;
 
@@ -1278,7 +1279,7 @@
       const sp = selId ? getP(selId) : null;
       $("swapBanner").classList.toggle("on", Boolean(sp));
       $("cancelSelBtn").style.display = sp ? "inline-block" : "none";
-      $("swapMsg").innerHTML = sp ? `Selecionado: <strong>#${sp.num} ${sp.name}</strong> — toque em outro atleta para trocar.` : `Arraste pino sobre pino para trocar (FIFA/PES) ou para espaço vazio para posicionar.`;
+      $("swapMsg").innerHTML = sp ? `Selecionado: <strong>#${esc(sp.num)} ${esc(sp.name)}</strong> — toque em outro atleta para trocar.` : `Arraste pino sobre pino para trocar (FIFA/PES) ou para espaço vazio para posicionar.`;
       renderBall();
     }
 
@@ -1350,15 +1351,15 @@
         const p = getP(pid); if (!p) return "";
         return `<div class="row ${p.isGuest?'avulso':''} ${pid===selId?'sel':''}" onclick="window._sel('${pid}')">
           <span class="rpos">${slots[i].l}</span>
-          <div class="rname">#${p.num} ${p.name} ${badgesHtml(p)}</div>
+          <div class="rname">#${esc(p.num)} ${esc(p.name)} ${badgesHtml(p)}</div>
           <button type="button" style="padding:2px 6px" onclick="event.stopPropagation();window._editP('${pid}')">✎</button>
         </div>`;
       }).join("");
       $("benchList").innerHTML = bench.map(pid => {
         const p = getP(pid); if (!p) return "";
         return `<div class="row ${p.isGuest?'avulso':''} ${pid===selId?'sel':''}" onclick="window._sel('${pid}')">
-          <span class="rpos">${p.pos}</span>
-          <div class="rname">#${p.num} ${p.name} ${badgesHtml(p)}</div>
+          <span class="rpos">${esc(p.pos)}</span>
+          <div class="rname">#${esc(p.num)} ${esc(p.name)} ${badgesHtml(p)}</div>
           <button type="button" style="padding:2px 6px" onclick="event.stopPropagation();window._editP('${pid}')">✎</button>
         </div>`;
       }).join("");
@@ -1502,9 +1503,9 @@
       });
       $("elencoBody").innerHTML = list.map(p => `
         <tr style="${p.isGuest?'background:var(--cyan-soft)':''}">
-          <td><strong>#${p.num}</strong></td>
-          <td><strong>${p.name}</strong><div style="font-size:10.5px;color:var(--muted)">${p.role||""}</div></td>
-          <td><span class="rpos">${p.pos}</span> ${p.alt?`<span style="font-size:10px;color:var(--muted)">(${p.alt})</span>`:""}</td>
+          <td><strong>#${esc(p.num)}</strong></td>
+          <td><strong>${esc(p.name)}</strong><div style="font-size:10.5px;color:var(--muted)">${p.role||""}</div></td>
+          <td><span class="rpos">${esc(p.pos)}</span> ${p.alt?`<span style="font-size:10px;color:var(--muted)">(${esc(p.alt)})</span>`:""}</td>
           <td>${p.foot||"?"}</td>
           <td>${p.isGuest?'<span class="bdg b-av">AVULSO</span>':(stSet.has(p.id)?'Titular':'Reserva')}</td>
           <td>${badgesHtml(p) || p.pres}</td>
@@ -1541,6 +1542,8 @@
     });
     $("pmDel").addEventListener("click", () => {
       const id = $("pmId").value;
+      const alvo = getP(id);
+      if (!confirm(`Remover ${alvo ? alvo.name : "este atleta"} do elenco?`)) return;
       state.players = state.players.filter(p => p.id !== id);
       Object.values(state.modes).forEach(m => { m.starterIds = m.starterIds.filter(x => x !== id); });
       $("pmId").value = ""; $("pmName").value = ""; save(); closeModal("playerModal"); renderAll(); toast("Atleta removido");
@@ -1570,6 +1573,7 @@
     const clearAv = () => {
       const avIds = state.players.filter(p => p.isGuest).map(p => p.id);
       if (!avIds.length) return;
+      if (!confirm(`Remover ${avIds.length} avulso(s)? Isso não tem desfazer.`)) return;
       state.players = state.players.filter(p => !p.isGuest);
       Object.values(state.modes).forEach(m => {
         const pool = state.players.map(p => p.id).filter(id => !m.starterIds.includes(id));
@@ -1586,15 +1590,15 @@
         <div class="card" style="border-color:${o.id===state.activeOppId?'var(--gold)':'var(--border)'}">
           <div class="card-h">
             <div style="display:flex;align-items:center;gap:6px">
-              <span style="width:14px;height:14px;border-radius:50%;background:${o.col1};border:2px solid ${o.col2};display:inline-block"></span>
-              <strong>${o.name}</strong>
+              <span style="width:14px;height:14px;border-radius:50%;background:${esc(o.col1)};border:2px solid ${esc(o.col2)};display:inline-block"></span>
+              <strong>${esc(o.name)}</strong>
             </div>
-            <span class="bdg b-gold">${MODES[o.mod]?.label||o.mod} • ${o.form}</span>
+            <span class="bdg b-gold">${MODES[o.mod]?.label||o.mod} • ${esc(o.form)}</span>
           </div>
           <div style="font-size:11.5px;color:var(--muted);line-height:1.45;margin-bottom:8px">
-            ${o.comp?`<div><strong>${o.comp}</strong></div>`:""}
+            ${o.comp?`<div><strong>${esc(o.comp)}</strong></div>`:""}
             ${o.date||o.loc?`<div>📅 ${o.date||"—"} • 📍 ${o.loc||"—"}</div>`:""}
-            ${o.star?`<div>⭐ Destaque: ${o.star}</div>`:""}
+            ${o.star?`<div>⭐ Destaque: ${esc(o.star)}</div>`:""}
             <div>${o.notes||""}</div>
           </div>
           <div style="display:flex;gap:5px;flex-wrap:wrap">
@@ -1616,6 +1620,7 @@
     };
     $("newOppBtn").addEventListener("click", () => window._editOpp(null));
     $("omDel").addEventListener("click", () => {
+      if (!confirm("Excluir este adversário?")) return;
       state.opps = state.opps.filter(x => x.id !== $("omId").value);
       if (state.opps.length) state.activeOppId = state.opps[0].id;
       $("omId").value = ""; $("omName").value = ""; save(); closeModal("oppModal"); renderAll();
@@ -1636,9 +1641,9 @@
       const list = allPlays().filter(p => showAll || p.mod === state.mode || (state.mode==="fut7" && p.mod==="futsal"));
       $("playbookList").innerHTML = list.map(pl => `
         <div class="play-item ${pl.id===state.activePlayId?'active':''}" onclick="window._selPlay('${pl.id}')">
-          <div style="font-size:10px;color:var(--gold);font-weight:900">${pl.mod.toUpperCase()} • ${pl.cat}${pl.custom?" • CUSTOM":""}</div>
-          <div style="font-size:12.5px;font-weight:800">${pl.name}</div>
-          <div style="font-size:11px;color:var(--muted)">${pl.desc}</div>
+          <div style="font-size:10px;color:var(--gold);font-weight:900">${pl.mod.toUpperCase()} • ${esc(pl.cat)}${pl.custom?" • CUSTOM":""}</div>
+          <div style="font-size:12.5px;font-weight:800">${esc(pl.name)}</div>
+          <div style="font-size:11px;color:var(--muted)">${esc(pl.desc)}</div>
         </div>`).join("");
       const ap = getPlay();
       $("simPlayTitle").textContent = `Jogada: ${ap.name}`;
@@ -1660,9 +1665,9 @@
         const cur = state.plan.takers[k];
         const cp = getP(cur);
         if (cp && (!stSet.has(cur) || cp.pres !== "Confirmado")) {
-          alerts.push(`${lbl}: <strong>${cp.name}</strong> (${!stSet.has(cur)?"RES":""}${cp.pres!=="Confirmado"?` ${cp.pres}`:""})`);
+          alerts.push(`${lbl}: <strong>${esc(cp.name)}</strong> (${!stSet.has(cur)?"RES":""}${cp.pres!=="Confirmado"?` ${esc(cp.pres)}`:""})`);
         }
-        return `<div class="fld"><label>${lbl}</label><select data-tk="${k}">${state.players.map(p => `<option value="${p.id}" ${p.id===cur?'selected':''}>#${p.num} ${p.name} [${stSet.has(p.id)?'TIT':'RES'}${p.pres!=='Confirmado'?' • '+p.pres:''}${p.isGuest?' • AV':''}]</option>`).join("")}</select></div>`;
+        return `<div class="fld"><label>${lbl}</label><select data-tk="${k}">${state.players.map(p => `<option value="${p.id}" ${p.id===cur?'selected':''}>#${esc(p.num)} ${esc(p.name)} [${stSet.has(p.id)?'TIT':'RES'}${p.pres!=='Confirmado'?' • '+p.pres:''}${p.isGuest?' • AV':''}]</option>`).join("")}</select></div>`;
       }).join("");
       $("takerAlertBox").innerHTML = alerts.length ? `<div class="alert danger">⚠️ Cobrador(es) no banco/dúvida/ausente: ${alerts.join(" | ")}</div>` : "";
     }
@@ -1698,7 +1703,7 @@
     $("addEventBtn").addEventListener("click", () => {
       const p = getP($("evPlayer").value); if (!p) return;
       const t = $("evType").value, a = getP($("evAssist").value);
-      state.day.events.unshift({ min: fmtClock(state.day.sec), type:t, text:`${t}: #${p.num} ${p.name}${t==="Gol"&&a?` (assist. ${a.name})`:""}` });
+      state.day.events.unshift({ min: fmtClock(state.day.sec), type:t, text:`${t}: #${esc(p.num)} ${esc(p.name)}${t==="Gol"&&a?` (assist. ${esc(a.name)})`:""}` });
       if (t==="Gol") state.day.scoreH++;
       save(); renderDay(); toast(`${t} registrado!`);
     });
@@ -1723,7 +1728,7 @@
     window._togPay = id => { state.day.rateio.paid[id] = !state.day.rateio.paid[id]; save(); renderDay(); };
     $("copyRateioBtn").addEventListener("click", () => {
       const {total, cota, list, arrec} = calcRateio();
-      const txt = [`💰 *RATEIO — ${getOpp().name}*`,`Total: R$ ${total.toFixed(2)} | Por atleta: R$ ${cota.toFixed(2)}`,`Arrecadado: R$ ${arrec.toFixed(2)} | Faltam: R$ ${(total-arrec).toFixed(2)}`,``, ...list.map(p => `${state.day.rateio.paid[p.id]?'✅':'⏳'} ${p.name}: R$ ${cota.toFixed(2)}`),``,`_Siqueira designer_`].join("\n");
+      const txt = [`💰 *RATEIO — ${esc(getOpp().name)}*`,`Total: R$ ${total.toFixed(2)} | Por atleta: R$ ${cota.toFixed(2)}`,`Arrecadado: R$ ${arrec.toFixed(2)} | Faltam: R$ ${(total-arrec).toFixed(2)}`,``, ...list.map(p => `${state.day.rateio.paid[p.id]?'✅':'⏳'} ${esc(p.name)}: R$ ${cota.toFixed(2)}`),``,`_Siqueira designer_`].join("\n");
       copyStr(txt, "Cobrança copiada para WhatsApp!");
     });
 
@@ -1739,7 +1744,7 @@
       $("foulBanner").innerHTML = state.mode==="futsal" && maxF >= 6 ? `<div class="alert danger pulse-red">🚨 <strong>TIRO LIVRE 10m!</strong> (${state.day.foulsH}×${state.day.foulsA} faltas)</div>`
         : state.mode==="futsal" && maxF === 5 ? `<div class="alert">⚠️ <strong>NO LIMITE (5ª falta)!</strong> Próxima falta gera tiro livre direto de 10m.</div>` : "";
 
-      const opts = state.players.map(p => `<option value="${p.id}">#${p.num} ${p.name}</option>`).join("");
+      const opts = state.players.map(p => `<option value="${p.id}">#${esc(p.num)} ${esc(p.name)}</option>`).join("");
       $("evPlayer").innerHTML = opts; $("evAssist").innerHTML = `<option value="">— Nenhuma —</option>` + opts;
       $("eventsLog").innerHTML = state.day.events.map(ev => `<div class="row"><span class="rpos">${ev.min}</span><div class="rname">${ev.text}</div></div>`).join("") || `<div style="font-size:11.5px;color:var(--muted)">Nenhum evento registrado.</div>`;
 
@@ -1751,7 +1756,7 @@
         <div class="kpi"><b style="color:var(--gold)">R$ ${cota.toFixed(2)}</b><span>Por atleta</span></div>
         <div class="kpi"><b style="color:var(--green)">R$ ${arrec.toFixed(0)}</b><span>Arrecadado</span></div>
         <div class="kpi"><b style="color:var(--red)">R$ ${Math.max(0,total-arrec).toFixed(0)}</b><span>Falta</span></div>`;
-      $("rateioList").innerHTML = list.map(p => `<div class="row" onclick="window._togPay('${p.id}')"><div class="rname">${p.name}</div><span class="bdg ${r.paid[p.id]?'b-green':'b-gold'}">${r.paid[p.id]?'PAGO':'PENDENTE'}</span></div>`).join("");
+      $("rateioList").innerHTML = list.map(p => `<div class="row" onclick="window._togPay('${p.id}')"><div class="rname">${esc(p.name)}</div><span class="bdg ${r.paid[p.id]?'b-green':'b-gold'}">${r.paid[p.id]?'PAGO':'PENDENTE'}</span></div>`).join("");
 
       $("rotLimit").value = state.day.rotLimit;
       const stSet = new Set(curM().starterIds);
@@ -1759,12 +1764,13 @@
         const p = getP(id); if (!p) return "";
         const bm = Math.floor((state.day.timeBench[id]||0)/60);
         const alert = bm >= state.day.rotLimit;
-        return `<div class="kpi" style="${alert?'border-color:var(--red);background:var(--red-soft)':''}"><b>${bm}m</b><span>${p.name}${alert?' (RODÍZIO!)':''}</span></div>`;
+        return `<div class="kpi" style="${alert?'border-color:var(--red);background:var(--red-soft)':''}"><b>${bm}m</b><span>${esc(p.name)}${alert?' (RODÍZIO!)':''}</span></div>`;
       }).join("") || `<div style="font-size:11.5px;color:var(--muted)">Inicie o cronômetro para acompanhar o rodízio.</div>`;
     }
 
     // EXPORTAR WHATSAPP & PNG MULTI-FORMATO
-    function copyStr(txt, msg) {
+    async function copyStr(txt, msg) {
+      try { await navigator.clipboard.writeText(txt); toast(msg); return; } catch {}
       const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
       try { document.execCommand("copy"); toast(msg); } catch { toast("Erro ao copiar"); }
       document.body.removeChild(ta);
@@ -1772,16 +1778,16 @@
     function buildWa() {
       const on = k => document.querySelector(`[data-wa="${k}"]`).checked;
       const opp = getOpp(), slots = curForm().slots;
-      const lines = [`⚽ *ATLÉTICO PARAÍSO × ${opp.name.toUpperCase()}*`, `📋 ${MODES[state.mode].label} • ${curForm().label}`];
+      const lines = [`⚽ *ATLÉTICO PARAÍSO × ${esc(opp.name.toUpperCase())}*`, `📋 ${MODES[state.mode].label} • ${curForm().label}`];
       if (on("adv")) lines.push(`🏆 ${opp.comp||"Amistoso"} ${opp.date?`• ${opp.date}`:""} ${opp.loc?`• ${opp.loc}`:""}`);
       if (on("esc")) {
         lines.push(``, `*TITULARES:*`);
-        curM().starterIds.forEach((id,i) => { const p=getP(id); if(p) lines.push(`• ${slots[i].l}: #${p.num} ${p.name}${id===state.plan.takers.captain?' (C)':''}${p.isGuest?' [AV]':''}`); });
+        curM().starterIds.forEach((id,i) => { const p=getP(id); if(p) lines.push(`• ${slots[i].l}: #${esc(p.num)} ${esc(p.name)}${id===state.plan.takers.captain?' (C)':''}${p.isGuest?' [AV]':''}`); });
       }
       const bench = getBenchIds().map(getP).filter(Boolean);
-      if (on("ban")) { lines.push(``, `*RESERVAS:*`); bench.filter(p=>!p.isGuest).forEach(p => lines.push(`• #${p.num} ${p.name} (${p.pos})`)); }
-      if (on("av") && bench.some(p=>p.isGuest)) { lines.push(``, `*AVULSOS:*`); bench.filter(p=>p.isGuest).forEach(p => lines.push(`• #${p.num} ${p.name} (${p.pos}) [AV]`)); }
-      if (on("duv")) { const d = state.players.filter(p=>p.pres!=="Confirmado"); if (d.length) { lines.push(``, `*DÚVIDAS / AUSENTES:*`); d.forEach(p => lines.push(`• ${p.name} — ${p.pres}`)); } }
+      if (on("ban")) { lines.push(``, `*RESERVAS:*`); bench.filter(p=>!p.isGuest).forEach(p => lines.push(`• #${esc(p.num)} ${esc(p.name)} (${esc(p.pos)})`)); }
+      if (on("av") && bench.some(p=>p.isGuest)) { lines.push(``, `*AVULSOS:*`); bench.filter(p=>p.isGuest).forEach(p => lines.push(`• #${esc(p.num)} ${esc(p.name)} (${esc(p.pos)}) [AV]`)); }
+      if (on("duv")) { const d = state.players.filter(p=>p.pres!=="Confirmado"); if (d.length) { lines.push(``, `*DÚVIDAS / AUSENTES:*`); d.forEach(p => lines.push(`• ${esc(p.name)} — ${esc(p.pres)}`)); } }
       if (on("cob")) { const tk = state.plan.takers; lines.push(``, `*COBRADORES:* Cap: ${getP(tk.captain)?.name||'-'} | Pên: ${getP(tk.penalty)?.name||'-'} | EscD: ${getP(tk.cornerR)?.name||'-'} | EscE: ${getP(tk.cornerL)?.name||'-'}`); }
       if (on("rat")) { const {total,cota}=calcRateio(); lines.push(``, `*RATEIO:* Total R$ ${total.toFixed(2)} | R$ ${cota.toFixed(2)}/atleta`); }
       if (on("sum") && state.day.events.length) { lines.push(``, `*SÚMULA (${state.day.scoreH}×${state.day.scoreA}):*`); state.day.events.slice(0,8).forEach(e => lines.push(`• ${e.min} ${e.text}`)); }
@@ -1802,7 +1808,7 @@
       const opp = getOpp();
       ctx.fillStyle = "#0b0f14"; ctx.fillRect(0,0,W,H);
       ctx.fillStyle = "#f59e0b"; ctx.font = "900 42px system-ui,sans-serif"; ctx.textAlign = "center";
-      ctx.fillText(`ATLÉTICO PARAÍSO × ${opp.name.toUpperCase()}`, W/2, 68);
+      ctx.fillText(`ATLÉTICO PARAÍSO × ${esc(opp.name.toUpperCase())}`, W/2, 68);
       ctx.fillStyle = "#94a3b8"; ctx.font = "700 24px system-ui,sans-serif";
       ctx.fillText(`${MODES[state.mode].label} • ${curForm().label} ${opp.date?"• "+opp.date:""}`, W/2, 106);
 
@@ -1818,7 +1824,7 @@
         ctx.save(); ctx.fillStyle="rgba(11,15,20,.94)"; ctx.strokeStyle=p.isGuest?"#22d3ee":"#dc2626"; ctx.lineWidth=4;
         if(p.isGuest) ctx.setLineDash([10,6]);
         ctx.beginPath(); ctx.roundRect(cx-82,cy-42,164,84,14); ctx.fill(); ctx.stroke(); ctx.restore();
-        ctx.fillStyle="#f59e0b"; ctx.font="900 16px system-ui,sans-serif"; ctx.fillText(`#${p.num} ${curForm().slots[i].l}`, cx, cy-14);
+        ctx.fillStyle="#f59e0b"; ctx.font="900 16px system-ui,sans-serif"; ctx.fillText(`#${esc(p.num)} ${curForm().slots[i].l}`, cx, cy-14);
         ctx.fillStyle="#f8fafc"; ctx.font="800 20px system-ui,sans-serif"; ctx.fillText(p.name.slice(0,14), cx, cy+18);
       });
 
@@ -1826,7 +1832,7 @@
         ctx.textAlign="left"; ctx.fillStyle="#f59e0b"; ctx.font="900 26px system-ui,sans-serif";
         ctx.fillText("BANCO DE RESERVAS", px+pw+45, py+36);
         ctx.fillStyle="#f8fafc"; ctx.font="700 21px system-ui,sans-serif";
-        getBenchIds().slice(0,12).forEach((id,i)=>{ const p=getP(id); if(p) ctx.fillText(`#${p.num} ${p.name} (${p.pos})`, px+pw+45, py+78+i*38); });
+        getBenchIds().slice(0,12).forEach((id,i)=>{ const p=getP(id); if(p) ctx.fillText(`#${esc(p.num)} ${esc(p.name)} (${esc(p.pos)})`, px+pw+45, py+78+i*38); });
       }
       ctx.textAlign="center"; ctx.fillStyle="#f59e0b"; ctx.font="900 26px system-ui,sans-serif";
       ctx.fillText("Siqueira designer • Atlético Paraíso 2027 (v7)", W/2, H-44);
@@ -1850,7 +1856,7 @@
         <div class="kpi"><b>${posQ}</b><span>POS?</span></div>
         <div class="kpi"><b>${noFoot}</b><span>Sem pé (?)</span></div>`;
       $("auditAlerts").innerHTML = findDupNumbers().length ? `<div class="alert danger">⚠️ Existem camisas duplicadas — confira na aba Elenco/Campo.</div>` : "";
-      $("migrationLog").innerHTML = (state.migLog||[]).map(l => `<div>• ${l}</div>`).join("");
+      $("migrationLog").innerHTML = (state.migLog||[]).map(l => `<div>• ${esc(l)}</div>`).join("");
     }
     $("expJsonBtn").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], {type:"application/json"});
@@ -1863,13 +1869,20 @@
       rd.onload = () => {
         try {
           const data = JSON.parse(rd.result);
-          if (!data.players || !data.modes) throw new Error("inválido");
+          const ok = data && Array.isArray(data.players) && data.modes && data.modes.campo11 && data.modes.fut7 && data.modes.futsal
+            && data.players.every(p => p && typeof p.id === "string" && typeof p.name === "string")
+            && Array.isArray(data.opps) && data.plan && data.day;
+          if (!ok) throw new Error("inválido");
+          if (!confirm(`Restaurar backup com ${data.players.length} atletas? O estado atual fica guardado e dá pra voltar importando de novo.`)) { e.target.value=""; return; }
+          try { localStorage.setItem(KEY+"_antes_import", JSON.stringify(state)); } catch {}
           state = data; save(); fillFormSelect(); renderAll(); toast("Backup restaurado!");
         } catch { toast("Arquivo .json inválido!"); }
       };
       rd.readAsText(f);
     });
     $("resetV7Btn").addEventListener("click", () => {
+      if (!confirm("Restaurar padrões v7? Isso apaga elenco, jogadas e súmula atuais. Exporte um backup antes se quiser guardar.")) return;
+      try { localStorage.setItem(KEY+"_antes_reset", JSON.stringify(state)); } catch {}
       stopSim(); state = makeDefaultState(); save(); fillFormSelect(); renderAll(); toast("Padrões v7 restaurados!");
     });
 
@@ -1877,9 +1890,9 @@
     $("sunBtn").addEventListener("click", () => { document.body.classList.toggle("sun"); renderPlayersOnPitch(); });
     const pWrap = $("pitchWrap"), pHome = pWrap.parentNode, pNext = pWrap.nextSibling;
     $("prelecaoBtn").addEventListener("click", () => {
-      $("prTitle").textContent = `Atlético Paraíso × ${getOpp().name} — Preleção`;
+      $("prTitle").textContent = `Atlético Paraíso × ${esc(getOpp().name)} — Preleção`;
       $("prSub").textContent = `${MODES[state.mode].label} • ${curForm().label} • Siqueira designer`;
-      $("prInfo").innerHTML = `<p><strong>Jogada:</strong> ${getPlay().name}<br/>${getPlay().desc}</p><p><strong>Bloco:</strong> ${state.plan.block}<br/><strong>Estilo:</strong> ${state.plan.style}<br/><strong>Gatilho:</strong> ${state.plan.trigger}</p>`;
+      $("prInfo").innerHTML = `<p><strong>Jogada:</strong> ${esc(getPlay().name)}<br/>${esc(getPlay().desc)}</p><p><strong>Bloco:</strong> ${esc(state.plan.block)}<br/><strong>Estilo:</strong> ${esc(state.plan.style)}<br/><strong>Gatilho:</strong> ${esc(state.plan.trigger)}</p>`;
       $("prStage").appendChild(pWrap); $("prelecao").classList.add("open");
     });
     $("prClose").addEventListener("click", () => { pHome.insertBefore(pWrap, pNext); $("prelecao").classList.remove("open"); });
