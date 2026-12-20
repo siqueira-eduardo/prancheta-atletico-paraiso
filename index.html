@@ -1676,7 +1676,8 @@
       curM().coords = curForm().slots.map(s => ({x:s.x, y:s.y}));
       
     // Enrique é o meia armador (Eduardo, 20/12/2026)
-    { const e = state.players.find(p=>p.name.startsWith("Enrique")); if (e) { e.pos="MEI"; e.posQ=false; e.role="Meia armador"; save(); } }
+    // Roda uma vez só (flag), para não desfazer edições de posição feitas depois
+    if (!localStorage.getItem(KEY+"_mig_enrique_mei")) { const e = state.players.find(p=>p.name.startsWith("Enrique")); if (e) { e.pos="MEI"; e.posQ=false; e.role="Meia armador"; save(); } localStorage.setItem(KEY+"_mig_enrique_mei","1"); }
     assignByPosition();
       save(); renderAll();
     });
@@ -2706,9 +2707,9 @@
     })();
     aplicarFotosGrupo();
     // Jorge Isidio é meia (Eduardo, 20/12/2026)
-    { const j = state.players.find(p=>p.name==="Jorge Isidio"); if (j && j.pos!=="MEI") { j.pos="MEI"; j.posQ=false; save(); } }
+    if (!localStorage.getItem(KEY+"_mig_jorge_mei")) { const j = state.players.find(p=>p.name==="Jorge Isidio"); if (j && j.pos!=="MEI") { j.pos="MEI"; j.posQ=false; save(); } localStorage.setItem(KEY+"_mig_jorge_mei","1"); }
     assignByPosition();
-    { const j = state.players.find(p=>p.name==="Jonatas"); if (j && j.pos==="A DEF") { j.pos="LD"; j.posQ=false; save(); } } if (!localStorage.getItem(KEY+"_seletiva2027")) { seedSeletiva2027(); localStorage.setItem(KEY+"_seletiva2027","1"); }
+    if (!localStorage.getItem(KEY+"_mig_jonatas_ld")) { const j = state.players.find(p=>p.name==="Jonatas"); if (j && j.pos==="A DEF") { j.pos="LD"; j.posQ=false; save(); } localStorage.setItem(KEY+"_mig_jonatas_ld","1"); } if (!localStorage.getItem(KEY+"_seletiva2027")) { seedSeletiva2027(); localStorage.setItem(KEY+"_seletiva2027","1"); }
     renderAll();
     /* sempre abre no campo em tela cheia */
   })();
