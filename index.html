@@ -511,6 +511,7 @@
             <div id="playersLayer" class="players-layer"></div>
             <div id="ballSh" class="ball-sh"></div>
             <div id="ballEl" class="ball"></div>
+            <div id="goalBanner" style="position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) scale(.6);z-index:30;background:#c5020a;color:#fff;font-size:34px;font-weight:900;padding:10px 26px;border-radius:14px;border:3px solid #fff;display:none;letter-spacing:2px">⚽ GOL!</div>
             <div id="playCaption" style="position:absolute;left:8px;right:8px;bottom:96px;z-index:25;background:rgba(1,23,62,.92);border:1px solid #c5020a;border-radius:10px;color:#fff;padding:6px 9px;font-size:12px;font-weight:700;line-height:1.35;display:none"></div>
           </div>
           <div id="simPlayDesc" style="margin-top:7px;font-size:11.5px;color:var(--muted)"></div>
@@ -1078,6 +1079,41 @@
         {ball:[92,40],note:"Lateral rápido, sem deixar a defesa se arrumar.",sh:{1:[92,40],7:[76,42],10:[66,28]}},
         {ball:[76,42],note:"Toca no meia e já passa por fora pra receber.",sh:{7:[76,42],1:[86,30]}},
         {ball:[86,30],note:"Recebe na frente e cruza ou corta pra dentro.",sh:{1:[86,28],9:[44,16],10:[62,18]}}]},
+
+      {id:"c17",mod:"campo11", cat:"Saída de Jogo", name:"Saída elaborada completa (do goleiro ao gol)", desc:"11 movimentos: sai curto, atrai, vira, triangula e finaliza.", keys:["Time todo"], steps:[
+        {ball:[50,90],note:"1. Eugênio com a bola, zagueiros abrem e Riquelme afunda.",sh:{2:[30,76],3:[70,76],4:[50,78],1:[86,64],5:[14,64]}},
+        {ball:[30,76],note:"2. Eugênio toca no zagueiro esquerdo, pressão vem nele.",sh:{2:[30,76],5:[14,56]}},
+        {ball:[14,56],note:"3. Zagueiro abre em Eduardo livre no corredor.",sh:{5:[14,56],6:[28,46]}},
+        {ball:[28,46],note:"4. Eduardo toca por dentro no meia e passa por fora.",sh:{6:[28,46],5:[13,36]}},
+        {ball:[50,58],note:"5. Meia volta em Riquelme: atrai todo mundo pra esquerda.",sh:{4:[50,58],1:[86,50]}},
+        {ball:[86,50],high:true,note:"6. Riquelme vira longa em Carequinha sozinho na direita.",sh:{1:[86,50],7:[72,40]}},
+        {ball:[72,40],note:"7. Carequinha toca por dentro e ultrapassa por fora.",sh:{7:[72,40],1:[85,30]}},
+        {ball:[50,32],note:"8. Meia acha o ponta do losango entre linhas.",sh:{8:[50,32],9:[40,22],10:[64,22]}},
+        {ball:[40,22],note:"9. Ponta enfia no atacante atacando o espaço.",sh:{9:[40,18],10:[62,18]}},
+        {ball:[62,18],note:"10. Atacante cruza rasteiro pro outro fechar.",sh:{9:[40,15],10:[60,15]}},
+        {ball:[50,9],note:"11. GOL! Finalização de primeira, saída completa do goleiro à rede.",sh:{10:[56,11],9:[44,12]}}]},
+      {id:"c18",mod:"campo11", cat:"Ataque Organizado", name:"Triangulação completa pelos dois corredores", desc:"10 movimentos trocando de lado até o cruzamento.", keys:["Laterais","Meias"], steps:[
+        {ball:[72,45],note:"1. Meia direito recebe por dentro.",sh:{7:[72,45],1:[85,52]}},
+        {ball:[85,52],note:"2. Abre em Carequinha na lateral.",sh:{1:[85,52],7:[74,38]}},
+        {ball:[74,38],note:"3. Carequinha devolve por dentro, tabela.",sh:{7:[74,38],1:[84,32]}},
+        {ball:[50,32],note:"4. Meia acha o ponta do losango no centro.",sh:{8:[50,32],6:[30,42]}},
+        {ball:[30,42],note:"5. Ponta vira pro meia esquerdo, lado fraco.",sh:{6:[30,42],5:[14,50]}},
+        {ball:[14,50],note:"6. Meia abre em Eduardo livre.",sh:{5:[14,50],6:[27,36]}},
+        {ball:[27,36],note:"7. Eduardo devolve por dentro e passa por fora.",sh:{6:[27,36],5:[13,28]}},
+        {ball:[13,28],note:"8. Recebe na linha de fundo.",sh:{5:[13,26],9:[42,16],10:[62,18]}},
+        {ball:[50,13],high:true,note:"9. Cruzamento pra área.",sh:{9:[44,13],10:[60,15]}},
+        {ball:[50,8],note:"10. GOL de cabeça no segundo poste!",sh:{10:[58,11]}}]},
+      {id:"c19",mod:"campo11", cat:"Transição & Gegenpress", name:"Contra-ataque completo (recupera e mata)", desc:"10 movimentos da recuperação ao gol.", keys:["Bloco","Atacantes"], steps:[
+        {ball:[82,44],note:"1. Adversário ataca pela direita, bloco bascula.",sh:{1:[82,58],4:[58,54],7:[72,44]}},
+        {ball:[82,58],note:"2. Carequinha rouba a bola no corredor.",sh:{1:[82,58],7:[74,46]}},
+        {ball:[74,46],note:"3. Toca rápido no meia e já passa.",sh:{7:[74,46],8:[52,36]}},
+        {ball:[52,36],note:"4. Meia acha o ponta do losango de frente.",sh:{8:[52,36],9:[38,24],10:[64,24]}},
+        {ball:[64,24],note:"5. Ponta enfia no atacante direito no espaço.",sh:{10:[64,20],9:[40,20]}},
+        {ball:[64,14],note:"6. Atacante conduz até a linha de fundo.",sh:{10:[64,13],9:[46,16],8:[50,24]}},
+        {ball:[50,16],note:"7. Cruza rasteiro pra trás, na marca do pênalti.",sh:{9:[48,15],8:[50,20]}},
+        {ball:[50,20],note:"8. Ponta chega livre pra bater.",sh:{8:[50,19]}},
+        {ball:[50,8],note:"9. GOL! Contra-ataque perfeito, 3 toques verticais.",sh:{8:[50,17]}},
+        {ball:[50,8],note:"10. Time comemora: quem defende junto, ataca junto.",sh:{9:[46,14],10:[56,13],7:[66,30],6:[36,34]}}]},
       {id:"f1", mod:"futsal", cat:"Saída de Jogo", name:"Saída 3-1 com pivô fixo (Futsal)", desc:"Circulação entre alas buscando o pivô.", keys:["Fixo","Pivô"], steps:[
         {ball:[50,88],note:"Goleiro sai no fixo, alas abertos.",sh:{}},
         {ball:[20,52],note:"Fixo toca no ala esquerdo e gira pra receber.",sh:{}},
@@ -1711,7 +1747,12 @@
       const prevSeg = Math.floor(sim.t * (sim._segs || 1));
       sim.t += dt * 0.42 * sim.speed;
       if (Math.floor(sim.t * (sim._segs || 1)) > prevSeg && sim.t < 1) sim.hold = 0.55;
-      if (sim.t >= 1) { if (sim.loop) sim.t = 0; else { sim.t = 1; stopSim(); return; } }
+      if (sim.t >= 1) { const pl=getPlay(); const last=pl&&pl.steps[pl.steps.length-1];
+        if (last && last.ball[1] <= 10) { const g=$("goalBanner"); g.style.display="block";
+          g.animate([{transform:"translate(-50%,-50%) scale(.6)"},{transform:"translate(-50%,-50%) scale(1.15)"},{transform:"translate(-50%,-50%) scale(1)"}],{duration:500});
+          if (navigator.vibrate) navigator.vibrate([80,40,120]);
+          setTimeout(()=>g.style.display="none", 2600); }
+        if (sim.loop) sim.t = 0; else { sim.t = 1; stopSim(); return; } }
       applySimT(sim.t);
       sim.raf = requestAnimationFrame(tick);
     }
