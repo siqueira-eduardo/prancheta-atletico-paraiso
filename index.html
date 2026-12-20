@@ -1004,29 +1004,106 @@
 
     // 16 CAMPO 11 + 6 FUTSAL/FUT7
     const BASE_PLAYS = [
-      {id:"c1", mod:"campo11", cat:"Saída de Jogo", name:"Saída 3+2 com Riquelme entre zagueiros", desc:"Riquelme afunda entre Dioney e Daniel Negão liberando Carequinha e Eduardo.", keys:["Riquelme","Dioney","Daniel Negão"], steps:[{ball:[50,90],high:false,sh:{4:[50,74]}},{ball:[50,74],high:false,sh:{1:[86,48],5:[14,48]}},{ball:[86,48],high:false,sh:{7:[74,34]}},{ball:[64,16],high:true,sh:{10:[64,14]}}]},
-      {id:"c2", mod:"campo11", cat:"Ataque Organizado", name:"Triangulação corredor esquerdo (Eduardo–Kimzera–Biel)", desc:"Troca curta pelo setor esquerdo para liberar Biel em diagonal.", keys:["Eduardo","Kimzera","Biel"], steps:[{ball:[16,70],high:false},{ball:[28,45],high:false,sh:{5:[14,48]}},{ball:[50,32],high:false,sh:{7:[56,24]}},{ball:[36,16],high:false}]},
-      {id:"c3", mod:"campo11", cat:"Ataque Organizado", name:"Inversão rápida Carequinha ↔ Eduardo", desc:"Atração pela direita e virada longa para Eduardo atacar o lado fraco.", keys:["Carequinha","Eduardo"], steps:[{ball:[84,70],high:false},{ball:[82,52],high:false,sh:{5:[16,42]}},{ball:[16,42],high:true},{ball:[28,22],high:false}]},
-      {id:"c4", mod:"campo11", cat:"Transição & Gegenpress", name:"Pressão Alta (Gegenpress) pós-perda", desc:"5 segundos de pressão imediata no portador após perder a bola.", keys:["Enrique","Jó","Daniel"], steps:[{ball:[50,30],high:false,sh:{8:[50,24],9:[36,20],10:[64,20]}},{ball:[44,24],high:false,sh:{6:[34,36],7:[66,36]}}]},
-      {id:"c5", mod:"campo11", cat:"Defesa & Compactação", name:"Basculação defensiva em bloco médio", desc:"Bloco desliza para o lado da bola reduzindo espaços entre linhas.", keys:["Riquelme","Dioney","Daniel Negão"], steps:[{ball:[18,45],high:false,sh:{6:[20,48],4:[36,60],7:[52,50],8:[32,36]}}]},
-      {id:"c6", mod:"campo11", cat:"Defesa & Compactação", name:"Compactação na entrada da área (Volante tampa-buraco)", desc:"Riquelme protege a meia-lua enquanto zagueiros fecham o primeiro combate.", keys:["Riquelme","Dioney","Daniel Negão"], steps:[{ball:[50,62],high:false,sh:{4:[50,66],2:[38,74],3:[62,74]}}]},
-      {id:"c7", mod:"campo11", cat:"Transição & Gegenpress", name:"Contra-ataque relâmpago em 3 toques", desc:"Recuperação no meio e esticada vertical em alta velocidade.", keys:["Riquelme","Enrique","Jó"], steps:[{ball:[50,58],high:false},{ball:[50,32],high:false,sh:{9:[28,18],10:[68,18]}},{ball:[28,18],high:true}]},
-      {id:"c8", mod:"campo11", cat:"Ataque Organizado", name:"Bola longa nas costas do lateral (Enrique → Jó)", desc:"Lançamento parabólico de Enrique buscando facão de Jó.", keys:["Enrique","Jó"], steps:[{ball:[50,32],high:false},{ball:[30,14],high:true,sh:{9:[30,14]}}]},
-      {id:"c9", mod:"campo11", cat:"Ataque Organizado", name:"Tabela na ponta do losango (Enrique–Daniel–Jó)", desc:"Pivô rápido de Daniel abrindo espaço para finalização.", keys:["Enrique","Daniel","Jó"], steps:[{ball:[50,32],high:false},{ball:[64,18],high:false},{ball:[44,16],high:false,sh:{9:[44,16]}}]},
-      {id:"c10",mod:"campo11", cat:"Ataque Organizado", name:"Passagem em profundidade do lateral (Carequinha)", desc:"Ultrapassagem por fora de Carequinha gerando cruzamento rasteiro.", keys:["Carequinha","Biel"], steps:[{ball:[72,45],high:false,sh:{1:[88,28]}},{ball:[88,28],high:false},{ball:[52,14],high:false}]},
-      {id:"c11",mod:"campo11", cat:"Bolas Paradas", name:"Escanteio of. 1º poste (casquinha)", desc:"Cobrança fechada no 1º pau para desvio de Daniel Negão.", keys:["Daniel Negão","Jó"], steps:[{ball:[94,8],high:false},{ball:[58,15],high:true,sh:{3:[58,15],9:[44,13]}},{ball:[46,12],high:false}]},
-      {id:"c12",mod:"campo11", cat:"Bolas Paradas", name:"Escanteio of. curto (2x1 + cruzamento)", desc:"Saída curta para atrair marcação e cruzar com tempo.", keys:["Kimzera","Eduardo"], steps:[{ball:[94,8],high:false},{ball:[82,20],high:false,sh:{6:[82,20]}},{ball:[50,14],high:true}]},
-      {id:"c13",mod:"campo11", cat:"Bolas Paradas", name:"Falta lateral ensaiada (2º pau)", desc:"Bola alta na segunda trave para fechamento aéreo.", keys:["Eduardo","Daniel Negão"], steps:[{ball:[88,30],high:false},{ball:[36,14],high:true,sh:{3:[36,14]}}]},
-      {id:"c14",mod:"campo11", cat:"Bolas Paradas", name:"Falta frontal com rolada e chute", desc:"Toque curto lateral para tirar a barreira e finalizar.", keys:["Enrique","Kimzera"], steps:[{ball:[50,30],high:false},{ball:[56,28],high:false},{ball:[50,10],high:true}]},
-      {id:"c15",mod:"campo11", cat:"Bolas Paradas", name:"Marcação mista no escanteio defensivo", desc:"Três atletas na zona da pequena área e restante no individual.", keys:["Eugênio","Dioney","Daniel Negão"], steps:[{ball:[92,90],high:false,sh:{2:[44,82],3:[56,82],4:[50,84]}}]},
-      {id:"c16",mod:"campo11", cat:"Bolas Paradas", name:"Lateral ofensivo rápido (triângulo)", desc:"Reposição ágil no corredor para surpreender a defesa.", keys:["Carequinha","Jó"], steps:[{ball:[94,30],high:false},{ball:[78,24],high:false},{ball:[64,16],high:false}]},
-      // 6 FUTSAL / FUT7
-      {id:"f1", mod:"futsal", cat:"Saída de Jogo", name:"Saída 3-1 com pivô fixo (Futsal)", desc:"Circulação rápida entre alas buscando passe firme no pivô.", keys:["Fixo","Pivô"], steps:[{ball:[50,89],high:false},{ball:[22,60],high:false},{ball:[50,22],high:false,sh:{4:[50,22]}},{ball:[78,20],high:false}]},
-      {id:"f2", mod:"futsal", cat:"Bolas Paradas", name:"Escanteio curto na quadrinha — 1º pau (Futsal)", desc:"Batida rasteira no primeiro pau após movimento de saída.", keys:["Ala","Pivô"], steps:[{ball:[94,10],high:false},{ball:[72,22],high:false},{ball:[54,14],high:false}]},
-      {id:"f3", mod:"futsal", cat:"Bolas Paradas", name:"Tiro livre 10m / Falta ensaiada (Futsal)", desc:"Falta sem barreira ou rolada rápida após a 5ª falta coletiva.", keys:["Batedor"], steps:[{ball:[50,36],high:false},{ball:[50,10],high:true}]},
-      {id:"f4", mod:"futsal", cat:"Ataque Organizado", name:"Goleiro-Linha 5×4 (giro em U)", desc:"Superioridade numérica circulando em U até o passe no 2º pau.", keys:["GL","Alas","Pivôs"], steps:[{ball:[16,34],high:false},{ball:[50,44],high:false},{ball:[84,34],high:false},{ball:[28,16],high:false}]},
-      {id:"f5", mod:"futsal", cat:"Transição & Gegenpress", name:"Contra-ataque 2×1 em velocidade (Futsal/Fut7)", desc:"Condução vertical atraindo o defensor e passe no lado oposto.", keys:["Ala","Pivô"], steps:[{ball:[32,68],high:false},{ball:[36,38],high:false,sh:{2:[36,38],3:[72,30]}},{ball:[72,22],high:false}]},
-      {id:"f6", mod:"fut7",   cat:"Saída de Jogo", name:"Saída em L e marcação zona Fut7 (2-3-1)", desc:"Zagueiro conduz e abre no ala para finalizar ou acionar pivô.", keys:["ZAG","ALA","ATA"], steps:[{ball:[32,70],high:false},{ball:[20,46],high:false},{ball:[50,20],high:true}]}
+      // Slots 4-4-2 losango: 0 GOL, 1 LD, 2 ZAG, 3 ZAG, 4 VOL, 5 LE, 6 MEI, 7 MEI, 8 MEI(ponta), 9 ATA, 10 ATA
+      {id:"c1", mod:"campo11", cat:"Saída de Jogo", name:"Saída 3+2 com Riquelme entre zagueiros", desc:"Riquelme afunda entre os zagueiros, laterais sobem e a bola sai pelo corredor.", keys:["Riquelme","Laterais"], steps:[
+        {ball:[50,90],note:"Eugênio com a bola. Riquelme afunda entre os zagueiros e os laterais abrem o campo.",sh:{4:[50,76],2:[32,74],3:[68,74],1:[86,62],5:[14,62]}},
+        {ball:[50,76],note:"Eugênio toca curto em Riquelme, que recebe de frente pro jogo.",sh:{4:[50,76],1:[86,52],5:[14,52]}},
+        {ball:[86,52],note:"Riquelme vira o jogo em Carequinha livre no corredor direito.",sh:{1:[86,52],7:[72,38],10:[66,20]}},
+        {ball:[72,38],note:"Carequinha toca por dentro no meia, que já gira pra atacar.",sh:{7:[72,38],1:[84,36],9:[42,18]}},
+        {ball:[66,20],high:true,note:"Meia enfia nas costas da defesa pro atacante atacar o espaço.",sh:{10:[66,16],9:[44,14]}}]},
+      {id:"c2", mod:"campo11", cat:"Ataque Organizado", name:"Triangulação corredor esquerdo", desc:"Troca curta pela esquerda até o cruzamento.", keys:["Eduardo","Kimzera"], steps:[
+        {ball:[28,45],note:"Meia esquerdo recebe por dentro e atrai a marcação.",sh:{6:[28,45],5:[14,52]}},
+        {ball:[14,52],note:"Toca em Eduardo aberto na lateral, sem marcador.",sh:{5:[14,52],6:[26,36],9:[38,20]}},
+        {ball:[26,36],note:"Eduardo devolve por dentro, tabela rápida.",sh:{6:[26,36],5:[13,34]}},
+        {ball:[13,34],note:"Meia enfia em Eduardo passando por fora, linha de fundo.",sh:{5:[13,30],9:[40,16],10:[62,18],8:[50,28]}},
+        {ball:[50,14],high:true,note:"Cruzamento pra área: atacantes atacam 1º e 2º poste.",sh:{9:[42,13],10:[60,15],8:[50,20]}}]},
+      {id:"c3", mod:"campo11", cat:"Ataque Organizado", name:"Inversão rápida de corredor", desc:"Atrai pela direita e vira longa pra esquerda livre.", keys:["Riquelme","Eduardo"], steps:[
+        {ball:[72,45],note:"Time todo carregado pra direita, adversário bascula junto.",sh:{7:[72,45],1:[85,50],5:[14,55]}},
+        {ball:[50,58],note:"Meia volta em Riquelme, que já olha o lado fraco.",sh:{4:[50,58],5:[13,48]}},
+        {ball:[13,48],high:true,note:"Inversão longa em Eduardo sozinho no corredor esquerdo.",sh:{5:[13,48],6:[28,38],9:[40,20]}},
+        {ball:[28,38],note:"Eduardo toca por dentro e passa por fora pra receber.",sh:{6:[28,38],5:[12,28]}},
+        {ball:[12,28],note:"Recebe na linha de fundo pra cruzar ou cortar pra dentro.",sh:{5:[12,26],9:[42,15],10:[62,17]}}]},
+      {id:"c4", mod:"campo11", cat:"Transição & Gegenpress", name:"Pressão alta pós-perda (5 segundos)", desc:"Perdeu, cerca o portador em 5 segundos.", keys:["Atacantes","Meias"], steps:[
+        {ball:[50,30],note:"Perdemos a bola no meio. Quem está perto cerca na hora, sem recuar.",sh:{8:[50,30],9:[38,22],10:[62,22]}},
+        {ball:[50,30],note:"Atacantes fecham as linhas de passe, meias sobem pra segunda bola.",sh:{9:[42,26],10:[58,26],6:[34,38],7:[66,38],4:[50,46]}},
+        {ball:[44,34],note:"Portador forçado a tocar pra trás ou errar: recuperamos e atacamos de frente.",sh:{6:[44,34],8:[48,28],9:[40,20]}}]},
+      {id:"c5", mod:"campo11", cat:"Defesa & Compactação", name:"Basculação defensiva em bloco médio", desc:"Bloco desliza junto pro lado da bola.", keys:["Bloco"], steps:[
+        {ball:[82,40],note:"Bola do adversário na direita deles: bloco inteiro desliza pra esse lado.",sh:{1:[82,58],2:[52,72],3:[70,72],5:[30,62],4:[58,54],6:[40,46],7:[72,44]}},
+        {ball:[50,44],note:"Eles voltam pelo meio: bloco recentraliza junto, sem abrir buraco.",sh:{1:[80,60],2:[38,73],3:[62,73],5:[20,62],4:[50,55],6:[32,46],7:[68,46]}},
+        {ball:[18,40],note:"Virada pra esquerda: bascula de novo, lateral fecha e meia ajuda.",sh:{5:[18,58],2:[30,72],3:[50,72],1:[70,62],4:[42,54],6:[28,44],7:[60,46]}}]},
+      {id:"c6", mod:"campo11", cat:"Defesa & Compactação", name:"Compactação na entrada da área", desc:"Volante protege a meia-lua, linhas juntas.", keys:["Riquelme"], steps:[
+        {ball:[50,40],note:"Adversário com a bola no meio: time recua junto, linhas a 10 metros uma da outra.",sh:{4:[50,60],2:[36,74],3:[64,74],6:[32,52],7:[68,52],8:[50,44]}},
+        {ball:[64,38],note:"Bola vai pro lado: Riquelme tampa a entrada da área, ninguém chuta de frente.",sh:{4:[56,62],7:[70,50],3:[66,73]}},
+        {ball:[50,34],note:"Chute de longe é o que sobra pra eles: Eugênio bem posicionado.",sh:{0:[50,86],4:[50,62]}}]},
+      {id:"c7", mod:"campo11", cat:"Transição & Gegenpress", name:"Contra-ataque relâmpago em 3 toques", desc:"Recupera e estica vertical sem prender a bola.", keys:["Riquelme","Atacantes"], steps:[
+        {ball:[50,58],note:"Riquelme recupera no meio e já levanta a cabeça.",sh:{4:[50,58],9:[38,26],10:[62,26]}},
+        {ball:[50,32],note:"Primeiro toque vertical no ponta do losango, de frente pro gol.",sh:{8:[50,32],9:[36,20],10:[64,20]}},
+        {ball:[36,20],note:"Ponta enfia no atacante atacando o espaço nas costas.",sh:{9:[36,16],10:[60,18]}},
+        {ball:[50,10],note:"Atacante cruza rasteiro pro outro fechar no segundo poste.",sh:{10:[58,12],9:[38,13]}}]},
+      {id:"c8", mod:"campo11", cat:"Ataque Organizado", name:"Bola longa nas costas do lateral", desc:"Lançamento parabólico pro atacante atacar o espaço.", keys:["Ponta","Atacante"], steps:[
+        {ball:[50,32],note:"Ponta do losango recebe entre linhas e gira.",sh:{8:[50,32],9:[40,22],10:[66,24]}},
+        {ball:[66,12],high:true,note:"Lançamento nas costas do lateral adversário, bola no espaço.",sh:{10:[66,14],9:[44,16]}},
+        {ball:[50,10],note:"Atacante domina e cruza pra trás, onde o outro chega livre.",sh:{10:[62,12],9:[48,14],8:[50,22]}}]},
+      {id:"c9", mod:"campo11", cat:"Ataque Organizado", name:"Tabela na ponta do losango", desc:"Pivô rápido do atacante abrindo espaço.", keys:["Ponta","Atacantes"], steps:[
+        {ball:[50,32],note:"Ponta toca no atacante de costas, que faz a parede.",sh:{8:[50,32],9:[44,20]}},
+        {ball:[44,20],note:"Atacante devolve de primeira e gira pro espaço.",sh:{9:[44,20],8:[48,24]}},
+        {ball:[48,24],note:"Ponta recebe de frente e enfia no outro atacante.",sh:{8:[48,24],10:[62,16]}},
+        {ball:[62,16],note:"Finalização de frente pro gol.",sh:{10:[62,14]}}]},
+      {id:"c10",mod:"campo11", cat:"Ataque Organizado", name:"Ultrapassagem do lateral por fora", desc:"Lateral passa por fora e cruza da linha de fundo.", keys:["Carequinha","Meia"], steps:[
+        {ball:[72,45],note:"Meia direito segura a bola e espera a passagem.",sh:{7:[72,45],1:[84,54]}},
+        {ball:[84,34],note:"Carequinha ultrapassa por fora e recebe em velocidade.",sh:{1:[84,32],10:[64,20],9:[42,18]}},
+        {ball:[50,13],high:true,note:"Cruzamento da linha de fundo pros atacantes.",sh:{1:[82,28],10:[60,14],9:[42,15],8:[50,22]}}]},
+      {id:"c11",mod:"campo11", cat:"Bolas Paradas", name:"Escanteio no 1º poste (casquinha)", desc:"Cobrança fechada no primeiro pau pra desvio.", keys:["Cobrador","Zagueiro"], steps:[
+        {ball:[96,6],note:"Cobrança fechada, bola rápida no primeiro poste.",sh:{3:[40,16],9:[50,14],10:[60,18],2:[34,22]}},
+        {ball:[42,12],high:true,note:"Zagueiro ataca o primeiro pau e desvia de casquinha.",sh:{3:[42,12],9:[52,12]}},
+        {ball:[50,8],note:"Desvio pro gol ou pra confusão na pequena área, atacantes fecham.",sh:{9:[50,10],10:[58,12]}}]},
+      {id:"c12",mod:"campo11", cat:"Bolas Paradas", name:"Escanteio curto 2x1 + cruzamento", desc:"Saída curta atrai marcação e cruza com tempo.", keys:["Cobrador","Lateral"], steps:[
+        {ball:[96,6],note:"Dois jogadores no escanteio: cobrança curta pra sair da marcação.",sh:{7:[90,12],1:[82,16]}},
+        {ball:[90,12],note:"Toca curto e recebe de volta já de frente.",sh:{7:[90,12],1:[84,20]}},
+        {ball:[84,20],note:"Cruza com tempo e espaço, defesa adversária saindo da área.",sh:{1:[84,20],9:[44,14],10:[60,16],3:[52,18]}},
+        {ball:[52,12],high:true,note:"Bola na marca do pênalti pra quem ataca de frente.",sh:{3:[52,13],9:[44,12]}}]},
+      {id:"c13",mod:"campo11", cat:"Bolas Paradas", name:"Falta lateral no 2º poste", desc:"Bola alta na segunda trave.", keys:["Cobrador","Zagueiros"], steps:[
+        {ball:[88,28],note:"Falta lateral: todo mundo posicionado, zagueiros sobem.",sh:{2:[44,16],3:[58,14],9:[50,20],10:[64,22]}},
+        {ball:[60,12],high:true,note:"Bola alta no segundo poste, fora do alcance do goleiro.",sh:{3:[60,12],2:[48,14]}},
+        {ball:[50,9],note:"Cabeçada pro gol ou escorada pro meio da área.",sh:{3:[58,11],9:[50,12]}}]},
+      {id:"c14",mod:"campo11", cat:"Bolas Paradas", name:"Falta frontal com rolada e chute", desc:"Toque curto tira a barreira da frente.", keys:["Cobrador"], steps:[
+        {ball:[50,26],note:"Falta frontal: um finge que vai chutar, outro rola pro lado.",sh:{8:[50,26],7:[58,27]}},
+        {ball:[58,27],note:"Rolada curta tira a barreira da linha do chute.",sh:{7:[58,27]}},
+        {ball:[50,8],note:"Chute colocado por cima da barreira, no canto.",sh:{7:[58,26]}}]},
+      {id:"c15",mod:"campo11", cat:"Bolas Paradas", name:"Marcação mista no escanteio defensivo", desc:"Zona na pequena área e individual nos altos.", keys:["Defesa"], steps:[
+        {ball:[4,6],note:"Escanteio contra: três na zona da pequena área, altos marcados individual.",sh:{2:[42,84],3:[58,84],4:[50,80],1:[84,82],5:[16,82],0:[50,90]}},
+        {ball:[50,84],high:true,note:"Bola na área: quem está na zona ataca a bola, não espera.",sh:{3:[54,83],0:[50,88]}},
+        {ball:[50,62],note:"Rebote pra fora e time sai junto pra não ficar preso.",sh:{4:[50,66],6:[34,58],7:[66,58]}}]},
+      {id:"c16",mod:"campo11", cat:"Bolas Paradas", name:"Lateral ofensivo rápido em triângulo", desc:"Reposição ágil no corredor.", keys:["Lateral","Meia"], steps:[
+        {ball:[92,40],note:"Lateral rápido, sem deixar a defesa se arrumar.",sh:{1:[92,40],7:[76,42],10:[66,28]}},
+        {ball:[76,42],note:"Toca no meia e já passa por fora pra receber.",sh:{7:[76,42],1:[86,30]}},
+        {ball:[86,30],note:"Recebe na frente e cruza ou corta pra dentro.",sh:{1:[86,28],9:[44,16],10:[62,18]}}]},
+      {id:"f1", mod:"futsal", cat:"Saída de Jogo", name:"Saída 3-1 com pivô fixo (Futsal)", desc:"Circulação entre alas buscando o pivô.", keys:["Fixo","Pivô"], steps:[
+        {ball:[50,88],note:"Goleiro sai no fixo, alas abertos.",sh:{}},
+        {ball:[20,52],note:"Fixo toca no ala esquerdo e gira pra receber.",sh:{}},
+        {ball:[50,24],note:"Ala enfia firme no pivô de costas.",sh:{}},
+        {ball:[72,18],note:"Pivô gira e finaliza ou toca no ala que fecha.",sh:{}}]},
+      {id:"f2", mod:"futsal", cat:"Bolas Paradas", name:"Escanteio curto 1º pau (Futsal)", desc:"Batida rasteira no primeiro pau.", keys:["Ala","Pivô"], steps:[
+        {ball:[94,8],note:"Escanteio curto, bola rasteira e rápida.",sh:{}},
+        {ball:[78,16],note:"Ala recebe e bate cruzado rasteiro.",sh:{}},
+        {ball:[50,12],note:"Pivô desvia no primeiro pau.",sh:{}}]},
+      {id:"f3", mod:"futsal", cat:"Bolas Paradas", name:"Tiro livre ensaiado (Futsal)", desc:"Rolada rápida após a 5ª falta.", keys:["Cobrador"], steps:[
+        {ball:[50,30],note:"Tiro livre: um rola, outro já vem pra bater.",sh:{}},
+        {ball:[42,30],note:"Rolada pro lado tira o goleiro do centro.",sh:{}},
+        {ball:[50,8],note:"Bomba no canto aberto.",sh:{}}]},
+      {id:"f4", mod:"futsal", cat:"Ataque Organizado", name:"Goleiro-linha 5x4 em U", desc:"Superioridade circulando até o 2º poste.", keys:["Goleiro-linha"], steps:[
+        {ball:[50,80],note:"Goleiro-linha sobe, time abre em U.",sh:{}},
+        {ball:[18,46],note:"Circula pelo ala esquerdo atraindo a marcação.",sh:{}},
+        {ball:[50,30],note:"Volta pelo meio e vira pro lado fraco.",sh:{}},
+        {ball:[82,20],note:"Passe no segundo poste pra finalizar livre.",sh:{}}]},
+      {id:"f5", mod:"futsal", cat:"Transição & Gegenpress", name:"Contra-ataque 2x1 (Futsal/Fut7)", desc:"Condução atraindo o defensor.", keys:["Ala","Pivô"], steps:[
+        {ball:[30,60],note:"Recupera e conduz em velocidade, companheiro abre do outro lado.",sh:{}},
+        {ball:[34,34],note:"Atrai o defensor até o último momento.",sh:{}},
+        {ball:[66,24],note:"Toca pro companheiro finalizar livre.",sh:{}}]},
+      {id:"f6", mod:"fut7", cat:"Saída de Jogo", name:"Saída em L (Fut7 2-3-1)", desc:"Zagueiro conduz e abre no ala.", keys:["ZAG","ALA","ATA"], steps:[
+        {ball:[32,70],note:"Zagueiro conduz pra frente atraindo a pressão.",sh:{}},
+        {ball:[20,46],note:"Abre no ala livre no corredor.",sh:{}},
+        {ball:[50,20],high:true,note:"Ala cruza ou enfia no atacante.",sh:{}}]}
     ];
 
     function makeDefaultState() {
