@@ -9,8 +9,8 @@
   <meta name="apple-mobile-web-app-title" content="AP 2027 v7" />
   <title>Prancheta Tática Pro — Atlético Paraíso 2027 (v7 Completa)</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4L56 14v17c0 14-11 24-24 29C19 55 8 45 8 31V14z' fill='%230b0f14' stroke='%23dc2626' stroke-width='4'/%3E%3Ctext x='32' y='39' text-anchor='middle' fill='%23f59e0b' font-size='20' font-weight='900' font-family='sans-serif'%3EAP%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f14'/%3E%3Cpath d='M32 8L52 16v15c0 12-9 20-20 25-11-5-20-13-20-25V16z' fill='%23121821' stroke='%23dc2626' stroke-width='3'/%3E%3Ctext x='32' y='40' text-anchor='middle' fill='%23f59e0b' font-size='18' font-weight='900' font-family='sans-serif'%3EAP%3C/text%3E%3C/svg%3E" />
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Prancheta%20T%C3%A1tica%20Pro%20AP%202027%22%2C%22short_name%22%3A%22AP%202027%20v7%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b0f14%22%2C%22theme_color%22%3A%22%23dc2626%22%7D" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
   <style>
     :root {
       --bg: #0b0f14;
@@ -680,6 +680,7 @@
           <div style="display:flex;gap:6px;margin-top:8px">
             <button id="refreshWaBtn" type="button">↻ Atualizar</button>
             <button id="copyWaBtn" class="btn-gold" type="button">📋 Copiar Texto</button>
+            <button id="shareWaBtn" type="button">📤 Compartilhar</button>
           </div>
         </div>
         <div class="card">
@@ -691,6 +692,7 @@
               <option value="land">Paisagem (16:9 — 1920×1080)</option>
             </select>
             <button id="genPngBtn" class="btn-green" type="button">🖼️ Gerar & Baixar PNG</button>
+            <button id="sharePngBtn" type="button">📤 Compartilhar PNG</button>
           </div>
           <canvas id="pngPreview" style="width:100%;max-height:460px;object-fit:contain;border-radius:10px;border:1px solid var(--border);background:#0b0f14"></canvas>
         </div>
@@ -1680,10 +1682,11 @@
 
     // DIA DE JOGO: PLACAR, CRONÔMETRO, FALTAS, SÚMULA, RATEIO, RODÍZIO
     const fmtClock = s => `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
-    window._score = (w, d) => { if (w==="h") state.day.scoreH=Math.max(0,state.day.scoreH+d); else state.day.scoreA=Math.max(0,state.day.scoreA+d); save(); renderDay(); };
+    window._score = (w, d) => { if (d>0 && navigator.vibrate) navigator.vibrate(120); if (w==="h") state.day.scoreH=Math.max(0,state.day.scoreH+d); else state.day.scoreA=Math.max(0,state.day.scoreA+d); save(); renderDay(); };
     window._foul = (w, d) => { if (w==="h") state.day.foulsH=Math.max(0,state.day.foulsH+d); else state.day.foulsA=Math.max(0,state.day.foulsA+d); save(); renderDay(); };
     $("clkStartBtn").addEventListener("click", () => {
       if (clk.timer) return;
+      manterTelaAcesa();
       clk.timer = setInterval(() => {
         state.day.sec++;
         const stSet = new Set(curM().starterIds);
@@ -1808,7 +1811,7 @@
       const opp = getOpp();
       ctx.fillStyle = "#0b0f14"; ctx.fillRect(0,0,W,H);
       ctx.fillStyle = "#f59e0b"; ctx.font = "900 42px system-ui,sans-serif"; ctx.textAlign = "center";
-      ctx.fillText(`ATLÉTICO PARAÍSO × ${esc(opp.name.toUpperCase())}`, W/2, 68);
+      ctx.fillText(`ATLÉTICO PARAÍSO × ${opp.name.toUpperCase()}`, W/2, 68);
       ctx.fillStyle = "#94a3b8"; ctx.font = "700 24px system-ui,sans-serif";
       ctx.fillText(`${MODES[state.mode].label} • ${curForm().label} ${opp.date?"• "+opp.date:""}`, W/2, 106);
 
@@ -1824,7 +1827,7 @@
         ctx.save(); ctx.fillStyle="rgba(11,15,20,.94)"; ctx.strokeStyle=p.isGuest?"#22d3ee":"#dc2626"; ctx.lineWidth=4;
         if(p.isGuest) ctx.setLineDash([10,6]);
         ctx.beginPath(); ctx.roundRect(cx-82,cy-42,164,84,14); ctx.fill(); ctx.stroke(); ctx.restore();
-        ctx.fillStyle="#f59e0b"; ctx.font="900 16px system-ui,sans-serif"; ctx.fillText(`#${esc(p.num)} ${curForm().slots[i].l}`, cx, cy-14);
+        ctx.fillStyle="#f59e0b"; ctx.font="900 16px system-ui,sans-serif"; ctx.fillText(`#${p.num} ${curForm().slots[i].l}`, cx, cy-14);
         ctx.fillStyle="#f8fafc"; ctx.font="800 20px system-ui,sans-serif"; ctx.fillText(p.name.slice(0,14), cx, cy+18);
       });
 
@@ -1832,7 +1835,7 @@
         ctx.textAlign="left"; ctx.fillStyle="#f59e0b"; ctx.font="900 26px system-ui,sans-serif";
         ctx.fillText("BANCO DE RESERVAS", px+pw+45, py+36);
         ctx.fillStyle="#f8fafc"; ctx.font="700 21px system-ui,sans-serif";
-        getBenchIds().slice(0,12).forEach((id,i)=>{ const p=getP(id); if(p) ctx.fillText(`#${esc(p.num)} ${esc(p.name)} (${esc(p.pos)})`, px+pw+45, py+78+i*38); });
+        getBenchIds().slice(0,12).forEach((id,i)=>{ const p=getP(id); if(p) ctx.fillText(`#${p.num} ${p.name} (${p.pos})`, px+pw+45, py+78+i*38); });
       }
       ctx.textAlign="center"; ctx.fillStyle="#f59e0b"; ctx.font="900 26px system-ui,sans-serif";
       ctx.fillText("Siqueira designer • Atlético Paraíso 2027 (v7)", W/2, H-44);
@@ -1917,6 +1920,33 @@
       renderPlaybook(); renderPlan(); renderDay(); renderExport(); renderAudit();
       updateUndoUi();
     }
+
+    // PWA: service worker, compartilhar, tela acesa no jogo
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+    $("shareWaBtn").addEventListener("click", async () => {
+      const txt = buildWa();
+      if (navigator.share) { try { await navigator.share({ title:"Atlético Paraíso 2027", text:txt }); return; } catch {} }
+      copyStr(txt, "Copiado para WhatsApp!");
+    });
+    $("sharePngBtn").addEventListener("click", () => {
+      $("genPngBtn").click();
+      const cv = $("pngPreview");
+      cv.toBlob(async blob => {
+        if (!blob) return;
+        const file = new File([blob], "ap2027-prancheta.png", { type:"image/png" });
+        if (navigator.canShare && navigator.canShare({ files:[file] })) {
+          try { await navigator.share({ files:[file], title:"Atlético Paraíso 2027" }); return; } catch {}
+        }
+        toast("PNG baixado — anexa no WhatsApp");
+      }, "image/png");
+    });
+    let wakeLock = null;
+    async function manterTelaAcesa() {
+      try { if ("wakeLock" in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request("screen"); wakeLock.addEventListener("release", () => wakeLock = null); } } catch {}
+    }
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && clk.timer) manterTelaAcesa(); });
 
     fillFormSelect();
     renderAll();
