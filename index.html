@@ -339,13 +339,14 @@
 
     /* MODO CAMPO CHEIO: abre no gramado, resto atrás do menu */
     body.focus header.topbar, body.focus nav.tabs, body.focus #pane-campo aside,
-    body.focus #pane-campo .card-h, body.focus #pane-campo details,
+    body.focus #pane-campo .card > .card-h, body.focus #pane-campo .card-h *, body.focus #pane-campo details,
     body.focus #pane-campo .swap-banner, body.focus #dupAlertTop { display: none !important; }
     body.focus main { padding: 0 !important; }
     body.focus .campo-layout { display: block; }
     body.focus #pane-campo .card { padding: 0; border: none; background: transparent; }
     body.focus .pitch-wrap { height: 100dvh; max-height: none; aspect-ratio: auto; border: none; border-radius: 0; }
-    body.focus #simBar { position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 40; margin: 0; background: rgba(1,23,62,.94); }
+    body.focus #simBar { position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 40; margin: 0; background: rgba(1,23,62,.88); padding: 5px 8px !important; }
+    body.focus .pitch-wrap { padding-bottom: 74px; box-sizing: border-box; }
     #focusBar { position: fixed; top: 8px; left: 8px; right: 8px; z-index: 41; display: none; justify-content: space-between; pointer-events: none; }
     body.focus #focusBar { display: flex; }
     #focusBar button { pointer-events: auto; background: rgba(1,23,62,.94); color: #fff; border: 1px solid #c5020a; border-radius: 999px; padding: 10px 16px; font-weight: 900; font-size: 13px; }
