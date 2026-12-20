@@ -525,6 +525,7 @@
           <button class="chip" data-ef="Confirmado" type="button">Confirmados</button>
           <button class="chip" data-ef="Dúvida" type="button">Dúvidas</button>
           <button class="chip" data-ef="Ausente" type="button">Ausentes</button>
+          <button class="chip" data-ef="Torneio" type="button">🏆 Do torneio ativo</button>
         </div>
         <div class="tw">
           <table>
@@ -815,6 +816,17 @@
         <button type="submit" class="btn-av">Adicionar Avulso</button>
       </div>
     </form>
+  </div></div>
+
+  <!-- MODAL ELENCO DO TORNEIO -->
+  <div id="squadModal" class="modal-bg"><div class="modal">
+    <h3 id="squadTitle">Elenco do torneio</h3>
+    <p style="font-size:12px;color:var(--muted)">Marca quem está inscrito/convocado neste torneio. Cada torneio tem seu elenco.</p>
+    <div id="squadList" class="list" style="max-height:50vh"></div>
+    <div class="m-act" style="justify-content:flex-end">
+      <button type="button" onclick="closeModal('squadModal')">Cancelar</button>
+      <button type="button" id="squadSaveBtn" class="btn-green">Salvar elenco</button>
+    </div>
   </div></div>
 
   <!-- MODAL ADVERSÁRIO -->
@@ -1536,16 +1548,17 @@
         if (elencoFilter==="Reservas") return !stSet.has(p.id);
         if (elencoFilter==="Fixos") return !p.isGuest;
         if (elencoFilter==="Avulsos") return p.isGuest;
+        if (elencoFilter==="Torneio") { const t=(state.tournaments||[]).find(x=>x.id===state.activeTournamentId); return t && (t.squadIds||[]).includes(p.id); }
         return p.pres === elencoFilter;
       });
       $("elencoBody").innerHTML = list.map(p => `
         <tr style="${p.isGuest?'background:var(--cyan-soft)':''}">
           <td><strong>#${esc(p.num)}</strong></td>
-          <td><strong>${esc(p.name)}</strong><div style="font-size:10.5px;color:var(--muted)">${p.role||""}</div></td>
+          <td><strong>${esc(p.name)}</strong><div style="font-size:10.5px;color:var(--muted)">${esc(p.role||"")}</div></td>
           <td><span class="rpos">${esc(p.pos)}</span> ${p.alt?`<span style="font-size:10px;color:var(--muted)">(${esc(p.alt)})</span>`:""}</td>
-          <td>${p.foot||"?"}</td>
+          <td>${esc(p.foot||"?")}</td>
           <td>${p.isGuest?'<span class="bdg b-av">AVULSO</span>':(stSet.has(p.id)?'Titular':'Reserva')}</td>
-          <td>${badgesHtml(p) || p.pres}</td>
+          <td>${badgesHtml(p) || esc(p.pres)}</td>
           <td><button type="button" style="padding:3px 7px" onclick="window._editP('${p.id}')">✎ Editar</button></td>
         </tr>`).join("");
     }
@@ -1657,6 +1670,7 @@
         return `<div class="row"><span class="rpos">🏆</span>
           <div class="rname"><strong>${esc(t.name)}</strong> <span style="color:var(--muted);font-size:11px">${esc(t.year||"")} • ${MODES[t.mod]?.label||""}</span>
           <div style="font-size:11px;color:var(--muted)">${hs.length} jogo(s)${hs.length?` • ${v}V ${e}E ${d}D`:""}</div></div>
+          <button type="button" onclick="window._squadTourn('${t.id}')">👥 Elenco (${(t.squadIds||[]).length})</button>
           <button type="button" onclick="window._editTourn('${t.id}')">✎</button>
           <button type="button" onclick="window._delTourn('${t.id}')">🗑</button></div>`;
       }).join("") || `<div style="font-size:11.5px;color:var(--muted)">Nenhum torneio cadastrado.</div>`;
@@ -1679,6 +1693,27 @@
       state.tournaments = (state.tournaments||[]).filter(x=>x.id!==id);
       save(); renderTournaments(); renderHistory();
     };
+
+    let _squadTournId = null;
+    window._squadTourn = id => {
+      const t = (state.tournaments||[]).find(x=>x.id===id); if (!t) return;
+      _squadTournId = id;
+      $("squadTitle").textContent = `Elenco — ${t.name}`;
+      const squad = new Set(t.squadIds || []);
+      $("squadList").innerHTML = state.players.map(p => `
+        <label class="row" style="cursor:pointer">
+          <input type="checkbox" data-squad="${p.id}" ${squad.has(p.id)?"checked":""} style="width:20px;height:20px" />
+          <span class="rpos">#${esc(p.num)}</span>
+          <div class="rname"><strong>${esc(p.name)}</strong> <span style="color:var(--muted);font-size:11px">${esc(p.pos)}${p.isGuest?" • avulso":""}</span></div>
+        </label>`).join("");
+      $("squadModal").classList.add("open");
+    };
+    $("squadSaveBtn").addEventListener("click", () => {
+      const t = (state.tournaments||[]).find(x=>x.id===_squadTournId); if (!t) return;
+      t.squadIds = [...document.querySelectorAll("[data-squad]:checked")].map(c => c.dataset.squad);
+      save(); closeModal("squadModal"); renderTournaments(); renderElenco();
+      toast(`Elenco de ${t.name}: ${t.squadIds.length} atleta(s)`);
+    });
     $("newTournBtn").addEventListener("click", () => window._editTourn(null));
     window._selOpp = id => { state.activeOppId = id; save(); renderAll(); toast(`Adversário ativo: ${getOpp().name}`); };
     window._editOpp = id => {
