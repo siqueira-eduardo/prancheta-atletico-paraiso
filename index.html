@@ -544,6 +544,13 @@
         </div>
         <div id="oppGrid" class="g2"></div>
       </div>
+      <div class="card" style="margin-top:10px">
+        <div class="card-h">
+          <h2 class="card-t">🏆 Torneios & Campeonatos</h2>
+          <button id="newTournBtn" class="btn-gold" type="button">+ Novo Torneio</button>
+        </div>
+        <div id="tournList" class="list"></div>
+      </div>
     </section>
 
     <!-- ABA 4: PLAYBOOK & PLANO -->
@@ -678,6 +685,10 @@
         <div class="card-h">
           <h2 class="card-t">📚 Histórico de Partidas</h2>
           <button id="saveMatchBtn" class="btn-gold" type="button">🏁 Encerrar e salvar partida</button>
+        </div>
+        <div class="g2" style="margin-bottom:8px">
+          <div class="fld"><label>Torneio desta partida</label><select id="matchTourn"></select></div>
+          <div class="fld"><label>Filtrar histórico</label><select id="histFilter"><option value="">Todos os jogos</option></select></div>
         </div>
         <div id="historyKpis" class="kpis"></div>
         <div id="historyList" class="list" style="max-height:320px"></div>
@@ -998,7 +1009,7 @@
           rotLimit: 15, timePlayed: {}, timeBench: {},
           rateio: { insc:0, transp:0, campo:0, outros:0, mode:"conf", manual:15, paid:{} }
         },
-        history: [],
+        history: [], tournaments: [{id:"t_amistoso",name:"Amistoso",mod:"campo11",year:"2027"}], activeTournamentId: "t_amistoso",
         migLog: ["Base v7 carregada (22 fixos, sem Pompom e Alexandre)."]
       };
     }
@@ -1623,16 +1634,52 @@
           </div>
           <div style="font-size:11.5px;color:var(--muted);line-height:1.45;margin-bottom:8px">
             ${o.comp?`<div><strong>${esc(o.comp)}</strong></div>`:""}
-            ${o.date||o.loc?`<div>📅 ${o.date||"—"} • 📍 ${o.loc||"—"}</div>`:""}
+            ${o.date||o.loc?`<div>📅 ${esc(o.date||"—")} • 📍 ${esc(o.loc||"—")}</div>`:""}
             ${o.star?`<div>⭐ Destaque: ${esc(o.star)}</div>`:""}
-            <div>${o.notes||""}</div>
+            <div>${esc(o.notes||"")}</div>
           </div>
+          ${(() => { const hs=(state.history||[]).filter(m=>m.oppId===o.id||m.opp===o.name);
+            if(!hs.length) return `<div style="font-size:11.5px;color:var(--muted);margin-bottom:8px">Sem confrontos registrados ainda.</div>`;
+            const v=hs.filter(m=>m.scoreH>m.scoreA).length, e=hs.filter(m=>m.scoreH===m.scoreA).length, d=hs.length-v-e;
+            return `<div style="font-size:12px;margin-bottom:8px"><strong>Confrontos: ${hs.length} • ${v}V ${e}E ${d}D</strong>
+              ${hs.slice(0,3).map(m=>`<div style="color:var(--muted)">${m.scoreH>m.scoreA?"🟢":m.scoreH===m.scoreA?"⚪":"🔴"} ${esc(m.date)} — Atlético ${m.scoreH}×${m.scoreA}${m.tournament?` • ${esc(m.tournament)}`:""}</div>`).join("")}</div>`; })()}
           <div style="display:flex;gap:5px;flex-wrap:wrap">
             <button class="btn-gold" type="button" onclick="window._selOpp('${o.id}')">${o.id===state.activeOppId?'✓ Ativo':'Selecionar'}</button>
             <button type="button" onclick="window._editOpp('${o.id}')">✎ Editar</button>
           </div>
         </div>`).join("");
     }
+    function renderTournaments() {
+      const ts = state.tournaments || [];
+      $("tournList").innerHTML = ts.map(t => {
+        const hs = (state.history||[]).filter(m => m.tournamentId === t.id);
+        const v = hs.filter(m=>m.scoreH>m.scoreA).length, e = hs.filter(m=>m.scoreH===m.scoreA).length, d = hs.length-v-e;
+        return `<div class="row"><span class="rpos">🏆</span>
+          <div class="rname"><strong>${esc(t.name)}</strong> <span style="color:var(--muted);font-size:11px">${esc(t.year||"")} • ${MODES[t.mod]?.label||""}</span>
+          <div style="font-size:11px;color:var(--muted)">${hs.length} jogo(s)${hs.length?` • ${v}V ${e}E ${d}D`:""}</div></div>
+          <button type="button" onclick="window._editTourn('${t.id}')">✎</button>
+          <button type="button" onclick="window._delTourn('${t.id}')">🗑</button></div>`;
+      }).join("") || `<div style="font-size:11.5px;color:var(--muted)">Nenhum torneio cadastrado.</div>`;
+      const sel = $("matchTourn");
+      if (sel) { sel.innerHTML = ts.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join(""); sel.value = state.activeTournamentId || (ts[0]&&ts[0].id) || ""; }
+      const f = $("histFilter");
+      if (f) { const cur = f.value; f.innerHTML = `<option value="">Todos os jogos</option>` + ts.map(t=>`<option value="t:${t.id}">🏆 ${esc(t.name)}</option>`).join("") + (state.opps||[]).map(o=>`<option value="o:${o.id}">🎯 vs ${esc(o.name)}</option>`).join(""); f.value = cur; }
+    }
+    window._editTourn = id => {
+      const t = (state.tournaments||[]).find(x=>x.id===id);
+      const name = prompt("Nome do torneio/campeonato:", t?t.name:""); if (!name || !name.trim()) return;
+      const year = prompt("Ano/edição:", t?(t.year||""):"2027") || "";
+      if (t) { t.name = name.trim(); t.year = year.trim(); }
+      else { if(!Array.isArray(state.tournaments)) state.tournaments=[]; state.tournaments.push({id:"t_"+Date.now(),name:name.trim(),mod:state.mode,year:year.trim()}); }
+      save(); renderTournaments(); renderHistory(); toast("Torneio salvo!");
+    };
+    window._delTourn = id => {
+      const t = (state.tournaments||[]).find(x=>x.id===id);
+      if (!confirm(`Apagar o torneio "${t?t.name:""}"? Os jogos do histórico continuam salvos.`)) return;
+      state.tournaments = (state.tournaments||[]).filter(x=>x.id!==id);
+      save(); renderTournaments(); renderHistory();
+    };
+    $("newTournBtn").addEventListener("click", () => window._editTourn(null));
     window._selOpp = id => { state.activeOppId = id; save(); renderAll(); toast(`Adversário ativo: ${getOpp().name}`); };
     window._editOpp = id => {
       const o = id ? state.opps.find(x => x.id===id) : null;
@@ -1761,7 +1808,9 @@
 
     // HISTÓRICO DE PARTIDAS
     function renderHistory() {
-      const hist = state.history || [];
+      const filtro = ($("histFilter") && $("histFilter").value) || "";
+      const histAll = state.history || [];
+      const hist = histAll.filter(m => !filtro || (filtro.startsWith("t:") ? m.tournamentId===filtro.slice(2) : (m.oppId===filtro.slice(2) || m.opp===(state.opps.find(o=>o.id===filtro.slice(2))||{}).name)));
       const v = hist.filter(m => m.scoreH > m.scoreA).length;
       const e = hist.filter(m => m.scoreH === m.scoreA).length;
       const d = hist.length - v - e;
@@ -1777,7 +1826,7 @@
         <div class="row">
           <span class="rpos">${m.scoreH > m.scoreA ? "🟢" : m.scoreH === m.scoreA ? "⚪" : "🔴"}</span>
           <div class="rname"><strong>Atlético ${m.scoreH}×${m.scoreA} ${esc(m.opp)}</strong>
-            <div style="font-size:11px;color:var(--muted)">${esc(m.date)} • ${esc(m.modeLabel)}${m.events && m.events.length ? " • " + m.events.slice(0,4).map(ev => esc(ev.text)).join(" · ") : ""}</div>
+            <div style="font-size:11px;color:var(--muted)">${esc(m.date)} • ${esc(m.modeLabel)}${m.tournament?` • 🏆 ${esc(m.tournament)}`:""}${m.events && m.events.length ? " • " + m.events.slice(0,4).map(ev => esc(ev.text)).join(" · ") : ""}</div>
           </div>
           <button type="button" title="Apagar do histórico" onclick="window._delMatch('${m.id}')">🗑</button>
         </div>`).join("") || `<div style="font-size:11.5px;color:var(--muted)">Nenhuma partida salva ainda. Ao fim do jogo, toca em "Encerrar e salvar partida".</div>`;
@@ -1787,6 +1836,8 @@
       state.history = (state.history || []).filter(m => m.id !== id);
       save(); renderHistory(); toast("Partida apagada do histórico");
     };
+    $("histFilter").addEventListener("change", renderHistory);
+    $("matchTourn").addEventListener("change", e => { state.activeTournamentId = e.target.value; save(); });
     $("saveMatchBtn").addEventListener("click", () => {
       const opp = getOpp();
       const resumo = `Atlético ${state.day.scoreH}×${state.day.scoreA} ${opp ? opp.name : "Adversário"}`;
@@ -1795,7 +1846,9 @@
       state.history.unshift({
         id: "m_" + Date.now(),
         date: new Date().toLocaleDateString("pt-BR"),
-        opp: opp ? opp.name : "Adversário",
+        opp: opp ? opp.name : "Adversário", oppId: opp ? opp.id : "",
+        tournamentId: ($("matchTourn") && $("matchTourn").value) || state.activeTournamentId || "",
+        tournament: ((state.tournaments||[]).find(t=>t.id===(($("matchTourn")&&$("matchTourn").value)||state.activeTournamentId))||{}).name || "",
         mode: state.mode, modeLabel: MODES[state.mode].label,
         scoreH: state.day.scoreH, scoreA: state.day.scoreA,
         foulsH: state.day.foulsH, foulsA: state.day.foulsA,
@@ -2004,7 +2057,7 @@
     function renderAll() {
       renderDupAlerts(); renderPitchLines(); renderZones(); renderTele();
       renderPlayersOnPitch(); renderSide(); renderElenco(); renderOpps();
-      renderPlaybook(); renderPlan(); renderDay(); renderExport(); renderAudit();
+      renderPlaybook(); renderPlan(); renderDay(); renderExport(); renderAudit(); renderTournaments();
       updateUndoUi();
     }
 
