@@ -1543,13 +1543,14 @@
       const id = $("pmId").value;
       state.players = state.players.filter(p => p.id !== id);
       Object.values(state.modes).forEach(m => { m.starterIds = m.starterIds.filter(x => x !== id); });
-      save(); closeModal("playerModal"); renderAll(); toast("Atleta removido");
+      $("pmId").value = ""; $("pmName").value = ""; save(); closeModal("playerModal"); renderAll(); toast("Atleta removido");
     });
     $("playerForm").addEventListener("submit", e => {
       e.preventDefault();
       const id = $("pmId").value, pos = $("pmPos").value;
-      if (id) {
-        const p = getP(id);
+      const p = id ? getP(id) : null;
+      if (id && !p) { closeModal("playerModal"); renderAll(); toast("Atleta já removido"); return; }
+      if (p) {
         Object.assign(p, { name:$("pmName").value.trim(), num:$("pmNum").value.trim(), pos, alt:$("pmAlt").value.trim(), foot:$("pmFoot").value, pres:$("pmPres").value, role:$("pmRole").value.trim(), note:$("pmNote").value.trim() });
         if (pos !== "A DEF") p.posQ = false;
       } else {
@@ -1617,13 +1618,15 @@
     $("omDel").addEventListener("click", () => {
       state.opps = state.opps.filter(x => x.id !== $("omId").value);
       if (state.opps.length) state.activeOppId = state.opps[0].id;
-      save(); closeModal("oppModal"); renderAll();
+      $("omId").value = ""; $("omName").value = ""; save(); closeModal("oppModal"); renderAll();
     });
     $("oppForm").addEventListener("submit", e => {
       e.preventDefault();
       const id = $("omId").value;
       const obj = { id:id||"op_"+Date.now(), name:$("omName").value.trim(), mod:$("omMod").value, comp:$("omComp").value.trim(), date:$("omDate").value.trim(), loc:$("omLoc").value.trim(), form:$("omForm").value.trim(), col1:$("omCol1").value, col2:$("omCol2").value, star:$("omStar").value.trim(), notes:$("omNotes").value.trim() };
-      if (id) Object.assign(state.opps.find(x=>x.id===id), obj); else state.opps.push(obj);
+      const existing = id ? state.opps.find(x=>x.id===id) : null;
+      if (id && !existing) { closeModal("oppModal"); renderAll(); toast("Adversário já removido"); return; }
+      if (existing) Object.assign(existing, obj); else state.opps.push(obj);
       save(); closeModal("oppModal"); renderAll(); toast("Adversário salvo!");
     });
 
