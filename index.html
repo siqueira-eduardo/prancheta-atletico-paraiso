@@ -222,7 +222,7 @@
     }
     .ball {
       position: absolute; width: 16px; height: 16px; border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #fff, #cbd5e1 65%, #334155);
+      background: radial-gradient(circle at 50% 50%, #0f172a 0 22%, transparent 23%), radial-gradient(circle at 18% 30%, #0f172a 0 14%, transparent 15%), radial-gradient(circle at 82% 30%, #0f172a 0 14%, transparent 15%), radial-gradient(circle at 30% 82%, #0f172a 0 14%, transparent 15%), radial-gradient(circle at 72% 82%, #0f172a 0 14%, transparent 15%), radial-gradient(circle at 35% 30%, #fff, #cbd5e1 65%, #94a3b8);
       border: 1.5px solid #0f172a; transform: translate(-50%, -50%);
       z-index: 19; cursor: grab; touch-action: none;
       box-shadow: 0 2px 5px rgba(0,0,0,.45);
@@ -1332,7 +1332,7 @@
     function renderBall() {
       const b = $("ballEl"), sh = $("ballSh");
       b.style.left = ball.x + "%"; b.style.top = `calc(${ball.y}% - ${ball.z*36}px)`;
-      b.style.transform = `translate(-50%,-50%) scale(${1+ball.z*0.45})`;
+      b.style.transform = `translate(-50%,-50%) scale(${1+ball.z*0.45}) rotate(${ball.rot||0}deg)`;
       sh.style.left = ball.x + "%"; sh.style.top = ball.y + "%";
       sh.style.opacity = Math.max(0.15, 0.55 - ball.z*0.38);
       sh.style.transform = `translate(-50%,-50%) scale(${1-ball.z*0.35})`;
@@ -1465,9 +1465,19 @@
       const i = Math.min(segs - 1, Math.floor(pos));
       const f = pos - i;
       const a = steps[i], b = steps[i+1];
-      ball.x = a.ball[0] + (b.ball[0] - a.ball[0]) * f;
-      ball.y = a.ball[1] + (b.ball[1] - a.ball[1]) * f;
-      ball.z = b.high ? 4 * 0.75 * f * (1 - f) : 0;
+      // Física da bola: passe sai rápido e perde velocidade (atrito), com leve curva;
+      // bola alta sobe, cai e quica no fim. Jogador acelera e desacelera (easeInOut).
+      const easeOut = 1 - Math.pow(1 - f, 2.2);
+      const dx = b.ball[0] - a.ball[0], dy = b.ball[1] - a.ball[1];
+      const dist = Math.hypot(dx, dy);
+      const curve = Math.min(4, dist * 0.08) * Math.sin(Math.PI * easeOut);
+      const px = dist ? -dy / dist : 0, py = dist ? dx / dist : 0;
+      ball.x = a.ball[0] + dx * easeOut + px * curve;
+      ball.y = a.ball[1] + dy * easeOut + py * curve;
+      if (b.high) {
+        ball.z = f < 0.82 ? 4 * 0.8 * (f/0.82) * (1 - f/0.82) : 0.22 * Math.sin(Math.PI * (f - 0.82) / 0.18);
+      } else ball.z = 0;
+      ball.rot = (ball.rotBase || 0) + dist * easeOut * 14;
       $("simScrub").value = Math.round(norm * 100);
       // Jogada segue a FUNÇÃO (slot da formação), não a pessoa:
       // trocar o atleta de posição não quebra a lógica, quem estiver na função executa.
@@ -1478,8 +1488,9 @@
         const base = slots[idx] || curM().coords[idx];
         const from = (a.sh && a.sh[idx]) || [base.x, base.y];
         const to = (b.sh && b.sh[idx]) || from;
-        n.style.left = (from[0] + (to[0]-from[0])*f) + "%";
-        n.style.top  = (from[1] + (to[1]-from[1])*f) + "%";
+        const fe = f < .5 ? 2*f*f : 1 - Math.pow(-2*f+2,2)/2;
+        n.style.left = (from[0] + (to[0]-from[0])*fe) + "%";
+        n.style.top  = (from[1] + (to[1]-from[1])*fe) + "%";
       });
       renderBall();
     }
