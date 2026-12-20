@@ -1467,17 +1467,18 @@
       ball.y = a.ball[1] + (b.ball[1] - a.ball[1]) * f;
       ball.z = b.high ? 4 * 0.75 * f * (1 - f) : 0;
       $("simScrub").value = Math.round(norm * 100);
-      if (b.sh) {
-        const nodes = document.querySelectorAll("#playersLayer .pino:not(.opp)");
-        nodes.forEach(n => {
-          const idx = Number(n.dataset.idx);
-          if (b.sh[idx]) {
-            const orig = curM().coords[idx];
-            n.style.left = (orig.x + (b.sh[idx][0]-orig.x)*f) + "%";
-            n.style.top  = (orig.y + (b.sh[idx][1]-orig.y)*f) + "%";
-          }
-        });
-      }
+      // Jogada segue a FUNÇÃO (slot da formação), não a pessoa:
+      // trocar o atleta de posição não quebra a lógica, quem estiver na função executa.
+      const slots = curForm().slots;
+      const nodes = document.querySelectorAll("#playersLayer .pino:not(.opp)");
+      nodes.forEach(n => {
+        const idx = Number(n.dataset.idx);
+        const base = slots[idx] || curM().coords[idx];
+        const from = (a.sh && a.sh[idx]) || [base.x, base.y];
+        const to = (b.sh && b.sh[idx]) || from;
+        n.style.left = (from[0] + (to[0]-from[0])*f) + "%";
+        n.style.top  = (from[1] + (to[1]-from[1])*f) + "%";
+      });
       renderBall();
     }
     function tick(ts) {
