@@ -1700,11 +1700,16 @@
       // trocar o atleta de posição não quebra a lógica, quem estiver na função executa.
       const slots = curForm().slots;
       const nodes = document.querySelectorAll("#playersLayer .pino:not(.opp)");
+      // BLOCO INTEIRO SE MEXE COM A BOLA: quem não tem movimento desenhado
+      // sobe/desce e bascula junto, como no jogo real — ninguém fica parado.
+      const shift = (ballY, ballX) => [(ballX - 50) * 0.16, (ballY - 50) * 0.34];
+      const [sax, say] = shift(a.ball[1], a.ball[0]);
+      const [sbx, sby] = shift(b.ball[1], b.ball[0]);
       nodes.forEach(n => {
         const idx = Number(n.dataset.idx);
         const base = slots[idx] || curM().coords[idx];
-        const from = (a.sh && a.sh[idx]) || [base.x, base.y];
-        const to = (b.sh && b.sh[idx]) || from;
+        const from = (a.sh && a.sh[idx]) || [base.x + sax, base.y + say];
+        const to = (b.sh && b.sh[idx]) || [base.x + sbx, base.y + sby];
         const fe = f < .5 ? 2*f*f : 1 - Math.pow(-2*f+2,2)/2;
         n.style.left = (from[0] + (to[0]-from[0])*fe) + "%";
         n.style.top  = (from[1] + (to[1]-from[1])*fe) + "%";
