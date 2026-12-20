@@ -346,11 +346,11 @@
     body.focus #pane-campo .card { padding: 0; border: none; background: transparent; }
     body.focus .pitch-wrap { height: 100dvh; max-height: none; aspect-ratio: auto; border: none; border-radius: 0; }
     body.focus #simBar { position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 40; margin: 0; background: rgba(1,23,62,.88); padding: 5px 8px !important; }
-    body.focus .players-layer, body.focus .pitch-svg, body.focus .zones-svg, body.focus .tele-svg { bottom: 86px !important; top: 54px !important; height: auto !important; }
+    body.focus .players-layer, body.focus .pitch-svg, body.focus .zones-svg, body.focus .tele-svg { bottom: 86px !important; top: 54px !important; height: calc(100% - 140px) !important; }
     #focusBar { position: fixed; top: 8px; left: 8px; right: 8px; z-index: 41; display: none; justify-content: space-between; pointer-events: none; }
     body.focus #focusBar { display: flex; }
     #focusBar { gap:6px; } #focusBar button { pointer-events: auto; white-space:nowrap; background: rgba(1,23,62,.94); color: #fff; border: 1px solid #c5020a; border-radius: 999px; padding: 9px 11px; font-weight: 900; font-size: 12px; }
-      @media (max-width: 820px) { .tab-btn { font-size: 11px; padding: 8px 7px; } table { font-size: 11px; } .tw { overflow-x: auto; } }
+      @media (max-width: 820px) { .tabs { display:flex; } .tab-btn { flex:1 1 0; min-width:0; font-size: 10.5px; padding: 8px 2px; white-space:nowrap; overflow:hidden; } table { font-size: 11px; } .tw { overflow-x: auto; } }
   </style>
 </head>
 <body class="focus">
@@ -394,11 +394,11 @@
 
   <div id="focusBar">
     <button id="focusMenuBtn" type="button">☰</button>
-    <select id="focusForm" aria-label="Formação" style="pointer-events:auto;background:rgba(1,23,62,.94);color:#fff;border:1px solid #c5020a;border-radius:999px;padding:9px 10px;font-weight:900;font-size:12px"></select>
+    <select id="focusForm" aria-label="Formação" style="max-width:118px;pointer-events:auto;background:rgba(1,23,62,.94);color:#fff;border:1px solid #c5020a;border-radius:999px;padding:9px 10px;font-weight:900;font-size:12px"></select>
     <button id="focusPlayersBtn" type="button">👥 Jogadores</button>
     <button id="focusPlaysBtn" type="button">📋 Jogadas</button>
   </div>
-  <div id="focusDrawer" style="position:fixed;inset:auto 0 0 0;z-index:42;max-height:62dvh;overflow-y:auto;background:rgba(1,23,62,.97);border-top:2px solid #c5020a;border-radius:16px 16px 0 0;padding:12px;display:none">
+  <div id="focusDrawer" style="position:fixed;inset:auto 0 0 0;z-index:42;max-height:46dvh;overflow-y:auto;background:rgba(1,23,62,.97);border-top:2px solid #c5020a;border-radius:16px 16px 0 0;padding:12px;display:none">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
       <strong id="focusDrawerTitle" style="color:#fff"></strong>
       <button id="focusDrawerClose" type="button" class="btn-red">✕ Fechar</button>
@@ -511,7 +511,7 @@
             <div id="playersLayer" class="players-layer"></div>
             <div id="ballSh" class="ball-sh"></div>
             <div id="ballEl" class="ball"></div>
-            <div id="playCaption" style="position:absolute;left:8px;right:8px;bottom:96px;z-index:25;background:rgba(1,23,62,.92);border:1px solid #c5020a;border-radius:10px;color:#fff;padding:8px 11px;font-size:13px;font-weight:700;line-height:1.35;display:none"></div>
+            <div id="playCaption" style="position:absolute;left:8px;right:8px;bottom:96px;z-index:25;background:rgba(1,23,62,.92);border:1px solid #c5020a;border-radius:10px;color:#fff;padding:6px 9px;font-size:12px;font-weight:700;line-height:1.35;display:none"></div>
           </div>
           <div id="simPlayDesc" style="margin-top:7px;font-size:11.5px;color:var(--muted)"></div>
         </div>
@@ -1618,8 +1618,8 @@
       const dt = Math.min(0.05, (ts - sim.last)/1000); sim.last = ts;
       if (sim.hold > 0) { sim.hold -= dt; sim.raf = requestAnimationFrame(tick); return; }
       const prevSeg = Math.floor(sim.t * (sim._segs || 1));
-      sim.t += dt * 0.24 * sim.speed;
-      if (Math.floor(sim.t * (sim._segs || 1)) > prevSeg && sim.t < 1) sim.hold = 0.9;
+      sim.t += dt * 0.42 * sim.speed;
+      if (Math.floor(sim.t * (sim._segs || 1)) > prevSeg && sim.t < 1) sim.hold = 0.55;
       if (sim.t >= 1) { if (sim.loop) sim.t = 0; else { sim.t = 1; stopSim(); return; } }
       applySimT(sim.t);
       sim.raf = requestAnimationFrame(tick);
@@ -2413,7 +2413,7 @@
 
     fillFormSelect();
     renderAll();
-    try { const abaSalva = localStorage.getItem(KEY+"_aba"); if (abaSalva && abaSalva !== "campo") abrirAba(abaSalva); } catch {}
+    /* sempre abre no campo em tela cheia */
   })();
   </script>
 </body>
