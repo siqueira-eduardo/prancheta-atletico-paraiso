@@ -466,10 +466,12 @@
               </defs>
               <g id="teleLayer"></g>
               <g id="telePrev"></g>
+              <g id="playArrows"></g>
             </svg>
             <div id="playersLayer" class="players-layer"></div>
             <div id="ballSh" class="ball-sh"></div>
             <div id="ballEl" class="ball"></div>
+            <div id="playCaption" style="position:absolute;left:8px;right:8px;bottom:8px;z-index:25;background:rgba(1,23,62,.92);border:1px solid #c5020a;border-radius:10px;color:#fff;padding:8px 11px;font-size:13px;font-weight:700;line-height:1.35;display:none"></div>
           </div>
           <div id="simPlayDesc" style="margin-top:7px;font-size:11.5px;color:var(--muted)"></div>
         </div>
@@ -1456,15 +1458,48 @@
     $("cancelSelBtn").addEventListener("click", () => { selId = null; renderAll(); });
 
     // SIMULADOR 60FPS
+
+    // DIDÁTICA DA JOGADA: legenda por etapa + setas do passe e das corridas
+    function slotName(idx) { const s = curForm().slots[idx]; const p = getP(curM().starterIds[idx]); return (s ? s.l : "") + (p ? " " + p.name : ""); }
+    function nearestSlot(x, y, sh) {
+      let best = -1, bd = 1e9;
+      curForm().slots.forEach((s,i) => { const c = (sh && sh[i]) || [s.x, s.y]; const d = Math.hypot(c[0]-x, c[1]-y); if (d < bd) { bd = d; best = i; } });
+      return bd < 16 ? best : -1;
+    }
+    function playDidactic(steps, i, a, b) {
+      const cap = $("playCaption"), arrows = $("playArrows");
+      const from = nearestSlot(a.ball[0], a.ball[1], a.sh);
+      const to = nearestSlot(b.ball[0], b.ball[1], b.sh);
+      const runs = [];
+      curForm().slots.forEach((s,idx) => {
+        const f0 = (a.sh && a.sh[idx]) || [s.x, s.y], t0 = (b.sh && b.sh[idx]) || f0;
+        if (Math.hypot(t0[0]-f0[0], t0[1]-f0[1]) > 9 && idx !== to) runs.push({ idx, f0, t0 });
+      });
+      let txt = `Etapa ${i+1} de ${steps.length-1}: `;
+      if (b.note) txt += b.note;
+      else if (from >= 0 && to >= 0 && from !== to) txt += `${slotName(from)} ${b.high ? "lança" : "toca"} para ${slotName(to)}.`;
+      else if (to >= 0) txt += `Bola chega em ${slotName(to)}.`;
+      else txt += b.high ? "Bola lançada no espaço." : "Bola rola pro espaço.";
+      if (runs.length) txt += " Correm sem bola: " + runs.slice(0,3).map(r => slotName(r.idx)).join(", ") + ".";
+      cap.textContent = txt; cap.style.display = "block";
+      let svg = "";
+      if (Math.hypot(b.ball[0]-a.ball[0], b.ball[1]-a.ball[1]) > 3)
+        svg += `<line x1="${a.ball[0]}" y1="${a.ball[1]}" x2="${b.ball[0]}" y2="${b.ball[1]}" stroke="#ffffff" stroke-width="0.7" stroke-dasharray="2.2 1.6" marker-end="url(#mk-f8fafc)" opacity="0.95"/>`;
+      runs.slice(0,4).forEach(r => {
+        svg += `<line x1="${r.f0[0]}" y1="${r.f0[1]}" x2="${r.t0[0]}" y2="${r.t0[1]}" stroke="#f59e0b" stroke-width="0.7" marker-end="url(#mk-f59e0b)" opacity="0.95"/>`;
+      });
+      arrows.innerHTML = svg;
+    }
     function applySimT(norm) {
       const pl = getPlay(); if (!pl || !pl.steps || !pl.steps.length) return;
       // Jogada de etapa única (basculação, compactação, marcação): anima da formação base até o desenho da etapa.
       const steps = pl.steps.length === 1 ? [{ ball: pl.steps[0].ball, high: false, sh: {} }, pl.steps[0]] : pl.steps;
-      const segs = steps.length - 1;
+      const segs = steps.length - 1; sim._segs = segs;
       const pos = norm * segs;
       const i = Math.min(segs - 1, Math.floor(pos));
       const f = pos - i;
       const a = steps[i], b = steps[i+1];
+      if (sim._step !== i || sim._play !== pl.id) { sim._step = i; sim._play = pl.id; playDidactic(steps, i, a, b); }
       // Física da bola: passe sai rápido e perde velocidade (atrito), com leve curva;
       // bola alta sobe, cai e quica no fim. Jogador acelera e desacelera (easeInOut).
       const easeOut = 1 - Math.pow(1 - f, 2.2);
@@ -1509,7 +1544,10 @@
     function tick(ts) {
       if (!sim.on) return;
       const dt = Math.min(0.05, (ts - sim.last)/1000); sim.last = ts;
-      sim.t += dt * 0.28 * sim.speed;
+      if (sim.hold > 0) { sim.hold -= dt; sim.raf = requestAnimationFrame(tick); return; }
+      const prevSeg = Math.floor(sim.t * (sim._segs || 1));
+      sim.t += dt * 0.24 * sim.speed;
+      if (Math.floor(sim.t * (sim._segs || 1)) > prevSeg && sim.t < 1) sim.hold = 0.9;
       if (sim.t >= 1) { if (sim.loop) sim.t = 0; else { sim.t = 1; stopSim(); return; } }
       applySimT(sim.t);
       sim.raf = requestAnimationFrame(tick);
