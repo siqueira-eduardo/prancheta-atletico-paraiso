@@ -156,7 +156,7 @@
 
     /* PITCH / COURT */
     .pitch-wrap {
-      position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: 700px;
+      position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: min(78vh, 860px);
       margin: 0 auto; border-radius: 12px; overflow: hidden;
       border: 2px solid var(--line); user-select: none; touch-action: none;
       background: repeating-linear-gradient(180deg, var(--pitch-a) 0%, var(--pitch-a) 10%, var(--pitch-b) 10%, var(--pitch-b) 20%);
@@ -191,21 +191,22 @@
     @keyframes ringPulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.22);opacity:.35} }
 
     .pbox {
-      background: rgba(11, 15, 20, .93); border: 2px solid #334155; border-radius: 10px;
-      padding: 3px 5px; text-align: center; min-width: 62px; max-width: 92px;
-      color: #f8fafc;
+      background: linear-gradient(180deg, #c5020a 0 5px, #ffffff 5px 10px, rgba(1,23,62,.96) 10px);
+      border: 2px solid #ffffff; border-radius: 12px;
+      padding: 12px 5px 4px; text-align: center; min-width: 64px; max-width: 94px;
+      color: #f8fafc; box-shadow: 0 4px 10px rgba(0,0,0,.4);
     }
     body.sun .pbox { background: rgba(15, 23, 42, .95); }
     .pino.avulso .pbox { border: 2px dashed var(--av-border) !important; box-shadow: 0 0 10px var(--cyan-soft); }
     body.sun .pino.avulso .pbox { background: #ffffff; color: #0f172a; border-width: 2.5px; }
     .pino.opp .pbox { border-radius: 999px; min-width: 34px; max-width: 44px; padding: 4px; border: 2px solid #fff; }
 
-    .ptop { display: flex; justify-content: space-between; font-size: 8px; font-weight: 900; color: #f59e0b; gap: 3px; }
+    .ptop { display: flex; justify-content: space-between; font-size: 8.5px; font-weight: 900; color: #fca5a5; gap: 3px; }
     body.sun .pino.avulso .ptop { color: #0f766e; }
     .pnum {
       position: relative; width: 23px; height: 23px; margin: 1px auto;
       border-radius: 50%; display: grid; place-items: center;
-      font-size: 11px; font-weight: 900; background: #1e293b; color: #fff; border: 1.5px solid #dc2626;
+      font-size: 13px; font-weight: 900; background: #ffffff; color: #01173e; border: 2px solid #c5020a;
     }
     .pino.avulso .pnum { border-color: var(--av-border); color: var(--av-text); }
     body.sun .pino.avulso .pnum { background: #e6fffa; color: #0f766e; }
@@ -886,7 +887,9 @@
         <div style="font-size:11px;color:var(--muted)" id="prSub"></div>
       </div>
       <div style="display:flex;gap:5px;flex-wrap:wrap">
+        <button id="prPrevPlay" type="button">◀ Jogada</button>
         <button id="prPlay" class="btn-green" type="button">▶ Play</button>
+        <button id="prNextPlay" type="button">Jogada ▶</button>
         <button id="prClose" class="btn-red" type="button">✕ Sair (Esc)</button>
       </div>
     </div>
@@ -2253,6 +2256,18 @@
       $("prInfo").innerHTML = `<p><strong>Jogada:</strong> ${esc(getPlay().name)}<br/>${esc(getPlay().desc)}</p><p><strong>Bloco:</strong> ${esc(state.plan.block)}<br/><strong>Estilo:</strong> ${esc(state.plan.style)}<br/><strong>Gatilho:</strong> ${esc(state.plan.trigger)}</p>`;
       $("prStage").appendChild(pWrap); $("prelecao").classList.add("open");
     });
+
+    function prNavPlay(dir) {
+      const list = allPlays().filter(p => p.mod === state.mode || (state.mode==="fut7" && p.mod==="futsal"));
+      if (!list.length) return;
+      let idx = list.findIndex(p => p.id === state.activePlayId);
+      idx = (idx + dir + list.length) % list.length;
+      window._selPlay(list[idx].id);
+      $("prSub").textContent = "Jogada: " + list[idx].name;
+      sim.t = 0; applySimT(0);
+    }
+    $("prPrevPlay").addEventListener("click", () => prNavPlay(-1));
+    $("prNextPlay").addEventListener("click", () => prNavPlay(1));
     $("prClose").addEventListener("click", () => { pHome.insertBefore(pWrap, pNext); $("prelecao").classList.remove("open"); });
     $("prPlay").addEventListener("click", startSim);
 
