@@ -1529,7 +1529,36 @@ body.sun .tab-btn.active, body.sun .mod-btn.active, body.sun .tool-btn.active, b
           <rect x="36" y="91" width="28" height="6" fill="none" stroke="var(--line)" stroke-width="0.7"/>
           <circle cx="50" cy="86" r="0.75" fill="var(--line)"/>`;
       }
+      arredondarCampo();
     }
+
+    // CAMPO SEM ELIPSE (V6): o SVG estica 0–100 para a tela (preserveAspectRatio="none"), então círculo
+    // vira elipse e linhas verticais/horizontais saem com espessuras diferentes. As coordenadas (e as
+    // jogadas) continuam iguais; só as marcas redondas e a espessura das linhas são compensadas em pixels.
+    function arredondarCampo() {
+      const svg = $("pitchSvg"); const q = svg.getBoundingClientRect();
+      if (!q.width || !q.height) return;
+      const sx = q.width / 100, sy = q.height / 100, g = Math.sqrt(sx * sy);
+      svg.querySelectorAll("circle").forEach(c => {
+        const e = document.createElementNS("http://www.w3.org/2000/svg", "ellipse");
+        [...c.attributes].forEach(a => { if (a.name !== "r") e.setAttribute(a.name, a.value); });
+        e.dataset.r = c.getAttribute("r"); c.replaceWith(e);
+      });
+      svg.querySelectorAll("ellipse[data-r]").forEach(e => {
+        const R = parseFloat(e.dataset.r) * g; // raio em px (média geométrica: mesma área de antes)
+        e.setAttribute("rx", (R / sx).toFixed(3)); e.setAttribute("ry", (R / sy).toFixed(3));
+      });
+      svg.querySelectorAll("[stroke-width]").forEach(el => {
+        if (!el.dataset.sw) el.dataset.sw = el.getAttribute("stroke-width");
+        el.setAttribute("vector-effect", "non-scaling-stroke");
+        el.setAttribute("stroke-width", (parseFloat(el.dataset.sw) * g).toFixed(2)); // mesma espessura média, igual nos dois eixos
+        if (el.hasAttribute("stroke-dasharray")) { // tracejado também passa a ser em px: escala igual
+          if (!el.dataset.da) el.dataset.da = el.getAttribute("stroke-dasharray");
+          el.setAttribute("stroke-dasharray", el.dataset.da.split(/[\s,]+/).map(v => (parseFloat(v) * g).toFixed(1)).join(" "));
+        }
+      });
+    }
+    if ("ResizeObserver" in window) new ResizeObserver(() => arredondarCampo()).observe($("pitchSvg"));
 
     function renderZones() {
       const z = $("zonesSvg");
