@@ -1492,12 +1492,17 @@
         n.style.left = (from[0] + (to[0]-from[0])*fe) + "%";
         n.style.top  = (from[1] + (to[1]-from[1])*fe) + "%";
       });
-      // Adversário reage: bloco desliza pro lado da bola e recua conforme o avanço
+      // Adversário reage a partir da posição dele (arrastada ou padrão):
+      // bloco desliza pro lado da bola e recua pro gol de cima conforme o Atlético avança
+      // (bola sobe, ball.y cai, bloco sobe junto); bola recuada, bloco adianta.
       document.querySelectorAll("#playersLayer .pino.opp").forEach((node,i) => {
-        const s = slots[i]; if (!s) return;
-        const hx = 100 - s.x, hy = 100 - s.y;
-        node.style.left = (hx + (ball.x - 50) * 0.22) + "%";
-        node.style.top = (hy + Math.max(-8, Math.min(8, (50 - ball.y) * 0.16))) + "%";
+        const oc = state.oppCoords[i];
+        const s = slots[i];
+        const hx = oc ? oc.x : (s ? 100 - s.x : 50);
+        const hy = oc ? oc.y : (s ? 100 - s.y : 20);
+        const clamp = v => Math.max(4, Math.min(96, v));
+        node.style.left = clamp(hx + (ball.x - 50) * 0.22) + "%";
+        node.style.top = clamp(hy + Math.max(-8, Math.min(8, (ball.y - 50) * 0.16))) + "%";
       });
       renderBall();
     }
