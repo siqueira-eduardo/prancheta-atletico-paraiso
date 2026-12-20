@@ -1181,7 +1181,7 @@
 
     // SELETIVA 2027: campeonato + elenco definidos pelo Eduardo em 20/12/2026
     function seedSeletiva2027() {
-      const nomes = ["Eugênio","Bruno","Dioney","Eduardo Siqueira","Jonatas","Riquelme","Biel","Kimzera","Enrique","Daniel","Jó","GLEYCK","Jorge","Wesley Victor","Gabriel Honorato","Lukas Honorato","Chico","Carequinha","Jorge Isidio"];
+      const nomes = ["Eugênio Goleiro","Bruno Elves","Dioney","Eduardo Siqueira","Jonatas","Riquelme","Biel","Kimzera","Enrique Magalhães","Daniel Araújo","Jó Alves","Glêyck Isidio","Jorge","Wesley Victor","Gabriel Honorato","Lukas Honorato","Chico","Carequinha","Jorge Isidio"];
       const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
       const ids = [];
       nomes.forEach(n => {
@@ -2574,6 +2574,7 @@
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && clk.timer) manterTelaAcesa(); });
 
     fillFormSelect();
+    if (!localStorage.getItem(KEY+"_seletiva2027")) { seedSeletiva2027(); localStorage.setItem(KEY+"_seletiva2027","1"); }
     renderAll();
     /* sempre abre no campo em tela cheia */
   })();
