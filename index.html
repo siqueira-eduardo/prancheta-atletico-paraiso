@@ -113,6 +113,7 @@
       background: var(--card2); border: 1px solid var(--border); color: var(--muted);
       font-size: 13.5px; font-weight: 700; scroll-snap-align: center; flex: 0 0 auto;
     }
+    .tab-btn svg{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
     .tab-btn.active { background: var(--gold); color: #0b0f14; border-color: var(--gold); font-weight: 900; }
     .tab-btn:focus-visible, .mod-btn:focus-visible, button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
     .mod-btn { min-height: 38px; padding: 8px 14px; font-size: 12.5px; font-weight: 700; }
@@ -402,12 +403,12 @@
 
   <!-- ABAS -->
   <nav class="tabs" role="tablist" aria-label="Abas da prancheta">
-    <button class="tab-btn active" data-tab="campo" type="button" role="tab" aria-selected="true" aria-controls="pane-campo">⚽ Campo</button>
-    <button class="tab-btn" data-tab="diajogo" type="button" role="tab" aria-selected="false" aria-controls="pane-diajogo">⏱ Dia de Jogo</button>
-    <button class="tab-btn" data-tab="elenco" type="button" role="tab" aria-selected="false" aria-controls="pane-elenco">👥 Elenco</button>
-    <button class="tab-btn" data-tab="adversarios" type="button" role="tab" aria-selected="false" aria-controls="pane-adversarios">🎯 Adversários</button>
-    <button class="tab-btn" data-tab="taticas" type="button" role="tab" aria-selected="false" aria-controls="pane-taticas">📋 Plano</button>
-    <button class="tab-btn" data-tab="mais" type="button" role="tab" aria-selected="false" aria-controls="pane-mais">⚙️ Mais</button>
+    <button class="tab-btn active" data-tab="campo" type="button" role="tab" aria-selected="true" aria-controls="pane-campo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2z" fill="currentColor" stroke="none"/><path d="M12 3v4M21 9l-6 .2M18 20l-3.1-3.2M6 20l3.1-3.2M3 9l6 .2"/></svg>Campo</button>
+    <button class="tab-btn" data-tab="diajogo" type="button" role="tab" aria-selected="false" aria-controls="pane-diajogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Dia de Jogo</button>
+    <button class="tab-btn" data-tab="elenco" type="button" role="tab" aria-selected="false" aria-controls="pane-elenco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M16 5.2a3.5 3.5 0 0 1 0 6.1M18.5 15.4c1.7.7 2.7 2.2 3.1 4.6"/></svg>Elenco</button>
+    <button class="tab-btn" data-tab="adversarios" type="button" role="tab" aria-selected="false" aria-controls="pane-adversarios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>Adversários</button>
+    <button class="tab-btn" data-tab="taticas" type="button" role="tab" aria-selected="false" aria-controls="pane-taticas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h6"/></svg>Plano</button>
+    <button class="tab-btn" data-tab="mais" type="button" role="tab" aria-selected="false" aria-controls="pane-mais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>Mais</button>
   </nav>
 
   <div id="focusBar">
@@ -750,6 +751,13 @@
         </div>
         <div id="historyKpis" class="kpis"></div>
         <div id="historyList" class="list" style="max-height:320px"></div>
+      </div>
+
+      <!-- ESTATÍSTICA POR JOGADOR -->
+      <div class="card" style="margin-top:10px">
+        <div class="card-h"><h2 class="card-t">📊 Estatística por Jogador</h2></div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:8px">Somando as partidas salvas no histórico (respeita o filtro acima). Minutos contam das partidas salvas a partir desta versão.</div>
+        <div id="statsList" class="list" style="max-height:360px"></div>
       </div>
     </section>
 
@@ -2326,7 +2334,7 @@
     $("addEventBtn").addEventListener("click", () => {
       const p = getP($("evPlayer").value); if (!p) return;
       const t = $("evType").value, a = getP($("evAssist").value);
-      state.day.events.unshift({ min: fmtClock(state.day.sec), type:t, text:`${t}: #${esc(p.num)} ${esc(p.name)}${t==="Gol"&&a?` (assist. ${esc(a.name)})`:""}` });
+      state.day.events.unshift({ min: fmtClock(state.day.sec), type:t, player:p.name, assist:(t==="Gol"&&a)?a.name:"", text:`${t}: #${esc(p.num)} ${esc(p.name)}${t==="Gol"&&a?` (assist. ${esc(a.name)})`:""}` });
       if (t==="Gol") state.day.scoreH++;
       save(); renderDay(); toast(`${t} registrado!`);
     });
@@ -2379,6 +2387,37 @@
           </div>
           <button type="button" title="Apagar do histórico" onclick="window._delMatch('${m.id}')">🗑</button>
         </div>`).join("") || `<div style="font-size:11.5px;color:var(--muted)">Nenhuma partida salva ainda. Ao fim do jogo, toca em "Encerrar e salvar partida".</div>`;
+      renderStats(hist);
+    }
+
+    function renderStats(hist) {
+      const el = $("statsList"); if (!el) return;
+      const unesc = t => String(t||"").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&");
+      const map = new Map();
+      const get = name => { name = unesc(name).trim(); if (!name) return null; if (!map.has(name)) map.set(name,{name,games:0,goals:0,assists:0,yellow:0,red:0,minutes:0}); return map.get(name); };
+      (hist||[]).forEach(m => {
+        const played = new Set();
+        (m.starters||[]).forEach(n => played.add(unesc(n).trim()));
+        Object.entries(m.minutes||{}).forEach(([n,sec]) => { const r=get(n); if(r){ r.minutes += Math.round((Number(sec)||0)/60); played.add(r.name); } });
+        (m.events||[]).forEach(ev => {
+          let player = ev.player || "", assist = ev.assist || "";
+          if (!player && ev.text) { const mm = unesc(ev.text).match(/^(?:Gol|Amarelo|Vermelho):\s*#\S+\s+(.+?)(?:\s*\(assist\.\s+(.+?)\))?$/); if (mm) { player = mm[1]; assist = mm[2]||""; } }
+          if (!player && ev.type==="Sub" && ev.text) { const mm = unesc(ev.text).match(/Entrou\s+(.+)$/); if (mm) played.add(mm[1].trim()); }
+          const r = get(player); if (r) { played.add(r.name); if (ev.type==="Gol") r.goals++; else if (ev.type==="Amarelo") r.yellow++; else if (ev.type==="Vermelho") r.red++; }
+          const ra = get(assist); if (ra && ev.type==="Gol") { ra.assists++; played.add(ra.name); }
+        });
+        played.forEach(n => { const r=get(n); if (r) r.games++; });
+      });
+      const rows = [...map.values()].filter(r => r.games||r.goals||r.assists||r.minutes)
+        .sort((a,b) => b.goals-a.goals || b.assists-a.assists || b.minutes-a.minutes || b.games-a.games || a.name.localeCompare(b.name));
+      el.innerHTML = rows.map((r,i) => `
+        <div class="row">
+          <span class="rpos">${i+1}º</span>
+          <div class="rname"><strong>${esc(r.name)}</strong>
+            <div style="font-size:11px;color:var(--muted)">${r.games} jogo${r.games===1?"":"s"} • ${r.minutes} min${r.yellow?` • 🟨 ${r.yellow}`:""}${r.red?` • 🟥 ${r.red}`:""}</div>
+          </div>
+          <span style="font-size:12px;white-space:nowrap">⚽ <strong>${r.goals}</strong> &nbsp;🎯 <strong>${r.assists}</strong></span>
+        </div>`).join("") || `<div style="font-size:11.5px;color:var(--muted)">Nenhuma partida salva ainda. Salva uma partida no histórico que a estatística aparece aqui.</div>`;
     }
     window._delMatch = id => {
       if (!confirm("Apagar esta partida do histórico?")) return;
@@ -2402,7 +2441,8 @@
         scoreH: state.day.scoreH, scoreA: state.day.scoreA,
         foulsH: state.day.foulsH, foulsA: state.day.foulsA,
         events: JSON.parse(JSON.stringify(state.day.events || [])),
-        starters: curM().starterIds.map(id => { const p = getP(id); return p ? p.name : id; })
+        starters: curM().starterIds.map(id => { const p = getP(id); return p ? p.name : id; }),
+        minutes: Object.fromEntries(Object.entries(state.day.timePlayed||{}).map(([id,sec]) => { const p = getP(id); return [p ? p.name : id, sec]; }).filter(([,sec]) => sec > 0))
       });
       clearInterval(clk.timer); clk.timer = null;
       state.day.scoreH = 0; state.day.scoreA = 0; state.day.foulsH = 0; state.day.foulsA = 0;
