@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0f14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="AP 2027 v7" />
+  <title>Prancheta Tática Pro — Atlético Paraíso 2027 (v7 Completa)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4L56 14v17c0 14-11 24-24 29C19 55 8 45 8 31V14z' fill='%230b0f14' stroke='%23dc2626' stroke-width='4'/%3E%3Ctext x='32' y='39' text-anchor='middle' fill='%23f59e0b' font-size='20' font-weight='900' font-family='sans-serif'%3EAP%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f14'/%3E%3Cpath d='M32 8L52 16v15c0 12-9 20-20 25-11-5-20-13-20-25V16z' fill='%23121821' stroke='%23dc2626' stroke-width='3'/%3E%3Ctext x='32' y='40' text-anchor='middle' fill='%23f59e0b' font-size='18' font-weight='900' font-family='sans-serif'%3EAP%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Prancheta%20T%C3%A1tica%20Pro%20AP%202027%22%2C%22short_name%22%3A%22AP%202027%20v7%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b0f14%22%2C%22theme_color%22%3A%22%23dc2626%22%7D" />
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --card: #121821;
+      --card2: #18202c;
+      --border: #232d3b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --red: #dc2626;
+      --red-soft: rgba(220, 38, 38, .16);
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, .16);
+      --green: #22c55e;
+      --cyan: #22d3ee;
+      --cyan-soft: rgba(34, 211, 238, .14);
+      --av-border: #22d3ee;
+      --av-text: #67e8f9;
+      --pitch-a: #166534;
+      --pitch-b: #14532d;
+      --court-a: #1d4ed8;
+      --court-b: #1e40af;
+      --line: rgba(248, 250, 252, .9);
+      --shadow: 0 12px 28px rgba(0, 0, 0, .45);
+    }
+
+    body.sun {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card2: #e2e8f0;
+      --border: #94a3b8;
+      --text: #0f172a;
+      --muted: #334155;
+      --red: #b91c1c;
+      --red-soft: rgba(185, 28, 28, .12);
+      --gold: #b45309;
+      --gold-soft: rgba(180, 83, 9, .14);
+      --green: #15803d;
+      --cyan: #0f766e;
+      --cyan-soft: rgba(15, 118, 110, .14);
+      --av-border: #0f766e;
+      --av-text: #0f766e;
+      --pitch-a: #15803d;
+      --pitch-b: #166534;
+      --court-a: #0369a1;
+      --court-b: #075985;
+      --line: rgba(255, 255, 255, .98);
+      --shadow: 0 6px 18px rgba(15, 23, 42, .12);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; background: var(--bg); color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh; overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit; color: var(--text); background: var(--card2);
+      border: 1px solid var(--border); border-radius: 10px; outline: none;
+    }
+    button {
+      cursor: pointer; font-weight: 700; font-size: 12px; padding: 7px 10px;
+      transition: transform .1s, border-color .15s, background .15s;
+    }
+    button:hover { border-color: var(--gold); }
+    button:active { transform: scale(.97); }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    .btn-red { background: var(--red); border-color: var(--red); color: #fff; }
+    .btn-gold { background: var(--gold); border-color: var(--gold); color: #0b0f14; }
+    .btn-green { background: var(--green); border-color: var(--green); color: #052e16; }
+    body.sun .btn-green { color: #fff; }
+    .btn-av { background: var(--cyan-soft); border: 1.5px dashed var(--av-border); color: var(--av-text); }
+    .btn-ghost { background: transparent; border-color: var(--border); }
+
+    /* HEADER */
+    .topbar {
+      position: sticky; top: 0; z-index: 60;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 9px 12px; background: var(--card); border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .brand h1 { margin: 0; font-size: 14px; font-weight: 900; letter-spacing: .2px; }
+    .brand-meta { font-size: 11px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .sig { color: var(--gold); font-weight: 900; }
+    .top-controls { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .mod-switch { display: inline-flex; background: var(--card2); border: 1px solid var(--border); border-radius: 999px; padding: 2px; gap: 2px; }
+    .mod-btn { border: 0; border-radius: 999px; padding: 5px 10px; font-size: 11px; background: transparent; color: var(--muted); }
+    .mod-btn.active { background: var(--red); color: #fff; }
+
+    /* TABS */
+    .tabs {
+      display: flex; gap: 5px; overflow-x: auto; padding: 7px 12px;
+      background: var(--card); border-bottom: 1px solid var(--border);
+    }
+    .tab-btn {
+      white-space: nowrap; border-radius: 999px; padding: 6px 12px;
+      background: transparent; border: 1px solid transparent; color: var(--muted); font-size: 12px;
+    }
+    .tab-btn.active { background: var(--gold); color: #0b0f14; border-color: var(--gold); font-weight: 900; }
+
+    main { max-width: 1460px; margin: 0 auto; padding: 10px 12px 72px; }
+    .pane { display: none; }
+    .pane.active { display: block; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 11px; box-shadow: var(--shadow);
+    }
+    .card-h {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 7px; margin-bottom: 9px;
+    }
+    .card-t { margin: 0; font-size: 13px; font-weight: 900; }
+
+    /* LAYOUT CAMPO */
+    .campo-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, .95fr); gap: 11px; }
+    @media (max-width: 980px) { .campo-layout { grid-template-columns: 1fr; } }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-bottom: 8px; }
+    .tool-btn.active { background: var(--gold); color: #0b0f14; border-color: var(--gold); }
+    .cdot { width: 20px; height: 20px; border-radius: 50%; padding: 0; border: 2px solid transparent; }
+    .cdot.active { border-color: #fff; box-shadow: 0 0 0 1px #000; transform: scale(1.1); }
+
+    .swap-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+      font-size: 11.5px; padding: 7px 9px; border-radius: 10px;
+      background: var(--card2); border: 1px solid var(--border); margin-bottom: 8px;
+    }
+    .swap-banner.on { border-color: var(--gold); background: var(--gold-soft); }
+
+    /* PITCH / COURT */
+    .pitch-wrap {
+      position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: 700px;
+      margin: 0 auto; border-radius: 12px; overflow: hidden;
+      border: 2px solid var(--line); user-select: none; touch-action: none;
+      background: repeating-linear-gradient(180deg, var(--pitch-a) 0%, var(--pitch-a) 10%, var(--pitch-b) 10%, var(--pitch-b) 20%);
+    }
+    .pitch-wrap.mode-fut7 { aspect-ratio: 5 / 4; max-height: 580px; }
+    .pitch-wrap.mode-futsal {
+      aspect-ratio: 4 / 3; max-height: 580px;
+      background: repeating-linear-gradient(180deg, var(--court-a) 0%, var(--court-a) 12.5%, var(--court-b) 12.5%, var(--court-b) 25%);
+    }
+    .pitch-svg, .zones-svg, .tele-svg {
+      position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+    }
+    .zones-svg { z-index: 4; }
+    .tele-svg { z-index: 6; touch-action: none; }
+    .tele-svg.draw { pointer-events: auto; cursor: crosshair; }
+    .players-layer { position: absolute; inset: 0; z-index: 10; touch-action: none; }
+
+    /* PINOS */
+    .pino {
+      position: absolute; transform: translate(-50%, -50%);
+      z-index: 12; cursor: grab; touch-action: none; user-select: none;
+      transition: left .2s ease, top .2s ease, transform .12s ease;
+    }
+    .pino.drag { transition: none; z-index: 30; transform: translate(-50%, -50%) scale(1.09); cursor: grabbing; }
+    .pino.sel .pbox { border-color: var(--gold) !important; box-shadow: 0 0 0 3px rgba(245,158,11,.5); }
+    .pino.carrier .pnum::after {
+      content: ""; position: absolute; inset: -5px; border-radius: 50%;
+      border: 2.5px solid #fde047; animation: ringPulse .9s infinite;
+    }
+    @keyframes ringPulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.22);opacity:.35} }
+
+    .pbox {
+      background: rgba(11, 15, 20, .93); border: 2px solid #334155; border-radius: 10px;
+      padding: 3px 5px; text-align: center; min-width: 62px; max-width: 92px;
+      color: #f8fafc;
+    }
+    body.sun .pbox { background: rgba(15, 23, 42, .95); }
+    .pino.avulso .pbox { border: 2px dashed var(--av-border) !important; box-shadow: 0 0 10px var(--cyan-soft); }
+    body.sun .pino.avulso .pbox { background: #ffffff; color: #0f172a; border-width: 2.5px; }
+    .pino.opp .pbox { border-radius: 999px; min-width: 34px; max-width: 44px; padding: 4px; border: 2px solid #fff; }
+
+    .ptop { display: flex; justify-content: space-between; font-size: 8px; font-weight: 900; color: #f59e0b; gap: 3px; }
+    body.sun .pino.avulso .ptop { color: #0f766e; }
+    .pnum {
+      position: relative; width: 23px; height: 23px; margin: 1px auto;
+      border-radius: 50%; display: grid; place-items: center;
+      font-size: 11px; font-weight: 900; background: #1e293b; color: #fff; border: 1.5px solid #dc2626;
+    }
+    .pino.avulso .pnum { border-color: var(--av-border); color: var(--av-text); }
+    body.sun .pino.avulso .pnum { background: #e6fffa; color: #0f766e; }
+    .cap-b {
+      position: absolute; right: -5px; top: -4px; width: 13px; height: 13px; border-radius: 50%;
+      background: #f59e0b; color: #0b0f14; font-size: 8px; font-weight: 900; display: grid; place-items: center;
+    }
+    .pname { font-size: 9.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 82px; }
+    .ptags { display: flex; justify-content: center; flex-wrap: wrap; gap: 2px; margin-top: 1px; }
+
+    /* BOLA */
+    .ball-sh {
+      position: absolute; width: 18px; height: 8px; border-radius: 50%;
+      background: rgba(0, 0, 0, .48); transform: translate(-50%, -50%);
+      z-index: 18; pointer-events: none;
+    }
+    .ball {
+      position: absolute; width: 16px; height: 16px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff, #cbd5e1 65%, #334155);
+      border: 1.5px solid #0f172a; transform: translate(-50%, -50%);
+      z-index: 19; cursor: grab; touch-action: none;
+      box-shadow: 0 2px 5px rgba(0,0,0,.45);
+    }
+
+    /* BADGES */
+    .bdg {
+      display: inline-block; font-size: 8.5px; font-weight: 900; padding: 1px 5px;
+      border-radius: 999px; line-height: 1.25; white-space: nowrap; text-transform: uppercase;
+    }
+    .b-red { background: var(--red-soft); color: #fca5a5; border: 1px solid var(--red); }
+    .b-gold { background: var(--gold-soft); color: #fcd34d; border: 1px solid var(--gold); }
+    .b-green { background: rgba(34,197,94,.18); color: #86efac; border: 1px solid var(--green); }
+    .b-av { background: var(--cyan-soft); color: var(--av-text); border: 1px dashed var(--av-border); }
+    .b-posq { background: rgba(148,163,184,.2); color: #e2e8f0; border: 1px solid #64748b; }
+    body.sun .b-red { color: #991b1b; }
+    body.sun .b-gold { color: #92400e; }
+    body.sun .b-green { color: #166534; }
+    body.sun .b-posq { color: #334155; }
+
+    /* LISTS */
+    .list { display: flex; flex-direction: column; gap: 5px; max-height: 290px; overflow-y: auto; }
+    .row {
+      display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 10px;
+      background: var(--card2); border: 1px solid var(--border); font-size: 12px; cursor: pointer;
+    }
+    .row.sel { border-color: var(--gold); background: var(--gold-soft); }
+    .row.avulso { border: 1.5px dashed var(--av-border); background: var(--cyan-soft); }
+    .rpos {
+      font-size: 9.5px; font-weight: 900; padding: 2px 5px; border-radius: 6px;
+      background: var(--red-soft); color: #fca5a5; min-width: 36px; text-align: center;
+    }
+    body.sun .rpos { color: #991b1b; }
+    .rname { flex: 1; min-width: 0; font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+
+    /* CHIPS / GRIDS / TABLES */
+    .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+    .chip { padding: 4px 10px; border-radius: 999px; font-size: 11px; background: var(--card2); border: 1px solid var(--border); color: var(--muted); }
+    .chip.active { background: var(--gold); color: #0b0f14; border-color: var(--gold); font-weight: 900; }
+
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 7px; margin-bottom: 10px; }
+    @media (max-width: 820px) { .g2, .g3 { grid-template-columns: 1fr; } }
+    .kpi { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 8px; text-align: center; }
+    .kpi b { display: block; font-size: 20px; }
+    .kpi span { font-size: 10.5px; color: var(--muted); }
+
+    .tw { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 7px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { font-size: 10.5px; color: var(--muted); text-transform: uppercase; }
+
+    .fld { display: flex; flex-direction: column; gap: 3px; margin-bottom: 8px; }
+    .fld label { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .fld input, .fld select, .fld textarea { padding: 7px 9px; font-size: 12.5px; width: 100%; }
+
+    .alert {
+      padding: 8px 11px; border-radius: 10px; font-size: 12px; margin-bottom: 8px;
+      border: 1px solid var(--gold); background: var(--gold-soft); line-height: 1.4;
+    }
+    .alert.danger { border-color: var(--red); background: var(--red-soft); }
+    .pulse-red { animation: pRed 1s infinite; }
+    @keyframes pRed { 0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.55)} 50%{box-shadow:0 0 0 8px rgba(220,38,38,0)} }
+
+    /* PLAYBOOK */
+    .play-item {
+      padding: 8px 10px; border-radius: 10px; background: var(--card2);
+      border: 1px solid var(--border); cursor: pointer; margin-bottom: 6px;
+    }
+    .play-item.active { border-color: var(--gold); background: var(--gold-soft); }
+
+    /* SCOREBOARD */
+    .scoreboard {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px;
+      text-align: center; padding: 12px; border-radius: 12px; background: var(--card2); border: 1px solid var(--border);
+    }
+    .score-num { font-size: 36px; font-weight: 900; line-height: 1; }
+    .clock-num { font-size: 28px; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--gold); }
+
+    /* MODALS / PRELEÇÃO / TOAST */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, .74); z-index: 140;
+      display: none; align-items: center; justify-content: center; padding: 12px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 15px; width: 100%; max-width: 500px; max-height: 92vh; overflow-y: auto; box-shadow: var(--shadow);
+    }
+    .modal h3 { margin: 0 0 10px; font-size: 15px; }
+    .m-act { display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-between; margin-top: 10px; }
+
+    .prelecao {
+      position: fixed; inset: 0; background: #070a0f; z-index: 200;
+      display: none; flex-direction: column; padding: 10px; gap: 8px;
+    }
+    .prelecao.open { display: flex; }
+    .prelecao-body { flex: 1; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(260px, .6fr); gap: 10px; min-height: 0; }
+    @media (max-width: 900px) { .prelecao-body { grid-template-columns: 1fr; overflow-y: auto; } }
+
+    .toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(18px);
+      background: #0f172a; border: 1px solid var(--gold); color: #fff;
+      padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 300;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer { text-align: center; padding: 14px; font-size: 11px; color: var(--muted); border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+
+  <!-- TOPO -->
+  <header class="topbar">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 4L56 14v17c0 14-11 24-24 29C19 55 8 45 8 31V14z" fill="#121821" stroke="#dc2626" stroke-width="3.5"/>
+        <path d="M32 13L47 20v11c0 9-7 16-15 20-8-4-15-11-15-20V20z" fill="#0b0f14" opacity=".9"/>
+        <text x="32" y="38" text-anchor="middle" fill="#f59e0b" font-size="18" font-weight="900">AP</text>
+      </svg>
+      <div>
+        <h1>Prancheta Tática Pro — Atlético Paraíso 2027 (v7)</h1>
+        <div class="brand-meta">
+          <span id="hdrCounts">22 fixos</span> •
+          <span id="hdrModeForm">Campo 11 • 4-4-2 Losango</span> •
+          <span class="sig">Siqueira designer</span>
+        </div>
+      </div>
+    </div>
+    <div class="top-controls">
+      <div class="mod-switch" role="group" aria-label="Modalidade">
+        <button class="mod-btn active" data-mod="campo11" type="button">Campo 11</button>
+        <button class="mod-btn" data-mod="fut7" type="button">Fut7</button>
+        <button class="mod-btn" data-mod="futsal" type="button">Futsal 5</button>
+      </div>
+      <button id="undoBtn" type="button" title="Desfazer (Ctrl+Z)">↶ <span id="undoCnt">0</span></button>
+      <button id="redoBtn" type="button" title="Refazer (Ctrl+Y)">↷ <span id="redoCnt">0</span></button>
+      <button id="openAvulsoBtn" class="btn-av" type="button">+ Avulso</button>
+      <button id="sunBtn" type="button">☀️ Sol</button>
+      <button id="prelecaoBtn" class="btn-gold" type="button">📺 Preleção</button>
+    </div>
+  </header>
+
+  <!-- ABAS -->
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="campo" type="button">⚽ Campo / Quadra</button>
+    <button class="tab-btn" data-tab="elenco" type="button">👥 Elenco</button>
+    <button class="tab-btn" data-tab="adversarios" type="button">🎯 Adversários</button>
+    <button class="tab-btn" data-tab="taticas" type="button">📋 Playbook & Plano</button>
+    <button class="tab-btn" data-tab="diajogo" type="button">⏱ Dia de Jogo</button>
+    <button class="tab-btn" data-tab="exportar" type="button">📤 Exportar</button>
+    <button class="tab-btn" data-tab="auditoria" type="button">📊 Auditoria & Backup</button>
+  </nav>
+
+  <main>
+    <!-- ABA 1: CAMPO / QUADRA -->
+    <section id="pane-campo" class="pane active">
+      <div id="dupAlertTop"></div>
+      <div class="campo-layout">
+        <div class="card">
+          <div class="card-h">
+            <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center">
+              <select id="formSelect" aria-label="Formação"></select>
+              <button id="trioZagaBtn" type="button">🛡 Trio de Zaga</button>
+              <button id="toggleOppBtn" type="button">👤 Adversário</button>
+              <button id="toggleZonesBtn" type="button">◈ Zonas</button>
+            </div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap">
+              <button id="swapModeBtn" class="tool-btn active" type="button">⇄ Troca/Livre</button>
+              <button id="recStartBtn" class="btn-red" type="button">⏺ Gravar Jogada</button>
+            </div>
+          </div>
+
+          <div id="swapBanner" class="swap-banner">
+            <span id="swapMsg">Arraste pino sobre pino para trocar (FIFA/PES) ou para espaço vazio para posicionar. Também pode tocar em 2 atletas.</span>
+            <button id="cancelSelBtn" type="button" style="display:none">Cancelar</button>
+          </div>
+
+          <!-- Gravador de etapas -->
+          <div id="recBar" style="display:none;margin-bottom:8px;padding:8px;border-radius:10px;border:1px solid var(--red);background:var(--red-soft)">
+            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px">
+              <strong style="color:#fca5a5">⏺ GRAVANDO JOGADA</strong>
+              <span id="recStepCount" class="bdg b-gold">0 etapas</span>
+              <label style="font-size:11px;display:inline-flex;align-items:center;gap:4px">
+                <input id="recHighBall" type="checkbox" style="width:auto" /> Passe pelo alto (parábola)
+              </label>
+              <input id="recStepNote" type="text" placeholder="Nota da etapa (opcional)" style="padding:4px 8px;font-size:11.5px;flex:1;min-width:140px" />
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:5px">
+              <button id="recAddStepBtn" class="btn-gold" type="button">+ Etapa</button>
+              <button id="recPreviewBtn" class="btn-green" type="button">▶ Preview</button>
+              <button id="recSaveBtn" class="btn-red" type="button">💾 Salvar no Playbook</button>
+              <button id="recCancelBtn" type="button">✕ Cancelar</button>
+            </div>
+          </div>
+
+          <!-- Telestrator -->
+          <div class="toolbar">
+            <button class="tool-btn active" data-tool="move" type="button">✋ Mover</button>
+            <button class="tool-btn" data-tool="pen" type="button">✎ Caneta</button>
+            <button class="tool-btn" data-tool="arrow" type="button">→ Seta</button>
+            <button class="tool-btn" data-tool="dash" type="button">⇢ Passe</button>
+            <button class="tool-btn" data-tool="circle" type="button">◯ Zona</button>
+            <button class="cdot active" data-col="#f59e0b" style="background:#f59e0b" type="button"></button>
+            <button class="cdot" data-col="#f8fafc" style="background:#f8fafc" type="button"></button>
+            <button class="cdot" data-col="#dc2626" style="background:#dc2626" type="button"></button>
+            <button class="cdot" data-col="#22d3ee" style="background:#22d3ee" type="button"></button>
+            <select id="strokeW" style="padding:4px 6px;font-size:11px" aria-label="Espessura">
+              <option value="0.7">Fino</option>
+              <option value="1.1" selected>Médio</option>
+              <option value="1.7">Grosso</option>
+            </select>
+            <button id="clearTeleBtn" type="button">🗑 Limpar</button>
+          </div>
+
+          <!-- Controles simulador -->
+          <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:8px;padding:7px 9px;border-radius:10px;background:var(--card2);border:1px solid var(--border);font-size:11.5px">
+            <strong id="simPlayTitle" style="color:var(--gold)">Jogada: —</strong>
+            <div style="margin-left:auto;display:flex;flex-wrap:wrap;gap:4px;align-items:center">
+              <button id="simPrevBtn" type="button" title="Etapa anterior">◀</button>
+              <button id="simPlayBtn" class="btn-green" type="button">▶ Play</button>
+              <button id="simNextBtn" type="button" title="Próxima etapa">▶|</button>
+              <button id="simLoopBtn" type="button">🔁</button>
+              <select id="simSpeed" style="padding:4px 6px;font-size:11px">
+                <option value="0.5">0.5x</option>
+                <option value="1" selected>1x</option>
+                <option value="1.5">1.5x</option>
+              </select>
+            </div>
+            <input id="simScrub" type="range" min="0" max="100" value="0" style="width:100%;margin-top:4px;accent-color:var(--gold)" />
+          </div>
+
+          <!-- PALCO -->
+          <div id="pitchWrap" class="pitch-wrap">
+            <svg id="pitchSvg" class="pitch-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+            <svg id="zonesSvg" class="zones-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+            <svg id="teleSvg" class="tele-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <defs>
+                <marker id="mk-f59e0b" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#f59e0b"/></marker>
+                <marker id="mk-f8fafc" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#f8fafc"/></marker>
+                <marker id="mk-dc2626" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#dc2626"/></marker>
+                <marker id="mk-22d3ee" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#22d3ee"/></marker>
+              </defs>
+              <g id="teleLayer"></g>
+              <g id="telePrev"></g>
+            </svg>
+            <div id="playersLayer" class="players-layer"></div>
+            <div id="ballSh" class="ball-sh"></div>
+            <div id="ballEl" class="ball"></div>
+          </div>
+          <div id="simPlayDesc" style="margin-top:7px;font-size:11.5px;color:var(--muted)"></div>
+        </div>
+
+        <!-- LATERAL -->
+        <aside style="display:flex;flex-direction:column;gap:10px">
+          <div class="card">
+            <div class="card-h">
+              <h2 class="card-t">Titulares (<span id="stCnt">11</span>)</h2>
+              <span id="oppChip" class="bdg b-red">vs Batalhão</span>
+            </div>
+            <div id="startersList" class="list"></div>
+          </div>
+          <div class="card">
+            <div class="card-h">
+              <h2 class="card-t">Banco de Reservas</h2>
+              <div style="display:flex;gap:4px;align-items:center">
+                <span id="bnCnt" style="font-size:11px;color:var(--muted)">11 fixos</span>
+                <button id="clearAvBtn" class="btn-red" type="button" style="display:none;padding:3px 7px;font-size:10.5px">Limpar Av.</button>
+              </div>
+            </div>
+            <div id="benchList" class="list"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ABA 2: ELENCO -->
+    <section id="pane-elenco" class="pane">
+      <div class="card">
+        <div class="card-h">
+          <div>
+            <h2 class="card-t">Elenco Completo — 22 Fixos + Avulsos</h2>
+            <div id="elencoMeta" style="font-size:11.5px;color:var(--muted)"></div>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap">
+            <button id="addAvElenco" class="btn-av" type="button">+ Avulso</button>
+            <button id="clearAvElenco" class="btn-red" type="button" style="display:none">Limpar Avulsos</button>
+            <button id="addFixoBtn" class="btn-gold" type="button">+ Atleta Fixo</button>
+          </div>
+        </div>
+        <div id="dupAlertElenco"></div>
+        <div class="chips" id="elencoChips">
+          <button class="chip active" data-ef="Todos" type="button">Todos</button>
+          <button class="chip" data-ef="Titulares" type="button">Titulares</button>
+          <button class="chip" data-ef="Reservas" type="button">Reservas</button>
+          <button class="chip" data-ef="Fixos" type="button">Fixos</button>
+          <button class="chip" data-ef="Avulsos" type="button">Avulsos</button>
+          <button class="chip" data-ef="Confirmado" type="button">Confirmados</button>
+          <button class="chip" data-ef="Dúvida" type="button">Dúvidas</button>
+          <button class="chip" data-ef="Ausente" type="button">Ausentes</button>
+        </div>
+        <div class="tw">
+          <table>
+            <thead><tr><th>#</th><th>Atleta</th><th>Pos / Alt</th><th>Pé</th><th>Vínculo</th><th>Presença / Selos</th><th>Ações</th></tr></thead>
+            <tbody id="elencoBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 3: ADVERSÁRIOS -->
+    <section id="pane-adversarios" class="pane">
+      <div class="card">
+        <div class="card-h">
+          <h2 class="card-t">Perfis de Adversário (Scouting Rápido)</h2>
+          <button id="newOppBtn" class="btn-gold" type="button">+ Novo Adversário</button>
+        </div>
+        <div id="oppGrid" class="g2"></div>
+      </div>
+    </section>
+
+    <!-- ABA 4: PLAYBOOK & PLANO -->
+    <section id="pane-taticas" class="pane">
+      <div class="g2">
+        <div class="card">
+          <div class="card-h">
+            <h2 class="card-t">Playbook (16 Campo 11 + 6 Futsal/Fut7)</h2>
+            <label style="font-size:11px;display:inline-flex;align-items:center;gap:4px">
+              <input id="showAllPlays" type="checkbox" style="width:auto" /> Mostrar todas modalidades
+            </label>
+          </div>
+          <div id="playbookList" style="max-height:560px;overflow-y:auto"></div>
+        </div>
+        <div class="card">
+          <h2 class="card-t" style="margin-bottom:8px">Plano de Jogo & Cobradores Dinâmicos</h2>
+          <div id="takerAlertBox"></div>
+          <div class="g2">
+            <div class="fld"><label>Estilo de marcação</label><input id="planStyle" type="text" /></div>
+            <div class="fld"><label>Altura do bloco</label><select id="planBlock"><option>Pressão Alta</option><option>Bloco Médio</option><option>Bloco Baixo</option></select></div>
+            <div class="fld"><label>Ritmo de transição</label><input id="planTempo" type="text" /></div>
+            <div class="fld"><label>Gatilho de pressão</label><input id="planTrigger" type="text" /></div>
+          </div>
+          <div class="g2" id="takersGrid"></div>
+          <button id="savePlanBtn" class="btn-gold" type="button" style="width:100%">Salvar Plano & Cobradores</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 5: DIA DE JOGO -->
+    <section id="pane-diajogo" class="pane">
+      <div class="g2" style="margin-bottom:10px">
+        <!-- PLACAR / CRONÔMETRO / FALTAS -->
+        <div class="card">
+          <div class="card-h">
+            <h2 class="card-t">Placar, Cronômetro & Faltas</h2>
+            <select id="matchPeriod" style="padding:4px 7px;font-size:11.5px">
+              <option>1ºT</option><option>Intervalo</option><option>2ºT</option><option>Prorrogação</option>
+            </select>
+          </div>
+          <div id="foulBanner"></div>
+          <div class="scoreboard">
+            <div>
+              <div style="font-size:11px;font-weight:900;color:var(--gold)">ATLÉTICO PARAÍSO</div>
+              <div class="score-num" id="scoreHome">0</div>
+              <div style="display:flex;justify-content:center;gap:4px;margin-top:4px">
+                <button type="button" onclick="window._score('h',-1)">-</button>
+                <button class="btn-green" type="button" onclick="window._score('h',1)">+Gol</button>
+              </div>
+              <div style="margin-top:6px;font-size:11px">Faltas: <strong id="foulsHome">0</strong>
+                <button type="button" style="padding:2px 6px" onclick="window._foul('h',-1)">-</button>
+                <button type="button" style="padding:2px 6px" onclick="window._foul('h',1)">+</button>
+              </div>
+            </div>
+            <div>
+              <div class="clock-num" id="clockDisplay">00:00</div>
+              <div style="font-size:10px;color:var(--muted)" id="clockTarget">2×45 min</div>
+              <div style="display:flex;gap:4px;justify-content:center;margin-top:6px;flex-wrap:wrap">
+                <button id="clkStartBtn" class="btn-green" type="button">▶</button>
+                <button id="clkPauseBtn" type="button">⏸</button>
+                <button id="clkPlusBtn" type="button">+1m</button>
+                <button id="clkResetBtn" type="button">↺</button>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:11px;font-weight:900;color:var(--muted)" id="scoreAwayName">ADVERSÁRIO</div>
+              <div class="score-num" id="scoreAway">0</div>
+              <div style="display:flex;justify-content:center;gap:4px;margin-top:4px">
+                <button type="button" onclick="window._score('a',-1)">-</button>
+                <button class="btn-red" type="button" onclick="window._score('a',1)">+Gol</button>
+              </div>
+              <div style="margin-top:6px;font-size:11px">Faltas: <strong id="foulsAway">0</strong>
+                <button type="button" style="padding:2px 6px" onclick="window._foul('a',-1)">-</button>
+                <button type="button" style="padding:2px 6px" onclick="window._foul('a',1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Súmula rápida -->
+          <div style="margin-top:10px">
+            <h3 class="card-t" style="margin-bottom:6px">Súmula Rápida</h3>
+            <div class="g2">
+              <div class="fld"><label>Atleta</label><select id="evPlayer"></select></div>
+              <div class="fld"><label>Evento</label><select id="evType"><option value="Gol">⚽ Gol</option><option value="Amarelo">🟨 Cartão Amarelo</option><option value="Vermelho">🟥 Cartão Vermelho</option></select></div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:end;margin-bottom:8px">
+              <div class="fld" style="flex:1;margin:0"><label>Assistência (opcional)</label><select id="evAssist"></select></div>
+              <button id="addEventBtn" class="btn-gold" type="button">Registrar</button>
+            </div>
+            <div id="eventsLog" class="list" style="max-height:150px"></div>
+          </div>
+        </div>
+
+        <!-- RATEIO & PRESENÇA -->
+        <div class="card">
+          <div class="card-h">
+            <h2 class="card-t">Rateio & Viagem</h2>
+            <button id="copyRateioBtn" class="btn-gold" type="button">Copiar Cobrança WA</button>
+          </div>
+          <div class="g2">
+            <div class="fld"><label>Inscrição (R$)</label><input id="rtInsc" type="number" min="0" step="1" /></div>
+            <div class="fld"><label>Transporte (R$)</label><input id="rtTransp" type="number" min="0" step="1" /></div>
+            <div class="fld"><label>Campo / Arbitragem (R$)</label><input id="rtCampo" type="number" min="0" step="1" /></div>
+            <div class="fld"><label>Outros (R$)</label><input id="rtOutros" type="number" min="0" step="1" /></div>
+          </div>
+          <div class="g2">
+            <div class="fld"><label>Dividir entre</label>
+              <select id="rtMode">
+                <option value="conf">Só Confirmados</option>
+                <option value="conf_duv">Confirmados + Dúvidas</option>
+                <option value="manual">Quantidade manual</option>
+              </select>
+            </div>
+            <div class="fld"><label>Qtd. manual</label><input id="rtManual" type="number" min="1" value="15" /></div>
+          </div>
+          <div id="rateioKpis" class="kpis"></div>
+          <div id="rateioList" class="list" style="max-height:195px"></div>
+        </div>
+      </div>
+
+      <!-- RODÍZIO -->
+      <div class="card">
+        <div class="card-h">
+          <h2 class="card-t">Tempo em Campo / Banco & Alerta de Rodízio</h2>
+          <label style="font-size:11px">Alertar reserva após <input id="rotLimit" type="number" min="1" max="90" style="width:54px;padding:3px 5px" /> min</label>
+        </div>
+        <div id="rotationGrid" class="kpis"></div>
+      </div>
+    </section>
+
+    <!-- ABA 6: EXPORTAR -->
+    <section id="pane-exportar" class="pane">
+      <div class="g2">
+        <div class="card">
+          <h2 class="card-t" style="margin-bottom:8px">Texto para WhatsApp</h2>
+          <div class="chips" id="waOpts">
+            <label class="chip active"><input type="checkbox" data-wa="esc" checked style="width:auto" /> Escalação</label>
+            <label class="chip active"><input type="checkbox" data-wa="ban" checked style="width:auto" /> Banco</label>
+            <label class="chip active"><input type="checkbox" data-wa="av" checked style="width:auto" /> Avulsos</label>
+            <label class="chip active"><input type="checkbox" data-wa="duv" checked style="width:auto" /> Dúvidas/Ausentes</label>
+            <label class="chip active"><input type="checkbox" data-wa="cob" checked style="width:auto" /> Cobradores</label>
+            <label class="chip active"><input type="checkbox" data-wa="adv" checked style="width:auto" /> Adversário</label>
+            <label class="chip"><input type="checkbox" data-wa="rat" style="width:auto" /> Rateio</label>
+            <label class="chip"><input type="checkbox" data-wa="sum" style="width:auto" /> Súmula</label>
+          </div>
+          <textarea id="waText" rows="16" readonly style="font-family:ui-monospace,monospace;font-size:11.5px;width:100%"></textarea>
+          <div style="display:flex;gap:6px;margin-top:8px">
+            <button id="refreshWaBtn" type="button">↻ Atualizar</button>
+            <button id="copyWaBtn" class="btn-gold" type="button">📋 Copiar Texto</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2 class="card-t" style="margin-bottom:8px">PNG Multi-Formato (Siqueira designer)</h2>
+          <div class="g2" style="margin-bottom:8px">
+            <select id="pngFmt">
+              <option value="story">Story (9:16 — 1080×1920)</option>
+              <option value="feed">Feed (4:5 — 1080×1350)</option>
+              <option value="land">Paisagem (16:9 — 1920×1080)</option>
+            </select>
+            <button id="genPngBtn" class="btn-green" type="button">🖼️ Gerar & Baixar PNG</button>
+          </div>
+          <canvas id="pngPreview" style="width:100%;max-height:460px;object-fit:contain;border-radius:10px;border:1px solid var(--border);background:#0b0f14"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 7: AUDITORIA & BACKUP -->
+    <section id="pane-auditoria" class="pane">
+      <div class="g2">
+        <div class="card">
+          <h2 class="card-t" style="margin-bottom:8px">Auditoria do Elenco & Alertas ao Vivo</h2>
+          <div id="auditAlerts"></div>
+          <div id="auditKpis" class="kpis"></div>
+          <div class="alert" style="font-size:11.5px">
+            <strong>Histórico consolidado v7:</strong><br/>
+            • Pompom e Alexandre removidos definitivamente.<br/>
+            • Biel (#20) assumiu titularidade no lugar de Ialisson (#8), mantendo a nota tática de Ialisson no banco.<br/>
+            • Vitor Dantas (#21) e Henrique Look (#22) adicionados como <code>A DEF</code> / <code>POS?</code>.<br/>
+            • Modalidades Futsal 5 e Fut7 adicionadas (pronto para Copa Santa Cruz 09/01/2027 vs Borussia Futsal).
+          </div>
+          <div id="migrationLog" style="font-size:11px;color:var(--muted)"></div>
+        </div>
+        <div class="card">
+          <h2 class="card-t" style="margin-bottom:8px">Backup .JSON & Sistema (PWA)</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">
+            <button id="expJsonBtn" class="btn-gold" type="button">⬇ Exportar Backup (.json)</button>
+            <label class="btn-green" style="display:inline-flex;align-items:center;cursor:pointer;padding:7px 10px;border-radius:10px;font-size:12px;font-weight:700">
+              ⬆ Importar Backup (.json)<input id="impJsonInput" type="file" accept=".json,application/json" style="display:none" />
+            </label>
+            <button id="resetV7Btn" class="btn-red" type="button">↺ Restaurar Padrões v7</button>
+          </div>
+          <div class="alert">
+            <strong>📲 Instalar no celular / tablet:</strong><br/>
+            • Android (Chrome): menu ⋮ → <em>Adicionar à tela inicial</em>.<br/>
+            • iPhone / iPad (Safari): botão Compartilhar → <em>Adicionar à Tela de Início</em>.<br/>
+            • Funciona 100% offline mesmo aberto via <code>file://</code>.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Prancheta Tática Pro — Atlético Paraíso 2027 (v7 Completa) • <span class="sig">Siqueira designer</span> • 100% Offline</footer>
+
+  <!-- MODAL ATLETA -->
+  <div id="playerModal" class="modal-bg"><div class="modal">
+    <h3 id="pmTitle">Editar Atleta</h3>
+    <form id="playerForm">
+      <input type="hidden" id="pmId" />
+      <div class="g2">
+        <div class="fld"><label>Nome *</label><input id="pmName" required /></div>
+        <div class="fld"><label>Camisa</label><input id="pmNum" maxlength="4" /></div>
+        <div class="fld"><label>Posição Principal</label><select id="pmPos"><option>GOL</option><option>ZAG</option><option>LD</option><option>LE</option><option>VOL</option><option>MEI</option><option>ATA</option><option>FIXO</option><option>ALA</option><option>PIVÔ</option><option>A DEF</option></select></div>
+        <div class="fld"><label>Posição Alternativa</label><input id="pmAlt" placeholder="Ex: MEI, RES" /></div>
+        <div class="fld"><label>Pé Dominante</label><select id="pmFoot"><option>Destro</option><option>Canhoto</option><option>Ambidestro</option><option>?</option></select></div>
+        <div class="fld"><label>Presença</label><select id="pmPres"><option>Confirmado</option><option>Dúvida</option><option>Ausente</option></select></div>
+      </div>
+      <div class="fld"><label>Função / Instrução Individual</label><input id="pmRole" /></div>
+      <div class="fld"><label>Nota Tática</label><textarea id="pmNote" rows="2"></textarea></div>
+      <div class="m-act">
+        <div style="display:flex;gap:5px">
+          <button id="pmPromote" type="button" class="btn-gold" style="display:none">★ Efetivar no Elenco</button>
+          <button id="pmDel" type="button" class="btn-red" style="display:none">Remover</button>
+        </div>
+        <div style="display:flex;gap:5px;margin-left:auto">
+          <button type="button" onclick="closeModal('playerModal')">Cancelar</button>
+          <button type="submit" class="btn-green">Salvar</button>
+        </div>
+      </div>
+    </form>
+  </div></div>
+
+  <!-- MODAL AVULSO -->
+  <div id="avulsoModal" class="modal-bg"><div class="modal" style="border-color:var(--av-border)">
+    <h3 style="color:var(--av-text)">+ Jogador Avulso (Amistoso)</h3>
+    <form id="avForm">
+      <div class="g2">
+        <div class="fld"><label>Nome *</label><input id="avName" required /></div>
+        <div class="fld"><label>Camisa</label><input id="avNum" value="AV" maxlength="4" /></div>
+        <div class="fld"><label>Posição</label><select id="avPos"><option>A DEF</option><option>GOL</option><option>ZAG</option><option>LD</option><option>LE</option><option>VOL</option><option>MEI</option><option>ATA</option><option>FIXO</option><option>ALA</option><option>PIVÔ</option></select></div>
+        <div class="fld"><label>Pé Dominante</label><select id="avFoot"><option>Destro</option><option>Canhoto</option><option>Ambidestro</option><option>?</option></select></div>
+        <div class="fld"><label>Presença</label><select id="avPres"><option>Confirmado</option><option>Dúvida</option><option>Ausente</option></select></div>
+      </div>
+      <div class="m-act" style="justify-content:flex-end">
+        <button type="button" onclick="closeModal('avulsoModal')">Cancelar</button>
+        <button type="submit" class="btn-av">Adicionar Avulso</button>
+      </div>
+    </form>
+  </div></div>
+
+  <!-- MODAL ADVERSÁRIO -->
+  <div id="oppModal" class="modal-bg"><div class="modal">
+    <h3 id="omTitle">Adversário</h3>
+    <form id="oppForm">
+      <input type="hidden" id="omId" />
+      <div class="g2">
+        <div class="fld"><label>Nome *</label><input id="omName" required /></div>
+        <div class="fld"><label>Modalidade</label><select id="omMod"><option value="campo11">Campo 11</option><option value="fut7">Fut7</option><option value="futsal">Futsal 5</option></select></div>
+        <div class="fld"><label>Competição</label><input id="omComp" /></div>
+        <div class="fld"><label>Data</label><input id="omDate" placeholder="09/01/2027" /></div>
+        <div class="fld"><label>Local</label><input id="omLoc" /></div>
+        <div class="fld"><label>Formação base</label><input id="omForm" placeholder="4-4-2 / 3-1" /></div>
+        <div class="fld"><label>Cor principal</label><input id="omCol1" type="color" value="#1d4ed8" /></div>
+        <div class="fld"><label>Cor secundária</label><input id="omCol2" type="color" value="#ffffff" /></div>
+      </div>
+      <div class="fld"><label>Destaque individual</label><input id="omStar" /></div>
+      <div class="fld"><label>Lado vulnerável / Scout</label><textarea id="omNotes" rows="2"></textarea></div>
+      <div class="m-act">
+        <button id="omDel" type="button" class="btn-red" style="display:none">Excluir</button>
+        <div style="display:flex;gap:5px;margin-left:auto">
+          <button type="button" onclick="closeModal('oppModal')">Cancelar</button>
+          <button type="submit" class="btn-green">Salvar</button>
+        </div>
+      </div>
+    </form>
+  </div></div>
+
+  <!-- MODAL SALVAR JOGADA GRAVADA -->
+  <div id="savePlayModal" class="modal-bg"><div class="modal">
+    <h3>Salvar Jogada Gravada</h3>
+    <form id="savePlayForm">
+      <div class="fld"><label>Nome da Jogada *</label><input id="spName" required /></div>
+      <div class="fld"><label>Categoria</label><select id="spCat"><option>Saída de Jogo</option><option>Ataque Organizado</option><option>Transição & Gegenpress</option><option>Defesa & Compactação</option><option>Bolas Paradas</option></select></div>
+      <div class="fld"><label>Descrição / Objetivo</label><textarea id="spDesc" rows="2"></textarea></div>
+      <div class="m-act" style="justify-content:flex-end">
+        <button type="button" onclick="closeModal('savePlayModal')">Cancelar</button>
+        <button type="submit" class="btn-red">Salvar no Playbook</button>
+      </div>
+    </form>
+  </div></div>
+
+  <!-- PRELEÇÃO -->
+  <div id="prelecao" class="prelecao">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+      <div>
+        <strong style="color:var(--gold);font-size:15px" id="prTitle">Preleção — Atlético Paraíso 2027</strong>
+        <div style="font-size:11px;color:var(--muted)" id="prSub"></div>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">
+        <button id="prPlay" class="btn-green" type="button">▶ Play</button>
+        <button id="prClose" class="btn-red" type="button">✕ Sair (Esc)</button>
+      </div>
+    </div>
+    <div class="prelecao-body">
+      <div id="prStage" style="display:flex;align-items:center;justify-content:center;min-height:360px"></div>
+      <div class="card" style="overflow-y:auto">
+        <h3 class="card-t" style="color:var(--gold);margin-bottom:6px">Resumo da Preleção</h3>
+        <div id="prInfo" style="font-size:12.5px;line-height:1.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+  (() => {
+    const KEY = "ap2027_prancheta_v7";
+
+    // FORMAÇÕES POR MODALIDADE
+    const MODES = {
+      campo11: {
+        label: "Campo 11", count: 11, halfMin: 45, foulLimit: 99,
+        forms: {
+          "4-4-2-los": { label: "4-4-2 Losango (4-1-2-1-2)", slots: [{l:"GOL",x:50,y:90},{l:"LD",x:84,y:70},{l:"ZAG",x:35,y:75},{l:"ZAG",x:65,y:75},{l:"VOL",x:50,y:58},{l:"LE",x:16,y:70},{l:"MEI",x:28,y:45},{l:"MEI",x:72,y:45},{l:"MEI",x:50,y:32},{l:"ATA",x:36,y:16},{l:"ATA",x:64,y:16}] },
+          "4-3-3":     { label: "4-3-3", slots: [{l:"GOL",x:50,y:90},{l:"LD",x:84,y:70},{l:"ZAG",x:35,y:75},{l:"ZAG",x:65,y:75},{l:"VOL",x:50,y:57},{l:"LE",x:16,y:70},{l:"MEI",x:30,y:44},{l:"MEI",x:70,y:44},{l:"ATA",x:20,y:24},{l:"ATA",x:50,y:15},{l:"ATA",x:80,y:24}] },
+          "4-2-3-1":   { label: "4-2-3-1", slots: [{l:"GOL",x:50,y:90},{l:"LD",x:84,y:71},{l:"ZAG",x:35,y:75},{l:"ZAG",x:65,y:75},{l:"VOL",x:36,y:57},{l:"LE",x:16,y:71},{l:"MEI",x:64,y:57},{l:"MEI",x:20,y:36},{l:"MEI",x:50,y:34},{l:"MEI",x:80,y:36},{l:"ATA",x:50,y:15}] },
+          "3-5-2":     { label: "3-5-2", slots: [{l:"GOL",x:50,y:90},{l:"ZAG",x:28,y:75},{l:"ZAG",x:50,y:77},{l:"ZAG",x:72,y:75},{l:"VOL",x:50,y:57},{l:"LE",x:14,y:48},{l:"LD",x:86,y:48},{l:"MEI",x:32,y:41},{l:"MEI",x:68,y:41},{l:"ATA",x:36,y:16},{l:"ATA",x:64,y:16}] },
+          "3-4-3":     { label: "3-4-3", slots: [{l:"GOL",x:50,y:90},{l:"ZAG",x:28,y:75},{l:"ZAG",x:50,y:77},{l:"ZAG",x:72,y:75},{l:"VOL",x:39,y:52},{l:"LE",x:15,y:50},{l:"LD",x:85,y:50},{l:"MEI",x:61,y:52},{l:"ATA",x:20,y:24},{l:"ATA",x:50,y:15},{l:"ATA",x:80,y:24}] },
+          "4-4-2-cla": { label: "4-4-2 Clássico", slots: [{l:"GOL",x:50,y:90},{l:"LD",x:84,y:70},{l:"ZAG",x:35,y:75},{l:"ZAG",x:65,y:75},{l:"VOL",x:38,y:52},{l:"LE",x:16,y:70},{l:"MEI",x:18,y:44},{l:"MEI",x:62,y:52},{l:"MEI",x:82,y:44},{l:"ATA",x:36,y:18},{l:"ATA",x:64,y:18}] },
+          "5-3-2":     { label: "5-3-2", slots: [{l:"GOL",x:50,y:90},{l:"LD",x:87,y:66},{l:"ZAG",x:30,y:76},{l:"ZAG",x:50,y:78},{l:"ZAG",x:70,y:76},{l:"LE",x:13,y:66},{l:"VOL",x:50,y:53},{l:"MEI",x:30,y:43},{l:"MEI",x:70,y:43},{l:"ATA",x:36,y:18},{l:"ATA",x:64,y:18}] }
+        }
+      },
+      fut7: {
+        label: "Fut7", count: 7, halfMin: 25, foulLimit: 7,
+        forms: {
+          "2-3-1": { label: "2-3-1", slots: [{l:"GOL",x:50,y:88},{l:"ZAG",x:32,y:70},{l:"ZAG",x:68,y:70},{l:"ALA",x:20,y:46},{l:"MEI",x:50,y:48},{l:"ALA",x:80,y:46},{l:"ATA",x:50,y:20}] },
+          "3-2-1": { label: "3-2-1", slots: [{l:"GOL",x:50,y:88},{l:"ZAG",x:24,y:69},{l:"ZAG",x:50,y:72},{l:"ZAG",x:76,y:69},{l:"MEI",x:34,y:45},{l:"MEI",x:66,y:45},{l:"ATA",x:50,y:19}] },
+          "2-2-2": { label: "2-2-2", slots: [{l:"GOL",x:50,y:88},{l:"ZAG",x:32,y:70},{l:"ZAG",x:68,y:70},{l:"MEI",x:32,y:46},{l:"MEI",x:68,y:46},{l:"ATA",x:34,y:20},{l:"ATA",x:66,y:20}] },
+          "1-3-2": { label: "1-3-2", slots: [{l:"GOL",x:50,y:88},{l:"FIXO",x:50,y:70},{l:"ALA",x:20,y:48},{l:"MEI",x:50,y:48},{l:"ALA",x:80,y:48},{l:"ATA",x:34,y:20},{l:"ATA",x:66,y:20}] }
+        }
+      },
+      futsal: {
+        label: "Futsal 5", count: 5, halfMin: 20, foulLimit: 5,
+        forms: {
+          "1-2-1": { label: "1-2-1 Losango", slots: [{l:"GOL",x:50,y:89},{l:"FIXO",x:50,y:68},{l:"ALA",x:22,y:46},{l:"ALA",x:78,y:46},{l:"PIVÔ",x:50,y:22}] },
+          "2-2":   { label: "2-2 Quadrado", slots: [{l:"GOL",x:50,y:89},{l:"FIXO",x:32,y:66},{l:"FIXO",x:68,y:66},{l:"PIVÔ",x:32,y:28},{l:"PIVÔ",x:68,y:28}] },
+          "3-1":   { label: "3-1 Pivô", slots: [{l:"GOL",x:50,y:89},{l:"ALA",x:20,y:60},{l:"FIXO",x:50,y:64},{l:"ALA",x:80,y:60},{l:"PIVÔ",x:50,y:22}] },
+          "4-0":   { label: "4-0 Rotação", slots: [{l:"GOL",x:50,y:89},{l:"ALA",x:18,y:52},{l:"FIXO",x:39,y:56},{l:"FIXO",x:61,y:56},{l:"ALA",x:82,y:52}] },
+          "5x4":   { label: "Goleiro-Linha (5x4)", slots: [{l:"GL",x:50,y:44},{l:"ALA",x:16,y:34},{l:"ALA",x:84,y:34},{l:"PIVÔ",x:28,y:16},{l:"PIVÔ",x:72,y:16}] }
+        }
+      }
+    };
+
+    // 22 FIXOS (SEM Pompom e SEM Alexandre)
+    const BASE_PLAYERS = [
+      {id:"p1", name:"Eugênio",          num:"1",  pos:"GOL",  alt:"",    foot:"Destro", pres:"Confirmado", isGuest:false, isNew:false, posQ:false, role:"Goleiro saída rápida", note:""},
+      {id:"p2", name:"Carequinha",       num:"2",  pos:"LD",   alt:"",    foot:"Destro", pres:"Confirmado", isGuest:false, isNew:false, posQ:false, role:"Lateral de apoio/amplitude", note:""},
+      {id:"p3", name:"Dioney",           num:"3",  pos:"ZAG",  alt:"",    foot:"Destro", pres:"Confirmado", isGuest:false, isNew:false, posQ:false, role:"Zagueiro de cobertura", note:""},
+      {id:"p4", name:"Daniel Negão",     num:"4",  pos:"ZAG",  alt:"",    foot:"Destro", pres:"Confirmado", isGuest:false, isNew:false, posQ:false, role:"Zagueiro de imposição/bola aérea", note:""},
+      {id:"p5", name:"Riquelme",         num:"5",  pos:"VOL",  alt:"",    foot:"Destro", pres:"Confirmado", isGuest:false, isNew:false, posQ:false, role:"Volante base do losango / proteção da zaga", note:""},
+      {id:"p6", name:"Eduardo Siqueira", num:"6",  pos:"LE",   alt:"MEI", foot:"Destro", pres:"Confirmado", isGuest:false, isNew:false, posQ:false, role:"Lateral-esquerdo/Meia construtor (capitão padrão)", note:"Capitão"},
+      {id:"p7", name:"Kimzera",          num:"7",  pos:"MEI",  alt:"",    foot:"Destro", pres:"Confirmado", isGuest:false, isNew:false, posQ:false, role:"Meia interno / triangulações curtas", note:""},
+      {id:"p20",name:"Biel",             num:"20", pos:"MEI",  alt:"",    foot:"Destro", pres:"Confirmado", isGuest:false, isNew:true,  posQ:false, novoTit:true, role:"Meia de chegada/pressão (titular no lugar de Ialisson)", note:"Assumiu vaga titular de Ialisson (#8)"},
+      {id:"p10",name:"Enrique",          num:"10", pos:"MEI",  alt:"",    foot:"Destro", pres:"Confirmado", isGuest:false, isNew:false, posQ:false, role:"Meia ofensivo / ponta do losango (sem H)", note:"Enrique (sem H)"},
+      {id:"p9", name:"Jó",               num:"9",  pos:"ATA",  alt:"",    foot:"Destro", pres:"Confirmado", isGuest:false, isNew:false, posQ:false, role:"Atacante móvel / facão", note:""},
+      {id:"p11",name:"Daniel",           num:"11", pos:"ATA",  alt:"",    foot:"Destro", pres:"Confirmado", isGuest:false, isNew:false, posQ:false, role:"Atacante de referência/pressão", note:""},
+      {id:"p8", name:"Ialisson",         num:"8",  pos:"MEI",  alt:"",    foot:"Destro", pres:"Confirmado", isGuest:false, isNew:false, posQ:false, role:"Reserva imediato do meio", note:"Disputava vaga com Biel #20; ótimo em passe curto e chegada"},
+      {id:"p12",name:"Ronielson",        num:"12", pos:"GOL",  alt:"RES", foot:"Destro", pres:"Dúvida",     isGuest:false, isNew:false, posQ:false, role:"Goleiro reserva", note:"Reavaliar presença antes do jogo"},
+      {id:"p13",name:"Bruno",            num:"13", pos:"ZAG",  alt:"",    foot:"Destro", pres:"Confirmado", isGuest:false, isNew:false, posQ:false, role:"Zagueiro confirmado (opção Trio de Zaga)", note:""},
+      {id:"p14",name:"Gleyck",           num:"14", pos:"ZAG",  alt:"",    foot:"Destro", pres:"Confirmado", isGuest:false, isNew:false, posQ:false, role:"Zagueiro confirmado (opção Trio de Zaga)", note:""},
+      {id:"p15",name:"Wesley",           num:"15", pos:"MEI",  alt:"",    foot:"Destro", pres:"Confirmado", isGuest:false, isNew:false, posQ:false, role:"Wesley Victor, meia versátil", note:""},
+      {id:"p16",name:"Gabriel Honorato", num:"16", pos:"MEI",  alt:"",    foot:"Destro", pres:"Confirmado", isGuest:false, isNew:false, posQ:false, role:"Volante/meia marcador", note:""},
+      {id:"p17",name:"Chico",            num:"17", pos:"ATA",  alt:"",    foot:"Destro", pres:"Confirmado", isGuest:false, isNew:false, posQ:false, role:"Atacante de velocidade", note:""},
+      {id:"p18",name:"Henrique",         num:"18", pos:"ATA",  alt:"MEI", foot:"Destro", pres:"Confirmado", isGuest:false, isNew:false, posQ:false, role:"Atacante / meia armador (com H)", note:"Henrique (com H)"},
+      {id:"p19",name:"Lukas Honorato",   num:"19", pos:"MEI",  alt:"",    foot:"Destro", pres:"Confirmado", isGuest:false, isNew:false, posQ:false, role:"Meia/apoio ofensivo", note:""},
+      {id:"p21",name:"Vitor Dantas",     num:"21", pos:"A DEF",alt:"",    foot:"?",      pres:"Confirmado", isGuest:false, isNew:true,  posQ:true,  role:"Posição a definir", note:""},
+      {id:"p22",name:"Henrique Look",    num:"22", pos:"A DEF",alt:"",    foot:"?",      pres:"Confirmado", isGuest:false, isNew:true,  posQ:true,  role:"Posição a definir", note:"Distinto de Henrique (com H) e Enrique (sem H)"}
+    ];
+
+    const BASE_OPPS = [
+      {id:"op1", name:"Batalhão",        mod:"campo11", comp:"Amistoso",                    date:"",           loc:"Ouricuri - PE",   form:"4-4-2", col1:"#1d4ed8", col2:"#ffffff", star:"", notes:"Atenção ao corredor esquerdo na transição defensiva."},
+      {id:"op2", name:"Borussia Futsal", mod:"futsal",  comp:"Copa Santa Cruz de Futsal 2027", date:"09/01/2027", loc:"Santa Cruz - PE", form:"3-1",   col1:"#eab308", col2:"#111827", star:"", notes:"Scouting da Copa Santa Cruz — monitorar pivô e contra-ataque."}
+    ];
+
+    // 16 CAMPO 11 + 6 FUTSAL/FUT7
+    const BASE_PLAYS = [
+      {id:"c1", mod:"campo11", cat:"Saída de Jogo", name:"Saída 3+2 com Riquelme entre zagueiros", desc:"Riquelme afunda entre Dioney e Daniel Negão liberando Carequinha e Eduardo.", keys:["Riquelme","Dioney","Daniel Negão"], steps:[{ball:[50,90],high:false,sh:{4:[50,74]}},{ball:[50,74],high:false,sh:{1:[86,48],5:[14,48]}},{ball:[86,48],high:false,sh:{7:[74,34]}},{ball:[64,16],high:true,sh:{10:[64,14]}}]},
+      {id:"c2", mod:"campo11", cat:"Ataque Organizado", name:"Triangulação corredor esquerdo (Eduardo–Kimzera–Biel)", desc:"Troca curta pelo setor esquerdo para liberar Biel em diagonal.", keys:["Eduardo","Kimzera","Biel"], steps:[{ball:[16,70],high:false},{ball:[28,45],high:false,sh:{5:[14,48]}},{ball:[50,32],high:false,sh:{7:[56,24]}},{ball:[36,16],high:false}]},
+      {id:"c3", mod:"campo11", cat:"Ataque Organizado", name:"Inversão rápida Carequinha ↔ Eduardo", desc:"Atração pela direita e virada longa para Eduardo atacar o lado fraco.", keys:["Carequinha","Eduardo"], steps:[{ball:[84,70],high:false},{ball:[82,52],high:false,sh:{5:[16,42]}},{ball:[16,42],high:true},{ball:[28,22],high:false}]},
+      {id:"c4", mod:"campo11", cat:"Transição & Gegenpress", name:"Pressão Alta (Gegenpress) pós-perda", desc:"5 segundos de pressão imediata no portador após perder a bola.", keys:["Enrique","Jó","Daniel"], steps:[{ball:[50,30],high:false,sh:{8:[50,24],9:[36,20],10:[64,20]}},{ball:[44,24],high:false,sh:{6:[34,36],7:[66,36]}}]},
+      {id:"c5", mod:"campo11", cat:"Defesa & Compactação", name:"Basculação defensiva em bloco médio", desc:"Bloco desliza para o lado da bola reduzindo espaços entre linhas.", keys:["Riquelme","Dioney","Daniel Negão"], steps:[{ball:[18,45],high:false,sh:{6:[20,48],4:[36,60],7:[52,50],8:[32,36]}}]},
+      {id:"c6", mod:"campo11", cat:"Defesa & Compactação", name:"Compactação na entrada da área (Volante tampa-buraco)", desc:"Riquelme protege a meia-lua enquanto zagueiros fecham o primeiro combate.", keys:["Riquelme","Dioney","Daniel Negão"], steps:[{ball:[50,62],high:false,sh:{4:[50,66],2:[38,74],3:[62,74]}}]},
+      {id:"c7", mod:"campo11", cat:"Transição & Gegenpress", name:"Contra-ataque relâmpago em 3 toques", desc:"Recuperação no meio e esticada vertical em alta velocidade.", keys:["Riquelme","Enrique","Jó"], steps:[{ball:[50,58],high:false},{ball:[50,32],high:false,sh:{9:[28,18],10:[68,18]}},{ball:[28,18],high:true}]},
+      {id:"c8", mod:"campo11", cat:"Ataque Organizado", name:"Bola longa nas costas do lateral (Enrique → Jó)", desc:"Lançamento parabólico de Enrique buscando facão de Jó.", keys:["Enrique","Jó"], steps:[{ball:[50,32],high:false},{ball:[30,14],high:true,sh:{9:[30,14]}}]},
+      {id:"c9", mod:"campo11", cat:"Ataque Organizado", name:"Tabela na ponta do losango (Enrique–Daniel–Jó)", desc:"Pivô rápido de Daniel abrindo espaço para finalização.", keys:["Enrique","Daniel","Jó"], steps:[{ball:[50,32],high:false},{ball:[64,18],high:false},{ball:[44,16],high:false,sh:{9:[44,16]}}]},
+      {id:"c10",mod:"campo11", cat:"Ataque Organizado", name:"Passagem em profundidade do lateral (Carequinha)", desc:"Ultrapassagem por fora de Carequinha gerando cruzamento rasteiro.", keys:["Carequinha","Biel"], steps:[{ball:[72,45],high:false,sh:{1:[88,28]}},{ball:[88,28],high:false},{ball:[52,14],high:false}]},
+      {id:"c11",mod:"campo11", cat:"Bolas Paradas", name:"Escanteio of. 1º poste (casquinha)", desc:"Cobrança fechada no 1º pau para desvio de Daniel Negão.", keys:["Daniel Negão","Jó"], steps:[{ball:[94,8],high:false},{ball:[58,15],high:true,sh:{3:[58,15],9:[44,13]}},{ball:[46,12],high:false}]},
+      {id:"c12",mod:"campo11", cat:"Bolas Paradas", name:"Escanteio of. curto (2x1 + cruzamento)", desc:"Saída curta para atrair marcação e cruzar com tempo.", keys:["Kimzera","Eduardo"], steps:[{ball:[94,8],high:false},{ball:[82,20],high:false,sh:{6:[82,20]}},{ball:[50,14],high:true}]},
+      {id:"c13",mod:"campo11", cat:"Bolas Paradas", name:"Falta lateral ensaiada (2º pau)", desc:"Bola alta na segunda trave para fechamento aéreo.", keys:["Eduardo","Daniel Negão"], steps:[{ball:[88,30],high:false},{ball:[36,14],high:true,sh:{3:[36,14]}}]},
+      {id:"c14",mod:"campo11", cat:"Bolas Paradas", name:"Falta frontal com rolada e chute", desc:"Toque curto lateral para tirar a barreira e finalizar.", keys:["Enrique","Kimzera"], steps:[{ball:[50,30],high:false},{ball:[56,28],high:false},{ball:[50,10],high:true}]},
+      {id:"c15",mod:"campo11", cat:"Bolas Paradas", name:"Marcação mista no escanteio defensivo", desc:"Três atletas na zona da pequena área e restante no individual.", keys:["Eugênio","Dioney","Daniel Negão"], steps:[{ball:[92,90],high:false,sh:{2:[44,82],3:[56,82],4:[50,84]}}]},
+      {id:"c16",mod:"campo11", cat:"Bolas Paradas", name:"Lateral ofensivo rápido (triângulo)", desc:"Reposição ágil no corredor para surpreender a defesa.", keys:["Carequinha","Jó"], steps:[{ball:[94,30],high:false},{ball:[78,24],high:false},{ball:[64,16],high:false}]},
+      // 6 FUTSAL / FUT7
+      {id:"f1", mod:"futsal", cat:"Saída de Jogo", name:"Saída 3-1 com pivô fixo (Futsal)", desc:"Circulação rápida entre alas buscando passe firme no pivô.", keys:["Fixo","Pivô"], steps:[{ball:[50,89],high:false},{ball:[22,60],high:false},{ball:[50,22],high:false,sh:{4:[50,22]}},{ball:[78,20],high:false}]},
+      {id:"f2", mod:"futsal", cat:"Bolas Paradas", name:"Escanteio curto na quadrinha — 1º pau (Futsal)", desc:"Batida rasteira no primeiro pau após movimento de saída.", keys:["Ala","Pivô"], steps:[{ball:[94,10],high:false},{ball:[72,22],high:false},{ball:[54,14],high:false}]},
+      {id:"f3", mod:"futsal", cat:"Bolas Paradas", name:"Tiro livre 10m / Falta ensaiada (Futsal)", desc:"Falta sem barreira ou rolada rápida após a 5ª falta coletiva.", keys:["Batedor"], steps:[{ball:[50,36],high:false},{ball:[50,10],high:true}]},
+      {id:"f4", mod:"futsal", cat:"Ataque Organizado", name:"Goleiro-Linha 5×4 (giro em U)", desc:"Superioridade numérica circulando em U até o passe no 2º pau.", keys:["GL","Alas","Pivôs"], steps:[{ball:[16,34],high:false},{ball:[50,44],high:false},{ball:[84,34],high:false},{ball:[28,16],high:false}]},
+      {id:"f5", mod:"futsal", cat:"Transição & Gegenpress", name:"Contra-ataque 2×1 em velocidade (Futsal/Fut7)", desc:"Condução vertical atraindo o defensor e passe no lado oposto.", keys:["Ala","Pivô"], steps:[{ball:[32,68],high:false},{ball:[36,38],high:false,sh:{2:[36,38],3:[72,30]}},{ball:[72,22],high:false}]},
+      {id:"f6", mod:"fut7",   cat:"Saída de Jogo", name:"Saída em L e marcação zona Fut7 (2-3-1)", desc:"Zagueiro conduz e abre no ala para finalizar ou acionar pivô.", keys:["ZAG","ALA","ATA"], steps:[{ball:[32,70],high:false},{ball:[20,46],high:false},{ball:[50,20],high:true}]}
+    ];
+
+    function makeDefaultState() {
+      const mkSt = (mod) => {
+        const fk = Object.keys(MODES[mod].forms)[0];
+        const slots = MODES[mod].forms[fk].slots;
+        const stIds = BASE_PLAYERS.slice(0, MODES[mod].count).map(p => p.id);
+        return { form: fk, coords: slots.map(s => ({x:s.x, y:s.y})), starterIds: stIds };
+      };
+      return {
+        mode: "campo11",
+        players: JSON.parse(JSON.stringify(BASE_PLAYERS)),
+        modes: { campo11: mkSt("campo11"), fut7: mkSt("fut7"), futsal: mkSt("futsal") },
+        opps: JSON.parse(JSON.stringify(BASE_OPPS)),
+        activeOppId: "op1",
+        showOpp: false,
+        showZones: false,
+        oppCoords: [],
+        customPlays: [],
+        activePlayId: "c1",
+        tele: [],
+        plan: {
+          style: "Compactação no losango e transição rápida",
+          block: "Bloco Médio",
+          tempo: "Cadenciado na saída, vertical após roubar",
+          trigger: "Passe lateral para o corredor",
+          takers: { captain:"p6", cornerR:"p7", cornerL:"p6", fkShort:"p10", fkLong:"p6", penalty:"p9", throwIn:"p2" }
+        },
+        day: {
+          scoreH:0, scoreA:0, foulsH:0, foulsA:0, period:"1ºT", sec:0, events:[],
+          rotLimit: 15, timePlayed: {}, timeBench: {},
+          rateio: { insc:0, transp:0, campo:0, outros:0, mode:"conf", manual:15, paid:{} }
+        },
+        migLog: ["Base v7 carregada (22 fixos, sem Pompom e Alexandre)."]
+      };
+    }
+
+    function loadWithMigration() {
+      try {
+        const v7 = localStorage.getItem(KEY);
+        if (v7) return JSON.parse(v7);
+        const st = makeDefaultState();
+        const oldRaw = localStorage.getItem("ap2027_prancheta_v6") || localStorage.getItem("ap2027_prancheta_v5");
+        if (oldRaw) {
+          const old = JSON.parse(oldRaw);
+          const guests = (old.players || []).filter(p => p.isAvulso || p.isGuest);
+          guests.forEach(g => {
+            if (!st.players.some(x => x.id === g.id)) {
+              st.players.push({ id:g.id, name:g.name, num:g.number||g.num||"AV", pos:g.pos||"A DEF", alt:"", foot:g.foot||"?", pres:"Confirmado", isGuest:true, isNew:false, posQ:false, role:"Avulso migrado", note:"" });
+            }
+          });
+          if (Array.isArray(old.customPlays) && old.customPlays.length) {
+            st.customPlays = old.customPlays.map(cp => ({
+              id: cp.id, mod:"campo11", cat: cp.cat || "Ataque Organizado", name: cp.name, desc: cp.desc || "",
+              custom:true, keys:[], steps:(cp.ball||[[50,70],[50,30]]).map(b => ({ball:[b[0],b[1]], high:Boolean(b[2])}))
+            }));
+          }
+          st.migLog.push(`Migração automática concluída (${guests.length} avulso(s), ${st.customPlays.length} jogada(s) customizada(s)).`);
+        }
+        return st;
+      } catch {
+        return makeDefaultState();
+      }
+    }
+
+    let state = loadWithMigration();
+    let undoStack = [], redoStack = [];
+    let selId = null;
+    let teleTool = "move", teleColor = "#f59e0b", curTele = null;
+    let elencoFilter = "Todos";
+    let ball = { x:50, y:50, z:0 };
+    let sim = { on:false, loop:false, raf:null, t:0, speed:1, last:0 };
+    let rec = { on:false, steps:[] };
+    let clk = { timer:null };
+
+    const $ = id => document.getElementById(id);
+    const getP = id => state.players.find(p => p.id === id);
+    const curM = () => state.modes[state.mode];
+    const curForm = () => MODES[state.mode].forms[curM().form];
+    const allPlays = () => [...BASE_PLAYS, ...(state.customPlays || [])];
+    const getPlay = () => allPlays().find(p => p.id === state.activePlayId) || BASE_PLAYS[0];
+    const getOpp = () => state.opps.find(o => o.id === state.activeOppId) || state.opps[0];
+    const getBenchIds = () => state.players.map(p => p.id).filter(id => !curM().starterIds.includes(id));
+
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
+    function toast(m) {
+      const el = $("toast"); el.textContent = m; el.classList.add("show");
+      clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2300);
+    }
+    window.closeModal = id => $(id).classList.remove("open");
+
+    // UNDO / REDO GLOBAL (pinos + traços)
+    function pushHistory() {
+      undoStack.push(JSON.stringify({ modes: state.modes, tele: state.tele }));
+      if (undoStack.length > 35) undoStack.shift();
+      redoStack = [];
+      updateUndoUi();
+    }
+    function updateUndoUi() {
+      $("undoCnt").textContent = undoStack.length;
+      $("redoCnt").textContent = redoStack.length;
+      $("undoBtn").disabled = !undoStack.length;
+      $("redoBtn").disabled = !redoStack.length;
+    }
+    function doUndo() {
+      if (!undoStack.length) return;
+      redoStack.push(JSON.stringify({ modes: state.modes, tele: state.tele }));
+      const snap = JSON.parse(undoStack.pop());
+      state.modes = snap.modes; state.tele = snap.tele;
+      save(); renderAll(); updateUndoUi(); toast("Desfeito");
+    }
+    function doRedo() {
+      if (!redoStack.length) return;
+      undoStack.push(JSON.stringify({ modes: state.modes, tele: state.tele }));
+      const snap = JSON.parse(redoStack.pop());
+      state.modes = snap.modes; state.tele = snap.tele;
+      save(); renderAll(); updateUndoUi(); toast("Refeito");
+    }
+    $("undoBtn").addEventListener("click", doUndo);
+    $("redoBtn").addEventListener("click", doRedo);
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") { $("prClose").click(); return; }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+        e.preventDefault(); e.shiftKey ? doRedo() : doUndo();
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") {
+        e.preventDefault(); doRedo();
+      }
+    });
+
+    // VALIDADOR DE CAMISAS DUPLICADAS
+    function findDupNumbers() {
+      const map = {};
+      state.players.forEach(p => {
+        const k = String(p.num || "").trim().toUpperCase();
+        if (!k) return;
+        (map[k] = map[k] || []).push(p);
+      });
+      return Object.entries(map).filter(([, arr]) => arr.length > 1);
+    }
+    window._fixDup = (num) => {
+      const dups = state.players.filter(p => String(p.num).trim().toUpperCase() === String(num).toUpperCase());
+      if (dups.length < 2) return;
+      const used = new Set(state.players.map(p => Number(p.num)).filter(n => !isNaN(n)));
+      let nxt = 23; while (used.has(nxt)) nxt++;
+      dups[1].num = String(nxt);
+      save(); renderAll(); toast(`Camisa de ${dups[1].name} corrigida para #${nxt}`);
+    };
+    function renderDupAlerts() {
+      const dups = findDupNumbers();
+      const html = dups.map(([num, arr]) => `
+        <div class="alert danger" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px">
+          <span>⚠️ Camisa duplicada <strong>#${num}</strong>: ${arr.map(x => x.name).join(", ")}</span>
+          <button class="btn-red" type="button" onclick="window._fixDup('${num}')">Corrigir Camisa</button>
+        </div>`).join("");
+      $("dupAlertTop").innerHTML = html;
+      $("dupAlertElenco").innerHTML = html;
+    }
+
+    // DESENHO DO CAMPO / FUT7 / FUTSAL
+    function renderPitchLines() {
+      const wrap = $("pitchWrap");
+      wrap.classList.remove("mode-fut7", "mode-futsal");
+      const svg = $("pitchSvg");
+      if (state.mode === "futsal") {
+        wrap.classList.add("mode-futsal");
+        svg.innerHTML = `
+          <rect x="4" y="4" width="92" height="92" fill="none" stroke="var(--line)" stroke-width="0.9"/>
+          <line x1="4" y1="50" x2="96" y2="50" stroke="var(--line)" stroke-width="0.7"/>
+          <circle cx="50" cy="50" r="10" fill="none" stroke="var(--line)" stroke-width="0.7"/>
+          <circle cx="50" cy="50" r="0.9" fill="var(--line)"/>
+          <path d="M24,4 A26,18 0 0,0 76,4" fill="none" stroke="var(--line)" stroke-width="0.8"/>
+          <circle cx="50" cy="18" r="0.9" fill="var(--line)"/>
+          <circle cx="50" cy="27" r="0.8" fill="var(--line)"/>
+          <path d="M24,96 A26,18 0 0,1 76,96" fill="none" stroke="var(--line)" stroke-width="0.8"/>
+          <circle cx="50" cy="82" r="0.9" fill="var(--line)"/>
+          <circle cx="50" cy="73" r="0.8" fill="var(--line)"/>
+          <line x1="4" y1="36" x2="6.5" y2="36" stroke="var(--line)" stroke-width="0.8"/>
+          <line x1="4" y1="64" x2="6.5" y2="64" stroke="var(--line)" stroke-width="0.8"/>`;
+      } else if (state.mode === "fut7") {
+        wrap.classList.add("mode-fut7");
+        svg.innerHTML = `
+          <rect x="4" y="4" width="92" height="92" fill="none" stroke="var(--line)" stroke-width="0.9"/>
+          <line x1="4" y1="50" x2="96" y2="50" stroke="var(--line)" stroke-width="0.7"/>
+          <circle cx="50" cy="50" r="10" fill="none" stroke="var(--line)" stroke-width="0.7"/>
+          <rect x="26" y="4" width="48" height="16" fill="none" stroke="var(--line)" stroke-width="0.8"/>
+          <circle cx="50" cy="16" r="0.9" fill="var(--line)"/>
+          <rect x="26" y="80" width="48" height="16" fill="none" stroke="var(--line)" stroke-width="0.8"/>
+          <circle cx="50" cy="84" r="0.9" fill="var(--line)"/>
+          <line x1="4" y1="30" x2="96" y2="30" stroke="var(--line)" stroke-width="0.4" stroke-dasharray="2 2"/>
+          <line x1="4" y1="70" x2="96" y2="70" stroke="var(--line)" stroke-width="0.4" stroke-dasharray="2 2"/>`;
+      } else {
+        svg.innerHTML = `
+          <rect x="4" y="3" width="92" height="94" fill="none" stroke="var(--line)" stroke-width="0.9"/>
+          <line x1="4" y1="50" x2="96" y2="50" stroke="var(--line)" stroke-width="0.7"/>
+          <circle cx="50" cy="50" r="11" fill="none" stroke="var(--line)" stroke-width="0.7"/>
+          <circle cx="50" cy="50" r="0.8" fill="var(--line)"/>
+          <rect x="22" y="3" width="56" height="16" fill="none" stroke="var(--line)" stroke-width="0.75"/>
+          <rect x="36" y="3" width="28" height="6" fill="none" stroke="var(--line)" stroke-width="0.7"/>
+          <circle cx="50" cy="14" r="0.75" fill="var(--line)"/>
+          <rect x="22" y="81" width="56" height="16" fill="none" stroke="var(--line)" stroke-width="0.75"/>
+          <rect x="36" y="91" width="28" height="6" fill="none" stroke="var(--line)" stroke-width="0.7"/>
+          <circle cx="50" cy="86" r="0.75" fill="var(--line)"/>`;
+      }
+    }
+
+    function renderZones() {
+      const z = $("zonesSvg");
+      if (!state.showZones) { z.innerHTML = ""; return; }
+      const cs = curM().coords;
+      const pts = cs.map(c => `${c.x},${c.y}`).join(" ");
+      z.innerHTML = `
+        <rect x="8" y="14" width="84" height="22" fill="#dc2626" fill-opacity=".14" stroke="#dc2626" stroke-width=".4" stroke-dasharray="2 1.5"/>
+        <rect x="8" y="38" width="84" height="24" fill="#f59e0b" fill-opacity=".12" stroke="#f59e0b" stroke-width=".4" stroke-dasharray="2 1.5"/>
+        <rect x="8" y="64" width="84" height="24" fill="#22c55e" fill-opacity=".12" stroke="#22c55e" stroke-width=".4" stroke-dasharray="2 1.5"/>
+        <polygon points="${pts}" fill="none" stroke="#f8fafc" stroke-opacity=".35" stroke-width=".45"/>`;
+    }
+
+    function badgesHtml(p) {
+      let h = "";
+      if (p.isGuest) h += `<span class="bdg b-av">AV</span>`;
+      if (p.novoTit) h += `<span class="bdg b-gold">NOVO TIT</span>`;
+      else if (p.isNew) h += `<span class="bdg b-green">NOVO</span>`;
+      if (p.posQ) h += `<span class="bdg b-posq">POS?</span>`;
+      if (p.pres === "Dúvida") h += `<span class="bdg b-gold">DÚVIDA</span>`;
+      if (p.pres === "Ausente") h += `<span class="bdg b-red">AUSENTE</span>`;
+      return h;
+    }
+
+    // TROCA / SUBSTITUIÇÃO FIFA/PES
+    function swapIds(idA, idB) {
+      if (idA === idB) return;
+      pushHistory();
+      const st = curM().starterIds;
+      const iA = st.indexOf(idA), iB = st.indexOf(idB);
+      if (iA !== -1 && iB !== -1) {
+        [st[iA], st[iB]] = [st[iB], st[iA]];
+      } else if (iA !== -1) {
+        st[iA] = idB;
+        state.day.events.unshift({ min: fmtClock(state.day.sec), type:"Sub", text:`Saiu ${getP(idA)?.name} → Entrou ${getP(idB)?.name}` });
+      } else if (iB !== -1) {
+        st[iB] = idA;
+        state.day.events.unshift({ min: fmtClock(state.day.sec), type:"Sub", text:`Saiu ${getP(idB)?.name} → Entrou ${getP(idA)?.name}` });
+      }
+      save(); renderAll();
+      toast(`⇄ ${getP(idA)?.name} ↔ ${getP(idB)?.name}`);
+    }
+
+    function clickSelect(pid) {
+      if (!selId) { selId = pid; renderAll(); return; }
+      if (selId === pid) { selId = null; renderAll(); return; }
+      swapIds(selId, pid);
+      selId = null; renderAll();
+    }
+
+    function renderPlayersOnPitch() {
+      const layer = $("playersLayer");
+      layer.innerHTML = "";
+      const m = curM(), slots = curForm().slots;
+
+      // Adversário (se ativo)
+      if (state.showOpp) {
+        const opp = getOpp();
+        if (!state.oppCoords.length) {
+          state.oppCoords = Array.from({length: MODES[state.mode].count}, (_,i) => ({ x: 20 + (i%5)*15, y: 12 + Math.floor(i/5)*18 }));
+        }
+        state.oppCoords.slice(0, MODES[state.mode].count).forEach((oc, i) => {
+          const el = document.createElement("div");
+          el.className = "pino opp";
+          el.style.left = oc.x + "%"; el.style.top = oc.y + "%";
+          el.innerHTML = `<div class="pbox" style="background:${opp.col1};border-color:${opp.col2};color:${opp.col2}"><strong style="font-size:10px">${i+1}</strong></div>`;
+          el.addEventListener("pointerdown", e => {
+            if (teleTool !== "move") return;
+            e.stopPropagation(); el.setPointerCapture(e.pointerId); el.classList.add("drag");
+            const r = $("pitchWrap").getBoundingClientRect();
+            const mv = ev => {
+              oc.x = Math.max(5, Math.min(95, ((ev.clientX-r.left)/r.width)*100));
+              oc.y = Math.max(5, Math.min(95, ((ev.clientY-r.top)/r.height)*100));
+              el.style.left = oc.x+"%"; el.style.top = oc.y+"%";
+            };
+            const up = () => { el.classList.remove("drag"); el.removeEventListener("pointermove",mv); el.removeEventListener("pointerup",up); save(); };
+            el.addEventListener("pointermove", mv); el.addEventListener("pointerup", up);
+          });
+          layer.appendChild(el);
+        });
+      }
+
+      // Titulares AP
+      m.starterIds.forEach((pid, idx) => {
+        const p = getP(pid); if (!p) return;
+        const c = m.coords[idx] || slots[idx];
+        const distBall = Math.hypot(c.x - ball.x, c.y - ball.y);
+        const el = document.createElement("div");
+        el.className = "pino" + (p.isGuest ? " avulso" : "") + (pid===selId ? " sel" : "") + (distBall < 9.5 ? " carrier" : "");
+        el.style.left = c.x + "%"; el.style.top = c.y + "%";
+        el.dataset.idx = idx; el.dataset.id = pid;
+        el.innerHTML = `
+          <div class="pbox">
+            <div class="ptop"><span>${slots[idx].l}</span><span>${p.pos}</span></div>
+            <div class="pnum">${p.num||"?"}${state.plan.takers.captain===pid?'<span class="cap-b">C</span>':''}</div>
+            <div class="pname">${p.name}</div>
+            <div class="ptags">${badgesHtml(p)}</div>
+          </div>`;
+
+        el.addEventListener("pointerdown", e => {
+          if (teleTool !== "move") return;
+          e.stopPropagation();
+          const startX = e.clientX, startY = e.clientY;
+          let moved = false;
+          const r = $("pitchWrap").getBoundingClientRect();
+          el.setPointerCapture(e.pointerId); el.classList.add("drag");
+          const mv = ev => {
+            if (Math.hypot(ev.clientX-startX, ev.clientY-startY) > 6) moved = true;
+            const nx = Math.max(5, Math.min(95, ((ev.clientX-r.left)/r.width)*100));
+            const ny = Math.max(5, Math.min(95, ((ev.clientY-r.top)/r.height)*100));
+            el.style.left = nx+"%"; el.style.top = ny+"%";
+          };
+          const up = ev => {
+            el.classList.remove("drag"); el.removeEventListener("pointermove",mv); el.removeEventListener("pointerup",up);
+            if (!moved) { clickSelect(pid); return; }
+            const fx = Math.max(5, Math.min(95, ((ev.clientX-r.left)/r.width)*100));
+            const fy = Math.max(5, Math.min(95, ((ev.clientY-r.top)/r.height)*100));
+            // Verifica se soltou sobre outro pino (troca FIFA/PES)
+            let hit = -1;
+            m.coords.forEach((oc, oi) => { if (oi !== idx && Math.hypot(oc.x-fx, oc.y-fy) < 8) hit = oi; });
+            if (hit !== -1) {
+              swapIds(pid, m.starterIds[hit]);
+            } else {
+              pushHistory(); m.coords[idx] = {x:fx, y:fy}; save(); renderPlayersOnPitch(); renderZones();
+            }
+          };
+          el.addEventListener("pointermove", mv); el.addEventListener("pointerup", up);
+        });
+        layer.appendChild(el);
+      });
+
+      const sp = selId ? getP(selId) : null;
+      $("swapBanner").classList.toggle("on", Boolean(sp));
+      $("cancelSelBtn").style.display = sp ? "inline-block" : "none";
+      $("swapMsg").innerHTML = sp ? `Selecionado: <strong>#${sp.num} ${sp.name}</strong> — toque em outro atleta para trocar.` : `Arraste pino sobre pino para trocar (FIFA/PES) ou para espaço vazio para posicionar.`;
+      renderBall();
+    }
+
+    // BOLA ARRASTÁVEL
+    function renderBall() {
+      const b = $("ballEl"), sh = $("ballSh");
+      b.style.left = ball.x + "%"; b.style.top = `calc(${ball.y}% - ${ball.z*36}px)`;
+      b.style.transform = `translate(-50%,-50%) scale(${1+ball.z*0.45})`;
+      sh.style.left = ball.x + "%"; sh.style.top = ball.y + "%";
+      sh.style.opacity = Math.max(0.15, 0.55 - ball.z*0.38);
+      sh.style.transform = `translate(-50%,-50%) scale(${1-ball.z*0.35})`;
+    }
+    $("ballEl").addEventListener("pointerdown", e => {
+      e.stopPropagation(); const b = $("ballEl"); b.setPointerCapture(e.pointerId);
+      const r = $("pitchWrap").getBoundingClientRect();
+      const mv = ev => {
+        ball.x = Math.max(4, Math.min(96, ((ev.clientX-r.left)/r.width)*100));
+        ball.y = Math.max(4, Math.min(96, ((ev.clientY-r.top)/r.height)*100));
+        ball.z = 0; renderBall();
+      };
+      const up = () => { b.removeEventListener("pointermove",mv); b.removeEventListener("pointerup",up); renderPlayersOnPitch(); };
+      b.addEventListener("pointermove", mv); b.addEventListener("pointerup", up);
+    });
+
+    // TELESTRATOR SVG
+    function shapeSvg(d) {
+      const mk = `url(#mk-${d.col.replace("#","")})`;
+      if (d.tool === "arrow") return `<line x1="${d.x1}" y1="${d.y1}" x2="${d.x2}" y2="${d.y2}" stroke="${d.col}" stroke-width="${d.w}" marker-end="${mk}"/>`;
+      if (d.tool === "dash")  return `<line x1="${d.x1}" y1="${d.y1}" x2="${d.x2}" y2="${d.y2}" stroke="${d.col}" stroke-width="${d.w}" stroke-dasharray="2.5 1.8" marker-end="${mk}"/>`;
+      if (d.tool === "circle"){ const r=Math.hypot(d.x2-d.x1,d.y2-d.y1); return `<circle cx="${d.x1}" cy="${d.y1}" r="${r}" fill="${d.col}" fill-opacity=".16" stroke="${d.col}" stroke-width="${d.w*.7}"/>`; }
+      if (d.tool === "pen")   return `<polyline points="${d.pts.map(p=>`${p.x},${p.y}`).join(" ")}" fill="none" stroke="${d.col}" stroke-width="${d.w}" stroke-linecap="round"/>`;
+      return "";
+    }
+    function renderTele() { $("teleLayer").innerHTML = (state.tele||[]).map(shapeSvg).join(""); }
+    document.querySelectorAll("[data-tool]").forEach(btn => btn.addEventListener("click", () => {
+      teleTool = btn.dataset.tool;
+      document.querySelectorAll("[data-tool]").forEach(b => b.classList.toggle("active", b===btn));
+      $("teleSvg").classList.toggle("draw", teleTool !== "move");
+    }));
+    document.querySelectorAll(".cdot").forEach(btn => btn.addEventListener("click", () => {
+      teleColor = btn.dataset.col;
+      document.querySelectorAll(".cdot").forEach(b => b.classList.toggle("active", b===btn));
+    }));
+    $("clearTeleBtn").addEventListener("click", () => { pushHistory(); state.tele=[]; save(); renderTele(); });
+    $("teleSvg").addEventListener("pointerdown", e => {
+      if (teleTool === "move") return;
+      const r = $("teleSvg").getBoundingClientRect();
+      const x = ((e.clientX-r.left)/r.width)*100, y = ((e.clientY-r.top)/r.height)*100;
+      curTele = { tool:teleTool, col:teleColor, w:parseFloat($("strokeW").value)||1.1, x1:x, y1:y, x2:x, y2:y, pts:[{x,y}] };
+      $("teleSvg").setPointerCapture(e.pointerId);
+    });
+    $("teleSvg").addEventListener("pointermove", e => {
+      if (!curTele) return;
+      const r = $("teleSvg").getBoundingClientRect();
+      curTele.x2 = ((e.clientX-r.left)/r.width)*100; curTele.y2 = ((e.clientY-r.top)/r.height)*100;
+      if (curTele.tool === "pen") curTele.pts.push({x:curTele.x2, y:curTele.y2});
+      $("telePrev").innerHTML = shapeSvg(curTele);
+    });
+    $("teleSvg").addEventListener("pointerup", () => {
+      if (!curTele) return;
+      pushHistory(); state.tele.push(curTele); curTele = null; $("telePrev").innerHTML = ""; save(); renderTele();
+    });
+
+    // LATERAL TITULARES / BANCO
+    function renderSide() {
+      const m = curM(), slots = curForm().slots, bench = getBenchIds();
+      $("stCnt").textContent = m.starterIds.length;
+      $("startersList").innerHTML = m.starterIds.map((pid,i) => {
+        const p = getP(pid); if (!p) return "";
+        return `<div class="row ${p.isGuest?'avulso':''} ${pid===selId?'sel':''}" onclick="window._sel('${pid}')">
+          <span class="rpos">${slots[i].l}</span>
+          <div class="rname">#${p.num} ${p.name} ${badgesHtml(p)}</div>
+          <button type="button" style="padding:2px 6px" onclick="event.stopPropagation();window._editP('${pid}')">✎</button>
+        </div>`;
+      }).join("");
+      $("benchList").innerHTML = bench.map(pid => {
+        const p = getP(pid); if (!p) return "";
+        return `<div class="row ${p.isGuest?'avulso':''} ${pid===selId?'sel':''}" onclick="window._sel('${pid}')">
+          <span class="rpos">${p.pos}</span>
+          <div class="rname">#${p.num} ${p.name} ${badgesHtml(p)}</div>
+          <button type="button" style="padding:2px 6px" onclick="event.stopPropagation();window._editP('${pid}')">✎</button>
+        </div>`;
+      }).join("");
+
+      const fixos = state.players.filter(p => !p.isGuest).length;
+      const avs = state.players.filter(p => p.isGuest).length;
+      const bFix = bench.map(getP).filter(p => p && !p.isGuest).length;
+      const bAv = bench.map(getP).filter(p => p && p.isGuest).length;
+      $("hdrCounts").textContent = avs ? `${fixos} fixos + ${avs} avulso(s)` : `${fixos} fixos`;
+      $("hdrModeForm").textContent = `${MODES[state.mode].label} • ${curForm().label}`;
+      $("bnCnt").textContent = bAv ? `${bFix} fixos + ${bAv} av.` : `${bFix} fixos`;
+      $("clearAvBtn").style.display = avs ? "inline-block" : "none";
+      $("clearAvElenco").style.display = avs ? "inline-block" : "none";
+      $("oppChip").textContent = `vs ${getOpp()?.name || "Adversário"}`;
+    }
+    window._sel = clickSelect;
+
+    // MODALIDADE & FORMAÇÃO
+    function fillFormSelect() {
+      const s = $("formSelect"); s.innerHTML = "";
+      Object.entries(MODES[state.mode].forms).forEach(([k,v]) => {
+        const o = document.createElement("option"); o.value=k; o.textContent=v.label; s.appendChild(o);
+      });
+      s.value = curM().form;
+    }
+    document.querySelectorAll(".mod-btn").forEach(btn => btn.addEventListener("click", () => {
+      stopSim(); state.mode = btn.dataset.mod; selId = null;
+      document.querySelectorAll(".mod-btn").forEach(b => b.classList.toggle("active", b===btn));
+      $("trioZagaBtn").style.display = state.mode === "campo11" ? "inline-block" : "none";
+      fillFormSelect(); save(); renderAll(); toast(`Modalidade: ${MODES[state.mode].label}`);
+    }));
+    $("formSelect").addEventListener("change", e => {
+      stopSim(); pushHistory();
+      curM().form = e.target.value;
+      curM().coords = curForm().slots.map(s => ({x:s.x, y:s.y}));
+      save(); renderAll();
+    });
+    $("trioZagaBtn").addEventListener("click", () => {
+      if (state.mode !== "campo11") return;
+      pushHistory();
+      const target = curM().form === "3-5-2" ? "4-4-2-los" : "3-5-2";
+      curM().form = target; curM().coords = MODES.campo11.forms[target].slots.map(s => ({x:s.x, y:s.y}));
+      $("formSelect").value = target;
+      if (target === "3-5-2" && !curM().starterIds.includes("p13")) curM().starterIds[1] = "p13";
+      save(); renderAll(); toast(target==="3-5-2"?"Trio de Zaga ativado (3-5-2)":"Voltou para 4-4-2 Losango");
+    });
+    $("toggleOppBtn").addEventListener("click", () => { state.showOpp = !state.showOpp; save(); renderPlayersOnPitch(); });
+    $("toggleZonesBtn").addEventListener("click", () => { state.showZones = !state.showZones; save(); renderZones(); });
+    $("cancelSelBtn").addEventListener("click", () => { selId = null; renderAll(); });
+
+    // SIMULADOR 60FPS
+    function applySimT(norm) {
+      const pl = getPlay(); if (!pl || !pl.steps || pl.steps.length < 2) return;
+      const segs = pl.steps.length - 1;
+      const pos = norm * segs;
+      const i = Math.min(segs - 1, Math.floor(pos));
+      const f = pos - i;
+      const a = pl.steps[i], b = pl.steps[i+1];
+      ball.x = a.ball[0] + (b.ball[0] - a.ball[0]) * f;
+      ball.y = a.ball[1] + (b.ball[1] - a.ball[1]) * f;
+      ball.z = b.high ? 4 * 0.75 * f * (1 - f) : 0;
+      $("simScrub").value = Math.round(norm * 100);
+      if (b.sh) {
+        const nodes = document.querySelectorAll("#playersLayer .pino:not(.opp)");
+        nodes.forEach(n => {
+          const idx = Number(n.dataset.idx);
+          if (b.sh[idx]) {
+            const orig = curM().coords[idx];
+            n.style.left = (orig.x + (b.sh[idx][0]-orig.x)*f) + "%";
+            n.style.top  = (orig.y + (b.sh[idx][1]-orig.y)*f) + "%";
+          }
+        });
+      }
+      renderBall();
+    }
+    function tick(ts) {
+      if (!sim.on) return;
+      const dt = Math.min(0.05, (ts - sim.last)/1000); sim.last = ts;
+      sim.t += dt * 0.28 * sim.speed;
+      if (sim.t >= 1) { if (sim.loop) sim.t = 0; else { sim.t = 1; stopSim(); return; } }
+      applySimT(sim.t);
+      sim.raf = requestAnimationFrame(tick);
+    }
+    function startSim() {
+      if (sim.on) { stopSim(); return; }
+      sim.on = true; sim.last = performance.now(); sim.speed = parseFloat($("simSpeed").value)||1;
+      if (sim.t >= 1) sim.t = 0;
+      $("simPlayBtn").textContent = "⏸ Pause";
+      sim.raf = requestAnimationFrame(tick);
+    }
+    function stopSim() {
+      sim.on = false; if (sim.raf) cancelAnimationFrame(sim.raf); sim.raf = null;
+      $("simPlayBtn").textContent = "▶ Play";
+    }
+    $("simPlayBtn").addEventListener("click", startSim);
+    $("simLoopBtn").addEventListener("click", e => { sim.loop = !sim.loop; e.target.classList.toggle("btn-gold", sim.loop); });
+    $("simSpeed").addEventListener("change", e => sim.speed = parseFloat(e.target.value)||1);
+    $("simScrub").addEventListener("input", e => { stopSim(); sim.t = e.target.value/100; applySimT(sim.t); });
+    $("simPrevBtn").addEventListener("click", () => { stopSim(); sim.t = Math.max(0, sim.t - 0.25); applySimT(sim.t); });
+    $("simNextBtn").addEventListener("click", () => { stopSim(); sim.t = Math.min(1, sim.t + 0.25); applySimT(sim.t); });
+
+    // GRAVADOR VISUAL DE JOGADAS
+    $("recStartBtn").addEventListener("click", () => { rec.on = true; rec.steps = []; $("recBar").style.display="block"; $("recStepCount").textContent="0 etapas"; toast("Posicione os pinos + bola e clique + Etapa"); });
+    $("recCancelBtn").addEventListener("click", () => { rec.on = false; $("recBar").style.display="none"; });
+    $("recAddStepBtn").addEventListener("click", () => {
+      const sh = {}; curM().coords.forEach((c,i) => sh[i] = [c.x, c.y]);
+      rec.steps.push({ ball:[ball.x, ball.y], high:$("recHighBall").checked, note:$("recStepNote").value.trim(), sh });
+      $("recStepNote").value = ""; $("recStepCount").textContent = `${rec.steps.length} etapa(s)`;
+      toast(`Etapa ${rec.steps.length} capturada!`);
+    });
+    $("recPreviewBtn").addEventListener("click", () => {
+      if (rec.steps.length < 2) return toast("Capture pelo menos 2 etapas!");
+      const tmp = { id:"_tmp", name:"Preview", steps:rec.steps };
+      state.customPlays.push(tmp); state.activePlayId = "_tmp"; sim.t = 0; startSim();
+      setTimeout(() => { state.customPlays = state.customPlays.filter(x => x.id !== "_tmp"); }, 50);
+    });
+    $("recSaveBtn").addEventListener("click", () => {
+      if (rec.steps.length < 2) return toast("Capture pelo menos 2 etapas!");
+      $("savePlayModal").classList.add("open");
+    });
+    $("savePlayForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const np = { id:"cp_"+Date.now(), mod:state.mode, cat:$("spCat").value, name:$("spName").value.trim(), desc:$("spDesc").value.trim(), custom:true, keys:[], steps:rec.steps };
+      state.customPlays.unshift(np); state.activePlayId = np.id; rec.on = false; $("recBar").style.display="none";
+      save(); closeModal("savePlayModal"); renderPlaybook(); toast("Jogada salva no Playbook!");
+    });
+
+    // ELENCO
+    function renderElenco() {
+      const stSet = new Set(curM().starterIds);
+      const fixos = state.players.filter(p => !p.isGuest).length;
+      const avs = state.players.filter(p => p.isGuest).length;
+      $("elencoMeta").textContent = `${fixos} fixos${avs ? ` + ${avs} avulso(s)` : ""} • Total: ${state.players.length}`;
+      const list = state.players.filter(p => {
+        if (elencoFilter==="Todos") return true;
+        if (elencoFilter==="Titulares") return stSet.has(p.id);
+        if (elencoFilter==="Reservas") return !stSet.has(p.id);
+        if (elencoFilter==="Fixos") return !p.isGuest;
+        if (elencoFilter==="Avulsos") return p.isGuest;
+        return p.pres === elencoFilter;
+      });
+      $("elencoBody").innerHTML = list.map(p => `
+        <tr style="${p.isGuest?'background:var(--cyan-soft)':''}">
+          <td><strong>#${p.num}</strong></td>
+          <td><strong>${p.name}</strong><div style="font-size:10.5px;color:var(--muted)">${p.role||""}</div></td>
+          <td><span class="rpos">${p.pos}</span> ${p.alt?`<span style="font-size:10px;color:var(--muted)">(${p.alt})</span>`:""}</td>
+          <td>${p.foot||"?"}</td>
+          <td>${p.isGuest?'<span class="bdg b-av">AVULSO</span>':(stSet.has(p.id)?'Titular':'Reserva')}</td>
+          <td>${badgesHtml(p) || p.pres}</td>
+          <td><button type="button" style="padding:3px 7px" onclick="window._editP('${p.id}')">✎ Editar</button></td>
+        </tr>`).join("");
+    }
+    document.querySelectorAll("#elencoChips .chip").forEach(c => c.addEventListener("click", () => {
+      elencoFilter = c.dataset.ef;
+      document.querySelectorAll("#elencoChips .chip").forEach(x => x.classList.toggle("active", x===c));
+      renderElenco();
+    }));
+
+    // MODAL EDITAR / NOVO / AVULSO
+    window._editP = pid => {
+      const p = pid ? getP(pid) : null;
+      $("pmTitle").textContent = p ? `Editar — ${p.name}` : "Novo Atleta Fixo";
+      $("pmId").value = p ? p.id : "";
+      $("pmName").value = p ? p.name : "";
+      $("pmNum").value = p ? p.num : "";
+      $("pmPos").value = p ? p.pos : "MEI";
+      $("pmAlt").value = p ? (p.alt||"") : "";
+      $("pmFoot").value = p ? (p.foot||"?") : "Destro";
+      $("pmPres").value = p ? (p.pres||"Confirmado") : "Confirmado";
+      $("pmRole").value = p ? (p.role||"") : "";
+      $("pmNote").value = p ? (p.note||"") : "";
+      $("pmPromote").style.display = p && p.isGuest ? "inline-block" : "none";
+      $("pmDel").style.display = p ? "inline-block" : "none";
+      $("playerModal").classList.add("open");
+    };
+    $("addFixoBtn").addEventListener("click", () => window._editP(null));
+    $("pmPromote").addEventListener("click", () => {
+      const p = getP($("pmId").value); if (!p) return;
+      p.isGuest = false; p.isNew = true; save(); closeModal("playerModal"); renderAll(); toast(`${p.name} efetivado no elenco!`);
+    });
+    $("pmDel").addEventListener("click", () => {
+      const id = $("pmId").value;
+      state.players = state.players.filter(p => p.id !== id);
+      Object.values(state.modes).forEach(m => { m.starterIds = m.starterIds.filter(x => x !== id); });
+      save(); closeModal("playerModal"); renderAll(); toast("Atleta removido");
+    });
+    $("playerForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const id = $("pmId").value, pos = $("pmPos").value;
+      if (id) {
+        const p = getP(id);
+        Object.assign(p, { name:$("pmName").value.trim(), num:$("pmNum").value.trim(), pos, alt:$("pmAlt").value.trim(), foot:$("pmFoot").value, pres:$("pmPres").value, role:$("pmRole").value.trim(), note:$("pmNote").value.trim() });
+        if (pos !== "A DEF") p.posQ = false;
+      } else {
+        state.players.push({ id:"p_"+Date.now(), name:$("pmName").value.trim(), num:$("pmNum").value.trim()||"?", pos, alt:$("pmAlt").value.trim(), foot:$("pmFoot").value, pres:$("pmPres").value, isGuest:false, isNew:true, posQ:pos==="A DEF", role:$("pmRole").value.trim(), note:$("pmNote").value.trim() });
+      }
+      save(); closeModal("playerModal"); renderAll(); toast("Atleta salvo!");
+    });
+
+    const openAv = () => { $("avName").value=""; $("avNum").value="AV"; $("avulsoModal").classList.add("open"); };
+    $("openAvulsoBtn").addEventListener("click", openAv);
+    $("addAvElenco").addEventListener("click", openAv);
+    $("avForm").addEventListener("submit", e => {
+      e.preventDefault();
+      state.players.push({ id:"av_"+Date.now(), name:$("avName").value.trim(), num:$("avNum").value.trim()||"AV", pos:$("avPos").value, alt:"", foot:$("avFoot").value, pres:$("avPres").value, isGuest:true, isNew:false, posQ:false, role:"Avulso (Amistoso)", note:"" });
+      save(); closeModal("avulsoModal"); renderAll(); toast("Avulso adicionado!");
+    });
+    const clearAv = () => {
+      const avIds = state.players.filter(p => p.isGuest).map(p => p.id);
+      if (!avIds.length) return;
+      state.players = state.players.filter(p => !p.isGuest);
+      Object.values(state.modes).forEach(m => {
+        const pool = state.players.map(p => p.id).filter(id => !m.starterIds.includes(id));
+        m.starterIds = m.starterIds.map(id => avIds.includes(id) ? (pool.shift()||id) : id);
+      });
+      save(); renderAll(); toast("Avulsos removidos");
+    };
+    $("clearAvBtn").addEventListener("click", clearAv);
+    $("clearAvElenco").addEventListener("click", clearAv);
+
+    // ADVERSÁRIOS
+    function renderOpps() {
+      $("oppGrid").innerHTML = state.opps.map(o => `
+        <div class="card" style="border-color:${o.id===state.activeOppId?'var(--gold)':'var(--border)'}">
+          <div class="card-h">
+            <div style="display:flex;align-items:center;gap:6px">
+              <span style="width:14px;height:14px;border-radius:50%;background:${o.col1};border:2px solid ${o.col2};display:inline-block"></span>
+              <strong>${o.name}</strong>
+            </div>
+            <span class="bdg b-gold">${MODES[o.mod]?.label||o.mod} • ${o.form}</span>
+          </div>
+          <div style="font-size:11.5px;color:var(--muted);line-height:1.45;margin-bottom:8px">
+            ${o.comp?`<div><strong>${o.comp}</strong></div>`:""}
+            ${o.date||o.loc?`<div>📅 ${o.date||"—"} • 📍 ${o.loc||"—"}</div>`:""}
+            ${o.star?`<div>⭐ Destaque: ${o.star}</div>`:""}
+            <div>${o.notes||""}</div>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap">
+            <button class="btn-gold" type="button" onclick="window._selOpp('${o.id}')">${o.id===state.activeOppId?'✓ Ativo':'Selecionar'}</button>
+            <button type="button" onclick="window._editOpp('${o.id}')">✎ Editar</button>
+          </div>
+        </div>`).join("");
+    }
+    window._selOpp = id => { state.activeOppId = id; save(); renderAll(); toast(`Adversário ativo: ${getOpp().name}`); };
+    window._editOpp = id => {
+      const o = id ? state.opps.find(x => x.id===id) : null;
+      $("omTitle").textContent = o ? "Editar Adversário" : "Novo Adversário";
+      $("omId").value = o?o.id:""; $("omName").value = o?o.name:""; $("omMod").value = o?o.mod:state.mode;
+      $("omComp").value = o?(o.comp||""):""; $("omDate").value = o?(o.date||""):""; $("omLoc").value = o?(o.loc||""):"";
+      $("omForm").value = o?(o.form||""):""; $("omCol1").value = o?(o.col1||"#1d4ed8"):"#1d4ed8"; $("omCol2").value = o?(o.col2||"#ffffff"):"#ffffff";
+      $("omStar").value = o?(o.star||""):""; $("omNotes").value = o?(o.notes||""):"";
+      $("omDel").style.display = o ? "inline-block" : "none";
+      $("oppModal").classList.add("open");
+    };
+    $("newOppBtn").addEventListener("click", () => window._editOpp(null));
+    $("omDel").addEventListener("click", () => {
+      state.opps = state.opps.filter(x => x.id !== $("omId").value);
+      if (state.opps.length) state.activeOppId = state.opps[0].id;
+      save(); closeModal("oppModal"); renderAll();
+    });
+    $("oppForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const id = $("omId").value;
+      const obj = { id:id||"op_"+Date.now(), name:$("omName").value.trim(), mod:$("omMod").value, comp:$("omComp").value.trim(), date:$("omDate").value.trim(), loc:$("omLoc").value.trim(), form:$("omForm").value.trim(), col1:$("omCol1").value, col2:$("omCol2").value, star:$("omStar").value.trim(), notes:$("omNotes").value.trim() };
+      if (id) Object.assign(state.opps.find(x=>x.id===id), obj); else state.opps.push(obj);
+      save(); closeModal("oppModal"); renderAll(); toast("Adversário salvo!");
+    });
+
+    // PLAYBOOK & COBRADORES
+    function renderPlaybook() {
+      const showAll = $("showAllPlays").checked;
+      const list = allPlays().filter(p => showAll || p.mod === state.mode || (state.mode==="fut7" && p.mod==="futsal"));
+      $("playbookList").innerHTML = list.map(pl => `
+        <div class="play-item ${pl.id===state.activePlayId?'active':''}" onclick="window._selPlay('${pl.id}')">
+          <div style="font-size:10px;color:var(--gold);font-weight:900">${pl.mod.toUpperCase()} • ${pl.cat}${pl.custom?" • CUSTOM":""}</div>
+          <div style="font-size:12.5px;font-weight:800">${pl.name}</div>
+          <div style="font-size:11px;color:var(--muted)">${pl.desc}</div>
+        </div>`).join("");
+      const ap = getPlay();
+      $("simPlayTitle").textContent = `Jogada: ${ap.name}`;
+      $("simPlayDesc").textContent = `${ap.cat}: ${ap.desc}`;
+    }
+    window._selPlay = id => { stopSim(); state.activePlayId = id; sim.t = 0; applySimT(0); save(); renderPlaybook(); toast("Jogada selecionada!"); };
+    $("showAllPlays").addEventListener("change", renderPlaybook);
+
+    function renderPlan() {
+      $("planStyle").value = state.plan.style; $("planBlock").value = state.plan.block;
+      $("planTempo").value = state.plan.tempo; $("planTrigger").value = state.plan.trigger;
+      const stSet = new Set(curM().starterIds);
+      const defs = [
+        ["captain","Capitão (C)"],["cornerR","Escanteio Direito"],["cornerL","Escanteio Esquerdo"],
+        ["fkShort","Falta Curta"],["fkLong","Falta Longa"],["penalty","Pênalti"],["throwIn","Lateral Longo"]
+      ];
+      const alerts = [];
+      $("takersGrid").innerHTML = defs.map(([k,lbl]) => {
+        const cur = state.plan.takers[k];
+        const cp = getP(cur);
+        if (cp && (!stSet.has(cur) || cp.pres !== "Confirmado")) {
+          alerts.push(`${lbl}: <strong>${cp.name}</strong> (${!stSet.has(cur)?"RES":""}${cp.pres!=="Confirmado"?` ${cp.pres}`:""})`);
+        }
+        return `<div class="fld"><label>${lbl}</label><select data-tk="${k}">${state.players.map(p => `<option value="${p.id}" ${p.id===cur?'selected':''}>#${p.num} ${p.name} [${stSet.has(p.id)?'TIT':'RES'}${p.pres!=='Confirmado'?' • '+p.pres:''}${p.isGuest?' • AV':''}]</option>`).join("")}</select></div>`;
+      }).join("");
+      $("takerAlertBox").innerHTML = alerts.length ? `<div class="alert danger">⚠️ Cobrador(es) no banco/dúvida/ausente: ${alerts.join(" | ")}</div>` : "";
+    }
+    $("savePlanBtn").addEventListener("click", () => {
+      state.plan.style = $("planStyle").value; state.plan.block = $("planBlock").value;
+      state.plan.tempo = $("planTempo").value; state.plan.trigger = $("planTrigger").value;
+      document.querySelectorAll("[data-tk]").forEach(s => state.plan.takers[s.dataset.tk] = s.value);
+      save(); renderAll(); toast("Plano de jogo e cobradores salvos!");
+    });
+
+    // DIA DE JOGO: PLACAR, CRONÔMETRO, FALTAS, SÚMULA, RATEIO, RODÍZIO
+    const fmtClock = s => `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+    window._score = (w, d) => { if (w==="h") state.day.scoreH=Math.max(0,state.day.scoreH+d); else state.day.scoreA=Math.max(0,state.day.scoreA+d); save(); renderDay(); };
+    window._foul = (w, d) => { if (w==="h") state.day.foulsH=Math.max(0,state.day.foulsH+d); else state.day.foulsA=Math.max(0,state.day.foulsA+d); save(); renderDay(); };
+    $("clkStartBtn").addEventListener("click", () => {
+      if (clk.timer) return;
+      clk.timer = setInterval(() => {
+        state.day.sec++;
+        const stSet = new Set(curM().starterIds);
+        state.players.forEach(p => {
+          if (stSet.has(p.id)) state.day.timePlayed[p.id] = (state.day.timePlayed[p.id]||0) + 1;
+          else state.day.timeBench[p.id] = (state.day.timeBench[p.id]||0) + 1;
+        });
+        renderDay();
+      }, 1000);
+    });
+    $("clkPauseBtn").addEventListener("click", () => { clearInterval(clk.timer); clk.timer = null; save(); });
+    $("clkPlusBtn").addEventListener("click", () => { state.day.sec += 60; save(); renderDay(); });
+    $("clkResetBtn").addEventListener("click", () => { clearInterval(clk.timer); clk.timer=null; state.day.sec=0; save(); renderDay(); });
+    $("matchPeriod").addEventListener("change", e => { state.day.period = e.target.value; save(); });
+    $("rotLimit").addEventListener("change", e => { state.day.rotLimit = Math.max(1, Number(e.target.value)||15); save(); renderDay(); });
+
+    $("addEventBtn").addEventListener("click", () => {
+      const p = getP($("evPlayer").value); if (!p) return;
+      const t = $("evType").value, a = getP($("evAssist").value);
+      state.day.events.unshift({ min: fmtClock(state.day.sec), type:t, text:`${t}: #${p.num} ${p.name}${t==="Gol"&&a?` (assist. ${a.name})`:""}` });
+      if (t==="Gol") state.day.scoreH++;
+      save(); renderDay(); toast(`${t} registrado!`);
+    });
+
+    function calcRateio() {
+      const r = state.day.rateio;
+      const total = (Number(r.insc)||0) + (Number(r.transp)||0) + (Number(r.campo)||0) + (Number(r.outros)||0);
+      const list = r.mode==="conf" ? state.players.filter(p=>p.pres==="Confirmado")
+                 : r.mode==="conf_duv" ? state.players.filter(p=>p.pres!=="Ausente")
+                 : state.players.slice(0, Math.max(1, Number(r.manual)||1));
+      const div = r.mode==="manual" ? Math.max(1, Number(r.manual)||1) : Math.max(1, list.length);
+      const cota = total / div;
+      const pagos = list.filter(p => r.paid[p.id]).length;
+      return { total, cota, list, pagos, arrec: pagos * cota };
+    }
+    ["rtInsc","rtTransp","rtCampo","rtOutros","rtManual"].forEach(id => $(id).addEventListener("input", () => {
+      const r = state.day.rateio;
+      r.insc=Number($("rtInsc").value)||0; r.transp=Number($("rtTransp").value)||0; r.campo=Number($("rtCampo").value)||0; r.outros=Number($("rtOutros").value)||0; r.manual=Number($("rtManual").value)||15;
+      save(); renderDay();
+    }));
+    $("rtMode").addEventListener("change", e => { state.day.rateio.mode = e.target.value; save(); renderDay(); });
+    window._togPay = id => { state.day.rateio.paid[id] = !state.day.rateio.paid[id]; save(); renderDay(); };
+    $("copyRateioBtn").addEventListener("click", () => {
+      const {total, cota, list, arrec} = calcRateio();
+      const txt = [`💰 *RATEIO — ${getOpp().name}*`,`Total: R$ ${total.toFixed(2)} | Por atleta: R$ ${cota.toFixed(2)}`,`Arrecadado: R$ ${arrec.toFixed(2)} | Faltam: R$ ${(total-arrec).toFixed(2)}`,``, ...list.map(p => `${state.day.rateio.paid[p.id]?'✅':'⏳'} ${p.name}: R$ ${cota.toFixed(2)}`),``,`_Siqueira designer_`].join("\n");
+      copyStr(txt, "Cobrança copiada para WhatsApp!");
+    });
+
+    function renderDay() {
+      $("scoreHome").textContent = state.day.scoreH; $("scoreAway").textContent = state.day.scoreA;
+      $("foulsHome").textContent = state.day.foulsH; $("foulsAway").textContent = state.day.foulsA;
+      $("scoreAwayName").textContent = getOpp()?.name.toUpperCase() || "ADVERSÁRIO";
+      $("clockDisplay").textContent = fmtClock(state.day.sec);
+      $("clockTarget").textContent = `2×${MODES[state.mode].halfMin} min`;
+      $("matchPeriod").value = state.day.period;
+      const lim = MODES[state.mode].foulLimit;
+      const maxF = Math.max(state.day.foulsH, state.day.foulsA);
+      $("foulBanner").innerHTML = state.mode==="futsal" && maxF >= 6 ? `<div class="alert danger pulse-red">🚨 <strong>TIRO LIVRE 10m!</strong> (${state.day.foulsH}×${state.day.foulsA} faltas)</div>`
+        : state.mode==="futsal" && maxF === 5 ? `<div class="alert">⚠️ <strong>NO LIMITE (5ª falta)!</strong> Próxima falta gera tiro livre direto de 10m.</div>` : "";
+
+      const opts = state.players.map(p => `<option value="${p.id}">#${p.num} ${p.name}</option>`).join("");
+      $("evPlayer").innerHTML = opts; $("evAssist").innerHTML = `<option value="">— Nenhuma —</option>` + opts;
+      $("eventsLog").innerHTML = state.day.events.map(ev => `<div class="row"><span class="rpos">${ev.min}</span><div class="rname">${ev.text}</div></div>`).join("") || `<div style="font-size:11.5px;color:var(--muted)">Nenhum evento registrado.</div>`;
+
+      const r = state.day.rateio;
+      $("rtInsc").value=r.insc; $("rtTransp").value=r.transp; $("rtCampo").value=r.campo; $("rtOutros").value=r.outros; $("rtMode").value=r.mode; $("rtManual").value=r.manual;
+      const {total, cota, list, arrec} = calcRateio();
+      $("rateioKpis").innerHTML = `
+        <div class="kpi"><b>R$ ${total.toFixed(0)}</b><span>Total</span></div>
+        <div class="kpi"><b style="color:var(--gold)">R$ ${cota.toFixed(2)}</b><span>Por atleta</span></div>
+        <div class="kpi"><b style="color:var(--green)">R$ ${arrec.toFixed(0)}</b><span>Arrecadado</span></div>
+        <div class="kpi"><b style="color:var(--red)">R$ ${Math.max(0,total-arrec).toFixed(0)}</b><span>Falta</span></div>`;
+      $("rateioList").innerHTML = list.map(p => `<div class="row" onclick="window._togPay('${p.id}')"><div class="rname">${p.name}</div><span class="bdg ${r.paid[p.id]?'b-green':'b-gold'}">${r.paid[p.id]?'PAGO':'PENDENTE'}</span></div>`).join("");
+
+      $("rotLimit").value = state.day.rotLimit;
+      const stSet = new Set(curM().starterIds);
+      $("rotationGrid").innerHTML = getBenchIds().slice(0,12).map(id => {
+        const p = getP(id); if (!p) return "";
+        const bm = Math.floor((state.day.timeBench[id]||0)/60);
+        const alert = bm >= state.day.rotLimit;
+        return `<div class="kpi" style="${alert?'border-color:var(--red);background:var(--red-soft)':''}"><b>${bm}m</b><span>${p.name}${alert?' (RODÍZIO!)':''}</span></div>`;
+      }).join("") || `<div style="font-size:11.5px;color:var(--muted)">Inicie o cronômetro para acompanhar o rodízio.</div>`;
+    }
+
+    // EXPORTAR WHATSAPP & PNG MULTI-FORMATO
+    function copyStr(txt, msg) {
+      const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); toast(msg); } catch { toast("Erro ao copiar"); }
+      document.body.removeChild(ta);
+    }
+    function buildWa() {
+      const on = k => document.querySelector(`[data-wa="${k}"]`).checked;
+      const opp = getOpp(), slots = curForm().slots;
+      const lines = [`⚽ *ATLÉTICO PARAÍSO × ${opp.name.toUpperCase()}*`, `📋 ${MODES[state.mode].label} • ${curForm().label}`];
+      if (on("adv")) lines.push(`🏆 ${opp.comp||"Amistoso"} ${opp.date?`• ${opp.date}`:""} ${opp.loc?`• ${opp.loc}`:""}`);
+      if (on("esc")) {
+        lines.push(``, `*TITULARES:*`);
+        curM().starterIds.forEach((id,i) => { const p=getP(id); if(p) lines.push(`• ${slots[i].l}: #${p.num} ${p.name}${id===state.plan.takers.captain?' (C)':''}${p.isGuest?' [AV]':''}`); });
+      }
+      const bench = getBenchIds().map(getP).filter(Boolean);
+      if (on("ban")) { lines.push(``, `*RESERVAS:*`); bench.filter(p=>!p.isGuest).forEach(p => lines.push(`• #${p.num} ${p.name} (${p.pos})`)); }
+      if (on("av") && bench.some(p=>p.isGuest)) { lines.push(``, `*AVULSOS:*`); bench.filter(p=>p.isGuest).forEach(p => lines.push(`• #${p.num} ${p.name} (${p.pos}) [AV]`)); }
+      if (on("duv")) { const d = state.players.filter(p=>p.pres!=="Confirmado"); if (d.length) { lines.push(``, `*DÚVIDAS / AUSENTES:*`); d.forEach(p => lines.push(`• ${p.name} — ${p.pres}`)); } }
+      if (on("cob")) { const tk = state.plan.takers; lines.push(``, `*COBRADORES:* Cap: ${getP(tk.captain)?.name||'-'} | Pên: ${getP(tk.penalty)?.name||'-'} | EscD: ${getP(tk.cornerR)?.name||'-'} | EscE: ${getP(tk.cornerL)?.name||'-'}`); }
+      if (on("rat")) { const {total,cota}=calcRateio(); lines.push(``, `*RATEIO:* Total R$ ${total.toFixed(2)} | R$ ${cota.toFixed(2)}/atleta`); }
+      if (on("sum") && state.day.events.length) { lines.push(``, `*SÚMULA (${state.day.scoreH}×${state.day.scoreA}):*`); state.day.events.slice(0,8).forEach(e => lines.push(`• ${e.min} ${e.text}`)); }
+      lines.push(``, `_Siqueira designer_`);
+      return lines.join("\n");
+    }
+    function renderExport() { $("waText").value = buildWa(); }
+    document.querySelectorAll("[data-wa]").forEach(ch => ch.addEventListener("change", renderExport));
+    $("refreshWaBtn").addEventListener("click", renderExport);
+    $("copyWaBtn").addEventListener("click", () => copyStr(buildWa(), "Copiado para WhatsApp!"));
+
+    $("genPngBtn").addEventListener("click", () => {
+      const fmt = $("pngFmt").value;
+      const dims = { story:[1080,1920], feed:[1080,1350], land:[1920,1080] }[fmt];
+      const [W, H] = dims;
+      const cv = $("pngPreview"); cv.width = W; cv.height = H;
+      const ctx = cv.getContext("2d");
+      const opp = getOpp();
+      ctx.fillStyle = "#0b0f14"; ctx.fillRect(0,0,W,H);
+      ctx.fillStyle = "#f59e0b"; ctx.font = "900 42px system-ui,sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(`ATLÉTICO PARAÍSO × ${opp.name.toUpperCase()}`, W/2, 68);
+      ctx.fillStyle = "#94a3b8"; ctx.font = "700 24px system-ui,sans-serif";
+      ctx.fillText(`${MODES[state.mode].label} • ${curForm().label} ${opp.date?"• "+opp.date:""}`, W/2, 106);
+
+      const px = fmt==="land"?80:60, py = 135, pw = fmt==="land"?W*0.62:W-120, ph = H - 245;
+      for (let i=0;i<8;i++){ ctx.fillStyle = state.mode==="futsal"?(i%2?"#1e40af":"#1d4ed8"):(i%2?"#14532d":"#166534"); ctx.fillRect(px, py+(ph/8)*i, pw, ph/8); }
+      ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 5; ctx.strokeRect(px,py,pw,ph);
+      ctx.beginPath(); ctx.moveTo(px,py+ph/2); ctx.lineTo(px+pw,py+ph/2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(px+pw/2,py+ph/2,Math.min(pw,ph)*0.11,0,Math.PI*2); ctx.stroke();
+
+      curM().starterIds.forEach((id,i) => {
+        const p = getP(id); if(!p) return;
+        const c = curM().coords[i], cx = px+(c.x/100)*pw, cy = py+(c.y/100)*ph;
+        ctx.save(); ctx.fillStyle="rgba(11,15,20,.94)"; ctx.strokeStyle=p.isGuest?"#22d3ee":"#dc2626"; ctx.lineWidth=4;
+        if(p.isGuest) ctx.setLineDash([10,6]);
+        ctx.beginPath(); ctx.roundRect(cx-82,cy-42,164,84,14); ctx.fill(); ctx.stroke(); ctx.restore();
+        ctx.fillStyle="#f59e0b"; ctx.font="900 16px system-ui,sans-serif"; ctx.fillText(`#${p.num} ${curForm().slots[i].l}`, cx, cy-14);
+        ctx.fillStyle="#f8fafc"; ctx.font="800 20px system-ui,sans-serif"; ctx.fillText(p.name.slice(0,14), cx, cy+18);
+      });
+
+      if (fmt==="land") {
+        ctx.textAlign="left"; ctx.fillStyle="#f59e0b"; ctx.font="900 26px system-ui,sans-serif";
+        ctx.fillText("BANCO DE RESERVAS", px+pw+45, py+36);
+        ctx.fillStyle="#f8fafc"; ctx.font="700 21px system-ui,sans-serif";
+        getBenchIds().slice(0,12).forEach((id,i)=>{ const p=getP(id); if(p) ctx.fillText(`#${p.num} ${p.name} (${p.pos})`, px+pw+45, py+78+i*38); });
+      }
+      ctx.textAlign="center"; ctx.fillStyle="#f59e0b"; ctx.font="900 26px system-ui,sans-serif";
+      ctx.fillText("Siqueira designer • Atlético Paraíso 2027 (v7)", W/2, H-44);
+      const a = document.createElement("a"); a.download = `ap2027-v7-${fmt}.png`; a.href = cv.toDataURL("image/png"); a.click();
+      toast(`PNG ${fmt.toUpperCase()} baixado!`);
+    });
+
+    // AUDITORIA & BACKUP JSON
+    function renderAudit() {
+      const fixos = state.players.filter(p=>!p.isGuest).length;
+      const avs = state.players.filter(p=>p.isGuest).length;
+      const posQ = state.players.filter(p=>p.posQ).length;
+      const noFoot = state.players.filter(p=>p.foot==="?").length;
+      const duv = state.players.filter(p=>p.pres==="Dúvida").length;
+      const aus = state.players.filter(p=>p.pres==="Ausente").length;
+      $("auditKpis").innerHTML = `
+        <div class="kpi"><b>${fixos}</b><span>Fixos</span></div>
+        <div class="kpi"><b style="color:var(--av-text)">+${avs}</b><span>Avulsos</span></div>
+        <div class="kpi"><b style="color:var(--gold)">${duv}</b><span>Dúvidas</span></div>
+        <div class="kpi"><b style="color:var(--red)">${aus}</b><span>Ausentes</span></div>
+        <div class="kpi"><b>${posQ}</b><span>POS?</span></div>
+        <div class="kpi"><b>${noFoot}</b><span>Sem pé (?)</span></div>`;
+      $("auditAlerts").innerHTML = findDupNumbers().length ? `<div class="alert danger">⚠️ Existem camisas duplicadas — confira na aba Elenco/Campo.</div>` : "";
+      $("migrationLog").innerHTML = (state.migLog||[]).map(l => `<div>• ${l}</div>`).join("");
+    }
+    $("expJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], {type:"application/json"});
+      const a = document.createElement("a"); a.download = `ap2027-backup-${new Date().toISOString().slice(0,10)}.json`; a.href = URL.createObjectURL(blob); a.click();
+      toast("Backup .json exportado!");
+    });
+    $("impJsonInput").addEventListener("change", e => {
+      const f = e.target.files[0]; if (!f) return;
+      const rd = new FileReader();
+      rd.onload = () => {
+        try {
+          const data = JSON.parse(rd.result);
+          if (!data.players || !data.modes) throw new Error("inválido");
+          state = data; save(); fillFormSelect(); renderAll(); toast("Backup restaurado!");
+        } catch { toast("Arquivo .json inválido!"); }
+      };
+      rd.readAsText(f);
+    });
+    $("resetV7Btn").addEventListener("click", () => {
+      stopSim(); state = makeDefaultState(); save(); fillFormSelect(); renderAll(); toast("Padrões v7 restaurados!");
+    });
+
+    // MODO SOL & PRELEÇÃO
+    $("sunBtn").addEventListener("click", () => { document.body.classList.toggle("sun"); renderPlayersOnPitch(); });
+    const pWrap = $("pitchWrap"), pHome = pWrap.parentNode, pNext = pWrap.nextSibling;
+    $("prelecaoBtn").addEventListener("click", () => {
+      $("prTitle").textContent = `Atlético Paraíso × ${getOpp().name} — Preleção`;
+      $("prSub").textContent = `${MODES[state.mode].label} • ${curForm().label} • Siqueira designer`;
+      $("prInfo").innerHTML = `<p><strong>Jogada:</strong> ${getPlay().name}<br/>${getPlay().desc}</p><p><strong>Bloco:</strong> ${state.plan.block}<br/><strong>Estilo:</strong> ${state.plan.style}<br/><strong>Gatilho:</strong> ${state.plan.trigger}</p>`;
+      $("prStage").appendChild(pWrap); $("prelecao").classList.add("open");
+    });
+    $("prClose").addEventListener("click", () => { pHome.insertBefore(pWrap, pNext); $("prelecao").classList.remove("open"); });
+    $("prPlay").addEventListener("click", startSim);
+
+    // NAVEGAÇÃO
+    document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => {
+      const t = b.dataset.tab;
+      document.querySelectorAll(".tab-btn").forEach(x => x.classList.toggle("active", x===b));
+      document.querySelectorAll(".pane").forEach(p => p.classList.toggle("active", p.id==="pane-"+t));
+      if (t==="elenco") renderElenco();
+      if (t==="adversarios") renderOpps();
+      if (t==="taticas") { renderPlaybook(); renderPlan(); }
+      if (t==="diajogo") renderDay();
+      if (t==="exportar") renderExport();
+      if (t==="auditoria") renderAudit();
+    }));
+
+    function renderAll() {
+      renderDupAlerts(); renderPitchLines(); renderZones(); renderTele();
+      renderPlayersOnPitch(); renderSide(); renderElenco(); renderOpps();
+      renderPlaybook(); renderPlan(); renderDay(); renderExport(); renderAudit();
+      updateUndoUi();
+    }
+
+    fillFormSelect();
+    renderAll();
+  })();
+  </script>
+</body>
+</html>
