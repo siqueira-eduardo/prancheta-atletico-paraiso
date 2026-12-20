@@ -1491,7 +1491,7 @@
         el.innerHTML = `
           <div class="pbox">
             <div class="ptop"><span>${slots[idx].l}</span><span>${esc(p.pos)===slots[idx].l?"":esc(p.pos)}</span></div>
-            ${p.photo?`<img src="${p.photo}" style="width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #c5020a" />`:``}<div class="pnum">${p.num||"?"}${state.plan.takers.captain===pid?'<span class="cap-b">C</span>':''}</div>
+            ${p.photo?`<img src="${p.photo}" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #c5020a" />`:``}<div class="pnum">${p.num||"?"}${state.plan.takers.captain===pid?'<span class="cap-b">C</span>':''}</div>
             <div class="pname">${esc(p.name)}</div>
             <div class="ptags">${badgesHtml(p)}</div>
           </div>`;
