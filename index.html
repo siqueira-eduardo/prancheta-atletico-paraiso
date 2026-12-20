@@ -1702,7 +1702,7 @@
       const nodes = document.querySelectorAll("#playersLayer .pino:not(.opp)");
       // BLOCO INTEIRO SE MEXE COM A BOLA: quem não tem movimento desenhado
       // sobe/desce e bascula junto, como no jogo real — ninguém fica parado.
-      const shift = (ballY, ballX) => [(ballX - 50) * 0.16, (ballY - 50) * 0.34];
+      const shift = (ballY, ballX) => [(ballX - 50) * 0.16, (ballY - 50) * 0.52];
       const [sax, say] = shift(a.ball[1], a.ball[0]);
       const [sbx, sby] = shift(b.ball[1], b.ball[0]);
       nodes.forEach(n => {
