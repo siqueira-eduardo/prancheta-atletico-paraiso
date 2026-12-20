@@ -2600,7 +2600,8 @@
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && clk.timer) manterTelaAcesa(); });
 
     fillFormSelect();
-    fundirHenrique(); if (!localStorage.getItem(KEY+"_seletiva2027")) { seedSeletiva2027(); localStorage.setItem(KEY+"_seletiva2027","1"); }
+    fundirHenrique();
+    { const j = state.players.find(p=>p.name==="Jonatas"); if (j && j.pos==="A DEF") { j.pos="LD"; j.posQ=false; save(); } } if (!localStorage.getItem(KEY+"_seletiva2027")) { seedSeletiva2027(); localStorage.setItem(KEY+"_seletiva2027","1"); }
     renderAll();
     /* sempre abre no campo em tela cheia */
   })();
