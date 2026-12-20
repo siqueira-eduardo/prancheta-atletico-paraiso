@@ -368,13 +368,12 @@
 
   <!-- ABAS -->
   <nav class="tabs" role="tablist" aria-label="Abas da prancheta">
-    <button class="tab-btn active" data-tab="campo" type="button" role="tab" aria-selected="true" aria-controls="pane-campo">⚽ Campo / Quadra</button>
+    <button class="tab-btn active" data-tab="campo" type="button" role="tab" aria-selected="true" aria-controls="pane-campo">⚽ Campo</button>
+    <button class="tab-btn" data-tab="diajogo" type="button" role="tab" aria-selected="false" aria-controls="pane-diajogo">⏱ Dia de Jogo</button>
     <button class="tab-btn" data-tab="elenco" type="button" role="tab" aria-selected="false" aria-controls="pane-elenco">👥 Elenco</button>
     <button class="tab-btn" data-tab="adversarios" type="button" role="tab" aria-selected="false" aria-controls="pane-adversarios">🎯 Adversários</button>
-    <button class="tab-btn" data-tab="taticas" type="button" role="tab" aria-selected="false" aria-controls="pane-taticas">📋 Plano de Jogo</button>
-    <button class="tab-btn" data-tab="diajogo" type="button" role="tab" aria-selected="false" aria-controls="pane-diajogo">⏱ Dia de Jogo</button>
-    <button class="tab-btn" data-tab="exportar" type="button" role="tab" aria-selected="false" aria-controls="pane-exportar">📤 Exportar</button>
-    <button class="tab-btn" data-tab="auditoria" type="button" role="tab" aria-selected="false" aria-controls="pane-auditoria">📊 Auditoria & Backup</button>
+    <button class="tab-btn" data-tab="taticas" type="button" role="tab" aria-selected="false" aria-controls="pane-taticas">📋 Plano</button>
+    <button class="tab-btn" data-tab="mais" type="button" role="tab" aria-selected="false" aria-controls="pane-mais">⚙️ Mais</button>
   </nav>
 
   <main>
@@ -386,10 +385,6 @@
           <div class="card-h">
             <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center">
               <select id="formSelect" aria-label="Formação"></select>
-              <button id="trioZagaBtn" type="button">🛡 Trio de Zaga</button>
-              <button id="toggleOppBtn" type="button">👤 Adversário</button>
-              <button id="toggleZonesBtn" type="button">◈ Zonas</button>
-              <button id="toggleOffsideBtn" type="button">🚩 Impedimento</button>
               <button id="gifBtn" type="button">🎞 GIF da jogada</button>
             </div>
             <div style="display:flex;gap:5px;flex-wrap:wrap">
@@ -421,7 +416,15 @@
             </div>
           </div>
 
-          <!-- Telestrator -->
+          <!-- Ferramentas recolhidas -->
+          <details style="margin-bottom:8px">
+            <summary style="cursor:pointer;font-size:12px;font-weight:800;color:var(--muted);padding:6px 2px">🛠 Ferramentas do campo (desenho, zonas, impedimento...)</summary>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;margin:6px 0">
+              <button id="trioZagaBtn" type="button">🛡 Trio de Zaga</button>
+              <button id="toggleOppBtn" type="button">👤 Adversário</button>
+              <button id="toggleZonesBtn" type="button">◈ Zonas</button>
+              <button id="toggleOffsideBtn" type="button">🚩 Impedimento</button>
+            </div>
           <div class="toolbar">
             <button class="tool-btn active" data-tool="move" type="button">✋ Mover</button>
             <button class="tool-btn" data-tool="pen" type="button">✎ Caneta</button>
@@ -439,6 +442,8 @@
             </select>
             <button id="clearTeleBtn" type="button">🗑 Limpar</button>
           </div>
+
+          </details>
 
           <!-- Controles simulador -->
           <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:8px;padding:7px 9px;border-radius:10px;background:var(--card2);border:1px solid var(--border);font-size:11.5px">
@@ -495,14 +500,14 @@
           </div>
           <div class="card">
             <div class="card-h">
-              <h2 class="card-t">Titulares (<span id="stCnt">11</span>)</h2>
+              <h2 class="card-t" style="cursor:pointer" onclick="document.getElementById('startersList').style.display=document.getElementById('startersList').style.display==='none'?'':'none'">Titulares (<span id="stCnt">11</span>) ▾</h2>
               <span id="oppChip" class="bdg b-red">vs Batalhão</span>
             </div>
             <div id="startersList" class="list"></div>
           </div>
           <div class="card">
             <div class="card-h">
-              <h2 class="card-t">Banco de Reservas</h2>
+              <h2 class="card-t" style="cursor:pointer" onclick="document.getElementById('benchList').style.display=document.getElementById('benchList').style.display==='none'?'':'none'">Banco de Reservas ▾</h2>
               <div style="display:flex;gap:4px;align-items:center">
                 <span id="bnCnt" style="font-size:11px;color:var(--muted)">11 fixos</span>
                 <button id="clearAvBtn" class="btn-red" type="button" style="display:none;padding:3px 7px;font-size:10.5px">Limpar Av.</button>
@@ -701,7 +706,8 @@
     </section>
 
     <!-- ABA 6: EXPORTAR -->
-    <section id="pane-exportar" class="pane">
+    <section id="pane-mais" class="pane">
+      <h2 style="margin:4px 0 10px;font-size:15px">📤 Exportar</h2>
       <div class="g2">
         <div class="card">
           <h2 class="card-t" style="margin-bottom:8px">Texto para WhatsApp</h2>
@@ -736,10 +742,8 @@
           <canvas id="pngPreview" style="width:100%;max-height:460px;object-fit:contain;border-radius:10px;border:1px solid var(--border);background:#0b0f14"></canvas>
         </div>
       </div>
-    </section>
 
-    <!-- ABA 7: AUDITORIA & BACKUP -->
-    <section id="pane-auditoria" class="pane">
+      <h2 style="margin:16px 0 10px;font-size:15px">📊 Auditoria & Backup</h2>
       <div class="g2">
         <div class="card">
           <h2 class="card-t" style="margin-bottom:8px">Auditoria do Elenco & Alertas ao Vivo</h2>
