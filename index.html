@@ -181,6 +181,8 @@
       transition: left .2s ease, top .2s ease, transform .12s ease;
     }
     .pino.drag { transition: none; z-index: 30; transform: translate(-50%, -50%) scale(1.09); cursor: grabbing; }
+    .players-layer.has-sel .pino:not(.sel) { opacity:.35; }
+    .pino.sel .pbox { box-shadow:0 0 0 3px #f59e0b, 0 0 18px #f59e0b; }
     .pino.sel .pbox { border-color: var(--gold) !important; box-shadow: 0 0 0 3px rgba(245,158,11,.5); }
     .pino.carrier .pnum::after {
       content: ""; position: absolute; inset: -5px; border-radius: 50%;
@@ -387,6 +389,8 @@
               <button id="trioZagaBtn" type="button">🛡 Trio de Zaga</button>
               <button id="toggleOppBtn" type="button">👤 Adversário</button>
               <button id="toggleZonesBtn" type="button">◈ Zonas</button>
+              <button id="toggleOffsideBtn" type="button">🚩 Impedimento</button>
+              <button id="gifBtn" type="button">🎞 GIF da jogada</button>
             </div>
             <div style="display:flex;gap:5px;flex-wrap:wrap">
               <button id="swapModeBtn" class="tool-btn active" type="button">⇄ Troca/Livre</button>
@@ -466,6 +470,8 @@
               </defs>
               <g id="teleLayer"></g>
               <g id="telePrev"></g>
+              <g id="trailLayer"></g>
+              <g id="offsideLayer"></g>
               <g id="playArrows"></g>
             </svg>
             <div id="playersLayer" class="players-layer"></div>
@@ -1243,7 +1249,7 @@
     }
 
     function renderPlayersOnPitch() {
-      const layer = $("playersLayer");
+      const layer = $("playersLayer"); layer.classList.toggle("has-sel", Boolean(selId));
       layer.innerHTML = "";
       const m = curM(), slots = curForm().slots;
 
@@ -1459,6 +1465,19 @@
 
     // SIMULADOR 60FPS
 
+
+    // LINHA DE IMPEDIMENTO: penúltimo defensor adversário
+    let showOffside = false;
+    function renderOffside() {
+      const g = $("offsideLayer"); if (!g) return;
+      if (!showOffside) { g.innerHTML = ""; return; }
+      const ys = [...document.querySelectorAll("#playersLayer .pino.opp")].map(n => parseFloat(n.style.top)).filter(v => !isNaN(v)).sort((a,b) => a-b);
+      if (ys.length < 2) { g.innerHTML = ""; return; }
+      const y = ys[1];
+      g.innerHTML = `<line x1="2" y1="${y}" x2="98" y2="${y}" stroke="#ff2d55" stroke-width="0.55" stroke-dasharray="2.4 1.4"/><text x="97" y="${Math.max(3,y-1)}" fill="#ff2d55" font-size="3.2" font-weight="900" text-anchor="end">IMPEDIMENTO</text>`;
+    }
+    $("toggleOffsideBtn").addEventListener("click", e => { showOffside = !showOffside; e.target.classList.toggle("btn-gold", showOffside); renderOffside(); });
+
     // DIDÁTICA DA JOGADA: legenda por etapa + setas do passe e das corridas
     function slotName(idx) { const s = curForm().slots[idx]; const p = getP(curM().starterIds[idx]); return (s ? s.l : "") + (p ? " " + p.name : ""); }
     function nearestSlot(x, y, sh) {
@@ -1539,6 +1558,23 @@
         node.style.left = clamp(hx + (ball.x - 50) * 0.22) + "%";
         node.style.top = clamp(hy + Math.max(-8, Math.min(8, (ball.y - 50) * 0.16))) + "%";
       });
+      // Rastro: caminho da bola e dos jogadores até aqui
+      const trail = $("trailLayer");
+      let tsvg = "";
+      const pts = [];
+      for (let s = 0; s <= i; s++) pts.push(steps[s].ball);
+      pts.push([ball.x, ball.y]);
+      tsvg += `<polyline points="${pts.map(p=>p[0]+","+p[1]).join(" ")}" fill="none" stroke="#ffffff" stroke-width="0.45" opacity="0.55"/>`;
+      curForm().slots.forEach((s,idx) => {
+        const pp = [];
+        for (let s2 = 0; s2 <= i; s2++) { const c = (steps[s2].sh && steps[s2].sh[idx]) || [s.x, s.y]; pp.push(c); }
+        const node = document.querySelector(`#playersLayer .pino[data-idx="${idx}"]:not(.opp)`);
+        if (node) pp.push([parseFloat(node.style.left), parseFloat(node.style.top)]);
+        if (pp.length > 1 && Math.hypot(pp[pp.length-1][0]-pp[0][0], pp[pp.length-1][1]-pp[0][1]) > 6)
+          tsvg += `<polyline points="${pp.map(p=>p[0]+","+p[1]).join(" ")}" fill="none" stroke="#f59e0b" stroke-width="0.4" opacity="0.5"/>`;
+      });
+      trail.innerHTML = tsvg;
+      renderOffside();
       renderBall();
     }
     function tick(ts) {
@@ -1570,6 +1606,97 @@
     $("simPrevBtn").addEventListener("click", () => { stopSim(); sim.t = Math.max(0, sim.t - 0.25); applySimT(sim.t); });
     $("simNextBtn").addEventListener("click", () => { stopSim(); sim.t = Math.min(1, sim.t + 0.25); applySimT(sim.t); });
 
+
+
+    // GIF DA JOGADA: desenha quadros simplificados e codifica GIF89a no aparelho
+    function encodeGIF(frames,w,h,delay){
+      const bytes=[]; const push=s=>{for(const c of s)bytes.push(c.charCodeAt(0))};
+      const u16=v=>{bytes.push(v&255,(v>>8)&255)};
+      push('GIF89a'); u16(w); u16(h); bytes.push(0xF7,0,0);
+      for(let i=0;i<256;i++) bytes.push((i>>5)*36,((i>>2)&7)*36,(i&3)*85);
+      push('!\xFF\x0BNETSCAPE2.0\x03\x01\x00\x00\x00');
+      for(const fr of frames){
+        push('!\xF9\x04\x00'); u16(delay); bytes.push(0,0);
+        bytes.push(0x2C); u16(0);u16(0);u16(w);u16(h); bytes.push(0);
+        const idx=new Uint8Array(w*h);
+        for(let i=0;i<w*h;i++){idx[i]=((fr[i*4]>>5)<<5)|((fr[i*4+1]>>5)<<2)|(fr[i*4+2]>>6);}
+        bytes.push(8);
+        let dict=new Map(), codeSize=9, next=258;
+        let bitBuf=0, bitCnt=0; const out=[];
+        const emit=(code,size)=>{bitBuf|=code<<bitCnt; bitCnt+=size; while(bitCnt>=8){out.push(bitBuf&255); bitBuf>>=8; bitCnt-=8;}};
+        emit(256,codeSize);
+        let cur=[idx[0]];
+        for(let i=1;i<idx.length;i++){
+          const k=idx[i], key=cur.join(',')+','+k;
+          if(dict.has(key)){cur.push(k);}
+          else{
+            emit(cur.length===1?cur[0]:dict.get(cur.join(',')),codeSize);
+            if(next<4096){dict.set(key,next++); if(next-1>=(1<<codeSize)&&codeSize<12)codeSize++;}
+            else{emit(256,codeSize); dict=new Map(); next=258; codeSize=9;}
+            cur=[k];
+          }
+        }
+        emit(cur.length===1?cur[0]:dict.get(cur.join(',')),codeSize);
+        emit(257,codeSize);
+        if(bitCnt>0)out.push(bitBuf&255);
+        for(let i=0;i<out.length;i+=255){const chunk=out.slice(i,i+255); bytes.push(chunk.length,...chunk);}
+        bytes.push(0);
+      }
+      bytes.push(0x3B);
+      return new Uint8Array(bytes);
+    }
+    $("gifBtn").addEventListener("click", async () => {
+      const pl = getPlay(); if (!pl || !pl.steps || !pl.steps.length) return toast("Escolha uma jogada primeiro");
+      toast("🎞 Gerando GIF da jogada...");
+      await new Promise(r => setTimeout(r, 30));
+      const W = 360, H = 480, NF = 36, frames = [];
+      const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+      const ctx = cv.getContext("2d");
+      const slots = curForm().slots;
+      const steps = pl.steps.length === 1 ? [{ ball: pl.steps[0].ball, sh: {} }, pl.steps[0]] : pl.steps;
+      for (let fr = 0; fr < NF; fr++) {
+        const norm = fr / (NF - 1), segs = steps.length - 1;
+        const pos = norm * segs, i = Math.min(segs - 1, Math.floor(pos)), f = pos - i;
+        const a = steps[i], b = steps[i+1];
+        const e = 1 - Math.pow(1 - f, 2.2), fe = f < .5 ? 2*f*f : 1 - Math.pow(-2*f+2,2)/2;
+        ctx.fillStyle = "#166534"; ctx.fillRect(0,0,W,H);
+        ctx.strokeStyle = "rgba(255,255,255,.8)"; ctx.lineWidth = 2;
+        ctx.strokeRect(14,14,W-28,H-28);
+        ctx.beginPath(); ctx.moveTo(14,H/2); ctx.lineTo(W-14,H/2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(W/2,H/2,42,0,7); ctx.stroke();
+        ctx.strokeRect(W/2-70,14,140,52); ctx.strokeRect(W/2-70,H-66,140,52);
+        const X = v => v/100*W, Y = v => v/100*H;
+        slots.forEach((s,idx) => {
+          const hx = 100-s.x, hy = 100-s.y;
+          ctx.fillStyle = "#334155"; ctx.beginPath(); ctx.arc(X(hx),Y(hy),9,0,7); ctx.fill();
+          ctx.strokeStyle = "#fff"; ctx.stroke();
+        });
+        slots.forEach((s,idx) => {
+          const from = (a.sh && a.sh[idx]) || [s.x,s.y], to = (b.sh && b.sh[idx]) || from;
+          const x = from[0]+(to[0]-from[0])*fe, y = from[1]+(to[1]-from[1])*fe;
+          const p = getP(curM().starterIds[idx]);
+          ctx.fillStyle = "#01173e"; ctx.beginPath(); ctx.arc(X(x),Y(y),11,0,7); ctx.fill();
+          ctx.strokeStyle = "#c5020a"; ctx.lineWidth = 2.5; ctx.stroke();
+          ctx.fillStyle = "#fff"; ctx.font = "bold 10px sans-serif"; ctx.textAlign = "center";
+          ctx.fillText(p ? p.num : "", X(x), Y(y)+3.5);
+        });
+        const bx = a.ball[0]+(b.ball[0]-a.ball[0])*e, by = a.ball[1]+(b.ball[1]-a.ball[1])*e;
+        ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(X(bx),Y(by),6,0,7); ctx.fill();
+        ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.fillStyle = "rgba(1,23,62,.92)"; ctx.fillRect(0,H-30,W,30);
+        ctx.fillStyle = "#fff"; ctx.font = "bold 12px sans-serif"; ctx.textAlign = "left";
+        ctx.fillText("Atlético Paraíso • " + pl.name.slice(0,34), 10, H-11);
+        frames.push(ctx.getImageData(0,0,W,H).data);
+      }
+      const gif = encodeGIF(frames, W, H, 9);
+      const file = new File([gif], "jogada-atletico.gif", { type: "image/gif" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], title: pl.name }); return; } catch(err) {}
+      }
+      const aEl = document.createElement("a");
+      aEl.href = URL.createObjectURL(file); aEl.download = "jogada-atletico.gif"; aEl.click();
+      toast("🎞 GIF gerado! Manda no grupo do time.");
+    });
 
     // GRAVADOR VISUAL DE JOGADAS
     $("recStartBtn").addEventListener("click", () => { rec.on = true; rec.steps = []; $("recBar").style.display="block"; $("recStepCount").textContent="0 etapas"; toast("Posicione os pinos + bola e clique + Etapa"); });
