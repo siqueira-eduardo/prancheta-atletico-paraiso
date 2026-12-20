@@ -1657,7 +1657,10 @@
       curM().form = e.target.value;
       $("playArrows").innerHTML = ""; $("trailLayer").innerHTML = ""; sim._step = -1;
       curM().coords = curForm().slots.map(s => ({x:s.x, y:s.y}));
-      assignByPosition();
+      
+    // Enrique é o meia armador (Eduardo, 20/12/2026)
+    { const e = state.players.find(p=>p.name.startsWith("Enrique")); if (e) { e.pos="MEI"; e.posQ=false; e.role="Meia armador"; save(); } }
+    assignByPosition();
       save(); renderAll();
     });
     $("trioZagaBtn").addEventListener("click", () => {
