@@ -1457,12 +1457,14 @@
 
     // SIMULADOR 60FPS
     function applySimT(norm) {
-      const pl = getPlay(); if (!pl || !pl.steps || pl.steps.length < 2) return;
-      const segs = pl.steps.length - 1;
+      const pl = getPlay(); if (!pl || !pl.steps || !pl.steps.length) return;
+      // Jogada de etapa única (basculação, compactação, marcação): anima da formação base até o desenho da etapa.
+      const steps = pl.steps.length === 1 ? [{ ball: pl.steps[0].ball, high: false, sh: {} }, pl.steps[0]] : pl.steps;
+      const segs = steps.length - 1;
       const pos = norm * segs;
       const i = Math.min(segs - 1, Math.floor(pos));
       const f = pos - i;
-      const a = pl.steps[i], b = pl.steps[i+1];
+      const a = steps[i], b = steps[i+1];
       ball.x = a.ball[0] + (b.ball[0] - a.ball[0]) * f;
       ball.y = a.ball[1] + (b.ball[1] - a.ball[1]) * f;
       ball.z = b.high ? 4 * 0.75 * f * (1 - f) : 0;
