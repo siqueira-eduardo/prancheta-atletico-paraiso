@@ -369,7 +369,7 @@
     <button class="tab-btn active" data-tab="campo" type="button" role="tab" aria-selected="true" aria-controls="pane-campo">⚽ Campo / Quadra</button>
     <button class="tab-btn" data-tab="elenco" type="button" role="tab" aria-selected="false" aria-controls="pane-elenco">👥 Elenco</button>
     <button class="tab-btn" data-tab="adversarios" type="button" role="tab" aria-selected="false" aria-controls="pane-adversarios">🎯 Adversários</button>
-    <button class="tab-btn" data-tab="taticas" type="button" role="tab" aria-selected="false" aria-controls="pane-taticas">📋 Playbook & Plano</button>
+    <button class="tab-btn" data-tab="taticas" type="button" role="tab" aria-selected="false" aria-controls="pane-taticas">📋 Plano de Jogo</button>
     <button class="tab-btn" data-tab="diajogo" type="button" role="tab" aria-selected="false" aria-controls="pane-diajogo">⏱ Dia de Jogo</button>
     <button class="tab-btn" data-tab="exportar" type="button" role="tab" aria-selected="false" aria-controls="pane-exportar">📤 Exportar</button>
     <button class="tab-btn" data-tab="auditoria" type="button" role="tab" aria-selected="false" aria-controls="pane-auditoria">📊 Auditoria & Backup</button>
@@ -480,6 +480,15 @@
         <aside style="display:flex;flex-direction:column;gap:10px">
           <div class="card">
             <div class="card-h">
+              <h2 class="card-t">📋 Jogadas Ensaiadas</h2>
+              <label style="font-size:11px;display:inline-flex;align-items:center;gap:4px">
+                <input id="showAllPlays" type="checkbox" style="width:auto" /> Todas modalidades
+              </label>
+            </div>
+            <div id="playbookList" style="max-height:420px;overflow-y:auto"></div>
+          </div>
+          <div class="card">
+            <div class="card-h">
               <h2 class="card-t">Titulares (<span id="stCnt">11</span>)</h2>
               <span id="oppChip" class="bdg b-red">vs Batalhão</span>
             </div>
@@ -555,15 +564,6 @@
     <!-- ABA 4: PLAYBOOK & PLANO -->
     <section id="pane-taticas" class="pane">
       <div class="g2">
-        <div class="card">
-          <div class="card-h">
-            <h2 class="card-t">Playbook (16 Campo 11 + 6 Futsal/Fut7)</h2>
-            <label style="font-size:11px;display:inline-flex;align-items:center;gap:4px">
-              <input id="showAllPlays" type="checkbox" style="width:auto" /> Mostrar todas modalidades
-            </label>
-          </div>
-          <div id="playbookList" style="max-height:560px;overflow-y:auto"></div>
-        </div>
         <div class="card">
           <h2 class="card-t" style="margin-bottom:8px">Plano de Jogo & Cobradores Dinâmicos</h2>
           <div id="takerAlertBox"></div>
