@@ -2736,6 +2736,11 @@
             const localTs = Number(localStorage.getItem("ap2027_prancheta_v7_ts")||0);
             if (remoto && remoto.estado && remoto.ts > localTs) {
               aplicando = true;
+              // Guarda o estado local antes de sobrescrever (mesmo padrão de _antes_import)
+              const localAtual = localStorage.getItem("ap2027_prancheta_v7");
+              if (localAtual) {
+                try { localStorage.setItem("ap2027_prancheta_v7_antes_sync", localAtual); localStorage.setItem("ap2027_prancheta_v7_antes_sync_ts", String(Date.now())); } catch(e) {}
+              }
               localStorage.setItem("ap2027_prancheta_v7", remoto.estado);
               localStorage.setItem("ap2027_prancheta_v7_ts", String(remoto.ts));
               location.reload();
