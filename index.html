@@ -1178,6 +1178,31 @@
       };
     }
 
+
+    // SELETIVA 2027: campeonato + elenco definidos pelo Eduardo em 20/12/2026
+    function seedSeletiva2027() {
+      const nomes = ["Eugênio","Bruno","Dioney","Eduardo Siqueira","Jonatas","Riquelme","Biel","Kimzera","Enrique","Daniel","Jó","GLEYCK","Jorge","Wesley Victor","Gabriel Honorato","Lukas Honorato","Chico","Carequinha","Jorge Isidio"];
+      const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+      const ids = [];
+      nomes.forEach(n => {
+        let p = state.players.find(x => norm(x.name) === norm(n)) ||
+                state.players.find(x => norm(x.name).startsWith(norm(n).split(" ")[0]));
+        if (!p) {
+          p = { id:"p_sel_"+norm(n).replace(/[^a-z0-9]/g,""), name:n, num:"", pos:"A DEF", alt:"", foot:"?", pres:"Confirmado", isGuest:false, isNew:true, posQ:true, role:"Seletiva 2027", note:"" };
+          state.players.push(p);
+        }
+        ids.push(p.id);
+      });
+      let t = (state.tournaments||[]).find(x => x.id === "t_seletiva2027");
+      if (!t) { t = { id:"t_seletiva2027", name:"Seletiva 2027", mod:"campo11", year:"2027", squadIds:ids };
+        state.tournaments = state.tournaments || []; state.tournaments.push(t); }
+      else t.squadIds = ids;
+      state.activeTournamentId = "t_seletiva2027";
+      // titulares = primeiros 11 da lista
+      if (state.modes && state.modes.campo11) state.modes.campo11.starterIds = ids.slice(0,11);
+      save();
+    }
+
     function loadWithMigration() {
       try {
         const v7 = localStorage.getItem(KEY);
