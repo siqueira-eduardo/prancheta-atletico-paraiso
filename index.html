@@ -396,7 +396,7 @@
   </nav>
 
   <div id="focusBar">
-    <button id="focusMenuBtn" type="button">☰</button>
+    <button id="focusMenuBtn" type="button">☰</button><button id="syncStatus" type="button" onclick="window._sync&&window._sync.entrar()" style="font-size:11px">☁️ Sincronizar</button>
     <select id="focusForm" aria-label="Formação" style="max-width:118px;pointer-events:auto;background:rgba(1,23,62,.94);color:#fff;border:1px solid #c5020a;border-radius:999px;padding:9px 10px;font-weight:900;font-size:12px"></select>
     <button id="focusPlayersBtn" type="button">👥 Jogadores</button>
     <button id="focusPlaysBtn" type="button">📋 Jogadas</button>
@@ -1277,7 +1277,7 @@
     const getOpp = () => state.opps.find(o => o.id === state.activeOppId) || state.opps[0];
     const getBenchIds = () => state.players.map(p => p.id).filter(id => !curM().starterIds.includes(id));
 
-    function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); if (window._sync) window._sync.push(); } catch {} }
     function toast(m) {
       const el = $("toast"); el.textContent = m; el.classList.add("show");
       clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2300);
@@ -2635,6 +2635,55 @@
     { const j = state.players.find(p=>p.name==="Jonatas"); if (j && j.pos==="A DEF") { j.pos="LD"; j.posQ=false; save(); } } if (!localStorage.getItem(KEY+"_seletiva2027")) { seedSeletiva2027(); localStorage.setItem(KEY+"_seletiva2027","1"); }
     renderAll();
     /* sempre abre no campo em tela cheia */
+  })();
+  </script>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script>
+  // SINCRONIZAÇÃO Firebase: offline primeiro, sincroniza quando a internet volta
+  window._sync = (function(){
+    const cfg = {apiKey:"AIzaSyCLYST8wcmIELS9s_g4sVv8uY8iEr_xcPc",authDomain:"prancheta-atletico.firebaseapp.com",projectId:"prancheta-atletico",storageBucket:"prancheta-atletico.firebasestorage.app",messagingSenderId:"108108597732",appId:"1:108108597732:web:9e4abda526597f5330dff1"};
+    let user=null, timer=null, aplicando=false;
+    try {
+      firebase.initializeApp(cfg);
+      firebase.firestore().enablePersistence({synchronizeTabs:true}).catch(()=>{});
+      firebase.auth().onAuthStateChanged(async u => {
+        user = u;
+        const el = document.getElementById("syncStatus");
+        if (el) el.textContent = u ? "☁️ Sincronizado: " + u.email : "☁️ Toque para sincronizar";
+        if (u) {
+          try {
+            const doc = await firebase.firestore().collection("pranchetas").doc(u.uid).get();
+            const remoto = doc.exists ? doc.data() : null;
+            const localTs = Number(localStorage.getItem("ap2027_prancheta_v7_ts")||0);
+            if (remoto && remoto.estado && remoto.ts > localTs) {
+              aplicando = true;
+              localStorage.setItem("ap2027_prancheta_v7", remoto.estado);
+              localStorage.setItem("ap2027_prancheta_v7_ts", String(remoto.ts));
+              location.reload();
+            } else push();
+          } catch(e) {}
+        }
+      });
+    } catch(e) {}
+    function push(){
+      if (!user || aplicando) return;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const estado = localStorage.getItem("ap2027_prancheta_v7");
+        if (!estado) return;
+        const ts = Date.now();
+        localStorage.setItem("ap2027_prancheta_v7_ts", String(ts));
+        firebase.firestore().collection("pranchetas").doc(user.uid)
+          .set({estado, ts}, {merge:true}).catch(()=>{});
+      }, 1500);
+    }
+    return {
+      push,
+      entrar(){ if (user) return; firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(()=>{}); }
+    };
   })();
   </script>
 </body>
