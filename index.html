@@ -1484,6 +1484,7 @@
       curM().form = e.target.value;
       $("playArrows").innerHTML = ""; $("trailLayer").innerHTML = ""; sim._step = -1;
       curM().coords = curForm().slots.map(s => ({x:s.x, y:s.y}));
+      assignByPosition();
       save(); renderAll();
     });
     $("trioZagaBtn").addEventListener("click", () => {
@@ -1501,6 +1502,19 @@
 
     // SIMULADOR 60FPS
 
+
+
+    // Escalação automática por posição: cada titular cai no slot da sua posição
+    function assignByPosition() {
+      const slots = curForm().slots, st = curM().starterIds;
+      const pool = [...st], result = new Array(slots.length).fill(null);
+      slots.forEach((s,i) => {
+        const j = pool.findIndex(pid => { const p = getP(pid); return p && p.pos === s.l; });
+        if (j !== -1) result[i] = pool.splice(j,1)[0];
+      });
+      slots.forEach((s,i) => { if (!result[i]) result[i] = pool.shift() || st[i]; });
+      curM().starterIds = result;
+    }
 
     // LINHA DE IMPEDIMENTO: penúltimo defensor adversário
     let showOffside = false;
