@@ -345,6 +345,9 @@
     body.focus .campo-layout { display: block; }
     body.focus #pane-campo .card { padding: 0; border: none; background: transparent; }
     body.focus .pitch-wrap { height: 100dvh; max-height: none; aspect-ratio: auto; border: none; border-radius: 0; }
+    #simBar { transition: opacity .45s, transform .45s; }
+    body.playing #simBar { opacity: .18; transform: translateY(58%) scale(.96); }
+    body.playing #simBar:hover, body.playing #simBar:active { opacity: 1; transform: none; }
     body.focus #simBar { position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 40; margin: 0; background: rgba(1,23,62,.88); padding: 5px 8px !important; }
     body.focus .players-layer, body.focus .pitch-svg, body.focus .zones-svg, body.focus .tele-svg { bottom: 86px !important; top: 54px !important; height: calc(100% - 140px) !important; }
     #focusBar { position: fixed; top: 8px; left: 8px; right: 8px; z-index: 41; display: none; justify-content: space-between; pointer-events: none; }
@@ -1811,12 +1814,14 @@
     }
     function startSim() {
       if (sim.on) { stopSim(); return; }
+      document.body.classList.add("playing");
       sim.on = true; sim.last = performance.now(); sim.speed = parseFloat($("simSpeed").value)||1;
       if (sim.t >= 1) sim.t = 0;
       $("simPlayBtn").textContent = "⏸ Pause";
       sim.raf = requestAnimationFrame(tick);
     }
     function stopSim() {
+      document.body.classList.remove("playing");
       sim.on = false; if (sim.raf) cancelAnimationFrame(sim.raf); sim.raf = null;
       $("simPlayBtn").textContent = "▶ Play";
     }
