@@ -491,6 +491,29 @@ body.sun .tab-btn.active, body.sun .mod-btn.active, body.sun .tool-btn.active, b
   #pane-elenco .c-acao { grid-area: acao; align-self: start; }
   #pane-elenco .c-acao button { min-height: 44px; min-width: 44px; font-size: var(--fs-sm); }
 }
+
+/* Item 2: cabeçalho recolhível no celular; ferramentas do campo (desfazer, tela cheia, preleção, avulso) só na aba Campo */
+.hdr-quick { display: flex; gap: 6px; align-items: center; }
+.hdr-quick #hdrToggle { display: none; }
+body:not([data-aba="campo"]) .hdr-hist,
+body:not([data-aba="campo"]) .hdr-tools { display: none; }
+@media (max-width: 640px) {
+  .topbar { grid-template-columns: 1fr auto; }
+  .brand { grid-column: 1; order: 1; }
+  .hdr-quick { grid-column: 2; order: 2; }
+  .mod-switch { grid-column: 1; order: 3; }
+  .hdr-hist { grid-column: 2; order: 4; }
+  .hdr-tools { order: 5; grid-template-columns: repeat(3, 1fr); }
+  body:not([data-aba="campo"]) .mod-switch { grid-column: 1 / -1; }
+  .brand-txt { position: static; width: auto; height: auto; overflow: hidden; clip: auto; white-space: normal; }
+  .brand h1 { font-size: var(--fs-md); line-height: 1.15; }
+  .h1-extra, .brand-meta .sig, #hdrModeForm { display: none; }
+  .brand-meta { display: flex; font-size: var(--fs-xs); gap: 2px 8px; }
+  .hdr-quick .tool { flex-direction: column; justify-content: center; gap: 2px; min-height: 52px; min-width: 56px; padding: 4px 6px; font-size: var(--fs-xs); }
+  .hdr-quick .tool .ti { font-size: var(--fs-lg); }
+  .hdr-quick #hdrToggle { display: inline-flex; }
+  .topbar.recolhido .top-controls { display: none; }
+}
 </style>
 </head>
 <body class="focus">
@@ -508,7 +531,7 @@ body.sun .tab-btn.active, body.sun .mod-btn.active, body.sun .tool-btn.active, b
         </div>
       </div>
     </div>
-    <div class="top-controls">
+    <div class="top-controls" id="hdrBody">
       <div class="mod-switch" role="group" aria-label="Modalidade">
         <button class="mod-btn active" data-mod="campo11" type="button">Campo 11</button>
         <button class="mod-btn" data-mod="fut7" type="button">Fut7</button>
@@ -520,9 +543,12 @@ body.sun .tab-btn.active, body.sun .mod-btn.active, body.sun .tool-btn.active, b
       </div>
       <div class="hdr-grp hdr-tools" role="group" aria-label="Ferramentas">
         <button id="prelecaoBtn" class="tool" type="button"><span class="ti" aria-hidden="true">📺</span><span class="tt">Preleção</span></button>
-        <button id="sunBtn" class="tool" type="button" aria-pressed="false"><span class="ti" aria-hidden="true">☀️</span><span class="tt">Sol</span></button>
         <button id="openAvulsoBtn" class="tool" type="button"><span class="ti" aria-hidden="true">＋</span><span class="tt">Avulso</span></button>
       </div>
+    </div>
+    <div class="hdr-quick">
+      <button id="sunBtn" class="tool" type="button" aria-pressed="false" title="Modo sol: mais contraste ao ar livre"><span class="ti" aria-hidden="true">☀️</span><span class="tt">Sol</span></button>
+      <button id="hdrToggle" class="tool" type="button" aria-expanded="false" aria-controls="hdrBody" title="Mostrar ou recolher o menu do topo"><span class="ti" aria-hidden="true">☰</span><span class="tt">Menu</span></button>
     </div>
   </header>
 
@@ -2818,6 +2844,7 @@ body.sun .tab-btn.active, body.sun .mod-btn.active, body.sun .tool-btn.active, b
       if (!b) return;
       document.querySelectorAll(".tab-btn").forEach(x => { x.classList.toggle("active", x===b); x.setAttribute("aria-selected", x===b ? "true" : "false"); });
       document.querySelectorAll(".pane").forEach(p => p.classList.toggle("active", p.id==="pane-"+t));
+      document.body.dataset.aba = t; // ferramentas do campo só aparecem na aba Campo (CSS)
       try { localStorage.setItem(KEY+"_aba", t); } catch {}
       b.scrollIntoView({ block:"nearest", inline:"center", behavior:"smooth" });
       if (focar) b.focus();
@@ -2828,7 +2855,16 @@ body.sun .tab-btn.active, body.sun .mod-btn.active, body.sun .tool-btn.active, b
       if (t==="exportar") renderExport();
       if (t==="auditoria") renderAudit();
     }
+    document.body.dataset.aba = "campo";
     document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => abrirAba(b.dataset.tab)));
+    // Cabeçalho recolhível (celular): começa recolhido; a escolha fica guardada
+    (function () {
+      const tb = document.querySelector(".topbar"), bt = $("hdrToggle");
+      let aberto = false; try { aberto = localStorage.getItem(KEY+"_hdr") === "1"; } catch {}
+      const aplicar = () => { tb.classList.toggle("recolhido", !aberto); bt.setAttribute("aria-expanded", aberto ? "true" : "false"); bt.querySelector(".tt").textContent = aberto ? "Fechar" : "Menu"; };
+      bt.addEventListener("click", () => { aberto = !aberto; try { localStorage.setItem(KEY+"_hdr", aberto ? "1" : "0"); } catch {} aplicar(); });
+      aplicar();
+    })();
     document.querySelector(".tabs").addEventListener("keydown", e => {
       if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
       const abas = [...document.querySelectorAll(".tab-btn")];
