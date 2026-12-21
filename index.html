@@ -433,7 +433,6 @@
 }
 .tool .ti { font-size: var(--fs-md); line-height: 1; }
 body.sun #sunBtn { background: var(--gold); border-color: var(--gold); color: #fff; }
-.tab-btn .ts { display: none; }
 @media (max-width: 1280px) {
   /* Tablet: título curto e sem a linha de detalhes, para o cabeçalho caber numa linha só */
   .h1-extra, .brand-meta { display: none; }
@@ -461,8 +460,6 @@ body.sun #sunBtn { background: var(--gold); border-color: var(--gold); color: #f
     gap: 3px; min-height: 56px; padding: 6px 2px; border-radius: 14px; font-size: var(--fs-xs); overflow: visible;
   }
   .tab-btn svg { width: 20px; height: 20px; margin: 0; }
-  .tab-btn .tl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .tab-btn .ts { display: inline; }
   main { padding-bottom: 96px; }
 }
 
@@ -539,6 +536,24 @@ body.focus .players-layer, body.focus .pitch-svg, body.focus .zones-svg, body.fo
 body.playing .ball-layer { z-index: 19; }
 #playersLayer.compacto .pino:not(.opp) .pbarra { display: none; }
 #playersLayer.compacto .pino:not(.opp) .pname { -webkit-line-clamp: 1; }
+
+/* Itens 6, 7, 8 */
+/* 6: Desfazer/Refazer com rótulo e contador */
+.hdr-hist button { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; }
+.hdr-hist .cnt { min-width: 22px; padding: 0 6px; border-radius: 999px; background: rgba(255,255,255,.14); font-size: var(--fs-xs); font-weight: 800; text-align: center; }
+@media (max-width: 640px) {
+  .mod-switch { grid-column: 1 / -1 !important; }
+  .hdr-hist { grid-column: 1 / -1 !important; display: grid; grid-template-columns: 1fr 1fr; order: 4; }
+  .hdr-hist button { justify-content: center; }
+}
+/* 7: subnavegação (chips) no Dia de Jogo e em Mais */
+[data-sub][hidden] { display: none !important; }
+.subnav { flex-wrap: wrap; gap: 6px; margin-bottom: 10px; } /* quebra em 2 linhas: nenhuma seção fica escondida fora da tela */
+.subnav .chip { flex: 0 0 auto; min-height: 44px; padding: 8px 16px; font-size: var(--fs-sm); font-weight: 700; white-space: nowrap; }
+#pane-diajogo > .g2 { grid-template-columns: minmax(0, 1fr); }
+#pane-diajogo [data-sub]:not(button) { width: 100%; max-width: 860px; margin-left: auto; margin-right: auto; box-sizing: border-box; }
+.el-semfoto { font-size: var(--fs-sm); letter-spacing: .5px; color: var(--muted); }
+@media (min-width: 641px) and (max-width: 1280px) { .brand-txt { display: none; } } /* tablet: só o escudo, para tudo caber em uma linha com rótulos */
 </style>
 </head>
 <body class="focus">
@@ -550,7 +565,7 @@ body.playing .ball-layer { z-index: 19; }
       <div class="brand-txt">
         <h1>Prancheta Tática Pro<span class="h1-extra"> — Atlético Paraíso 2027 (v7)</span></h1>
         <div class="brand-meta">
-          <span id="hdrCounts">22 fixos</span>
+          <span id="hdrCounts"></span>
           <span id="hdrModeForm">Campo 11 • 4-4-2 Losango</span>
           <span class="sig">Siqueira designer</span>
         </div>
@@ -563,8 +578,8 @@ body.playing .ball-layer { z-index: 19; }
         <button class="mod-btn" data-mod="futsal" type="button">Futsal 5</button>
       </div>
       <div class="hdr-grp hdr-hist" role="group" aria-label="Desfazer e refazer">
-        <button id="undoBtn" type="button" title="Desfazer (Ctrl+Z)" aria-label="Desfazer">↶ <span id="undoCnt">0</span></button>
-        <button id="redoBtn" type="button" title="Refazer (Ctrl+Y)" aria-label="Refazer">↷ <span id="redoCnt">0</span></button>
+        <button id="undoBtn" type="button" title="Desfazer (Ctrl+Z)"><span class="ti" aria-hidden="true">↶</span><span class="tt">Desfazer</span><span class="cnt" id="undoCnt" title="Ações que podem ser desfeitas">0</span></button>
+        <button id="redoBtn" type="button" title="Refazer (Ctrl+Y)"><span class="ti" aria-hidden="true">↷</span><span class="tt">Refazer</span><span class="cnt" id="redoCnt" title="Ações que podem ser refeitas">0</span></button>
       </div>
       <div class="hdr-grp hdr-tools" role="group" aria-label="Ferramentas">
         <button id="prelecaoBtn" class="tool" type="button"><span class="ti" aria-hidden="true">📺</span><span class="tt">Preleção</span></button>
@@ -579,12 +594,12 @@ body.playing .ball-layer { z-index: 19; }
 
   <!-- ABAS -->
   <nav class="tabs" role="tablist" aria-label="Abas da prancheta">
-    <button class="tab-btn active" data-tab="campo" type="button" role="tab" aria-selected="true" aria-controls="pane-campo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2z" fill="currentColor" stroke="none"/><path d="M12 3v4M21 9l-6 .2M18 20l-3.1-3.2M6 20l3.1-3.2M3 9l6 .2"/></svg><span class="tl">Campo</span><span class="ts" aria-hidden="true">Campo</span></button>
-    <button class="tab-btn" data-tab="diajogo" type="button" role="tab" aria-selected="false" aria-controls="pane-diajogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span class="tl">Dia de Jogo</span><span class="ts" aria-hidden="true">Jogo</span></button>
-    <button class="tab-btn" data-tab="elenco" type="button" role="tab" aria-selected="false" aria-controls="pane-elenco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M16 5.2a3.5 3.5 0 0 1 0 6.1M18.5 15.4c1.7.7 2.7 2.2 3.1 4.6"/></svg><span class="tl">Elenco</span><span class="ts" aria-hidden="true">Elenco</span></button>
-    <button class="tab-btn" data-tab="adversarios" type="button" role="tab" aria-selected="false" aria-controls="pane-adversarios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><span class="tl">Adversários</span><span class="ts" aria-hidden="true">Rivais</span></button>
-    <button class="tab-btn" data-tab="taticas" type="button" role="tab" aria-selected="false" aria-controls="pane-taticas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h6"/></svg><span class="tl">Plano</span><span class="ts" aria-hidden="true">Plano</span></button>
-    <button class="tab-btn" data-tab="mais" type="button" role="tab" aria-selected="false" aria-controls="pane-mais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg><span class="tl">Mais</span><span class="ts" aria-hidden="true">Mais</span></button>
+    <button class="tab-btn active" data-tab="campo" type="button" role="tab" aria-selected="true" aria-controls="pane-campo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2z" fill="currentColor" stroke="none"/><path d="M12 3v4M21 9l-6 .2M18 20l-3.1-3.2M6 20l3.1-3.2M3 9l6 .2"/></svg><span class="tl">Campo</span></button>
+    <button class="tab-btn" data-tab="diajogo" type="button" role="tab" title="Dia de Jogo" aria-label="Dia de Jogo" aria-selected="false" aria-controls="pane-diajogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span class="tl">Jogo</span></button>
+    <button class="tab-btn" data-tab="elenco" type="button" role="tab" aria-selected="false" aria-controls="pane-elenco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M16 5.2a3.5 3.5 0 0 1 0 6.1M18.5 15.4c1.7.7 2.7 2.2 3.1 4.6"/></svg><span class="tl">Elenco</span></button>
+    <button class="tab-btn" data-tab="adversarios" type="button" role="tab" title="Adversários" aria-label="Adversários" aria-selected="false" aria-controls="pane-adversarios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><span class="tl">Rivais</span></button>
+    <button class="tab-btn" data-tab="taticas" type="button" role="tab" aria-selected="false" aria-controls="pane-taticas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h6"/></svg><span class="tl">Plano</span></button>
+    <button class="tab-btn" data-tab="mais" type="button" role="tab" aria-selected="false" aria-controls="pane-mais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg><span class="tl">Mais</span></button>
   </nav>
 
   <div id="focusBar">
@@ -695,11 +710,11 @@ body.playing .ball-layer { z-index: 19; }
           <div id="simBar" style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:8px;padding:7px 9px;border-radius:10px;background:var(--card2);border:1px solid var(--border);font-size:var(--fs-xs)">
             <strong id="simPlayTitle" style="color:var(--gold)">Jogada: —</strong>
             <div style="margin-left:auto;display:flex;flex-wrap:wrap;gap:4px;align-items:center">
-              <button id="simPrevBtn" type="button" title="Etapa anterior">◀</button>
-              <button id="simPlayBtn" class="btn-green" type="button">▶ Play</button>
-              <button id="simNextBtn" type="button" title="Próxima etapa">▶|</button>
-              <button id="simLoopBtn" type="button">🔁</button>
-              <select id="simSpeed" style="padding:4px 6px;font-size:var(--fs-xs)">
+              <button id="simPrevBtn" type="button" title="Etapa anterior" aria-label="Etapa anterior">◀</button>
+              <button id="simPlayBtn" class="btn-green" type="button">▶ Tocar</button>
+              <button id="simNextBtn" type="button" title="Próxima etapa" aria-label="Próxima etapa">▶|</button>
+              <button id="simLoopBtn" type="button" title="Repetir a jogada" aria-label="Repetir a jogada">🔁</button>
+              <select id="simSpeed" aria-label="Velocidade da jogada" style="padding:4px 6px;font-size:var(--fs-xs)">
                 <option value="0.5">0.5x</option>
                 <option value="1" selected>1x</option>
                 <option value="1.5">1.5x</option>
@@ -732,7 +747,7 @@ body.playing .ball-layer { z-index: 19; }
             <div class="card-h">
               <h2 class="card-t" style="cursor:pointer" onclick="document.getElementById('benchList').style.display=document.getElementById('benchList').style.display==='none'?'':'none'">Banco de Reservas ▾</h2>
               <div style="display:flex;gap:4px;align-items:center">
-                <span id="bnCnt" style="font-size:var(--fs-xs);color:var(--muted)">11 fixos</span>
+                <span id="bnCnt" style="font-size:var(--fs-xs);color:var(--muted)"></span>
                 <button id="clearAvBtn" class="btn-red" type="button" style="display:none;padding:3px 7px;font-size:var(--fs-xs)">Limpar Av.</button>
               </div>
             </div>
@@ -747,7 +762,7 @@ body.playing .ball-layer { z-index: 19; }
       <div class="card">
         <div class="card-h">
           <div>
-            <h2 class="card-t">Elenco Completo — 22 Fixos + Avulsos</h2>
+            <h2 class="card-t">Elenco completo</h2>
             <div id="elencoMeta" style="font-size:var(--fs-xs);color:var(--muted)"></div>
           </div>
           <div style="display:flex;gap:5px;flex-wrap:wrap">
@@ -815,9 +830,16 @@ body.playing .ball-layer { z-index: 19; }
 
     <!-- ABA 5: DIA DE JOGO -->
     <section id="pane-diajogo" class="pane">
+      <div class="chips subnav" role="tablist" aria-label="Seções do Dia de Jogo">
+        <button class="chip active" type="button" role="tab" data-sub="placar">Placar e súmula</button>
+        <button class="chip" type="button" role="tab" data-sub="rateio">Rateio</button>
+        <button class="chip" type="button" role="tab" data-sub="rodizio">Rodízio</button>
+        <button class="chip" type="button" role="tab" data-sub="historico">Histórico</button>
+        <button class="chip" type="button" role="tab" data-sub="estatisticas">Estatísticas</button>
+      </div>
       <div class="g2" style="margin-bottom:10px">
         <!-- PLACAR / CRONÔMETRO / FALTAS -->
-        <div class="card sb-card">
+        <div class="card sb-card" data-sub="placar">
           <div class="card-h">
             <h2 class="card-t">Placar, Cronômetro & Faltas</h2>
             <select id="matchPeriod" aria-label="Período" style="padding:8px 10px;font-size:var(--fs-sm);min-height:44px">
@@ -882,7 +904,7 @@ body.playing .ball-layer { z-index: 19; }
         </div>
 
         <!-- RATEIO & PRESENÇA -->
-        <div class="card">
+        <div class="card" data-sub="rateio">
           <div class="card-h">
             <h2 class="card-t">Rateio & Viagem</h2>
             <button id="copyRateioBtn" class="btn-gold" type="button">Copiar Cobrança WA</button>
@@ -909,7 +931,7 @@ body.playing .ball-layer { z-index: 19; }
       </div>
 
       <!-- RODÍZIO -->
-      <div class="card">
+      <div class="card" data-sub="rodizio">
         <div class="card-h">
           <h2 class="card-t">Tempo em Campo / Banco & Alerta de Rodízio</h2>
           <label style="font-size:var(--fs-xs)">Alertar reserva após <input id="rotLimit" type="number" min="1" max="90" style="width:54px;padding:3px 5px" /> min</label>
@@ -918,7 +940,7 @@ body.playing .ball-layer { z-index: 19; }
       </div>
 
       <!-- HISTÓRICO DE PARTIDAS -->
-      <div class="card" style="margin-top:10px">
+      <div class="card" style="margin-top:10px" data-sub="historico">
         <div class="card-h">
           <h2 class="card-t">📚 Histórico de Partidas</h2>
           <button id="saveMatchBtn" class="btn-gold" type="button">🏁 Encerrar e salvar partida</button>
@@ -932,7 +954,7 @@ body.playing .ball-layer { z-index: 19; }
       </div>
 
       <!-- ESTATÍSTICA POR JOGADOR -->
-      <div class="card" style="margin-top:10px">
+      <div class="card" style="margin-top:10px" data-sub="estatisticas">
         <div class="card-h"><h2 class="card-t">📊 Estatística por Jogador</h2></div>
         <div style="font-size:var(--fs-xs);color:var(--muted);margin-bottom:8px">Somando as partidas salvas no histórico (respeita o filtro acima). Minutos contam das partidas salvas a partir desta versão.</div>
         <div id="statsList" class="list" style="max-height:360px"></div>
@@ -940,7 +962,14 @@ body.playing .ball-layer { z-index: 19; }
     </section>
 
     <!-- ABA 6: EXPORTAR -->
-    <section id="pane-mais" class="pane"><div class="card"><h2 class="card-t">☁️ Sincronização</h2><button id="syncStatus" type="button" onclick="window._sync&&window._sync.entrar()">☁️ Sincronizar</button></div>
+    <section id="pane-mais" class="pane">
+      <div class="chips subnav" role="tablist" aria-label="Seções de Mais">
+        <button class="chip active" type="button" role="tab" data-sub="sync">Sincronizar</button>
+        <button class="chip" type="button" role="tab" data-sub="exportar">Exportar</button>
+        <button class="chip" type="button" role="tab" data-sub="backup">Backup e auditoria</button>
+      </div>
+      <div class="card" data-sub="sync"><h2 class="card-t">☁️ Sincronização</h2><button id="syncStatus" type="button" onclick="window._sync&&window._sync.entrar()">☁️ Sincronizar</button></div>
+      <div data-sub="exportar">
       <h2 style="margin:4px 0 10px;font-size:var(--fs-md)">📤 Exportar</h2>
       <div class="g2">
         <div class="card">
@@ -977,7 +1006,9 @@ body.playing .ball-layer { z-index: 19; }
         </div>
       </div>
 
-      <h2 style="margin:16px 0 10px;font-size:var(--fs-md)">📊 Auditoria & Backup</h2>
+      </div>
+      <div data-sub="backup">
+      <h2 style="margin:4px 0 10px;font-size:var(--fs-md)">📊 Auditoria & Backup</h2>
       <div class="g2">
         <div class="card">
           <h2 class="card-t" style="margin-bottom:8px">Auditoria do Elenco & Alertas ao Vivo</h2>
@@ -1009,6 +1040,7 @@ body.playing .ball-layer { z-index: 19; }
           </div>
         </div>
       </div>
+          </div>
     </section>
   </main>
 
@@ -1122,7 +1154,7 @@ body.playing .ball-layer { z-index: 19; }
       </div>
       <div style="display:flex;gap:5px;flex-wrap:wrap">
         <button id="prPrevPlay" type="button">◀ Jogada</button>
-        <button id="prPlay" class="btn-green" type="button">▶ Play</button>
+        <button id="prPlay" class="btn-green" type="button">▶ Tocar</button>
         <button id="prNextPlay" type="button">Jogada ▶</button>
         <button id="prClose" class="btn-red" type="button">✕ Sair (Esc)</button>
       </div>
@@ -1553,7 +1585,15 @@ body.playing .ball-layer { z-index: 19; }
           <button class="btn-red" type="button" onclick="window._fixDup('${num}')">Corrigir Camisa</button>
         </div>`).join("");
       $("dupAlertTop").innerHTML = html;
-      $("dupAlertElenco").innerHTML = html;
+      // Dados sujos visíveis no Elenco: sem camisa e sem foto (o que não está certo aparece, não some)
+      const semNum = state.players.filter(p => numTxt(p) === "s/nº");
+      const semFoto = state.players.filter(p => !(FOTOS_GRUPO[p.name] || p.photo));
+      const aviso = (semNum.length || semFoto.length) ? `
+        <div class="alert" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px">
+          <span>🧹 Dados a conferir:${semNum.length ? ` <strong>${semNum.length} sem camisa</strong> (${semNum.map(x => esc(x.name)).join(", ")})` : ""}${semNum.length && semFoto.length ? " •" : ""}${semFoto.length ? ` <strong>${semFoto.length} sem foto</strong>` : ""}</span>
+          ${semNum.length ? `<button class="btn-gold" type="button" onclick="window._editP('${semNum[0].id}')">Corrigir ${esc(semNum[0].name)}</button>` : ""}
+        </div>` : "";
+      $("dupAlertElenco").innerHTML = html + aviso;
     }
 
     // DESENHO DO CAMPO / FUT7 / FUTSAL
@@ -1644,6 +1684,9 @@ body.playing .ball-layer { z-index: 19; }
         <polygon points="${pts}" fill="none" stroke="#f8fafc" stroke-opacity=".35" stroke-width=".45"/>`;
     }
 
+    // Camisa: "#10" ou "s/nº" (nunca "#" solto); iniciais para quem ainda não tem foto (o número não repete)
+    function numTxt(p) { const n = String(p.num == null ? "" : p.num).trim(); return n && n !== "?" ? "#" + n : "s/nº"; }
+    function iniciais(nome) { const w = String(nome || "?").trim().split(/\s+/).filter(Boolean); return ((w[0] || "?")[0] + (w.length > 1 ? w[w.length-1][0] : "")).toUpperCase(); }
     function badgesHtml(p) {
       let h = "";
       if (p.isGuest) h += `<span class="bdg b-av">AV</span>`;
@@ -1724,8 +1767,8 @@ body.playing .ball-layer { z-index: 19; }
         el.dataset.idx = idx; el.dataset.id = pid;
         el.innerHTML = `
           <div class="pbox">
-            ${(FOTOS_GRUPO[p.name]||p.photo)?`<img class="pfoto" src="${esc(FOTOS_GRUPO[p.name]||p.photo)}" />`:`<div class="psemfoto">${p.num||"?"}</div>`}
-            <div class="pbarra"><span class="ppos">${slots[idx].l}</span><span>${p.num||"?"}${state.plan.takers.captain===pid?" ©":""}</span></div>
+            ${(FOTOS_GRUPO[p.name]||p.photo)?`<img class="pfoto" src="${esc(FOTOS_GRUPO[p.name]||p.photo)}" />`:`<div class="psemfoto" aria-label="Sem foto">${esc(iniciais(p.name))}</div>`}
+            <div class="pbarra"><span class="ppos">${slots[idx].l}</span><span>${esc(String(p.num||"").trim()||"s/nº")}${state.plan.takers.captain===pid?" ©":""}</span></div>
             <div class="pname">${esc(p.name)}</div>
             <div class="ptags">${badgesHtml(p)}</div>
           </div>`;
@@ -1765,7 +1808,7 @@ body.playing .ball-layer { z-index: 19; }
       const sp = selId ? getP(selId) : null;
       $("swapBanner").classList.toggle("on", Boolean(sp));
       $("cancelSelBtn").style.display = sp ? "inline-block" : "none";
-      $("swapMsg").innerHTML = sp ? `Selecionado: <strong>#${esc(sp.num)} ${esc(sp.name)}</strong> — toque em outro atleta para trocar.` : `Arraste pino sobre pino para trocar (FIFA/PES) ou para espaço vazio para posicionar.`;
+      $("swapMsg").innerHTML = sp ? `Selecionado: <strong>${esc(numTxt(sp))} ${esc(sp.name)}</strong> — toque em outro atleta para trocar.` : `Arraste pino sobre pino para trocar (FIFA/PES) ou para espaço vazio para posicionar.`;
       renderBall();
       if (window.desencavalar) window.desencavalar();
     }
@@ -1831,6 +1874,12 @@ body.playing .ball-layer { z-index: 19; }
     });
 
     // LATERAL TITULARES / BANCO
+    // Uma só conta para o app inteiro: topo, Elenco e banco usam os mesmos números
+    function contagens() {
+      const fixos = state.players.filter(p => !p.isGuest).length, avs = state.players.length - fixos;
+      const tit = curM().starterIds.length;
+      return { fixos, avs, total: state.players.length, tit, banco: getBenchIds().length };
+    }
     function renderSide() {
       const m = curM(), slots = curForm().slots, bench = getBenchIds();
       $("stCnt").textContent = m.starterIds.length;
@@ -1838,7 +1887,7 @@ body.playing .ball-layer { z-index: 19; }
         const p = getP(pid); if (!p) return "";
         return `<div class="row ${p.isGuest?'avulso':''} ${pid===selId?'sel':''}" onclick="window._sel('${pid}')">
           <span class="rpos">${slots[i].l}</span>
-          <div class="rname">#${esc(p.num)} ${esc(p.name)} ${badgesHtml(p)}</div>
+          <div class="rname">${esc(numTxt(p))} ${esc(p.name)} ${badgesHtml(p)}</div>
           <button type="button" style="padding:2px 6px" onclick="event.stopPropagation();window._editP('${pid}')">✎</button>
         </div>`;
       }).join("");
@@ -1847,18 +1896,16 @@ body.playing .ball-layer { z-index: 19; }
         return `<div class="row ${p.isGuest?'avulso':''} ${pid===selId?'sel':''}" onclick="window._sel('${pid}')">
           <span class="rpos">${esc(p.pos)}</span>
           ${(FOTOS_GRUPO[p.name]||p.photo)?`<img src="${esc(FOTOS_GRUPO[p.name]||p.photo)}" style="width:38px;height:38px;border-radius:8px;object-fit:cover;flex:0 0 auto" />`:`<span style="width:38px;height:38px;border-radius:8px;background:#123;display:flex;align-items:center;justify-content:center;font-weight:800;flex:0 0 auto">${esc(p.num||"?")}</span>`}
-          <div class="rname">#${esc(p.num)} ${esc(p.name)} ${badgesHtml(p)}</div>
+          <div class="rname">${esc(numTxt(p))} ${esc(p.name)} ${badgesHtml(p)}</div>
           <button type="button" style="padding:2px 6px" onclick="event.stopPropagation();window._editP('${pid}')">✎</button>
         </div>`;
       }).join("");
 
-      const fixos = state.players.filter(p => !p.isGuest).length;
-      const avs = state.players.filter(p => p.isGuest).length;
-      const bFix = bench.map(getP).filter(p => p && !p.isGuest).length;
-      const bAv = bench.map(getP).filter(p => p && p.isGuest).length;
-      $("hdrCounts").textContent = avs ? `${fixos} fixos + ${avs} avulso(s)` : `${fixos} fixos`;
+      const c = contagens();
+      $("hdrCounts").textContent = c.avs ? `${c.fixos} fixos + ${c.avs} avulso(s)` : `${c.fixos} fixos`;
       $("hdrModeForm").textContent = `${MODES[state.mode].label} • ${curForm().label}`;
-      $("bnCnt").textContent = bAv ? `${bFix} fixos + ${bAv} av.` : `${bFix} fixos`;
+      $("bnCnt").textContent = `${bench.length} no banco`; // contagem do BANCO (o total de fixos está no topo e no Elenco)
+      const avs = c.avs;
       $("clearAvBtn").style.display = avs ? "inline-block" : "none";
       $("clearAvElenco").style.display = avs ? "inline-block" : "none";
       $("oppChip").textContent = `vs ${getOpp()?.name || "Adversário"}`;
@@ -2052,7 +2099,7 @@ body.playing .ball-layer { z-index: 19; }
         if (sim.loop) sim.t = 0;
         else { // fim: mostra o quadro final exato e deixa a legenda dizendo que acabou
           sim.t = 1; applySimT(1); stopSim(); desencavalarDepois();
-          if (pl) $("playCaption").textContent = `Fim da jogada: ${pl.name}. Toque em Play para ver de novo.`;
+          if (pl) $("playCaption").textContent = `Fim da jogada: ${pl.name}. Toque em Tocar para ver de novo.`;
           return; } }
       applySimT(sim.t);
       sim.raf = requestAnimationFrame(tick);
@@ -2062,13 +2109,13 @@ body.playing .ball-layer { z-index: 19; }
       document.body.classList.add("playing");
       sim.on = true; sim.last = performance.now(); sim.speed = parseFloat($("simSpeed").value)||1;
       if (sim.t >= 1) { sim.t = 0; sim._step = -1; } // recomeço: a legenda volta a mostrar a etapa
-      $("simPlayBtn").textContent = "⏸ Pause";
+      $("simPlayBtn").textContent = "⏸ Pausar";
       sim.raf = requestAnimationFrame(tick);
     }
     function stopSim() {
       document.body.classList.remove("playing");
       sim.on = false; if (sim.raf) cancelAnimationFrame(sim.raf); sim.raf = null;
-      $("simPlayBtn").textContent = "▶ Play";
+      $("simPlayBtn").textContent = "▶ Tocar";
     }
     // Volta a jogada ao começo: para, zera progresso/barra, bola no centro, tira setas e rastro, esconde "GOL!"
     function resetJogada() {
@@ -2235,7 +2282,7 @@ body.playing .ball-layer { z-index: 19; }
       openDrawer(sel ? `Trocar ${sel.name} por quem?` : "👥 Banco — toque num titular no campo primeiro, depois escolha quem entra", seletor +
         bench.map(pid => { const p = getP(pid); if (!p) return "";
           return `<div class="play-item" data-fbench="${pid}" style="cursor:pointer;display:flex;justify-content:space-between;color:#fff">
-            <span><strong>#${esc(p.num)} ${esc(p.name)}</strong> <span style="color:#a8bdd9">${esc(p.pos)}</span></span><span>⇄</span></div>`;
+            <span><strong>${esc(numTxt(p))} ${esc(p.name)}</strong> <span style="color:#a8bdd9">${esc(p.pos)}</span></span><span>⇄</span></div>`;
         }).join("") || "<p style='color:#fff'>Banco vazio</p>");
       const ft = $("focusTourn");
       if (ft) ft.addEventListener("change", () => {
@@ -2298,9 +2345,8 @@ body.playing .ball-layer { z-index: 19; }
     // ELENCO
     function renderElenco() {
       const stSet = new Set(curM().starterIds);
-      const fixos = state.players.filter(p => !p.isGuest).length;
-      const avs = state.players.filter(p => p.isGuest).length;
-      $("elencoMeta").textContent = `${fixos} fixos${avs ? ` + ${avs} avulso(s)` : ""} • Total: ${state.players.length}`;
+      const c = contagens();
+      $("elencoMeta").textContent = `${c.total} atletas: ${c.fixos} fixos${c.avs ? ` + ${c.avs} avulso(s)` : ""} • ${c.tit} titulares • ${c.banco} no banco`;
       const list = state.players.filter(p => {
         if (elencoFilter==="Todos") return true;
         if (elencoFilter==="Titulares") return stSet.has(p.id);
@@ -2313,10 +2359,10 @@ body.playing .ball-layer { z-index: 19; }
       $("elencoBody").innerHTML = list.map(p => {
         const foto = FOTOS_GRUPO[p.name] || p.photo;
         const num = String(p.num || "").trim();
-        // Sem foto o número já aparece no quadrado; com foto, o número vai embaixo (nunca os dois)
-        const avatar = foto
-          ? `<img src="${esc(foto)}" alt="" style="width:38px;height:38px;border-radius:8px;object-fit:cover;flex:0 0 auto" /><strong>${num ? "#"+esc(num) : "s/nº"}</strong>`
-          : `<span class="el-semfoto" aria-label="${num ? "Camisa "+esc(num) : "Sem número"}">${num ? esc(num) : "s/nº"}</span>`;
+        // Foto (ou iniciais, se não houver) em cima e a camisa embaixo, sempre do mesmo jeito
+        const avatar = `${foto
+          ? `<img src="${esc(foto)}" alt="" style="width:38px;height:38px;border-radius:8px;object-fit:cover;flex:0 0 auto" />`
+          : `<span class="el-semfoto" aria-label="Sem foto">${esc(iniciais(p.name))}</span>`}<strong>${esc(numTxt(p))}</strong>`;
         return `
         <tr style="${p.isGuest?'background:var(--cyan-soft)':''}">
           <td class="c-num">${avatar}</td>
@@ -2469,7 +2515,7 @@ body.playing .ball-layer { z-index: 19; }
       $("squadList").innerHTML = state.players.map(p => `
         <label class="row" style="cursor:pointer">
           <input type="checkbox" data-squad="${p.id}" ${squad.has(p.id)?"checked":""} style="width:20px;height:20px" />
-          <span class="rpos">#${esc(p.num)}</span>
+          <span class="rpos">${esc(numTxt(p))}</span>
           <div class="rname"><strong>${esc(p.name)}</strong> <span style="color:var(--muted);font-size:var(--fs-xs)">${esc(p.pos)}${p.isGuest?" • avulso":""}</span></div>
         </label>`).join("");
       $("squadModal").classList.add("open");
@@ -2550,7 +2596,7 @@ body.playing .ball-layer { z-index: 19; }
         if (cp && (!stSet.has(cur) || cp.pres !== "Confirmado")) {
           alerts.push(`${lbl}: <strong>${esc(cp.name)}</strong> (${!stSet.has(cur)?"RES":""}${cp.pres!=="Confirmado"?` ${esc(cp.pres)}`:""})`);
         }
-        return `<div class="fld"><label>${lbl}</label><select data-tk="${k}">${state.players.map(p => `<option value="${p.id}" ${p.id===cur?'selected':''}>#${esc(p.num)} ${esc(p.name)} [${stSet.has(p.id)?'TIT':'RES'}${p.pres!=='Confirmado'?' • '+p.pres:''}${p.isGuest?' • AV':''}]</option>`).join("")}</select></div>`;
+        return `<div class="fld"><label>${lbl}</label><select data-tk="${k}">${state.players.map(p => `<option value="${p.id}" ${p.id===cur?'selected':''}>${esc(numTxt(p))} ${esc(p.name)} [${stSet.has(p.id)?'TIT':'RES'}${p.pres!=='Confirmado'?' • '+p.pres:''}${p.isGuest?' • AV':''}]</option>`).join("")}</select></div>`;
       }).join("");
       $("takerAlertBox").innerHTML = alerts.length ? `<div class="alert danger">⚠️ Cobrador(es) no banco/dúvida/ausente: ${alerts.join(" | ")}</div>` : "";
     }
@@ -2587,7 +2633,7 @@ body.playing .ball-layer { z-index: 19; }
     $("addEventBtn").addEventListener("click", () => {
       const p = getP($("evPlayer").value); if (!p) return;
       const t = $("evType").value, a = getP($("evAssist").value);
-      state.day.events.unshift({ min: fmtClock(state.day.sec), type:t, player:p.name, assist:(t==="Gol"&&a)?a.name:"", text:`${t}: #${esc(p.num)} ${esc(p.name)}${t==="Gol"&&a?` (assist. ${esc(a.name)})`:""}` });
+      state.day.events.unshift({ min: fmtClock(state.day.sec), type:t, player:p.name, assist:(t==="Gol"&&a)?a.name:"", text:`${t}: ${esc(numTxt(p))} ${esc(p.name)}${t==="Gol"&&a?` (assist. ${esc(a.name)})`:""}` });
       if (t==="Gol") state.day.scoreH++;
       save(); renderDay(); toast(`${t} registrado!`);
     });
@@ -2717,7 +2763,7 @@ body.playing .ball-layer { z-index: 19; }
       $("foulBanner").innerHTML = state.mode==="futsal" && maxF >= 6 ? `<div class="alert danger pulse-red">🚨 <strong>TIRO LIVRE 10m!</strong> (${state.day.foulsH}×${state.day.foulsA} faltas)</div>`
         : state.mode==="futsal" && maxF === 5 ? `<div class="alert">⚠️ <strong>NO LIMITE (5ª falta)!</strong> Próxima falta gera tiro livre direto de 10m.</div>` : "";
 
-      const opts = state.players.map(p => `<option value="${p.id}">#${esc(p.num)} ${esc(p.name)}</option>`).join("");
+      const opts = state.players.map(p => `<option value="${p.id}">${esc(numTxt(p))} ${esc(p.name)}</option>`).join("");
       $("evPlayer").innerHTML = opts; $("evAssist").innerHTML = `<option value="">— Nenhuma —</option>` + opts;
       $("eventsLog").innerHTML = state.day.events.map(ev => `<div class="row"><span class="rpos">${ev.min}</span><div class="rname">${ev.text}</div></div>`).join("") || `<div style="font-size:var(--fs-xs);color:var(--muted)">Nenhum evento registrado.</div>`;
 
@@ -2755,11 +2801,11 @@ body.playing .ball-layer { z-index: 19; }
       if (on("adv")) lines.push(`🏆 ${opp.comp||"Amistoso"} ${opp.date?`• ${opp.date}`:""} ${opp.loc?`• ${opp.loc}`:""}`);
       if (on("esc")) {
         lines.push(``, `*TITULARES:*`);
-        curM().starterIds.forEach((id,i) => { const p=getP(id); if(p) lines.push(`• ${slots[i].l}: #${esc(p.num)} ${esc(p.name)}${id===state.plan.takers.captain?' (C)':''}${p.isGuest?' [AV]':''}`); });
+        curM().starterIds.forEach((id,i) => { const p=getP(id); if(p) lines.push(`• ${slots[i].l}: ${esc(numTxt(p))} ${esc(p.name)}${id===state.plan.takers.captain?' (C)':''}${p.isGuest?' [AV]':''}`); });
       }
       const bench = getBenchIds().map(getP).filter(Boolean);
-      if (on("ban")) { lines.push(``, `*RESERVAS:*`); bench.filter(p=>!p.isGuest).forEach(p => lines.push(`• #${esc(p.num)} ${esc(p.name)} (${esc(p.pos)})`)); }
-      if (on("av") && bench.some(p=>p.isGuest)) { lines.push(``, `*AVULSOS:*`); bench.filter(p=>p.isGuest).forEach(p => lines.push(`• #${esc(p.num)} ${esc(p.name)} (${esc(p.pos)}) [AV]`)); }
+      if (on("ban")) { lines.push(``, `*RESERVAS:*`); bench.filter(p=>!p.isGuest).forEach(p => lines.push(`• ${esc(numTxt(p))} ${esc(p.name)} (${esc(p.pos)})`)); }
+      if (on("av") && bench.some(p=>p.isGuest)) { lines.push(``, `*AVULSOS:*`); bench.filter(p=>p.isGuest).forEach(p => lines.push(`• ${esc(numTxt(p))} ${esc(p.name)} (${esc(p.pos)}) [AV]`)); }
       if (on("duv")) { const d = state.players.filter(p=>p.pres!=="Confirmado"); if (d.length) { lines.push(``, `*DÚVIDAS / AUSENTES:*`); d.forEach(p => lines.push(`• ${esc(p.name)} — ${esc(p.pres)}`)); } }
       if (on("cob")) { const tk = state.plan.takers; lines.push(``, `*COBRADORES:* Cap: ${getP(tk.captain)?.name||'-'} | Pên: ${getP(tk.penalty)?.name||'-'} | EscD: ${getP(tk.cornerR)?.name||'-'} | EscE: ${getP(tk.cornerL)?.name||'-'}`); }
       if (on("rat")) { const {total,cota}=calcRateio(); lines.push(``, `*RATEIO:* Total R$ ${total.toFixed(2)} | R$ ${cota.toFixed(2)}/atleta`); }
@@ -2797,7 +2843,7 @@ body.playing .ball-layer { z-index: 19; }
         ctx.save(); ctx.fillStyle="rgba(11,15,20,.94)"; ctx.strokeStyle=p.isGuest?"#22d3ee":"#dc2626"; ctx.lineWidth=4;
         if(p.isGuest) ctx.setLineDash([10,6]);
         ctx.beginPath(); ctx.roundRect(cx-82,cy-42,164,84,14); ctx.fill(); ctx.stroke(); ctx.restore();
-        ctx.fillStyle="#f59e0b"; ctx.font="900 16px system-ui,sans-serif"; ctx.fillText(`#${p.num} ${curForm().slots[i].l}`, cx, cy-14);
+        ctx.fillStyle="#f59e0b"; ctx.font="900 16px system-ui,sans-serif"; ctx.fillText(`${numTxt(p)} ${curForm().slots[i].l}`, cx, cy-14);
         ctx.fillStyle="#f8fafc"; ctx.font="800 20px system-ui,sans-serif"; ctx.fillText(p.name.slice(0,14), cx, cy+18);
       });
 
@@ -2805,7 +2851,7 @@ body.playing .ball-layer { z-index: 19; }
         ctx.textAlign="left"; ctx.fillStyle="#f59e0b"; ctx.font="900 26px system-ui,sans-serif";
         ctx.fillText("BANCO DE RESERVAS", px+pw+45, py+36);
         ctx.fillStyle="#f8fafc"; ctx.font="700 21px system-ui,sans-serif";
-        getBenchIds().slice(0,12).forEach((id,i)=>{ const p=getP(id); if(p) ctx.fillText(`#${p.num} ${p.name} (${p.pos})`, px+pw+45, py+78+i*38); });
+        getBenchIds().slice(0,12).forEach((id,i)=>{ const p=getP(id); if(p) ctx.fillText(`${numTxt(p)} ${p.name} (${p.pos})`, px+pw+45, py+78+i*38); });
       }
       ctx.textAlign="center"; ctx.fillStyle="#f59e0b"; ctx.font="900 26px system-ui,sans-serif";
       ctx.fillText("Siqueira designer • Atlético Paraíso 2027 (v7)", W/2, H-44);
@@ -2923,9 +2969,13 @@ body.playing .ball-layer { z-index: 19; }
         try {
           const pins = [...layer.querySelectorAll(".pino:not(.opp)")]; if (pins.length < 2) return;
           layer.style.removeProperty("--pin"); layer.classList.remove("compacto");
+          pins.forEach(e => { const n = e.querySelector(".pname"); if (n && n.dataset.completo) { n.textContent = n.dataset.completo; delete n.dataset.completo; } });
           let pin = Math.round(Math.max(40, Math.min(72, layer.clientWidth * 0.125)));
           for (let k = 0; k < 10 && pin > 30 && conflitos(pins) > 0; k++) { pin = Math.max(30, Math.floor(pin * 0.9)); layer.style.setProperty("--pin", pin + "px"); }
-          if (conflitos(pins) > 0) { layer.classList.add("compacto"); for (let k = 0; k < 4 && pin > 24 && conflitos(pins) > 0; k++) { pin = Math.max(24, pin - 2); layer.style.setProperty("--pin", pin + "px"); } }
+          if (conflitos(pins) > 0) { layer.classList.add("compacto");
+            // nomes de duas palavras viram "E. Siqueira" (inicial + sobrenome) para caber em 1 linha sem cortar
+            pins.forEach(e => { const n = e.querySelector(".pname"); const w = n && n.textContent.trim().split(/\s+/); if (w && w.length > 1) { n.dataset.completo = n.textContent; n.textContent = w[0][0] + ". " + w[w.length-1]; } });
+            for (let k = 0; k < 4 && pin > 24 && conflitos(pins) > 0; k++) { pin = Math.max(24, pin - 2); layer.style.setProperty("--pin", pin + "px"); } }
         } finally { ocupado = false; }
       };
       if (window.ResizeObserver) new ResizeObserver(() => { const w = layer.clientWidth, h = layer.clientHeight; if (w + "x" + h !== ultimaLargura) { ultimaLargura = w + "x" + h; window.desencavalar(); } }).observe(layer);
@@ -2957,6 +3007,16 @@ body.playing .ball-layer { z-index: 19; }
         [document.querySelector(".topbar"), document.querySelector("#pane-campo .card-h"), $("recBar"), $("swapBanner"), $("dupAlertTop"), document.querySelector("#pane-campo details"), dock].forEach(e => e && ro.observe(e)); }
       window.ajustarCampo();
     })();
+    // Item 7: subnavegação (Dia de Jogo e Mais): um grupo por vez, sem rolar tudo
+    document.querySelectorAll(".subnav").forEach(nav => {
+      const pane = nav.closest(".pane");
+      const mostrar = k => {
+        nav.querySelectorAll("button").forEach(b => { const on = b.dataset.sub === k; b.classList.toggle("active", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
+        pane.querySelectorAll("[data-sub]").forEach(e => { if (!e.closest(".subnav")) e.hidden = e.dataset.sub !== k; });
+      };
+      nav.addEventListener("click", e => { const b = e.target.closest("button[data-sub]"); if (b) mostrar(b.dataset.sub); });
+      mostrar(nav.querySelector("button").dataset.sub);
+    });
     document.body.dataset.aba = "campo";
     document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => abrirAba(b.dataset.tab)));
     // Cabeçalho recolhível (celular): começa recolhido; a escolha fica guardada
