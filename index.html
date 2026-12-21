@@ -13,6 +13,8 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <style>
     :root {
+      /* Escala tipográfica (V5): 6 tamanhos, nada essencial abaixo de 12px */
+      --fs-xs: 12px; --fs-sm: 14px; --fs-md: 16px; --fs-lg: 20px; --fs-xl: 28px; --fs-2xl: 36px;
       --bg: #01173e;
       --card: #0a2450;
       --card2: #102f63;
@@ -72,7 +74,7 @@
       border: 1px solid var(--border); border-radius: 10px; outline: none;
     }
     button {
-      cursor: pointer; font-weight: 700; font-size: 12px; padding: 7px 10px;
+      cursor: pointer; font-weight: 700; font-size: var(--fs-xs); padding: 7px 10px;
       transition: transform .1s, border-color .15s, background .15s;
     }
     button:hover { border-color: var(--gold); }
@@ -92,12 +94,12 @@
       gap: 8px; padding: 9px 12px; background: var(--card); border-bottom: 1px solid var(--border);
     }
     .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
-    .brand h1 { margin: 0; font-size: 14px; font-weight: 900; letter-spacing: .2px; }
-    .brand-meta { font-size: 11px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .brand h1 { margin: 0; font-size: var(--fs-sm); font-weight: 900; letter-spacing: .2px; }
+    .brand-meta { font-size: var(--fs-xs); color: var(--muted); display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
     .sig { color: var(--gold); font-weight: 900; }
     .top-controls { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
     .mod-switch { display: inline-flex; background: var(--card2); border: 1px solid var(--border); border-radius: 999px; padding: 2px; gap: 2px; }
-    .mod-btn { border: 0; border-radius: 999px; padding: 5px 10px; font-size: 11px; background: transparent; color: var(--muted); }
+    .mod-btn { border: 0; border-radius: 999px; padding: 5px 10px; font-size: var(--fs-xs); background: transparent; color: var(--muted); }
     .mod-btn.active { background: var(--red); color: #fff; }
 
     /* TABS */
@@ -111,17 +113,17 @@
     .tab-btn {
       white-space: nowrap; border-radius: 999px; padding: 11px 16px; min-height: 44px;
       background: var(--card2); border: 1px solid var(--border); color: var(--muted);
-      font-size: 13.5px; font-weight: 700; scroll-snap-align: center; flex: 0 0 auto;
+      font-size: var(--fs-sm); font-weight: 700; scroll-snap-align: center; flex: 0 0 auto;
     }
     .tab-btn svg{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
     .tab-btn.active { background: var(--gold); color: #0b0f14; border-color: var(--gold); font-weight: 900; }
     .tab-btn:focus-visible, .mod-btn:focus-visible, button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
-    .mod-btn { min-height: 38px; padding: 8px 14px; font-size: 12.5px; font-weight: 700; }
+    .mod-btn { min-height: 38px; padding: 8px 14px; font-size: var(--fs-xs); font-weight: 700; }
     @media (max-width: 820px) {
       .tabs { position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 50;
         border-top: 1px solid var(--border); border-bottom: 0;
         padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
-      .tab-btn { padding: 10px 13px; font-size: 13px; }
+      .tab-btn { padding: 10px 13px; font-size: var(--fs-sm); }
       main { padding-bottom: 92px; }
     }
 
@@ -137,7 +139,7 @@
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 7px; margin-bottom: 9px;
     }
-    .card-t { margin: 0; font-size: 13px; font-weight: 900; }
+    .card-t { margin: 0; font-size: var(--fs-sm); font-weight: 900; }
 
     /* LAYOUT CAMPO */
     .campo-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, .95fr); gap: 11px; }
@@ -150,7 +152,7 @@
 
     .swap-banner {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
-      font-size: 11.5px; padding: 7px 9px; border-radius: 10px;
+      font-size: var(--fs-xs); padding: 7px 9px; border-radius: 10px;
       background: var(--card2); border: 1px solid var(--border); margin-bottom: 8px;
     }
     .swap-banner.on { border-color: var(--gold); background: var(--gold-soft); }
@@ -202,31 +204,48 @@
     body.sun .pino.avulso .pbox { background: #ffffff; color: #0f172a; border-width: 2.5px; }
     .pino.opp .pbox { border-radius: 999px; min-width: 34px; max-width: 44px; padding: 4px; border: 2px solid #fff; }
 
-    .ptop { display: flex; justify-content: space-between; font-size: 8.5px; font-weight: 900; color: #fca5a5; gap: 3px; }
+    .ptop { display: flex; justify-content: space-between; font-size: var(--fs-xs); font-weight: 900; color: #fca5a5; gap: 3px; }
     body.sun .pino.avulso .ptop { color: #0f766e; }
     .pnum {
       position: relative; width: 23px; height: 23px; margin: 1px auto;
       border-radius: 50%; display: grid; place-items: center;
-      font-size: 13px; font-weight: 900; background: #ffffff; color: #01173e; border: 2px solid #c5020a;
+      font-size: var(--fs-sm); font-weight: 900; background: #ffffff; color: #01173e; border: 2px solid #c5020a;
     }
     .pino.avulso .pnum { border-color: var(--av-border); color: var(--av-text); }
     body.sun .pino.avulso .pnum { background: #e6fffa; color: #0f766e; }
     .cap-b {
       position: absolute; right: -5px; top: -4px; width: 13px; height: 13px; border-radius: 50%;
-      background: #f59e0b; color: #0b0f14; font-size: 8px; font-weight: 900; display: grid; place-items: center;
+      background: #f59e0b; color: #0b0f14; font-size: var(--fs-xs); font-weight: 900; display: grid; place-items: center;
     }
-    .pname { font-size: 9.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 82px; }
+    .pname { font-size: var(--fs-xs); font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 82px; }
     .ptags { display: flex; justify-content: center; flex-wrap: wrap; gap: 2px; margin-top: 1px; }
 
 
     /* PINO ESTILO PES: foto, barra posição+número, nome */
     .pbox { background:transparent !important; border:none !important; box-shadow:none !important; padding:0; min-width:56px; max-width:72px; }
     .pfoto { width:52px; height:52px; object-fit:cover; border-radius:10px 10px 0 0; display:block; margin:0 auto; border:2px solid rgba(255,255,255,.85); border-bottom:none; background:#01173e; }
-    .psemfoto { width:52px; height:52px; margin:0 auto; border-radius:10px 10px 0 0; border:2px solid rgba(255,255,255,.85); border-bottom:none; background:linear-gradient(180deg,#123a7a,#01173e); display:grid; place-items:center; font-size:22px; font-weight:900; color:#fff; }
-    .pbarra { width:56px; margin:0 auto; background:rgba(0,0,0,.82); color:#fff; display:flex; justify-content:space-between; padding:1px 5px; font-size:10px; font-weight:900; border-radius:0 0 4px 4px; }
+    .psemfoto { width:52px; height:52px; margin:0 auto; border-radius:10px 10px 0 0; border:2px solid rgba(255,255,255,.85); border-bottom:none; background:linear-gradient(180deg,#123a7a,#01173e); display:grid; place-items:center; font-size:var(--fs-lg); font-weight:900; color:#fff; }
+    .pbarra { width:56px; margin:0 auto; background:rgba(0,0,0,.82); color:#fff; display:flex; justify-content:space-between; padding:1px 5px; font-size:var(--fs-xs); font-weight:900; border-radius:0 0 4px 4px; }
     .pbarra .ppos { color:#4ade80; }
-    .pname { color:#fff; text-shadow:0 1px 3px #000,0 0 6px rgba(0,0,0,.8); font-size:10.5px; margin-top:1px; max-width:72px; }
+    .pname { color:#fff; text-shadow:0 1px 3px #000,0 0 6px rgba(0,0,0,.8); font-size:var(--fs-xs); margin-top:1px; max-width:72px; }
     .ptop,.pnum { display:none; }
+    /* PINOS (V3): tamanho proporcional à tela, nome inteiro em até 2 linhas, selos sem empilhar.
+       Só pinos do Atlético; foto continua quadrada (enquadramento padrão Enrique preservado). */
+    #pitchWrap { container-type: inline-size; }
+    #playersLayer { --pin: clamp(40px, 12.5cqw, 72px); } /* ~52px no celular em tela cheia, até 72px no tablet */
+    @container (max-width: 560px) { .pino .ptags { display: none; } } /* campo estreito: selos só no Elenco/lista */
+    .pino:not(.opp) .pbox { min-width: var(--pin); max-width: calc(var(--pin) + 36px); }
+    .pino:not(.opp) .pfoto, .pino:not(.opp) .psemfoto { width: var(--pin); height: var(--pin); }
+    .pino:not(.opp) .psemfoto { font-size: calc(var(--pin) * .42); }
+    .pino:not(.opp) .pbarra { width: auto; min-width: calc(var(--pin) + 12px); font-size: var(--fs-xs); padding: 1px 6px; gap: 6px; white-space: nowrap; }
+    .pino:not(.opp) .pname {
+      font-size: var(--fs-xs); line-height: 1.15; max-width: calc(var(--pin) + 36px); margin: 2px auto 0;
+      white-space: normal; text-overflow: clip; overflow: hidden;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    }
+    .pino:not(.opp) .ptags { flex-wrap: nowrap; }
+    .pino:not(.opp) .ptags .bdg:not(:first-child) { display: none; }
+    body.focus .pino .ptags { display: none; }
     /* BOLA */
     .ball-sh {
       position: absolute; width: 18px; height: 8px; border-radius: 50%;
@@ -243,7 +262,7 @@
 
     /* BADGES */
     .bdg {
-      display: inline-block; font-size: 8.5px; font-weight: 900; padding: 1px 5px;
+      display: inline-block; font-size: var(--fs-xs); font-weight: 900; padding: 1px 5px;
       border-radius: 999px; line-height: 1.25; white-space: nowrap; text-transform: uppercase;
     }
     .b-red { background: var(--red-soft); color: #fca5a5; border: 1px solid var(--red); }
@@ -260,12 +279,12 @@
     .list { display: flex; flex-direction: column; gap: 5px; max-height: 290px; overflow-y: auto; }
     .row {
       display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 10px;
-      background: var(--card2); border: 1px solid var(--border); font-size: 12px; cursor: pointer;
+      background: var(--card2); border: 1px solid var(--border); font-size: var(--fs-xs); cursor: pointer;
     }
     .row.sel { border-color: var(--gold); background: var(--gold-soft); }
     .row.avulso { border: 1.5px dashed var(--av-border); background: var(--cyan-soft); }
     .rpos {
-      font-size: 9.5px; font-weight: 900; padding: 2px 5px; border-radius: 6px;
+      font-size: var(--fs-xs); font-weight: 900; padding: 2px 5px; border-radius: 6px;
       background: var(--red-soft); color: #fca5a5; min-width: 36px; text-align: center;
     }
     body.sun .rpos { color: #991b1b; }
@@ -273,7 +292,7 @@
 
     /* CHIPS / GRIDS / TABLES */
     .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
-    .chip { padding: 4px 10px; border-radius: 999px; font-size: 11px; background: var(--card2); border: 1px solid var(--border); color: var(--muted); }
+    .chip { padding: 4px 10px; border-radius: 999px; font-size: var(--fs-xs); background: var(--card2); border: 1px solid var(--border); color: var(--muted); }
     .chip.active { background: var(--gold); color: #0b0f14; border-color: var(--gold); font-weight: 900; }
 
     .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -281,20 +300,20 @@
     .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 7px; margin-bottom: 10px; }
     @media (max-width: 820px) { .g2, .g3 { grid-template-columns: 1fr; } }
     .kpi { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 8px; text-align: center; }
-    .kpi b { display: block; font-size: 20px; }
-    .kpi span { font-size: 10.5px; color: var(--muted); }
+    .kpi b { display: block; font-size: var(--fs-lg); }
+    .kpi span { font-size: var(--fs-xs); color: var(--muted); }
 
     .tw { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: var(--fs-xs); }
     th, td { padding: 7px; text-align: left; border-bottom: 1px solid var(--border); }
-    th { font-size: 10.5px; color: var(--muted); text-transform: uppercase; }
+    th { font-size: var(--fs-xs); color: var(--muted); text-transform: uppercase; }
 
     .fld { display: flex; flex-direction: column; gap: 3px; margin-bottom: 8px; }
-    .fld label { font-size: 11px; color: var(--muted); font-weight: 700; }
-    .fld input, .fld select, .fld textarea { padding: 7px 9px; font-size: 12.5px; width: 100%; }
+    .fld label { font-size: var(--fs-xs); color: var(--muted); font-weight: 700; }
+    .fld input, .fld select, .fld textarea { padding: 7px 9px; font-size: var(--fs-xs); width: 100%; }
 
     .alert {
-      padding: 8px 11px; border-radius: 10px; font-size: 12px; margin-bottom: 8px;
+      padding: 8px 11px; border-radius: 10px; font-size: var(--fs-xs); margin-bottom: 8px;
       border: 1px solid var(--gold); background: var(--gold-soft); line-height: 1.4;
     }
     .alert.danger { border-color: var(--red); background: var(--red-soft); }
@@ -313,22 +332,22 @@
       display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px;
       text-align: center; padding: 12px; border-radius: 12px; background: var(--card2); border: 1px solid var(--border);
     }
-    .score-num { font-size: 36px; font-weight: 900; line-height: 1; }
-    .clock-num { font-size: 28px; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--gold); }
+    .score-num { font-size: var(--fs-2xl); font-weight: 900; line-height: 1; }
+    .clock-num { font-size: var(--fs-xl); font-weight: 900; font-variant-numeric: tabular-nums; color: var(--gold); }
 
     /* DIA DE JOGO: alvos de toque grandes para uso no campo, sob sol (V1) */
-    #pane-diajogo button { min-height: 44px; font-size: 14px; }
+    #pane-diajogo button { min-height: 44px; font-size: var(--fs-sm); }
     .sb-card { container-type: inline-size; }
-    .sb-nome { font-size: 12px; font-weight: 900; }
-    .sb-rotulo { font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .sb-nome { font-size: var(--fs-xs); font-weight: 900; }
+    .sb-rotulo { font-size: var(--fs-xs); color: var(--muted); margin-top: 8px; }
     .sb-acoes { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 8px; }
-    #pane-diajogo .sb-acoes .btn-gol { min-height: 48px; min-width: 76px; font-size: 16px; padding: 8px 14px; }
-    #pane-diajogo .sb-acoes .btn-menos { min-width: 44px; padding: 6px 0; font-size: 18px; opacity: .8; }
+    #pane-diajogo .sb-acoes .btn-gol { min-height: 48px; min-width: 76px; font-size: var(--fs-md); padding: 8px 14px; }
+    #pane-diajogo .sb-acoes .btn-menos { min-width: 44px; padding: 6px 0; font-size: var(--fs-lg); opacity: .8; }
     .sb-faltas { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 4px; }
-    #pane-diajogo .sb-faltas button { min-width: 44px; padding: 6px 0; font-size: 18px; }
-    .sb-faltas strong { min-width: 24px; font-size: 20px; }
+    #pane-diajogo .sb-faltas button { min-width: 44px; padding: 6px 0; font-size: var(--fs-lg); }
+    .sb-faltas strong { min-width: 24px; font-size: var(--fs-lg); }
     .sb-clock { display: flex; gap: 8px; justify-content: center; margin-top: 8px; flex-wrap: wrap; }
-    #pane-diajogo .sb-clock button { min-height: 48px; min-width: 48px; font-size: 16px; }
+    #pane-diajogo .sb-clock button { min-height: 48px; min-width: 48px; font-size: var(--fs-md); }
     /* Card estreito (celular): times lado a lado, cronômetro numa linha própria embaixo */
     @container (max-width: 560px) {
       .scoreboard { grid-template-columns: 1fr 1fr; }
@@ -345,7 +364,7 @@
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
       padding: 15px; width: 100%; max-width: 500px; max-height: 92vh; overflow-y: auto; box-shadow: var(--shadow);
     }
-    .modal h3 { margin: 0 0 10px; font-size: 15px; }
+    .modal h3 { margin: 0 0 10px; font-size: var(--fs-md); }
     .m-act { display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-between; margin-top: 10px; }
 
     .prelecao {
@@ -359,12 +378,12 @@
     .toast {
       position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(18px);
       background: #0f172a; border: 1px solid var(--gold); color: #fff;
-      padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      padding: 8px 14px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 800;
       opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 300;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    footer { text-align: center; padding: 14px; font-size: 11px; color: var(--muted); border-top: 1px solid var(--border); }
+    footer { text-align: center; padding: 14px; font-size: var(--fs-xs); color: var(--muted); border-top: 1px solid var(--border); }
 
     /* MODO CAMPO CHEIO: abre no gramado, resto atrás do menu */
     body.focus header.topbar, body.focus nav.tabs, body.focus #pane-campo aside,
@@ -381,22 +400,74 @@
     body.focus .players-layer, body.focus .pitch-svg, body.focus .zones-svg, body.focus .tele-svg { bottom: 86px !important; top: 54px !important; height: calc(100% - 140px) !important; }
     #focusBar { position: fixed; top: 8px; left: 8px; right: 8px; z-index: 41; display: none; justify-content: space-between; pointer-events: none; }
     body.focus #focusBar { display: flex; }
-    #focusBar { gap:6px; } #focusBar button { pointer-events: auto; white-space:nowrap; background: rgba(1,23,62,.94); color: #fff; border: 1px solid #c5020a; border-radius: 999px; padding: 9px 11px; font-weight: 900; font-size: 12px; }
+    #focusBar { gap:6px; } #focusBar button { pointer-events: auto; white-space:nowrap; background: rgba(1,23,62,.94); color: #fff; border: 1px solid #c5020a; border-radius: 999px; padding: 9px 11px; font-weight: 900; font-size: var(--fs-xs); }
     /* Barra da tela cheia: alvos de 44 px, formação legível; no tablet, formação à esquerda e ações à direita (V2) */
     #focusBar { justify-content: flex-start; align-items: center; gap: 8px; }
-    #focusBar button { min-height: 44px; min-width: 44px; font-size: 14px; padding: 8px 14px; }
-    #focusMenuBtn { padding: 8px 0 !important; font-size: 18px !important; }
+    #focusBar button { min-height: 44px; min-width: 44px; font-size: var(--fs-sm); padding: 8px 14px; }
+    #focusMenuBtn { padding: 8px 0 !important; font-size: var(--fs-lg) !important; }
     #focusPlayersBtn { margin-left: auto; }
-    #focusForm { pointer-events: auto; min-height: 44px; max-width: min(260px, 52vw); background: rgba(1,23,62,.94); color: #fff; border: 1px solid #c5020a; border-radius: 999px; padding: 8px 12px; font-weight: 900; font-size: 14px; text-overflow: ellipsis; }
+    #focusForm { pointer-events: auto; min-height: 44px; max-width: min(260px, 52vw); background: rgba(1,23,62,.94); color: #fff; border: 1px solid #c5020a; border-radius: 999px; padding: 8px 12px; font-weight: 900; font-size: var(--fs-sm); text-overflow: ellipsis; }
     /* Celular: só o ícone nos botões de ação, para a formação caber */
-    @media (max-width: 520px) { #focusBar .fb-txt { display: none; } #focusBar #focusPlayersBtn, #focusBar #focusPlaysBtn { padding: 8px 0; font-size: 18px; min-width: 48px; } }
-      @media (max-width: 820px) { .tabs { display:flex; } .tab-btn { flex:1 1 0; min-width:0; font-size: 10.5px; padding: 8px 2px; white-space:nowrap; overflow:hidden; } table { font-size: 11px; } .tw { overflow-x: auto; } }
-  .focus-top{flex-wrap:wrap!important;max-width:100vw;box-sizing:border-box} @media(max-width:640px){.focus-top button,.focus-top select{font-size:12px!important;padding:6px 8px!important}}
+    @media (max-width: 520px) { #focusBar .fb-txt { display: none; } #focusBar #focusPlayersBtn, #focusBar #focusPlaysBtn { padding: 8px 0; font-size: var(--fs-lg); min-width: 48px; } }
+      @media (max-width: 820px) { .tabs { display:flex; } .tab-btn { flex:1 1 0; min-width:0; font-size: var(--fs-xs); padding: 8px 2px; white-space:nowrap; overflow:hidden; } table { font-size: var(--fs-xs); } .tw { overflow-x: auto; } }
+  .focus-top{flex-wrap:wrap!important;max-width:100vw;box-sizing:border-box} @media(max-width:640px){.focus-top button,.focus-top select{font-size:var(--fs-xs)!important;padding:6px 8px!important}}
 
 /* Pacote completo 20/12 */
-#pane-dia button{min-height:52px;font-size:16px}
+#pane-dia button{min-height:52px;font-size:var(--fs-md)}
 .sim-caption,.play-caption,#simCaption{top:64px!important;bottom:auto!important}
 .pin{z-index:2}
+
+/* CABEÇALHO, MENUS E ABAS (V4)
+   Três grupos fixos: Modalidade | Desfazer/Refazer | Ferramentas. Um só jeito de mostrar
+   "selecionado" (preenchimento claro, igual à aba ativa); vermelho fica para gravar/alertas. */
+.brand-txt { min-width: 0; }
+.brand-meta { gap: 4px 12px; }
+.top-controls { gap: 8px; }
+.hdr-grp { display: flex; gap: 6px; align-items: center; }
+.mod-btn { min-height: 44px; }
+.mod-btn.active { background: var(--gold); color: #0b0f14; }
+.hdr-hist button { min-width: 48px; min-height: 44px; padding: 6px 10px; font-size: var(--fs-sm); }
+.tool {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 12px;
+  background: var(--card2); border: 1px solid var(--border); color: var(--text); font-size: var(--fs-sm);
+}
+.tool .ti { font-size: var(--fs-md); line-height: 1; }
+body.sun #sunBtn { background: var(--gold); border-color: var(--gold); color: #fff; }
+.tab-btn .ts { display: none; }
+@media (max-width: 1280px) {
+  /* Tablet: título curto e sem a linha de detalhes, para o cabeçalho caber numa linha só */
+  .h1-extra, .brand-meta { display: none; }
+  .brand h1 { font-size: var(--fs-md); }
+}
+
+@media (max-width: 640px) {
+  /* Celular: 2 linhas, rola com a página (não fica preso ocupando a tela) */
+  .topbar { position: static; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; padding: 8px 10px; }
+  .top-controls { display: contents; }
+  .brand-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .mod-switch { grid-column: 2; display: flex; min-width: 0; }
+  .mod-btn { flex: 1 1 0; min-width: 0; padding: 8px 4px; font-size: var(--fs-sm); }
+  .hdr-hist { grid-column: 3; }
+  .hdr-tools { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .tool { flex-direction: column; justify-content: center; gap: 2px; min-height: 52px; padding: 6px 4px; font-size: var(--fs-xs); }
+  .tool .ti { font-size: var(--fs-lg); }
+}
+
+@media (max-width: 820px) {
+  /* Abas de baixo: ícone em cima, rótulo curto embaixo, nunca cortado */
+  .tabs { gap: 4px; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); }
+  .tab-btn {
+    flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 3px; min-height: 56px; padding: 6px 2px; border-radius: 14px; font-size: var(--fs-xs); overflow: visible;
+  }
+  .tab-btn svg { width: 20px; height: 20px; margin: 0; }
+  .tab-btn .tl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .tab-btn .ts { display: inline; }
+  main { padding-bottom: 96px; }
+}
+
+/* LEGIBILIDADE NO SOL (V5): texto escuro sobre âmbar dava 3,8:1; branco dá 5,0:1 (AA) */
+body.sun .tab-btn.active, body.sun .mod-btn.active, body.sun .tool-btn.active, body.sun .btn-gold { color: #fff; }
 </style>
 </head>
 <body class="focus">
@@ -405,11 +476,11 @@
   <header class="topbar">
     <div class="brand">
       <img src="escudo.jpg" alt="Escudo do Atlético Paraíso" width="38" height="44" style="border-radius:8px;object-fit:cover" />
-      <div>
-        <h1>Prancheta Tática Pro — Atlético Paraíso 2027 (v7)</h1>
+      <div class="brand-txt">
+        <h1>Prancheta Tática Pro<span class="h1-extra"> — Atlético Paraíso 2027 (v7)</span></h1>
         <div class="brand-meta">
-          <span id="hdrCounts">22 fixos</span> •
-          <span id="hdrModeForm">Campo 11 • 4-4-2 Losango</span> •
+          <span id="hdrCounts">22 fixos</span>
+          <span id="hdrModeForm">Campo 11 • 4-4-2 Losango</span>
           <span class="sig">Siqueira designer</span>
         </div>
       </div>
@@ -420,22 +491,26 @@
         <button class="mod-btn" data-mod="fut7" type="button">Fut7</button>
         <button class="mod-btn" data-mod="futsal" type="button">Futsal 5</button>
       </div>
-      <button id="undoBtn" type="button" title="Desfazer (Ctrl+Z)">↶ <span id="undoCnt">0</span></button>
-      <button id="redoBtn" type="button" title="Refazer (Ctrl+Y)">↷ <span id="redoCnt">0</span></button>
-      <button id="openAvulsoBtn" class="btn-av" type="button">+ Avulso</button>
-      <button id="sunBtn" type="button">☀️ Sol</button>
-      <button id="prelecaoBtn" class="btn-gold" type="button">📺 Preleção</button>
+      <div class="hdr-grp hdr-hist" role="group" aria-label="Desfazer e refazer">
+        <button id="undoBtn" type="button" title="Desfazer (Ctrl+Z)" aria-label="Desfazer">↶ <span id="undoCnt">0</span></button>
+        <button id="redoBtn" type="button" title="Refazer (Ctrl+Y)" aria-label="Refazer">↷ <span id="redoCnt">0</span></button>
+      </div>
+      <div class="hdr-grp hdr-tools" role="group" aria-label="Ferramentas">
+        <button id="prelecaoBtn" class="tool" type="button"><span class="ti" aria-hidden="true">📺</span><span class="tt">Preleção</span></button>
+        <button id="sunBtn" class="tool" type="button" aria-pressed="false"><span class="ti" aria-hidden="true">☀️</span><span class="tt">Sol</span></button>
+        <button id="openAvulsoBtn" class="tool" type="button"><span class="ti" aria-hidden="true">＋</span><span class="tt">Avulso</span></button>
+      </div>
     </div>
   </header>
 
   <!-- ABAS -->
   <nav class="tabs" role="tablist" aria-label="Abas da prancheta">
-    <button class="tab-btn active" data-tab="campo" type="button" role="tab" aria-selected="true" aria-controls="pane-campo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2z" fill="currentColor" stroke="none"/><path d="M12 3v4M21 9l-6 .2M18 20l-3.1-3.2M6 20l3.1-3.2M3 9l6 .2"/></svg>Campo</button>
-    <button class="tab-btn" data-tab="diajogo" type="button" role="tab" aria-selected="false" aria-controls="pane-diajogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Dia de Jogo</button>
-    <button class="tab-btn" data-tab="elenco" type="button" role="tab" aria-selected="false" aria-controls="pane-elenco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M16 5.2a3.5 3.5 0 0 1 0 6.1M18.5 15.4c1.7.7 2.7 2.2 3.1 4.6"/></svg>Elenco</button>
-    <button class="tab-btn" data-tab="adversarios" type="button" role="tab" aria-selected="false" aria-controls="pane-adversarios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>Adversários</button>
-    <button class="tab-btn" data-tab="taticas" type="button" role="tab" aria-selected="false" aria-controls="pane-taticas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h6"/></svg>Plano</button>
-    <button class="tab-btn" data-tab="mais" type="button" role="tab" aria-selected="false" aria-controls="pane-mais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>Mais</button>
+    <button class="tab-btn active" data-tab="campo" type="button" role="tab" aria-selected="true" aria-controls="pane-campo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2z" fill="currentColor" stroke="none"/><path d="M12 3v4M21 9l-6 .2M18 20l-3.1-3.2M6 20l3.1-3.2M3 9l6 .2"/></svg><span class="tl">Campo</span><span class="ts" aria-hidden="true">Campo</span></button>
+    <button class="tab-btn" data-tab="diajogo" type="button" role="tab" aria-selected="false" aria-controls="pane-diajogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span class="tl">Dia de Jogo</span><span class="ts" aria-hidden="true">Jogo</span></button>
+    <button class="tab-btn" data-tab="elenco" type="button" role="tab" aria-selected="false" aria-controls="pane-elenco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M16 5.2a3.5 3.5 0 0 1 0 6.1M18.5 15.4c1.7.7 2.7 2.2 3.1 4.6"/></svg><span class="tl">Elenco</span><span class="ts" aria-hidden="true">Elenco</span></button>
+    <button class="tab-btn" data-tab="adversarios" type="button" role="tab" aria-selected="false" aria-controls="pane-adversarios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><span class="tl">Adversários</span><span class="ts" aria-hidden="true">Rivais</span></button>
+    <button class="tab-btn" data-tab="taticas" type="button" role="tab" aria-selected="false" aria-controls="pane-taticas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h6"/></svg><span class="tl">Plano</span><span class="ts" aria-hidden="true">Plano</span></button>
+    <button class="tab-btn" data-tab="mais" type="button" role="tab" aria-selected="false" aria-controls="pane-mais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg><span class="tl">Mais</span><span class="ts" aria-hidden="true">Mais</span></button>
   </nav>
 
   <div id="focusBar">
@@ -478,10 +553,10 @@
             <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px">
               <strong style="color:#fca5a5">⏺ GRAVANDO JOGADA</strong>
               <span id="recStepCount" class="bdg b-gold">0 etapas</span>
-              <label style="font-size:11px;display:inline-flex;align-items:center;gap:4px">
+              <label style="font-size:var(--fs-xs);display:inline-flex;align-items:center;gap:4px">
                 <input id="recHighBall" type="checkbox" style="width:auto" /> Passe pelo alto (parábola)
               </label>
-              <input id="recStepNote" type="text" placeholder="Nota da etapa (opcional)" style="padding:4px 8px;font-size:11.5px;flex:1;min-width:140px" />
+              <input id="recStepNote" type="text" placeholder="Nota da etapa (opcional)" style="padding:4px 8px;font-size:var(--fs-xs);flex:1;min-width:140px" />
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:5px">
               <button id="recAddStepBtn" class="btn-gold" type="button">+ Etapa</button>
@@ -493,7 +568,7 @@
 
           <!-- Ferramentas recolhidas -->
           <details style="margin-bottom:8px">
-            <summary style="cursor:pointer;font-size:12px;font-weight:800;color:var(--muted);padding:6px 2px">🛠 Ferramentas do campo (desenho, zonas, impedimento...)</summary>
+            <summary style="cursor:pointer;font-size:var(--fs-xs);font-weight:800;color:var(--muted);padding:6px 2px">🛠 Ferramentas do campo (desenho, zonas, impedimento...)</summary>
             <div style="display:flex;flex-wrap:wrap;gap:5px;margin:6px 0">
               <button id="trioZagaBtn" type="button">🛡 Trio de Zaga</button>
               <button id="toggleOppBtn" type="button">👤 Adversário</button>
@@ -510,7 +585,7 @@
             <button class="cdot" data-col="#f8fafc" style="background:#f8fafc" type="button"></button>
             <button class="cdot" data-col="#dc2626" style="background:#dc2626" type="button"></button>
             <button class="cdot" data-col="#22d3ee" style="background:#22d3ee" type="button"></button>
-            <select id="strokeW" style="padding:4px 6px;font-size:11px" aria-label="Espessura">
+            <select id="strokeW" style="padding:4px 6px;font-size:var(--fs-xs)" aria-label="Espessura">
               <option value="0.7">Fino</option>
               <option value="1.1" selected>Médio</option>
               <option value="1.7">Grosso</option>
@@ -521,14 +596,14 @@
           </details>
 
           <!-- Controles simulador -->
-          <div id="simBar" style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:8px;padding:7px 9px;border-radius:10px;background:var(--card2);border:1px solid var(--border);font-size:11.5px">
+          <div id="simBar" style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:8px;padding:7px 9px;border-radius:10px;background:var(--card2);border:1px solid var(--border);font-size:var(--fs-xs)">
             <strong id="simPlayTitle" style="color:var(--gold)">Jogada: —</strong>
             <div style="margin-left:auto;display:flex;flex-wrap:wrap;gap:4px;align-items:center">
               <button id="simPrevBtn" type="button" title="Etapa anterior">◀</button>
               <button id="simPlayBtn" class="btn-green" type="button">▶ Play</button>
               <button id="simNextBtn" type="button" title="Próxima etapa">▶|</button>
               <button id="simLoopBtn" type="button">🔁</button>
-              <select id="simSpeed" style="padding:4px 6px;font-size:11px">
+              <select id="simSpeed" style="padding:4px 6px;font-size:var(--fs-xs)">
                 <option value="0.5">0.5x</option>
                 <option value="1" selected>1x</option>
                 <option value="1.5">1.5x</option>
@@ -557,10 +632,10 @@
             <div id="playersLayer" class="players-layer"></div>
             <div id="ballSh" class="ball-sh"></div>
             <div id="ballEl" class="ball"></div>
-            <div id="goalBanner" style="position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) scale(.6);z-index:30;background:#c5020a;color:#fff;font-size:34px;font-weight:900;padding:10px 26px;border-radius:14px;border:3px solid #fff;display:none;letter-spacing:2px">⚽ GOL!</div>
-            <div id="playCaption" style="position:absolute;left:8px;right:8px;bottom:96px;z-index:25;background:rgba(1,23,62,.92);border:1px solid #c5020a;border-radius:10px;color:#fff;padding:6px 9px;font-size:12px;font-weight:700;line-height:1.35;display:none"></div>
+            <div id="goalBanner" style="position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) scale(.6);z-index:30;background:#c5020a;color:#fff;font-size:var(--fs-2xl);font-weight:900;padding:10px 26px;border-radius:14px;border:3px solid #fff;display:none;letter-spacing:2px">⚽ GOL!</div>
+            <div id="playCaption" style="position:absolute;left:8px;right:8px;bottom:96px;z-index:25;background:rgba(1,23,62,.92);border:1px solid #c5020a;border-radius:10px;color:#fff;padding:6px 9px;font-size:var(--fs-xs);font-weight:700;line-height:1.35;display:none"></div>
           </div>
-          <div id="simPlayDesc" style="margin-top:7px;font-size:11.5px;color:var(--muted)"></div>
+          <div id="simPlayDesc" style="margin-top:7px;font-size:var(--fs-xs);color:var(--muted)"></div>
         </div>
 
         <!-- LATERAL -->
@@ -568,7 +643,7 @@
           <div class="card">
             <div class="card-h">
               <h2 class="card-t">📋 Jogadas Ensaiadas</h2>
-              <label style="font-size:11px;display:inline-flex;align-items:center;gap:4px">
+              <label style="font-size:var(--fs-xs);display:inline-flex;align-items:center;gap:4px">
                 <input id="showAllPlays" type="checkbox" style="width:auto" /> Todas modalidades
               </label>
             </div>
@@ -585,8 +660,8 @@
             <div class="card-h">
               <h2 class="card-t" style="cursor:pointer" onclick="document.getElementById('benchList').style.display=document.getElementById('benchList').style.display==='none'?'':'none'">Banco de Reservas ▾</h2>
               <div style="display:flex;gap:4px;align-items:center">
-                <span id="bnCnt" style="font-size:11px;color:var(--muted)">11 fixos</span>
-                <button id="clearAvBtn" class="btn-red" type="button" style="display:none;padding:3px 7px;font-size:10.5px">Limpar Av.</button>
+                <span id="bnCnt" style="font-size:var(--fs-xs);color:var(--muted)">11 fixos</span>
+                <button id="clearAvBtn" class="btn-red" type="button" style="display:none;padding:3px 7px;font-size:var(--fs-xs)">Limpar Av.</button>
               </div>
             </div>
             <div id="benchList" class="list"></div>
@@ -601,7 +676,7 @@
         <div class="card-h">
           <div>
             <h2 class="card-t">Elenco Completo — 22 Fixos + Avulsos</h2>
-            <div id="elencoMeta" style="font-size:11.5px;color:var(--muted)"></div>
+            <div id="elencoMeta" style="font-size:var(--fs-xs);color:var(--muted)"></div>
           </div>
           <div style="display:flex;gap:5px;flex-wrap:wrap">
             <button id="addAvElenco" class="btn-av" type="button">+ Avulso</button>
@@ -673,7 +748,7 @@
         <div class="card sb-card">
           <div class="card-h">
             <h2 class="card-t">Placar, Cronômetro & Faltas</h2>
-            <select id="matchPeriod" aria-label="Período" style="padding:8px 10px;font-size:14px;min-height:44px">
+            <select id="matchPeriod" aria-label="Período" style="padding:8px 10px;font-size:var(--fs-sm);min-height:44px">
               <option>1ºT</option><option>Intervalo</option><option>2ºT</option><option>Prorrogação</option>
             </select>
           </div>
@@ -765,7 +840,7 @@
       <div class="card">
         <div class="card-h">
           <h2 class="card-t">Tempo em Campo / Banco & Alerta de Rodízio</h2>
-          <label style="font-size:11px">Alertar reserva após <input id="rotLimit" type="number" min="1" max="90" style="width:54px;padding:3px 5px" /> min</label>
+          <label style="font-size:var(--fs-xs)">Alertar reserva após <input id="rotLimit" type="number" min="1" max="90" style="width:54px;padding:3px 5px" /> min</label>
         </div>
         <div id="rotationGrid" class="kpis"></div>
       </div>
@@ -787,14 +862,14 @@
       <!-- ESTATÍSTICA POR JOGADOR -->
       <div class="card" style="margin-top:10px">
         <div class="card-h"><h2 class="card-t">📊 Estatística por Jogador</h2></div>
-        <div style="font-size:11px;color:var(--muted);margin-bottom:8px">Somando as partidas salvas no histórico (respeita o filtro acima). Minutos contam das partidas salvas a partir desta versão.</div>
+        <div style="font-size:var(--fs-xs);color:var(--muted);margin-bottom:8px">Somando as partidas salvas no histórico (respeita o filtro acima). Minutos contam das partidas salvas a partir desta versão.</div>
         <div id="statsList" class="list" style="max-height:360px"></div>
       </div>
     </section>
 
     <!-- ABA 6: EXPORTAR -->
     <section id="pane-mais" class="pane"><div class="card"><h2 class="card-t">☁️ Sincronização</h2><button id="syncStatus" type="button" onclick="window._sync&&window._sync.entrar()">☁️ Sincronizar</button></div>
-      <h2 style="margin:4px 0 10px;font-size:15px">📤 Exportar</h2>
+      <h2 style="margin:4px 0 10px;font-size:var(--fs-md)">📤 Exportar</h2>
       <div class="g2">
         <div class="card">
           <h2 class="card-t" style="margin-bottom:8px">Texto para WhatsApp</h2>
@@ -808,7 +883,7 @@
             <label class="chip"><input type="checkbox" data-wa="rat" style="width:auto" /> Rateio</label>
             <label class="chip"><input type="checkbox" data-wa="sum" style="width:auto" /> Súmula</label>
           </div>
-          <textarea id="waText" rows="16" readonly style="font-family:ui-monospace,monospace;font-size:11.5px;width:100%"></textarea>
+          <textarea id="waText" rows="16" readonly style="font-family:ui-monospace,monospace;font-size:var(--fs-xs);width:100%"></textarea>
           <div style="display:flex;gap:6px;margin-top:8px">
             <button id="refreshWaBtn" type="button">↻ Atualizar</button>
             <button id="copyWaBtn" class="btn-gold" type="button">📋 Copiar Texto</button>
@@ -830,26 +905,26 @@
         </div>
       </div>
 
-      <h2 style="margin:16px 0 10px;font-size:15px">📊 Auditoria & Backup</h2>
+      <h2 style="margin:16px 0 10px;font-size:var(--fs-md)">📊 Auditoria & Backup</h2>
       <div class="g2">
         <div class="card">
           <h2 class="card-t" style="margin-bottom:8px">Auditoria do Elenco & Alertas ao Vivo</h2>
           <div id="auditAlerts"></div>
           <div id="auditKpis" class="kpis"></div>
-          <div class="alert" style="font-size:11.5px">
+          <div class="alert" style="font-size:var(--fs-xs)">
             <strong>Histórico consolidado v7:</strong><br/>
             • Pompom e Alexandre removidos definitivamente.<br/>
             • Biel (#20) assumiu titularidade no lugar de Ialisson (#8), mantendo a nota tática de Ialisson no banco.<br/>
             • Vitor Dantas (#21) e Henrique Look (#22) adicionados como <code>A DEF</code> / <code>POS?</code>.<br/>
             • Modalidades Futsal 5 e Fut7 adicionadas (pronto para Copa Santa Cruz 09/01/2027 vs Borussia Futsal).
           </div>
-          <div id="migrationLog" style="font-size:11px;color:var(--muted)"></div>
+          <div id="migrationLog" style="font-size:var(--fs-xs);color:var(--muted)"></div>
         </div>
         <div class="card">
           <h2 class="card-t" style="margin-bottom:8px">Backup .JSON & Sistema (PWA)</h2>
           <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">
             <button id="expJsonBtn" class="btn-gold" type="button">⬇ Exportar Backup (.json)</button>
-            <label class="btn-green" style="display:inline-flex;align-items:center;cursor:pointer;padding:7px 10px;border-radius:10px;font-size:12px;font-weight:700">
+            <label class="btn-green" style="display:inline-flex;align-items:center;cursor:pointer;padding:7px 10px;border-radius:10px;font-size:var(--fs-xs);font-weight:700">
               ⬆ Importar Backup (.json)<input id="impJsonInput" type="file" accept=".json,application/json" style="display:none" />
             </label>
             <button id="resetV7Btn" class="btn-red" type="button">↺ Restaurar Padrões v7</button>
@@ -917,7 +992,7 @@
   <!-- MODAL ELENCO DO TORNEIO -->
   <div id="squadModal" class="modal-bg"><div class="modal">
     <h3 id="squadTitle">Elenco do torneio</h3>
-    <p style="font-size:12px;color:var(--muted)">Marca quem está inscrito/convocado neste torneio. Cada torneio tem seu elenco.</p>
+    <p style="font-size:var(--fs-xs);color:var(--muted)">Marca quem está inscrito/convocado neste torneio. Cada torneio tem seu elenco.</p>
     <div id="squadList" class="list" style="max-height:50vh"></div>
     <div class="m-act" style="justify-content:flex-end">
       <button type="button" onclick="closeModal('squadModal')">Cancelar</button>
@@ -970,8 +1045,8 @@
   <div id="prelecao" class="prelecao">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
       <div>
-        <strong style="color:var(--gold);font-size:15px" id="prTitle">Preleção — Atlético Paraíso 2027</strong>
-        <div style="font-size:11px;color:var(--muted)" id="prSub"></div>
+        <strong style="color:var(--gold);font-size:var(--fs-md)" id="prTitle">Preleção — Atlético Paraíso 2027</strong>
+        <div style="font-size:var(--fs-xs);color:var(--muted)" id="prSub"></div>
       </div>
       <div style="display:flex;gap:5px;flex-wrap:wrap">
         <button id="prPrevPlay" type="button">◀ Jogada</button>
@@ -984,7 +1059,7 @@
       <div id="prStage" style="display:flex;align-items:center;justify-content:center;min-height:360px"></div>
       <div class="card" style="overflow-y:auto">
         <h3 class="card-t" style="color:var(--gold);margin-bottom:6px">Resumo da Preleção</h3>
-        <div id="prInfo" style="font-size:12.5px;line-height:1.5"></div>
+        <div id="prInfo" style="font-size:var(--fs-xs);line-height:1.5"></div>
       </div>
     </div>
   </div>
@@ -1358,6 +1433,7 @@
       redoStack.push(JSON.stringify({ modes: state.modes, tele: state.tele }));
       const snap = JSON.parse(undoStack.pop());
       state.modes = snap.modes; state.tele = snap.tele;
+      fillFormSelect(); // seletor de formação mostra o estado restaurado
       save(); renderAll(); updateUndoUi(); toast("Desfeito");
     }
     function doRedo() {
@@ -1365,6 +1441,7 @@
       undoStack.push(JSON.stringify({ modes: state.modes, tele: state.tele }));
       const snap = JSON.parse(redoStack.pop());
       state.modes = snap.modes; state.tele = snap.tele;
+      fillFormSelect(); // seletor de formação mostra o estado restaurado
       save(); renderAll(); updateUndoUi(); toast("Refeito");
     }
     $("undoBtn").addEventListener("click", doUndo);
@@ -1452,7 +1529,36 @@
           <rect x="36" y="91" width="28" height="6" fill="none" stroke="var(--line)" stroke-width="0.7"/>
           <circle cx="50" cy="86" r="0.75" fill="var(--line)"/>`;
       }
+      arredondarCampo();
     }
+
+    // CAMPO SEM ELIPSE (V6): o SVG estica 0–100 para a tela (preserveAspectRatio="none"), então círculo
+    // vira elipse e linhas verticais/horizontais saem com espessuras diferentes. As coordenadas (e as
+    // jogadas) continuam iguais; só as marcas redondas e a espessura das linhas são compensadas em pixels.
+    function arredondarCampo() {
+      const svg = $("pitchSvg"); const q = svg.getBoundingClientRect();
+      if (!q.width || !q.height) return;
+      const sx = q.width / 100, sy = q.height / 100, g = Math.sqrt(sx * sy);
+      svg.querySelectorAll("circle").forEach(c => {
+        const e = document.createElementNS("http://www.w3.org/2000/svg", "ellipse");
+        [...c.attributes].forEach(a => { if (a.name !== "r") e.setAttribute(a.name, a.value); });
+        e.dataset.r = c.getAttribute("r"); c.replaceWith(e);
+      });
+      svg.querySelectorAll("ellipse[data-r]").forEach(e => {
+        const R = parseFloat(e.dataset.r) * g; // raio em px (média geométrica: mesma área de antes)
+        e.setAttribute("rx", (R / sx).toFixed(3)); e.setAttribute("ry", (R / sy).toFixed(3));
+      });
+      svg.querySelectorAll("[stroke-width]").forEach(el => {
+        if (!el.dataset.sw) el.dataset.sw = el.getAttribute("stroke-width");
+        el.setAttribute("vector-effect", "non-scaling-stroke");
+        el.setAttribute("stroke-width", (parseFloat(el.dataset.sw) * g).toFixed(2)); // mesma espessura média, igual nos dois eixos
+        if (el.hasAttribute("stroke-dasharray")) { // tracejado também passa a ser em px: escala igual
+          if (!el.dataset.da) el.dataset.da = el.getAttribute("stroke-dasharray");
+          el.setAttribute("stroke-dasharray", el.dataset.da.split(/[\s,]+/).map(v => (parseFloat(v) * g).toFixed(1)).join(" "));
+        }
+      });
+    }
+    if ("ResizeObserver" in window) new ResizeObserver(() => arredondarCampo()).observe($("pitchSvg"));
 
     function renderZones() {
       const z = $("zonesSvg");
@@ -1518,7 +1624,7 @@
           const el = document.createElement("div");
           el.className = "pino opp";
           el.style.left = oc.x + "%"; el.style.top = oc.y + "%";
-          el.innerHTML = `<div class="pbox" style="background:${opp.col1};border-color:${opp.col2};color:${opp.col2}"><strong style="font-size:10px">${i+1}</strong></div>`;
+          el.innerHTML = `<div class="pbox" style="background:${opp.col1};border-color:${opp.col2};color:${opp.col2}"><strong style="font-size:var(--fs-xs)">${i+1}</strong></div>`;
           el.addEventListener("pointerdown", e => {
             if (teleTool !== "move") return;
             e.stopPropagation(); el.setPointerCapture(e.pointerId); el.classList.add("drag");
@@ -1990,9 +2096,10 @@
     // MODO CAMPO CHEIO
     $("focusMenuBtn").addEventListener("click", () => document.body.classList.remove("focus"));
     const focusBtn = document.createElement("button");
-    focusBtn.type = "button"; focusBtn.textContent = "⛶ Campo cheio";
+    focusBtn.type = "button"; focusBtn.className = "tool"; focusBtn.id = "campoCheioBtn";
+    focusBtn.innerHTML = '<span class="ti" aria-hidden="true">⛶</span><span class="tt">Campo cheio</span>';
     focusBtn.addEventListener("click", () => { document.body.classList.add("focus"); window.scrollTo(0,0); });
-    document.querySelector(".top-controls").appendChild(focusBtn);
+    document.querySelector(".hdr-tools").prepend(focusBtn); // primeira ferramenta do grupo
 
 
 
@@ -2023,8 +2130,8 @@
       const list = allPlays().filter(p => p.mod === state.mode || (state.mode==="fut7" && p.mod==="futsal"));
       openDrawer("📋 Jogadas ensaiadas", list.map(pl =>
         `<div class="play-item ${pl.id===state.activePlayId?'active':''}" data-fplay="${pl.id}" style="cursor:pointer">
-           <div style="font-size:10px;color:#fca5a5;font-weight:900">${esc(pl.cat)}</div>
-           <div style="font-size:13px;font-weight:800;color:#fff">${esc(pl.name)}</div>
+           <div style="font-size:var(--fs-xs);color:#fca5a5;font-weight:900">${esc(pl.cat)}</div>
+           <div style="font-size:var(--fs-sm);font-weight:800;color:#fff">${esc(pl.name)}</div>
          </div>`).join(""));
       document.querySelectorAll("[data-fplay]").forEach(el => el.addEventListener("click", () => {
         window._selPlay(el.dataset.fplay); closeDrawer(); sim.t = 0; startSim();
@@ -2034,7 +2141,7 @@
       const bench = getBenchIds();
       const sel = selId ? getP(selId) : null;
       const ts = state.tournaments || [];
-      const seletor = `<div style="margin-bottom:10px;color:#fff;font-size:12px;font-weight:800">Elenco do campeonato:
+      const seletor = `<div style="margin-bottom:10px;color:#fff;font-size:var(--fs-xs);font-weight:800">Elenco do campeonato:
         <select id="focusTourn" style="width:100%;margin-top:4px;padding:10px;border-radius:8px;font-weight:800">
         ${ts.map(t=>`<option value="${t.id}" ${t.id===state.activeTournamentId?"selected":""}>${esc(t.name)} (${(t.squadIds||[]).length} atletas)</option>`).join("")}
         </select></div>`;
@@ -2119,8 +2226,8 @@
       $("elencoBody").innerHTML = list.map(p => `
         <tr style="${p.isGuest?'background:var(--cyan-soft)':''}">
           <td>${(FOTOS_GRUPO[p.name]||p.photo)?`<img src="${esc(FOTOS_GRUPO[p.name]||p.photo)}" style="width:38px;height:38px;border-radius:8px;object-fit:cover;flex:0 0 auto" />`:`<span style="width:38px;height:38px;border-radius:8px;background:#123;display:flex;align-items:center;justify-content:center;font-weight:800;flex:0 0 auto">${esc(p.num||"?")}</span>`}<strong>#${esc(p.num)}</strong></td>
-          <td><strong>${esc(p.name)}</strong><div style="font-size:10.5px;color:var(--muted)">${esc(p.role||"")}</div></td>
-          <td><span class="rpos">${esc(p.pos)}</span> ${p.alt?`<span style="font-size:10px;color:var(--muted)">(${esc(p.alt)})</span>`:""}</td>
+          <td><strong>${esc(p.name)}</strong><div style="font-size:var(--fs-xs);color:var(--muted)">${esc(p.role||"")}</div></td>
+          <td><span class="rpos">${esc(p.pos)}</span> ${p.alt?`<span style="font-size:var(--fs-xs);color:var(--muted)">(${esc(p.alt)})</span>`:""}</td>
           <td>${esc(p.foot||"?")}</td>
           <td>${p.isGuest?'<span class="bdg b-av">AVULSO</span>':(stSet.has(p.id)?'Titular':'Reserva')}</td>
           <td>${badgesHtml(p) || esc(p.pres)}</td>
@@ -2210,16 +2317,16 @@
             </div>
             <span class="bdg b-gold">${MODES[o.mod]?.label||o.mod} • ${esc(o.form)}</span>
           </div>
-          <div style="font-size:11.5px;color:var(--muted);line-height:1.45;margin-bottom:8px">
+          <div style="font-size:var(--fs-xs);color:var(--muted);line-height:1.45;margin-bottom:8px">
             ${o.comp?`<div><strong>${esc(o.comp)}</strong></div>`:""}
             ${o.date||o.loc?`<div>📅 ${esc(o.date||"—")} • 📍 ${esc(o.loc||"—")}</div>`:""}
             ${o.star?`<div>⭐ Destaque: ${esc(o.star)}</div>`:""}
             <div>${esc(o.notes||"")}</div>
           </div>
           ${(() => { const hs=(state.history||[]).filter(m=>m.oppId===o.id||m.opp===o.name);
-            if(!hs.length) return `<div style="font-size:11.5px;color:var(--muted);margin-bottom:8px">Sem confrontos registrados ainda.</div>`;
+            if(!hs.length) return `<div style="font-size:var(--fs-xs);color:var(--muted);margin-bottom:8px">Sem confrontos registrados ainda.</div>`;
             const v=hs.filter(m=>m.scoreH>m.scoreA).length, e=hs.filter(m=>m.scoreH===m.scoreA).length, d=hs.length-v-e;
-            return `<div style="font-size:12px;margin-bottom:8px"><strong>Confrontos: ${hs.length} • ${v}V ${e}E ${d}D</strong>
+            return `<div style="font-size:var(--fs-xs);margin-bottom:8px"><strong>Confrontos: ${hs.length} • ${v}V ${e}E ${d}D</strong>
               ${hs.slice(0,3).map(m=>`<div style="color:var(--muted)">${m.scoreH>m.scoreA?"🟢":m.scoreH===m.scoreA?"⚪":"🔴"} ${esc(m.date)} — Atlético ${m.scoreH}×${m.scoreA}${m.tournament?` • ${esc(m.tournament)}`:""}</div>`).join("")}</div>`; })()}
           <div style="display:flex;gap:5px;flex-wrap:wrap">
             <button class="btn-gold" type="button" onclick="window._selOpp('${o.id}')">${o.id===state.activeOppId?'✓ Ativo':'Selecionar'}</button>
@@ -2233,12 +2340,12 @@
         const hs = (state.history||[]).filter(m => m.tournamentId === t.id);
         const v = hs.filter(m=>m.scoreH>m.scoreA).length, e = hs.filter(m=>m.scoreH===m.scoreA).length, d = hs.length-v-e;
         return `<div class="row"><span class="rpos">🏆</span>
-          <div class="rname"><strong>${esc(t.name)}</strong> <span style="color:var(--muted);font-size:11px">${esc(t.year||"")} • ${MODES[t.mod]?.label||""}</span>
-          <div style="font-size:11px;color:var(--muted)">${hs.length} jogo(s)${hs.length?` • ${v}V ${e}E ${d}D`:""}</div></div>
+          <div class="rname"><strong>${esc(t.name)}</strong> <span style="color:var(--muted);font-size:var(--fs-xs)">${esc(t.year||"")} • ${MODES[t.mod]?.label||""}</span>
+          <div style="font-size:var(--fs-xs);color:var(--muted)">${hs.length} jogo(s)${hs.length?` • ${v}V ${e}E ${d}D`:""}</div></div>
           <button type="button" onclick="window._squadTourn('${t.id}')">👥 Elenco (${(t.squadIds||[]).length})</button>
           <button type="button" onclick="window._editTourn('${t.id}')">✎</button>
           <button type="button" onclick="window._delTourn('${t.id}')">🗑</button></div>`;
-      }).join("") || `<div style="font-size:11.5px;color:var(--muted)">Nenhum torneio cadastrado.</div>`;
+      }).join("") || `<div style="font-size:var(--fs-xs);color:var(--muted)">Nenhum torneio cadastrado.</div>`;
       const sel = $("matchTourn");
       if (sel) { sel.innerHTML = ts.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join(""); sel.value = state.activeTournamentId || (ts[0]&&ts[0].id) || ""; }
       const f = $("histFilter");
@@ -2269,7 +2376,7 @@
         <label class="row" style="cursor:pointer">
           <input type="checkbox" data-squad="${p.id}" ${squad.has(p.id)?"checked":""} style="width:20px;height:20px" />
           <span class="rpos">#${esc(p.num)}</span>
-          <div class="rname"><strong>${esc(p.name)}</strong> <span style="color:var(--muted);font-size:11px">${esc(p.pos)}${p.isGuest?" • avulso":""}</span></div>
+          <div class="rname"><strong>${esc(p.name)}</strong> <span style="color:var(--muted);font-size:var(--fs-xs)">${esc(p.pos)}${p.isGuest?" • avulso":""}</span></div>
         </label>`).join("");
       $("squadModal").classList.add("open");
     };
@@ -2314,9 +2421,9 @@
       const list = allPlays().filter(p => showAll || p.mod === state.mode || (state.mode==="fut7" && p.mod==="futsal"));
       $("playbookList").innerHTML = list.map(pl => `
         <div class="play-item ${pl.id===state.activePlayId?'active':''}" onclick="window._selPlay('${pl.id}')">
-          <div style="font-size:10px;color:var(--gold);font-weight:900">${pl.mod.toUpperCase()} • ${esc(pl.cat)}${pl.custom?" • CUSTOM":""}</div>
-          <div style="font-size:12.5px;font-weight:800">${esc(pl.name)}</div>
-          <div style="font-size:11px;color:var(--muted)">${esc(pl.desc)}</div>
+          <div style="font-size:var(--fs-xs);color:var(--gold);font-weight:900">${pl.mod.toUpperCase()} • ${esc(pl.cat)}${pl.custom?" • CUSTOM":""}</div>
+          <div style="font-size:var(--fs-xs);font-weight:800">${esc(pl.name)}</div>
+          <div style="font-size:var(--fs-xs);color:var(--muted)">${esc(pl.desc)}</div>
         </div>`).join("");
       const ap = getPlay();
       $("simPlayTitle").textContent = `Jogada: ${ap.name}`;
@@ -2426,10 +2533,10 @@
         <div class="row">
           <span class="rpos">${m.scoreH > m.scoreA ? "🟢" : m.scoreH === m.scoreA ? "⚪" : "🔴"}</span>
           <div class="rname"><strong>Atlético ${m.scoreH}×${m.scoreA} ${esc(m.opp)}</strong>
-            <div style="font-size:11px;color:var(--muted)">${esc(m.date)} • ${esc(m.modeLabel)}${m.tournament?` • 🏆 ${esc(m.tournament)}`:""}${m.events && m.events.length ? " • " + m.events.slice(0,4).map(ev => esc(ev.text)).join(" · ") : ""}</div>
+            <div style="font-size:var(--fs-xs);color:var(--muted)">${esc(m.date)} • ${esc(m.modeLabel)}${m.tournament?` • 🏆 ${esc(m.tournament)}`:""}${m.events && m.events.length ? " • " + m.events.slice(0,4).map(ev => esc(ev.text)).join(" · ") : ""}</div>
           </div>
           <button type="button" title="Apagar do histórico" onclick="window._delMatch('${m.id}')">🗑</button>
-        </div>`).join("") || `<div style="font-size:11.5px;color:var(--muted)">Nenhuma partida salva ainda. Ao fim do jogo, toca em "Encerrar e salvar partida".</div>`;
+        </div>`).join("") || `<div style="font-size:var(--fs-xs);color:var(--muted)">Nenhuma partida salva ainda. Ao fim do jogo, toca em "Encerrar e salvar partida".</div>`;
       renderStats(hist);
     }
 
@@ -2457,10 +2564,10 @@
         <div class="row">
           <span class="rpos">${i+1}º</span>
           <div class="rname"><strong>${esc(r.name)}</strong>
-            <div style="font-size:11px;color:var(--muted)">${r.games} jogo${r.games===1?"":"s"} • ${r.minutes} min${r.yellow?` • 🟨 ${r.yellow}`:""}${r.red?` • 🟥 ${r.red}`:""}</div>
+            <div style="font-size:var(--fs-xs);color:var(--muted)">${r.games} jogo${r.games===1?"":"s"} • ${r.minutes} min${r.yellow?` • 🟨 ${r.yellow}`:""}${r.red?` • 🟥 ${r.red}`:""}</div>
           </div>
-          <span style="font-size:12px;white-space:nowrap">⚽ <strong>${r.goals}</strong> &nbsp;🎯 <strong>${r.assists}</strong></span>
-        </div>`).join("") || `<div style="font-size:11.5px;color:var(--muted)">Nenhuma partida salva ainda. Salva uma partida no histórico que a estatística aparece aqui.</div>`;
+          <span style="font-size:var(--fs-xs);white-space:nowrap">⚽ <strong>${r.goals}</strong> &nbsp;🎯 <strong>${r.assists}</strong></span>
+        </div>`).join("") || `<div style="font-size:var(--fs-xs);color:var(--muted)">Nenhuma partida salva ainda. Salva uma partida no histórico que a estatística aparece aqui.</div>`;
     }
     window._delMatch = id => {
       if (!confirm("Apagar esta partida do histórico?")) return;
@@ -2509,7 +2616,7 @@
 
       const opts = state.players.map(p => `<option value="${p.id}">#${esc(p.num)} ${esc(p.name)}</option>`).join("");
       $("evPlayer").innerHTML = opts; $("evAssist").innerHTML = `<option value="">— Nenhuma —</option>` + opts;
-      $("eventsLog").innerHTML = state.day.events.map(ev => `<div class="row"><span class="rpos">${ev.min}</span><div class="rname">${ev.text}</div></div>`).join("") || `<div style="font-size:11.5px;color:var(--muted)">Nenhum evento registrado.</div>`;
+      $("eventsLog").innerHTML = state.day.events.map(ev => `<div class="row"><span class="rpos">${ev.min}</span><div class="rname">${ev.text}</div></div>`).join("") || `<div style="font-size:var(--fs-xs);color:var(--muted)">Nenhum evento registrado.</div>`;
 
       const r = state.day.rateio;
       $("rtInsc").value=r.insc; $("rtTransp").value=r.transp; $("rtCampo").value=r.campo; $("rtOutros").value=r.outros; $("rtMode").value=r.mode; $("rtManual").value=r.manual;
@@ -2528,7 +2635,7 @@
         const bm = Math.floor((state.day.timeBench[id]||0)/60);
         const alert = bm >= state.day.rotLimit;
         return `<div class="kpi" style="${alert?'border-color:var(--red);background:var(--red-soft)':''}"><b>${bm}m</b><span>${esc(p.name)}${alert?' (RODÍZIO!)':''}</span></div>`;
-      }).join("") || `<div style="font-size:11.5px;color:var(--muted)">Inicie o cronômetro para acompanhar o rodízio.</div>`;
+      }).join("") || `<div style="font-size:var(--fs-xs);color:var(--muted)">Inicie o cronômetro para acompanhar o rodízio.</div>`;
     }
 
     // EXPORTAR WHATSAPP & PNG MULTI-FORMATO
@@ -2652,7 +2759,7 @@
     });
 
     // MODO SOL & PRELEÇÃO
-    $("sunBtn").addEventListener("click", () => { document.body.classList.toggle("sun"); renderPlayersOnPitch(); });
+    $("sunBtn").addEventListener("click", () => { document.body.classList.toggle("sun"); $("sunBtn").setAttribute("aria-pressed", document.body.classList.contains("sun")); renderPlayersOnPitch(); });
     const pWrap = $("pitchWrap"), pHome = pWrap.parentNode, pNext = pWrap.nextSibling;
     $("prelecaoBtn").addEventListener("click", () => {
       $("prTitle").textContent = `Atlético Paraíso × ${esc(getOpp().name)} — Preleção`;
