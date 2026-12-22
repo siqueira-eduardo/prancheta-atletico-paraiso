@@ -584,6 +584,18 @@ body.playing .ball-layer { z-index: 19; }
 #focusDrawerBody .pj-bloco button, #focusDrawerBody .pj-relogio button { min-height: 52px; font-size: var(--fs-md); font-weight: 800; }
 .pj-relogio { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.2); color: #fff; }
 .pj-relogio b { font-size: var(--fs-2xl); color: var(--gold); font-variant-numeric: tabular-nums; }
+
+/* J3: lances rápidos (gol, cartão, troca) */
+#focusDrawer { z-index: 70 !important; }
+.lc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (min-width: 821px) { .lc-grid { grid-template-columns: repeat(3, 1fr); } }
+#focusDrawerBody .lc-grid button { min-height: 52px; display: flex; align-items: center; gap: 6px; padding: 8px 10px; text-align: left; font-size: var(--fs-sm); }
+.lc-grid small { font-size: var(--fs-xs); color: #4ade80; font-weight: 800; }
+.lc-grid b { color: var(--gold); }
+.lc-extra, .pj-lances { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 10px; }
+#focusDrawerBody .lc-extra button, #focusDrawerBody .pj-lances button { min-height: 52px; font-size: var(--fs-md); font-weight: 800; }
+.sb-lances { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+#pane-diajogo .sb-lances button { min-height: 48px; padding: 8px 14px; font-size: var(--fs-sm); }
 </style>
 </head>
 <body class="focus">
@@ -901,6 +913,11 @@ body.playing .ball-layer { z-index: 19; }
                 <button id="clkPauseBtn" type="button" aria-label="Pausar cronômetro">⏸</button>
                 <button id="clkPlusBtn" type="button" aria-label="Mais um minuto">+1m</button>
                 <button id="clkResetBtn" type="button" aria-label="Zerar cronômetro">↺</button>
+              </div>
+              <div class="sb-lances" role="group" aria-label="Lances rápidos">
+                <button id="lanceAmarelo" type="button">🟨 Amarelo</button>
+                <button id="lanceVermelho" type="button">🟥 Vermelho</button>
+                <button id="lanceTroca" type="button">⇄ Troca</button>
               </div>
             </div>
             <div class="sb-time">
@@ -2284,7 +2301,8 @@ body.playing .ball-layer { z-index: 19; }
     });
 
     // GAVETAS DA TELA CHEIA: trocar jogada, jogador e formação sem sair do campo
-    function openDrawer(title, html) {
+    function openDrawer(title, html, alto) {
+      $("focusDrawer").style.maxHeight = alto || "46dvh";
       $("focusDrawerTitle").textContent = title;
       $("focusDrawerBody").innerHTML = html;
       $("focusDrawer").style.display = "block"; $("focusDrawer").scrollTop = 0;
@@ -2640,7 +2658,71 @@ body.playing .ball-layer { z-index: 19; }
 
     // DIA DE JOGO: PLACAR, CRONÔMETRO, FALTAS, SÚMULA, RATEIO, RODÍZIO
     const fmtClock = s => `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
-    window._score = (w, d) => { if (d>0 && navigator.vibrate) navigator.vibrate(120); if (w==="h") state.day.scoreH=Math.max(0,state.day.scoreH+d); else state.day.scoreA=Math.max(0,state.day.scoreA+d); save(); renderDay(); };
+    // GOL: o do Atlético pergunta quem fez (2 toques) e registra na súmula com o minuto; o do adversário é 1 toque.
+    // Tirar gol também tira o último lance de gol daquele time, para placar e súmula nunca divergirem.
+    window._score = (w, d) => {
+      if (w === "h" && d > 0) { abrirLance("gol"); return; }
+      const opp = getOpp()?.name || "Adversário", tipo = w === "h" ? "Gol" : "GolAdv";
+      if (d > 0) { state.day.scoreA++; state.day.events.unshift({ id: "e" + Date.now(), min: fmtClock(state.day.sec), type: "GolAdv", text: `Gol do ${esc(opp)}` }); if (navigator.vibrate) navigator.vibrate(120); }
+      else {
+        if (w === "h") state.day.scoreH = Math.max(0, state.day.scoreH - 1); else state.day.scoreA = Math.max(0, state.day.scoreA - 1);
+        const i = state.day.events.findIndex(e => e.type === tipo); if (i !== -1) state.day.events.splice(i, 1);
+      }
+      save(); renderDay();
+    };
+    // LANCES RÁPIDOS (gol, cartão, troca) em folha inferior com botões grandes
+    let lance = { tipo: "", idSai: "", evId: "" };
+    const emCampo = () => curM().starterIds.map((id, i) => ({ p: getP(id), slot: (curForm().slots[i] || {}).l || "" })).filter(x => x.p);
+    const botoesJog = (lista, acao) => `<div class="lc-grid">${lista.map(x => `<button type="button" data-lance="${acao}" data-id="${x.p.id}"><small>${esc(x.slot || x.p.pos)}</small><b>${esc(numTxt(x.p))}</b> ${esc(x.p.name)}${x.p.pres !== "Confirmado" ? ` <small>${esc(x.p.pres)}</small>` : ""}</button>`).join("")}</div>`;
+    function abrirLance(tipo) {
+      lance = { tipo, idSai: "", evId: "" };
+      if (tipo === "gol") openDrawer("⚽ Gol do Atlético: quem fez?", botoesJog(emCampo(), "autor") + `<div class="lc-extra"><button type="button" data-lance="semautor">Sem autor</button><button type="button" data-lance="fechar">Cancelar</button></div>`, "64dvh");
+      else if (tipo === "troca") openDrawer("⇄ Troca: quem sai?", botoesJog(emCampo(), "sai") + `<div class="lc-extra"><button type="button" data-lance="fechar">Cancelar</button></div>`, "64dvh");
+      else openDrawer(tipo === "amarelo" ? "🟨 Cartão amarelo: quem recebeu?" : "🟥 Cartão vermelho: quem recebeu?", botoesJog(emCampo(), "cartao") + `<div class="lc-extra"><button type="button" data-lance="fechar">Cancelar</button></div>`, "64dvh");
+    }
+    function registrarGol(p) {
+      const ev = { id: "e" + Date.now(), min: fmtClock(state.day.sec), type: "Gol", player: p ? p.name : "", assist: "", text: p ? `Gol: ${esc(numTxt(p))} ${esc(p.name)}` : "Gol (sem autor)" };
+      state.day.events.unshift(ev); state.day.scoreH++; lance.evId = ev.id;
+      if (navigator.vibrate) navigator.vibrate(120);
+      save(); renderDay();
+    }
+    $("focusDrawerBody").addEventListener("click", e => {
+      const b = e.target.closest("[data-lance]"); if (!b) return;
+      const k = b.dataset.lance, p = getP(b.dataset.id);
+      if (k === "fechar") { closeDrawer(); return; }
+      if (k === "autor" && p) {
+        registrarGol(p);
+        const outros = emCampo().filter(x => x.p.id !== p.id);
+        openDrawer(`⚽ Gol de ${p.name}! Teve assistência?`, botoesJog(outros, "assist") + `<div class="lc-extra"><button type="button" class="btn-gold" data-lance="fechar">Sem assistência</button><button type="button" class="btn-red" data-lance="desfazer">↶ Desfazer gol</button></div>`, "64dvh");
+        return;
+      }
+      if (k === "semautor") { registrarGol(null); closeDrawer(); toast("Gol registrado"); return; }
+      if (k === "assist" && p) {
+        const ev = state.day.events.find(x => x.id === lance.evId);
+        if (ev) { ev.assist = p.name; ev.text += ` (assist. ${esc(p.name)})`; save(); renderDay(); }
+        closeDrawer(); toast(`Gol e assistência de ${p.name} registrados`); return;
+      }
+      if (k === "desfazer") {
+        const i = state.day.events.findIndex(x => x.id === lance.evId);
+        if (i !== -1) { state.day.events.splice(i, 1); state.day.scoreH = Math.max(0, state.day.scoreH - 1); save(); renderDay(); }
+        closeDrawer(); toast("Gol desfeito"); return;
+      }
+      if (k === "cartao" && p) {
+        const t = lance.tipo === "amarelo" ? "Amarelo" : "Vermelho";
+        state.day.events.unshift({ id: "e" + Date.now(), min: fmtClock(state.day.sec), type: t, player: p.name, assist: "", text: `${t}: ${esc(numTxt(p))} ${esc(p.name)}` });
+        save(); renderDay(); closeDrawer(); toast(`Cartão ${t.toLowerCase()} para ${p.name}`); return;
+      }
+      if (k === "sai" && p) {
+        lance.idSai = p.id;
+        const banco = getBenchIds().map(id => getP(id)).filter(Boolean).sort((a, b) => (a.pres === "Confirmado" ? 0 : 1) - (b.pres === "Confirmado" ? 0 : 1));
+        openDrawer(`⇄ Sai ${p.name}: quem entra?`, banco.length ? botoesJog(banco.map(x => ({ p: x, slot: x.pos })), "entra") + `<div class="lc-extra"><button type="button" data-lance="fechar">Cancelar</button></div>` : `<p style="color:#fff">Banco vazio.</p>`, "64dvh");
+        return;
+      }
+      if (k === "entra" && p && lance.idSai) { swapIds(lance.idSai, p.id); closeDrawer(); }
+    });
+    $("lanceAmarelo").addEventListener("click", () => abrirLance("amarelo"));
+    $("lanceVermelho").addEventListener("click", () => abrirLance("vermelho"));
+    $("lanceTroca").addEventListener("click", () => abrirLance("troca"));
     window._foul = (w, d) => { if (w==="h") state.day.foulsH=Math.max(0,state.day.foulsH+d); else state.day.foulsA=Math.max(0,state.day.foulsA+d); save(); renderDay(); };
     // RELÓGIO POR HORÁRIO REAL: conta pelo relógio do aparelho, então continua certo com a tela apagada,
     // com o app em segundo plano ou depois de fechar e abrir de novo. O "rodando" fica só neste aparelho
@@ -2672,12 +2754,15 @@ body.playing .ball-layer { z-index: 19; }
           ${bloco("Atlético", d.scoreH, "gh+", "gh-", "btn-green")}${bloco(opp, d.scoreA, "ga+", "ga-", "btn-red")}
           ${bloco("Faltas Atlético", d.foulsH, "fh+", "fh-", "")}${bloco("Faltas " + opp, d.foulsA, "fa+", "fa-", "")}
         </div>
-        <div class="pj-relogio"><b id="pjClock">${fmtClock(d.sec)}</b><button type="button" class="${rel.rodando ? "" : "btn-green"}" data-pj="rel">${rel.rodando ? "⏸ Pausar" : "▶ Iniciar"}</button></div>`);
+        <div class="pj-relogio"><b id="pjClock">${fmtClock(d.sec)}</b><button type="button" class="${rel.rodando ? "" : "btn-green"}" data-pj="rel">${rel.rodando ? "⏸ Pausar" : "▶ Iniciar"}</button></div>
+        <div class="pj-lances"><button type="button" data-pj="l-amarelo">🟨 Amarelo</button><button type="button" data-pj="l-vermelho">🟥 Vermelho</button><button type="button" data-pj="l-troca">⇄ Troca</button></div>`, "62dvh");
     }
     $("focusPlacarBtn").addEventListener("click", abrirPainelJogo);
     $("focusDrawerBody").addEventListener("click", e => {
       const b = e.target.closest("[data-pj]"); if (!b) return;
       const k = b.dataset.pj;
+      if (k === "gh+") { abrirLance("gol"); return; }
+      if (k.startsWith("l-")) { abrirLance(k.slice(2)); return; }
       if (k === "rel") { rel.rodando ? pausarRelogio() : iniciarRelogio(); }
       else { const w = k[1] === "h" ? "h" : "a", d = k[2] === "+" ? 1 : -1; (k[0] === "g" ? window._score : window._foul)(w, d); }
       abrirPainelJogo();
