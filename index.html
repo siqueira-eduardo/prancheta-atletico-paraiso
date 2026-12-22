@@ -554,6 +554,10 @@ body.playing .ball-layer { z-index: 19; }
 #pane-diajogo [data-sub]:not(button) { width: 100%; max-width: 860px; margin-left: auto; margin-right: auto; box-sizing: border-box; }
 .el-semfoto { font-size: var(--fs-sm); letter-spacing: .5px; color: var(--muted); }
 @media (min-width: 641px) and (max-width: 1280px) { .brand-txt { display: none; } } /* tablet: só o escudo, para tudo caber em uma linha com rótulos */
+
+/* J1: relógio — verde enquanto roda, âmbar quando parado */
+.clock-num.rodando { color: var(--green); }
+#pane-diajogo button:disabled { opacity: .4; }
 </style>
 </head>
 <body class="focus">
@@ -2611,22 +2615,58 @@ body.playing .ball-layer { z-index: 19; }
     const fmtClock = s => `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
     window._score = (w, d) => { if (d>0 && navigator.vibrate) navigator.vibrate(120); if (w==="h") state.day.scoreH=Math.max(0,state.day.scoreH+d); else state.day.scoreA=Math.max(0,state.day.scoreA+d); save(); renderDay(); };
     window._foul = (w, d) => { if (w==="h") state.day.foulsH=Math.max(0,state.day.foulsH+d); else state.day.foulsA=Math.max(0,state.day.foulsA+d); save(); renderDay(); };
-    $("clkStartBtn").addEventListener("click", () => {
-      if (clk.timer) return;
-      manterTelaAcesa();
-      clk.timer = setInterval(() => {
-        state.day.sec++;
-        const stSet = new Set(curM().starterIds);
-        state.players.forEach(p => {
-          if (stSet.has(p.id)) state.day.timePlayed[p.id] = (state.day.timePlayed[p.id]||0) + 1;
-          else state.day.timeBench[p.id] = (state.day.timeBench[p.id]||0) + 1;
-        });
-        renderDay();
-      }, 1000);
+    // RELÓGIO POR HORÁRIO REAL: conta pelo relógio do aparelho, então continua certo com a tela apagada,
+    // com o app em segundo plano ou depois de fechar e abrir de novo. O "rodando" fica só neste aparelho
+    // (chave própria, não sincroniza): outro aparelho nunca dispara o relógio sozinho.
+    const REL_KEY = KEY + "_relogio";
+    let rel = { rodando: false, inicio: 0, base: 0 };
+    try { const r = JSON.parse(localStorage.getItem(REL_KEY) || "null"); if (r && r.rodando && r.inicio > 0) rel = r; } catch {}
+    const guardarRel = () => { try { localStorage.setItem(REL_KEY, JSON.stringify(rel)); } catch {} };
+    const guardarLocal = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }; // ponto de segurança, sem enviar à nuvem
+    let relUltimoSalvo = 0;
+    const segReal = () => rel.rodando ? rel.base + Math.max(0, Math.floor((Date.now() - rel.inicio) / 1000)) : state.day.sec;
+    function pintarRelogio() {
+      const el = $("clockDisplay"); el.textContent = fmtClock(state.day.sec); el.classList.toggle("rodando", rel.rodando);
+      $("clkStartBtn").disabled = rel.rodando; $("clkPauseBtn").disabled = !rel.rodando;
+    }
+    function tickRelogio() {
+      if (!rel.rodando) return;
+      const agora = segReal(), delta = agora - state.day.sec;
+      if (delta < 0) { rel.base = state.day.sec; rel.inicio = Date.now(); guardarRel(); return; } // estado trazido de outro aparelho
+      if (delta === 0) return;
+      const stSet = new Set(curM().starterIds); // quem estava em campo recebe o tempo (inclusive o que passou com a tela apagada)
+      state.players.forEach(p => { const k = stSet.has(p.id) ? "timePlayed" : "timeBench"; state.day[k][p.id] = (state.day[k][p.id] || 0) + delta; });
+      state.day.sec = agora;
+      pintarRelogio(); renderRodizio();
+      if (Date.now() - relUltimoSalvo > 5000) { guardarLocal(); relUltimoSalvo = Date.now(); }
+    }
+    function iniciarTicker() { if (!clk.timer) clk.timer = setInterval(tickRelogio, 500); manterTelaAcesa(); }
+    function pararTicker() { clearInterval(clk.timer); clk.timer = null; }
+    function iniciarRelogio() {
+      if (rel.rodando) return;
+      rel = { rodando: true, inicio: Date.now(), base: state.day.sec }; guardarRel(); iniciarTicker(); pintarRelogio(); save();
+    }
+    function pausarRelogio() {
+      if (!rel.rodando) return;
+      tickRelogio(); pararTicker(); rel = { rodando: false, inicio: 0, base: state.day.sec }; guardarRel(); pintarRelogio(); renderRodizio(); save();
+    }
+    function zerarRelogio() { pararTicker(); rel = { rodando: false, inicio: 0, base: 0 }; guardarRel(); state.day.sec = 0; save(); renderDay(); }
+    window._relogio = { iniciar: iniciarRelogio, pausar: pausarRelogio, zerar: zerarRelogio, rodando: () => rel.rodando };
+    $("clkStartBtn").addEventListener("click", iniciarRelogio);
+    $("clkPauseBtn").addEventListener("click", pausarRelogio);
+    $("clkPlusBtn").addEventListener("click", () => { state.day.sec += 60; if (rel.rodando) { rel.base += 60; guardarRel(); } save(); renderDay(); });
+    // Zerar pede um segundo toque (4 s) para não apagar o tempo do jogo por engano
+    let zerarArmado = 0;
+    $("clkResetBtn").addEventListener("click", () => {
+      const b = $("clkResetBtn");
+      if (!zerarArmado) {
+        zerarArmado = setTimeout(() => { zerarArmado = 0; b.textContent = "↺"; b.classList.remove("btn-red"); }, 4000);
+        b.textContent = "Zerar?"; b.classList.add("btn-red"); toast("Toque de novo para zerar o relógio"); return;
+      }
+      clearTimeout(zerarArmado); zerarArmado = 0; b.textContent = "↺"; b.classList.remove("btn-red"); zerarRelogio();
     });
-    $("clkPauseBtn").addEventListener("click", () => { clearInterval(clk.timer); clk.timer = null; save(); });
-    $("clkPlusBtn").addEventListener("click", () => { state.day.sec += 60; save(); renderDay(); });
-    $("clkResetBtn").addEventListener("click", () => { clearInterval(clk.timer); clk.timer=null; state.day.sec=0; save(); renderDay(); });
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") tickRelogio(); else if (rel.rodando) guardarLocal(); });
+    addEventListener("pagehide", () => { if (rel.rodando) { tickRelogio(); guardarLocal(); } });
     $("matchPeriod").addEventListener("change", e => { state.day.period = e.target.value; save(); });
     $("rotLimit").addEventListener("change", e => { state.day.rotLimit = Math.max(1, Number(e.target.value)||15); save(); renderDay(); });
 
@@ -2743,7 +2783,7 @@ body.playing .ball-layer { z-index: 19; }
         starters: curM().starterIds.map(id => { const p = getP(id); return p ? p.name : id; }),
         minutes: Object.fromEntries(Object.entries(state.day.timePlayed||{}).map(([id,sec]) => { const p = getP(id); return [p ? p.name : id, sec]; }).filter(([,sec]) => sec > 0))
       });
-      clearInterval(clk.timer); clk.timer = null;
+      pararTicker(); rel = { rodando: false, inicio: 0, base: 0 }; guardarRel();
       state.day.scoreH = 0; state.day.scoreA = 0; state.day.foulsH = 0; state.day.foulsA = 0;
       state.day.sec = 0; state.day.period = "1ºT"; state.day.events = [];
       state.day.timePlayed = {}; state.day.timeBench = {};
@@ -2755,7 +2795,7 @@ body.playing .ball-layer { z-index: 19; }
       $("scoreHome").textContent = state.day.scoreH; $("scoreAway").textContent = state.day.scoreA;
       $("foulsHome").textContent = state.day.foulsH; $("foulsAway").textContent = state.day.foulsA;
       $("scoreAwayName").textContent = getOpp()?.name.toUpperCase() || "ADVERSÁRIO";
-      $("clockDisplay").textContent = fmtClock(state.day.sec);
+      pintarRelogio();
       $("clockTarget").textContent = `2×${MODES[state.mode].halfMin} min`;
       $("matchPeriod").value = state.day.period;
       const lim = MODES[state.mode].foulLimit;
@@ -2778,6 +2818,9 @@ body.playing .ball-layer { z-index: 19; }
       $("rateioList").innerHTML = list.map(p => `<div class="row" onclick="window._togPay('${p.id}')"><div class="rname">${esc(p.name)}</div><span class="bdg ${r.paid[p.id]?'b-green':'b-gold'}">${r.paid[p.id]?'PAGO':'PENDENTE'}</span></div>`).join("");
 
       $("rotLimit").value = state.day.rotLimit;
+      renderRodizio();
+    }
+    function renderRodizio() {
       const stSet = new Set(curM().starterIds);
       $("rotationGrid").innerHTML = getBenchIds().slice(0,12).map(id => {
         const p = getP(id); if (!p) return "";
@@ -3067,7 +3110,7 @@ body.playing .ball-layer { z-index: 19; }
     async function manterTelaAcesa() {
       try { if ("wakeLock" in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request("screen"); wakeLock.addEventListener("release", () => wakeLock = null); } } catch {}
     }
-    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && clk.timer) manterTelaAcesa(); });
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && rel.rodando) manterTelaAcesa(); });
 
     fillFormSelect();
     fundirHenrique();
@@ -3088,6 +3131,9 @@ body.playing .ball-layer { z-index: 19; }
     assignByPosition();
     if (!localStorage.getItem(KEY+"_mig_jonatas_ld")) { const j = state.players.find(p=>p.name==="Jonatas"); if (j && j.pos==="A DEF") { j.pos="LD"; j.posQ=false; save(); } localStorage.setItem(KEY+"_mig_jonatas_ld","1"); } if (!localStorage.getItem(KEY+"_seletiva2027")) { seedSeletiva2027(); localStorage.setItem(KEY+"_seletiva2027","1"); }
     renderAll();
+    // Se o app foi fechado com o jogo rodando, o relógio volta rodando e já com o tempo que passou
+    if (rel.rodando) { tickRelogio(); iniciarTicker(); }
+    pintarRelogio();
     /* sempre abre no campo em tela cheia */
   })();
   </script>
