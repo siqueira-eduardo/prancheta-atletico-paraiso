@@ -2862,7 +2862,8 @@ body.playing .ball-layer { z-index: 19; }
           <div class="rname"><strong>Atlético ${m.scoreH}×${m.scoreA} ${esc(m.opp)}</strong>
             <div style="font-size:var(--fs-xs);color:var(--muted)">${esc(m.date)} • ${esc(m.modeLabel)}${m.tournament?` • 🏆 ${esc(m.tournament)}`:""}${m.events && m.events.length ? " • " + m.events.slice(0,4).map(ev => esc(ev.text)).join(" · ") : ""}</div>
           </div>
-          <button type="button" title="Apagar do histórico" onclick="window._delMatch('${m.id}')">🗑</button>
+          <button type="button" title="Resumo para o WhatsApp" aria-label="Resumo para o WhatsApp" onclick="window._resumoMatch('${m.id}')">📤</button>
+          <button type="button" title="Apagar do histórico" aria-label="Apagar do histórico" onclick="window._delMatch('${m.id}')">🗑</button>
         </div>`).join("") || `<div style="font-size:var(--fs-xs);color:var(--muted)">Nenhuma partida salva ainda. Ao fim do jogo, toca em "Encerrar e salvar partida".</div>`;
       renderStats(hist);
     }
@@ -2903,10 +2904,44 @@ body.playing .ball-layer { z-index: 19; }
     };
     $("histFilter").addEventListener("change", renderHistory);
     $("matchTourn").addEventListener("change", e => { state.activeTournamentId = e.target.value; save(); });
+    // RESUMO DA PARTIDA PARA O WHATSAPP: placar, gols com autor/assistência e minuto, cartões, trocas e minutos jogados
+    const decodificar = t => String(t || "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+    const minutoDe = mm => (parseInt(String(mm || "0").split(":")[0], 10) || 0) + 1; // 00:00-00:59 = 1º minuto
+    function resumoPartida(m) {
+      const ev = (m.events || []).slice().reverse(); // a súmula guarda o mais novo primeiro
+      const l = [`*ATLÉTICO PARAÍSO ${m.scoreH} × ${m.scoreA} ${String(m.opp || "ADVERSÁRIO").toUpperCase()}*`,
+        `📅 ${m.date} • ${m.modeLabel}${m.tournament ? ` • 🏆 ${m.tournament}` : ""}`];
+      if (m.foulsH || m.foulsA) l.push(`Faltas: ${m.foulsH} × ${m.foulsA}`);
+      const gols = ev.filter(e => e.type === "Gol" || e.type === "GolAdv");
+      if (gols.length) { l.push("", "⚽ *GOLS*"); gols.forEach(e => l.push(`• ${minutoDe(e.min)}' ${decodificar(e.text).replace(/^Gol: /, "")}`)); }
+      const cart = ev.filter(e => e.type === "Amarelo" || e.type === "Vermelho");
+      if (cart.length) { l.push("", "🟨 *CARTÕES*"); cart.forEach(e => l.push(`• ${minutoDe(e.min)}' ${decodificar(e.text).replace(/^(Amarelo|Vermelho): /, "")} (${e.type.toLowerCase()})`)); }
+      const subs = ev.filter(e => e.type === "Sub");
+      if (subs.length) { l.push("", "🔄 *TROCAS*"); subs.forEach(e => l.push(`• ${minutoDe(e.min)}' ${decodificar(e.text)}`)); }
+      const mins = Object.entries(m.minutes || {}).sort((a, b) => b[1] - a[1]);
+      if (mins.length) { l.push("", "⏱ *MINUTOS JOGADOS*", mins.map(([n, sec]) => `${n} ${Math.round(sec / 60)}'`).join(" • ")); }
+      return l.join("\n");
+    }
+    let resumoAtual = "";
+    function mostrarResumo(m) {
+      if (!m) return;
+      resumoAtual = resumoPartida(m);
+      openDrawer("🏁 Resumo da partida", `<textarea id="resumoTxt" readonly rows="9" style="width:100%;font-size:var(--fs-sm)">${esc(resumoAtual)}</textarea>
+        <div class="lc-extra"><button type="button" class="btn-green" data-res="share">📤 Compartilhar</button><button type="button" data-res="copy">📋 Copiar</button><button type="button" data-res="fechar">Fechar</button></div>`, "72dvh");
+    }
+    window._resumoMatch = id => mostrarResumo((state.history || []).find(x => x.id === id));
+    $("focusDrawerBody").addEventListener("click", async e => {
+      const b = e.target.closest("[data-res]"); if (!b) return;
+      if (b.dataset.res === "fechar") { closeDrawer(); return; }
+      if (b.dataset.res === "share" && navigator.share) { try { await navigator.share({ title: "Atlético Paraíso 2027", text: resumoAtual }); return; } catch {} }
+      copyStr(resumoAtual, "Resumo copiado! Cole no WhatsApp");
+    });
     $("saveMatchBtn").addEventListener("click", () => {
       const opp = getOpp();
       const resumo = `Atlético ${state.day.scoreH}×${state.day.scoreA} ${opp ? opp.name : "Adversário"}`;
-      if (!confirm(`Salvar no histórico: ${resumo}? O placar e a súmula do Dia de Jogo serão zerados pra próxima partida.`)) return;
+      const golsSumula = state.day.events.filter(e => e.type === "Gol").length;
+      const aviso = golsSumula !== state.day.scoreH ? `\n\nAtenção: o placar tem ${state.day.scoreH} gol(s) do Atlético e a súmula tem ${golsSumula}.` : "";
+      if (!confirm(`Salvar no histórico: ${resumo}? O placar e a súmula do Dia de Jogo serão zerados pra próxima partida.${aviso}`)) return;
       if (!Array.isArray(state.history)) state.history = [];
       state.history.unshift({
         id: "m_" + Date.now(),
@@ -2926,6 +2961,7 @@ body.playing .ball-layer { z-index: 19; }
       state.day.sec = 0; state.day.period = "1ºT"; state.day.events = [];
       state.day.timePlayed = {}; state.day.timeBench = {};
       save(); renderDay(); toast("Partida salva no histórico! 🏁");
+      mostrarResumo(state.history[0]);
     });
 
     function renderDay() {
