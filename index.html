@@ -558,6 +558,32 @@ body.playing .ball-layer { z-index: 19; }
 /* J1: relógio — verde enquanto roda, âmbar quando parado */
 .clock-num.rodando { color: var(--green); }
 #pane-diajogo button:disabled { opacity: .4; }
+
+/* J2: mini-placar na tela cheia. Celular: 2ª linha de 36 px; tablet: no meio da mesma barra (não perde altura) */
+#focusBar { flex-wrap: wrap; }
+#focusBar #focusPlacarBtn { order: 5; flex: 1 0 100%; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 36px; height: 36px; padding: 0 14px; font-size: var(--fs-lg); font-variant-numeric: tabular-nums; }
+#focusPlacarBtn b { min-width: .8em; text-align: center; }
+#focusPlacarBtn .fp-t { font-size: var(--fs-xs); opacity: .85; }
+#focusPlacarBtn .fp-x { opacity: .6; }
+#focusPlacarBtn .fp-clock { margin-left: 6px; color: var(--gold); }
+#focusPlacarBtn .fp-clock.rodando { color: #4ade80; }
+@media (max-width: 820px) {
+  body.focus .players-layer, body.focus .pitch-svg, body.focus .zones-svg, body.focus .tele-svg { top: 98px !important; height: calc(100% - 274px) !important; }
+}
+@media (min-width: 821px) {
+  #focusBar #focusPlacarBtn { order: 3; flex: 0 0 auto; margin: 0 auto; min-height: 44px; height: auto; }
+  #focusBar #focusPlayersBtn { margin-left: 0; }
+}
+.pj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pj-bloco { display: grid; gap: 6px; text-align: center; color: #fff; }
+.pj-bloco span { font-size: var(--fs-xs); font-weight: 800; opacity: .85; }
+.pj-bloco b { font-size: var(--fs-2xl); line-height: 1; }
+@media (min-width: 821px) { .pj-grid { grid-template-columns: repeat(4, 1fr); } }
+.pj-bt { display: grid; grid-template-columns: 1fr 2.4fr; gap: 6px; }
+.pj-grid { row-gap: 6px; }
+#focusDrawerBody .pj-bloco button, #focusDrawerBody .pj-relogio button { min-height: 52px; font-size: var(--fs-md); font-weight: 800; }
+.pj-relogio { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.2); color: #fff; }
+.pj-relogio b { font-size: var(--fs-2xl); color: var(--gold); font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body class="focus">
@@ -611,6 +637,7 @@ body.playing .ball-layer { z-index: 19; }
     <select id="focusForm" aria-label="Formação"></select>
     <button id="focusPlayersBtn" type="button" aria-label="Jogadores">👥<span class="fb-txt"> Jogadores</span></button>
     <button id="focusPlaysBtn" type="button" aria-label="Jogadas">📋<span class="fb-txt"> Jogadas</span></button>
+    <button id="focusPlacarBtn" type="button" aria-label="Placar e relógio. Toque para abrir o painel do jogo"><span class="fp-t">ATL</span><b id="fpH">0</b><span class="fp-x" aria-hidden="true">×</span><b id="fpA">0</b><span class="fp-t" id="fpOpp">ADV</span><span class="fp-clock" id="fpClock">00:00</span></button>
   </div>
   <div id="focusDrawer" style="position:fixed;inset:auto 0 0 0;z-index:42;max-height:46dvh;overflow-y:auto;background:rgba(1,23,62,.97);border-top:2px solid #c5020a;border-radius:16px 16px 0 0;padding:12px;display:none">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
@@ -2628,7 +2655,33 @@ body.playing .ball-layer { z-index: 19; }
     function pintarRelogio() {
       const el = $("clockDisplay"); el.textContent = fmtClock(state.day.sec); el.classList.toggle("rodando", rel.rodando);
       $("clkStartBtn").disabled = rel.rodando; $("clkPauseBtn").disabled = !rel.rodando;
+      pintarPlacarFoco();
     }
+    // Mini-placar da tela cheia: placar e relógio sempre à vista, sem sair do campo
+    function pintarPlacarFoco() {
+      $("fpH").textContent = state.day.scoreH; $("fpA").textContent = state.day.scoreA;
+      $("fpOpp").textContent = (getOpp()?.name || "ADV").slice(0, 3).toUpperCase();
+      const c = $("fpClock"); c.textContent = fmtClock(state.day.sec); c.classList.toggle("rodando", rel.rodando);
+      const pj = $("pjClock"); if (pj) pj.textContent = fmtClock(state.day.sec);
+    }
+    // Painel do jogo (abre ao tocar no mini-placar): gol, falta e relógio com botões grandes
+    function abrirPainelJogo() {
+      const d = state.day, opp = esc(getOpp()?.name || "Adversário");
+      const bloco = (nome, n, mais, menos, cls) => `<div class="pj-bloco"><span>${nome}</span><b>${n}</b><div class="pj-bt"><button type="button" data-pj="${menos}" aria-label="Tirar ${mais[0]==="f"?"falta":"gol"}">−</button><button type="button" class="${cls}" data-pj="${mais}">+ ${mais[0]==="f"?"Falta":"Gol"}</button></div></div>`;
+      openDrawer("⏱ Jogo", `<div class="pj-grid">
+          ${bloco("Atlético", d.scoreH, "gh+", "gh-", "btn-green")}${bloco(opp, d.scoreA, "ga+", "ga-", "btn-red")}
+          ${bloco("Faltas Atlético", d.foulsH, "fh+", "fh-", "")}${bloco("Faltas " + opp, d.foulsA, "fa+", "fa-", "")}
+        </div>
+        <div class="pj-relogio"><b id="pjClock">${fmtClock(d.sec)}</b><button type="button" class="${rel.rodando ? "" : "btn-green"}" data-pj="rel">${rel.rodando ? "⏸ Pausar" : "▶ Iniciar"}</button></div>`);
+    }
+    $("focusPlacarBtn").addEventListener("click", abrirPainelJogo);
+    $("focusDrawerBody").addEventListener("click", e => {
+      const b = e.target.closest("[data-pj]"); if (!b) return;
+      const k = b.dataset.pj;
+      if (k === "rel") { rel.rodando ? pausarRelogio() : iniciarRelogio(); }
+      else { const w = k[1] === "h" ? "h" : "a", d = k[2] === "+" ? 1 : -1; (k[0] === "g" ? window._score : window._foul)(w, d); }
+      abrirPainelJogo();
+    });
     function tickRelogio() {
       if (!rel.rodando) return;
       const agora = segReal(), delta = agora - state.day.sec;
