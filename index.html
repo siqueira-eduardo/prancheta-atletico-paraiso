@@ -3495,8 +3495,9 @@ rotulo = [x, a, b]; } }
     aplicarFotosGrupo();
     // Jorge Isidio é meia (Eduardo, 20/12/2026)
     if (!localStorage.getItem(KEY+"_mig_jorge_mei")) { const j = state.players.find(p=>p.name==="Jorge Isidio"); if (j && j.pos!=="MEI") { j.pos="MEI"; j.posQ=false; save(); } localStorage.setItem(KEY+"_mig_jorge_mei","1"); }
-    assignByPosition();
     if (!localStorage.getItem(KEY+"_mig_jonatas_ld")) { const j = state.players.find(p=>p.name==="Jonatas"); if (j && j.pos==="A DEF") { j.pos="LD"; j.posQ=false; save(); } localStorage.setItem(KEY+"_mig_jonatas_ld","1"); } if (!localStorage.getItem(KEY+"_seletiva2027")) { seedSeletiva2027(); localStorage.setItem(KEY+"_seletiva2027","1"); }
+    // Encaixa os titulares pela posição cadastrada UMA vez. Rodar em toda abertura desfazia as trocas feitas à mão.
+    if (!localStorage.getItem(KEY+"_mig_escala_pos")) { assignByPosition(); save(); localStorage.setItem(KEY+"_mig_escala_pos","1"); }
     renderAll();
     // Se o app foi fechado com o jogo rodando, o relógio volta rodando e já com o tempo que passou
     if (rel.rodando) { tickRelogio(); iniciarTicker(); }
