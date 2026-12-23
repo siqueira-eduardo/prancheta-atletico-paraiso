@@ -20,7 +20,7 @@ No ar: https://siqueira-eduardo.github.io/prancheta-atletico-paraiso/
 | --- | --- |
 | `index.html` | O app inteiro |
 | `sw.js` | Uso sem internet |
-| `tests/` | Testes. `node tests/todos.js` roda tudo em cerca de 20 s |
+| `tests/` | Testes. `node tests/todos.js` roda tudo em menos de 1 min |
 | [TATICAS.md](TATICAS.md) | Princípios das jogadas e as regras que o validador cobra |
 | [SINCRONIZACAO.md](SINCRONIZACAO.md) | Como a nuvem funciona |
 | [AUDITORIA.md](AUDITORIA.md) | O que os testes cobrem e o que só dá para conferir no aparelho |
