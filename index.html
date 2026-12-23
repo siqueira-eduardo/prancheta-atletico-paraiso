@@ -377,13 +377,21 @@
     .modal h3 { margin: 0 0 10px; font-size: var(--fs-md); }
     .m-act { display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-between; margin-top: 10px; }
 
-    .prelecao {
-      position: fixed; inset: 0; background: #070a0f; z-index: 200;
-      display: none; flex-direction: column; padding: 10px; gap: 8px;
-    }
-    .prelecao.open { display: flex; }
-    .prelecao-body { flex: 1; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(260px, .6fr); gap: 10px; min-height: 0; }
-    @media (max-width: 900px) { .prelecao-body { grid-template-columns: 1fr; overflow-y: auto; } }
+    .plano { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 12px; align-items: start; } .plano textarea { font-size: 16px; line-height: 1.35; } #abrirPrelecao { min-height: 48px; padding: 8px 18px; font-size: 15px; font-weight: 800; }
+    .pj-item { display: grid; grid-template-columns: 42px minmax(0, 1fr) 44px; gap: 10px; align-items: center; border-bottom: 1px solid var(--border); padding: 6px 0; } .pj-item img, .jg-marca img { border-radius: 5px; display: block; } .pj-item strong { display: block; font-size: 15px; } .pj-item small, .jg-marca small { font-size: 13px; color: var(--muted); display: block; } .pj-item button { min-height: 44px; padding: 0; }
+    .jg-marca { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 20px; color: #fff; } .jg-marca label { display: grid; grid-template-columns: 28px 42px minmax(0, 1fr); gap: 12px; align-items: center; min-height: 64px; border-bottom: 1px solid #23447d; cursor: pointer; } .jg-marca input { width: 26px; height: 26px; } .jg-marca strong { font-size: 15px; } #focusDrawer .jg-marca small { color: #b9c9e6; }
+    .prelecao { position: fixed; inset: 0; z-index: 110; background: #01173e; color: #fff; display: none; grid-template-rows: auto minmax(0, 1fr) auto; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+    .prelecao.open { display: grid; } .prelecao button { background: #0a2552; border: 1px solid #23447d; color: #fff; }
+    .pr-topo { display: flex; align-items: center; gap: 12px; padding: 8px 12px; font-size: 15px; color: #c9d6ee; } .pr-topo button { width: 48px; min-height: 44px; padding: 0; font-size: 16px; } #prTempo { margin-left: auto; font-variant-numeric: tabular-nums; }
+    .pr-pe { display: grid; grid-template-columns: 72px 1fr; gap: 10px; padding: 10px 12px 12px; } .pr-pe button { min-height: 60px; font-size: 20px; font-weight: 800; } .prelecao #prProx { background: #c5020a; border-color: #c5020a; } .pr-pe button:disabled { opacity: .35; }
+    .pr-palco { overflow-y: auto; overscroll-behavior: contain; padding: 6px clamp(14px, 4vw, 56px); display: grid; grid-template-columns: minmax(0, 1fr); touch-action: pan-y; } #prPalco { max-width: none; width: 100%; margin: 0; justify-content: stretch; justify-items: stretch; } .pr-palco > * { min-height: 0; animation: prEntra .32s ease-out; } @keyframes prEntra { from { opacity: 0; transform: translateX(18px); } } @media (prefers-reduced-motion: reduce) { .pr-palco > * { animation: none; } }
+    .pr-palco h2 { font-size: clamp(26px, 5.2vw, 52px); line-height: 1.08; margin: 0; text-wrap: balance; } .pr-palco h3 { margin: 0; } .pr-palco p { margin: 0; }
+    .pr-capa { align-self: center; display: grid; gap: 14px; justify-items: center; text-align: center; font-size: clamp(16px, 2.4vw, 24px); color: #c9d6ee; } .pr-capa h2 { color: #fff; font-size: clamp(34px, 7vw, 72px); } .pr-capa small { font-size: .42em; font-weight: 600; color: #c9d6ee; }
+    .pr-escala, .pr-jogada { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 10px; } .pr-escala canvas, .pr-jogada canvas { width: 100%; height: 100%; min-height: 0; border-radius: 12px; display: block; } .pr-escala h3 { font-size: 15px; color: #c9d6ee; margin: 6px 0 4px; } .pr-banco { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: clamp(14px, 1.8vw, 20px); } .pr-escala h2 { font-size: clamp(20px, 3.4vw, 40px); }
+    .pr-jogada h2 { font-size: clamp(22px, 3.6vw, 42px); } .pr-leg { font-size: clamp(16px, 2.2vw, 26px); line-height: 1.35; min-height: 2.8em; color: #c9d6ee; margin: 6px 0 10px !important; } .pr-leg b { color: #fff; } .pr-jogada button { min-height: 48px; font-size: 15px; padding: 8px 16px; }
+    .pr-pontos { align-content: center; display: grid; gap: clamp(20px, 4.5vh, 48px); } .pr-pontos section { border-left: 5px solid #c5020a; padding-left: clamp(14px, 2.4vw, 28px); } .pr-pontos h3 { font-size: clamp(15px, 2vw, 22px); color: #c9d6ee; font-weight: 600; margin-bottom: 4px; } .pr-pontos p { font-size: clamp(24px, 4.4vw, 46px); font-weight: 800; line-height: 1.16; text-wrap: balance; }
+    .pr-cobr { align-content: center; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px 28px; } .pr-cobr > div { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 14px; align-items: center; } .pr-cobr small { display: block; font-size: 15px; color: #c9d6ee; } .pr-cobr strong { font-size: clamp(20px, 3vw, 32px); line-height: 1.1; }
+    @media (orientation: landscape) and (min-width: 640px) { .pr-escala, .pr-jogada { grid-template: minmax(0, 1fr) / minmax(0, 1.5fr) minmax(220px, 1fr); gap: 28px; } .pr-escala > div, .pr-jogada > div { align-self: center; } .pr-jogada { grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr); } .pr-escala { grid-template-columns: minmax(0, 1fr) minmax(220px, .8fr); } }
 
     .toast {
       position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(18px);
@@ -631,7 +639,7 @@ body.cine-aberto { overflow: hidden; }
   <!-- TOPO -->
   <header class="topbar">
     <div class="brand">
-      <img src="escudo.jpg" alt="Escudo do Atlético Paraíso" width="38" height="44" style="border-radius:8px;object-fit:cover" />
+      <img src="escudo.png" alt="Escudo do Atlético Paraíso" width="36" height="47" />
       <div class="brand-txt">
         <h1>Prancheta Tática Pro<span class="h1-extra"> — Atlético Paraíso 2027 (v7)</span></h1>
         <div class="brand-meta">
@@ -860,18 +868,20 @@ body.cine-aberto { overflow: hidden; }
 
     <!-- ABA 4: PLAYBOOK & PLANO -->
     <section id="pane-taticas" class="pane">
-      <div class="g2">
+      <div class="plano">
         <div class="card">
-          <h2 class="card-t" style="margin-bottom:8px">Plano de Jogo & Cobradores Dinâmicos</h2>
+          <div class="card-h"><h2 class="card-t">Preleção</h2><button id="abrirPrelecao" class="btn-green" type="button">▶ Abrir preleção</button></div>
+          <p class="legenda">Três ideias curtas, uma para cada momento. É o que o time consegue levar para dentro de campo. O que você escrever fica salvo na hora.</p>
+          <div class="fld"><label for="ptCom">Com a bola</label><textarea id="ptCom" data-pt="com" rows="2" maxlength="140"></textarea></div>
+          <div class="fld"><label for="ptSem">Sem a bola</label><textarea id="ptSem" data-pt="sem" rows="2" maxlength="140"></textarea></div>
+          <div class="fld"><label for="ptTroca">Quando rouba ou perde</label><textarea id="ptTroca" data-pt="troca" rows="2" maxlength="140"></textarea></div>
+          <h3 class="el-grupo">Jogadas da preleção</h3>
+          <div id="planoJogadas"></div>
+        </div>
+        <div class="card">
+          <h2 class="card-t">Cobradores</h2>
           <div id="takerAlertBox"></div>
-          <div class="g2">
-            <div class="fld"><label>Estilo de marcação</label><input id="planStyle" type="text" /></div>
-            <div class="fld"><label>Altura do bloco</label><select id="planBlock"><option>Pressão Alta</option><option>Bloco Médio</option><option>Bloco Baixo</option></select></div>
-            <div class="fld"><label>Ritmo de transição</label><input id="planTempo" type="text" /></div>
-            <div class="fld"><label>Gatilho de pressão</label><input id="planTrigger" type="text" /></div>
-          </div>
           <div class="g2" id="takersGrid"></div>
-          <button id="savePlanBtn" class="btn-gold" type="button" style="width:100%">Salvar Plano & Cobradores</button>
         </div>
       </div>
     </section>
@@ -1228,24 +1238,11 @@ body.cine-aberto { overflow: hidden; }
     </div>
   </div>
 
-  <div id="prelecao" class="prelecao">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
-      <div>
-        <strong style="color:var(--gold);font-size:var(--fs-md)" id="prTitle">Preleção — Atlético Paraíso 2027</strong>
-        <div style="font-size:var(--fs-xs);color:var(--muted)" id="prSub"></div>
-      </div>
-      <div style="display:flex;gap:5px;flex-wrap:wrap">
-        <button id="prPlay" class="btn-green" type="button">▶ Tocar</button>
-        <button id="prClose" class="btn-red" type="button">✕ Sair (Esc)</button>
-      </div>
-    </div>
-    <div class="prelecao-body">
-      <div id="prStage" style="display:flex;align-items:center;justify-content:center;min-height:360px"></div>
-      <div class="card" style="overflow-y:auto">
-        <h3 class="card-t" style="color:var(--gold);margin-bottom:6px">Resumo da Preleção</h3>
-        <div id="prInfo" style="font-size:var(--fs-xs);line-height:1.5"></div>
-      </div>
-    </div>
+  <!-- PRELEÇÃO EM TELAS -->
+  <div id="prelecao" class="prelecao" role="dialog" aria-modal="true" aria-label="Preleção">
+    <header class="pr-topo"><button id="prClose" type="button" aria-label="Fechar a preleção">✕</button><span id="prConta"></span><span id="prTempo" aria-label="Tempo de preleção"></span></header>
+    <main id="prPalco" class="pr-palco"></main>
+    <footer class="pr-pe"><button id="prAnt" type="button" aria-label="Tela anterior">‹</button><button id="prProx" type="button">Próxima</button></footer>
   </div>
 
   <div id="toast" class="toast"></div>
@@ -2369,6 +2366,17 @@ rotulo = [x, a, b]; } }
       }
       // Câmera em pé: acompanha a jogada só na vertical, sem zoom que tonteie
       function camera(v, M, t) { const e = v.W / (v.C.W + MARG[v.mod] * 2), vis = v.H / e, g = MARG[v.mod]; if (vis >= v.C.H + g * 2) return -g - (vis - v.C.H - g * 2) / 2; const s = M.em(t), ys = s.n.slice(1).map(p => p[1]); return Motor.lim(((Math.min(...ys) + Math.max(...ys)) / 2 * .45 + s.b[1] * .55) - vis / 2, -g, v.C.H + g - vis); }
+      // Time parado em campo: foto, nome e camisa. Usado na preleção e na imagem para o grupo
+      function escalacao(cx, v, mod, form, gente, o) {
+        const C = Motor.MOD[mod], y0 = mod === "campo11" ? 3 : 4; v = { C, mod, z: 1, zx: 0, zy: 0, ...v }; const g = MARG[mod], larg = v.W / (C.W + g * 2), alt = v.H / (C.H + g * 2);
+        // o campo encolhe na altura se precisar: aqui importa caber o time inteiro, não a metragem
+        const P = p => [(p[0] + g) * larg, (p[1] + g) * alt], e = larg, desenho = { P, e, g };
+        campo(cx, v, desenho); const r = Motor.lim(Math.min(v.W * .062, v.H * .043), 15, 64), fs = Math.max(11, r * .62);
+        gente.forEach((p, i) => { const sl = form.slots[i]; if (!sl) return; const c = o.coords && o.coords[i] || sl, q = P([(c.x - 4) / 92 * C.W, (c.y - y0) / (100 - 2 * y0) * C.H]);
+          q[0] = Motor.lim(q[0], r * 1.5, v.W - r * 1.5); q[1] = Motor.lim(q[1], r + 4, v.H - r - fs * 1.9); pino(cx, q[0], q[1], r, p, true, false);
+          const nome = p ? nomeCurto(p) : "?", num = p ? String(p.num || "").trim() : "", cap = p && p.id === o.cap, tx = (num ? num + "  " : "") + nome + (cap ? " (C)" : ""); let f = fs; cx.font = `800 ${f}px system-ui,sans-serif`; while (cx.measureText(tx).width > v.W * .27 && f > 9) { f -= .5; cx.font = `800 ${f}px system-ui,sans-serif`; }
+          const w = cx.measureText(tx).width + f, y = q[1] + r + f * .95, x = Motor.lim(q[0], w / 2 + 2, v.W - w / 2 - 2); cx.fillStyle = "rgba(1,23,62,.94)"; caixa(cx, x, y, w, f * 1.55, f * .35); cx.fill(); cx.fillStyle = "#fff"; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText(tx, x, y + f * .06); });
+      }
       function miniatura(pl) {
         const M = montada(pl), cv = document.createElement("canvas"), d = 2, W = 84, H = 104; cv.width = W * d; cv.height = H * d; const cx = cv.getContext("2d"); cx.scale(d, d);
         const C = M.C, bs = M.K.map(k => k.b), ys = bs.map(b => b[1]), v = { W, H, C, mod: M.j.mod, deitado: false, cam: 0 }; const e = W / (C.W + MARG[v.mod] * 2), vis = H / e; v.cam = vis >= C.H ? -(vis - C.H) / 2 : Motor.lim((Math.min(...ys) + Math.max(...ys)) / 2 - vis / 2, -MARG[v.mod], C.H + MARG[v.mod] - vis);
@@ -2376,7 +2384,7 @@ rotulo = [x, a, b]; } }
         M.K.forEach(k => { if (k.e.quem == null) return; const p = P(typeof k.e.quem === "string" ? k.r[+k.e.quem.slice(1)] : k.n[k.e.quem]); cx.beginPath(); cx.arc(p[0], p[1], 4, 0, 7); cx.fillStyle = typeof k.e.quem === "string" ? "#0b1220" : "#c5020a"; cx.fill(); cx.lineWidth = 1.4; cx.stroke(); });
         const f = P(bs[bs.length - 1]); cx.beginPath(); cx.arc(f[0], f[1], 3, 0, 7); cx.fillStyle = "#ffd166"; cx.fill(); return cv.toDataURL("image/png");
       }
-      return { quadro, camera, miniatura, carrega, foto, lente, campo, MARG };
+      return { quadro, camera, miniatura, escalacao, carrega, foto, lente, campo, MARG };
     })();
     const _minis = new Map();
     function miniDe(pl) { const k = pl.id + (pl.custom ? (pl.steps || []).length : ""); if (!_minis.has(k)) { try { _minis.set(k, Cena.miniatura(pl)); } catch { _minis.set(k, ""); } } return _minis.get(k); }
@@ -2853,31 +2861,34 @@ rotulo = [x, a, b]; } }
     }
     $("showAllPlays").addEventListener("change", renderPlaybook);
 
+    const COBR = [["captain", "Capitão"], ["penalty", "Pênalti"], ["cornerR", "Escanteio da direita"], ["cornerL", "Escanteio da esquerda"], ["fkShort", "Falta perto"], ["fkLong", "Falta longe"], ["throwIn", "Lateral na área"]];
+    // Os três pontos nascem do plano antigo (estilo, bloco, ritmo e gatilho), que continua guardado
+    function pontos() { const p = state.plan, q = p.pontos || {}; return { com: q.com != null ? q.com : p.tempo || "", sem: q.sem != null ? q.sem : [p.block, p.style].filter(Boolean).join(". "), troca: q.troca != null ? q.troca : p.trigger ? "Pressiona junto no gatilho: " + p.trigger.charAt(0).toLowerCase() + p.trigger.slice(1) : "" }; }
+    const jogadasPrelecao = () => (state.plan.jogadas || []).map(id => allPlays().find(p => p.id === id)).filter(p => p && p.mod === state.mode);
     function renderPlan() {
-      $("planStyle").value = state.plan.style; $("planBlock").value = state.plan.block;
-      $("planTempo").value = state.plan.tempo; $("planTrigger").value = state.plan.trigger;
-      const stSet = new Set(curM().starterIds);
-      const defs = [
-        ["captain","Capitão (C)"],["cornerR","Escanteio Direito"],["cornerL","Escanteio Esquerdo"],
-        ["fkShort","Falta Curta"],["fkLong","Falta Longa"],["penalty","Pênalti"],["throwIn","Lateral Longo"]
-      ];
-      const alerts = [];
-      $("takersGrid").innerHTML = defs.map(([k,lbl]) => {
-        const cur = state.plan.takers[k];
-        const cp = getP(cur);
-        if (cp && (!stSet.has(cur) || cp.pres !== "Confirmado")) {
-          alerts.push(`${lbl}: <strong>${esc(cp.name)}</strong> (${!stSet.has(cur)?"RES":""}${cp.pres!=="Confirmado"?` ${esc(cp.pres)}`:""})`);
-        }
-        return `<div class="fld"><label>${lbl}</label><select data-tk="${k}">${state.players.map(p => `<option value="${p.id}" ${p.id===cur?'selected':''}>${esc(numTxt(p))} ${esc(p.name)} [${stSet.has(p.id)?'TIT':'RES'}${p.pres!=='Confirmado'?' • '+p.pres:''}${p.isGuest?' • AV':''}]</option>`).join("")}</select></div>`;
+      const pt = pontos(); document.querySelectorAll("[data-pt]").forEach(t => { if (document.activeElement !== t) t.value = pt[t.dataset.pt]; });
+      const jg = jogadasPrelecao();
+      $("planoJogadas").innerHTML = jg.map(p => `<div class="pj-item"><img src="${miniDe(p)}" alt="" width="42" height="52"><div><strong>${esc(p.name)}</strong><small>${esc(catDe(p))}</small></div><button type="button" data-tiraj="${esc(p.id)}" aria-label="Tirar ${esc(p.name)} da preleção">✕</button></div>`).join("") + `<div class="linha-bt" style="margin-top:8px"><button type="button" id="escolherJogadas">${jg.length ? "+ Outra jogada" : "Escolher jogadas"}</button></div>` + (jg.length > 3 ? `<p class="legenda" style="margin-top:6px">Mais de três jogadas numa preleção costuma não fixar.</p>` : "");
+      const stSet = new Set(curM().starterIds), alerts = [];
+      $("takersGrid").innerHTML = COBR.map(([k, lbl]) => {
+        const cur = state.plan.takers[k], cp = getP(cur);
+        if (cp && (!stSet.has(cur) || cp.pres !== "Confirmado")) alerts.push(`<strong>${esc(cp.name)}</strong> (${lbl.toLowerCase()}) ${!stSet.has(cur) ? "está no banco" : cp.pres === "Ausente" ? "está fora" : "está em dúvida"}`);
+        const op = (t, l) => l.length ? `<optgroup label="${t}">${l.map(p => `<option value="${esc(p.id)}" ${p.id === cur ? "selected" : ""}>${esc(numTxt(p))} ${esc(p.name)}</option>`).join("")}</optgroup>` : "";
+        return `<div class="fld"><label for="tk_${k}">${lbl}</label><select id="tk_${k}" data-tk="${k}">${cp ? "" : `<option value="" selected>Ninguém definido</option>`}${op("Titulares", curM().starterIds.map(getP).filter(Boolean))}${op("Banco", getBenchIds().map(getP).filter(Boolean))}</select></div>`;
       }).join("");
-      $("takerAlertBox").innerHTML = alerts.length ? `<div class="alert danger">⚠️ Cobrador(es) no banco/dúvida/ausente: ${alerts.join(" | ")}</div>` : "";
+      $("takerAlertBox").innerHTML = alerts.length ? `<div class="alert danger">Conferir: ${alerts.join("; ")}.</div>` : "";
     }
-    $("savePlanBtn").addEventListener("click", () => {
-      state.plan.style = $("planStyle").value; state.plan.block = $("planBlock").value;
-      state.plan.tempo = $("planTempo").value; state.plan.trigger = $("planTrigger").value;
-      document.querySelectorAll("[data-tk]").forEach(s => state.plan.takers[s.dataset.tk] = s.value);
-      save(); renderAll(); toast("Plano de jogo e cobradores salvos!");
+    let _salvaPt = 0;
+    $("pane-taticas").addEventListener("input", e => { const t = e.target.closest("[data-pt]"); if (!t) return; state.plan.pontos = { ...pontos(), [t.dataset.pt]: t.value }; clearTimeout(_salvaPt); _salvaPt = setTimeout(save, 400); });
+    $("pane-taticas").addEventListener("change", e => { const t = e.target.closest("[data-tk]"); if (t) { state.plan.takers[t.dataset.tk] = t.value; save(); renderPlan(); renderPlayersOnPitch(); toast("Cobrador salvo"); } else if (e.target.closest("[data-pt]")) save(); });
+    $("pane-taticas").addEventListener("click", e => {
+      const x = e.target.closest("[data-tiraj]"); if (x) { state.plan.jogadas = state.plan.jogadas.filter(i => i !== x.dataset.tiraj); save(); renderPlan(); return; }
+      if (e.target.closest("#escolherJogadas")) escolherJogadas(); if (e.target.closest("#abrirPrelecao")) abrirPrelecao();
     });
+    function escolherJogadas() {
+      const na = state.plan.jogadas || []; openDrawer("Jogadas da preleção", `<div class="jg-marca">${jogadasDa(state.mode).map(p => `<label><input type="checkbox" data-marca="${esc(p.id)}" ${na.includes(p.id) ? "checked" : ""}><img src="${miniDe(p)}" alt="" width="42" height="52"><span><strong>${esc(p.name)}</strong><small>${esc(catDe(p))}</small></span></label>`).join("")}</div>`, "82dvh");
+    }
+    $("focusDrawerBody").addEventListener("change", e => { const c = e.target.closest("[data-marca]"); if (!c) return; const l = (state.plan.jogadas || []).filter(i => i !== c.dataset.marca); if (c.checked) l.push(c.dataset.marca); state.plan.jogadas = l; save(); renderPlan(); });
 
     // DIA DE JOGO: PLACAR, CRONÔMETRO, FALTAS, SÚMULA, RATEIO, RODÍZIO
     const fmtClock = s => `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
@@ -3411,16 +3422,50 @@ rotulo = [x, a, b]; } }
 
     // MODO SOL & PRELEÇÃO
     $("sunBtn").addEventListener("click", () => { document.body.classList.toggle("sun"); $("sunBtn").setAttribute("aria-pressed", document.body.classList.contains("sun")); renderPlayersOnPitch(); });
-    const pWrap = $("pitchWrap"), pHome = pWrap.parentNode, pNext = pWrap.nextSibling;
-    $("prelecaoBtn").addEventListener("click", () => {
-      $("prTitle").textContent = `Atlético Paraíso × ${esc(getOpp().name)} — Preleção`;
-      $("prSub").textContent = `${MODES[state.mode].label} • ${curForm().label} • Siqueira designer`;
-      $("prInfo").innerHTML = `<p><strong>Jogada:</strong> ${esc(getPlay().name)}<br/>${esc(getPlay().desc)}</p><p><strong>Bloco:</strong> ${esc(state.plan.block)}<br/><strong>Estilo:</strong> ${esc(state.plan.style)}<br/><strong>Gatilho:</strong> ${esc(state.plan.trigger)}</p>`;
-      $("prStage").appendChild(pWrap); $("prelecao").classList.add("open");
-    });
-
-    $("prClose").addEventListener("click", () => { pHome.insertBefore(pWrap, pNext); $("prelecao").classList.remove("open"); });
-    $("prPlay").addEventListener("click", () => cineAbre(getPlay().id));
+    // PRELEÇÃO: uma ideia por tela, para mostrar no tablet com o time em volta
+    const prel = { telas: [], i: 0, raf: 0, ini: 0, rel: 0 };
+    function montaPrelecao() {
+      const o = getOpp() || {}, pt = pontos(), t = [], tk = state.plan.takers;
+      t.push({ n: "O jogo", h: `<div class="pr-capa"><img src="escudo.png" alt="" width="150" height="195"><p>${esc([o.comp, MODES[state.mode].label].filter(Boolean).join(", "))}</p><h2>Atlético Paraíso<br><small>contra</small> ${esc(o.name || "Adversário")}</h2><p>${esc([o.date, o.loc].filter(Boolean).join(", "))}</p></div>` });
+      t.push({ n: "Quem começa", escala: true, h: `<div class="pr-escala"><canvas></canvas><div><h2>${esc(curForm().label)}</h2><h3>No banco</h3><p class="pr-banco">${getBenchIds().map(getP).filter(p => p && p.pres !== "Ausente").map(p => `<span>${esc(nomeCurto(p))}</span>`).join("")}</p></div></div>` });
+      const p3 = [["Com a bola", pt.com], ["Sem a bola", pt.sem], ["Quando rouba ou perde", pt.troca]].filter(x => x[1].trim());
+      if (p3.length) t.push({ n: "Três ideias", h: `<div class="pr-pontos">${p3.map(x => `<section><h3>${x[0]}</h3><p>${esc(x[1])}</p></section>`).join("")}</div>` });
+      if (o.star || o.notes) t.push({ n: "O rival", h: `<div class="pr-pontos"><h2>${esc(o.name)}${o.form ? `, ${esc(o.form)}` : ""}</h2>${o.star ? `<section><h3>Olho nele</h3><p>${esc(o.star)}</p></section>` : ""}${o.notes ? `<section><h3>Atenção</h3><p>${esc(o.notes)}</p></section>` : ""}</div>` });
+      jogadasPrelecao().forEach(pl => t.push({ n: "Jogada", pl, h: `<div class="pr-jogada"><canvas></canvas><div><h2>${esc(pl.name)}</h2><p class="pr-leg"></p><button type="button" data-prjog="${esc(pl.id)}">Ver passo a passo</button></div></div>` }));
+      const cb = []; COBR.forEach(([k, l]) => { const p = getP(tk[k]); if (!p) return; const j = cb.find(x => x[1] === p); if (j) j[0] += ", " + l.toLowerCase(); else cb.push([l, p]); }); // um cartão por atleta, com tudo que ele cobra
+      if (cb.length) t.push({ n: "Bola parada", h: `<div class="pr-cobr">${cb.map(([l, p]) => `<div>${avatarHtml(p, 72)}<span><small>${l}</small><strong>${esc(nomeCurto(p))}</strong></span></div>`).join("")}</div>` });
+      return t;
+    }
+    // Canvas nítido, do tamanho que ocupa na tela
+    function telaDe(cv) { const b = cv.getBoundingClientRect(), d = Math.min(3, devicePixelRatio || 1); cv.width = b.width * d; cv.height = b.height * d; const cx = cv.getContext("2d"); cx.setTransform(d, 0, 0, d, 0, 0); return { cx, W: b.width, H: b.height, deitado: b.width > b.height * 1.15 }; }
+    function prMostra(i) {
+      cancelAnimationFrame(prel.raf); prel.i = Motor.lim(i, 0, prel.telas.length - 1); const t = prel.telas[prel.i], palco = $("prPalco");
+      palco.innerHTML = t.h; palco.scrollTop = 0; $("prConta").textContent = `${t.n}, ${prel.i + 1} de ${prel.telas.length}`; $("prAnt").disabled = prel.i === 0; $("prProx").textContent = prel.i === prel.telas.length - 1 ? "Bora pro jogo" : "Próxima";
+      const cv = palco.querySelector("canvas"); if (!cv) return; const c = telaDe(cv);
+      if (t.escala) { const gente = curM().starterIds.map(getP), desenha = () => Cena.escalacao(c.cx, { W: c.W, H: c.H, deitado: false }, state.mode, curForm(), gente, { cap: state.plan.takers.captain, coords: curM().coords }); desenha(); Cena.carrega(gente).then(() => { if (cv.isConnected) desenha(); }); return; }
+      const M = montada(t.pl), gente = genteDa(comoJogada(t.pl)), leg = palco.querySelector(".pr-leg"), op = getOpp(); let t0 = 0, q0 = -1, cam = null, espera = 1.4, tt = 0; Cena.carrega(gente);
+      const anda = ts => {
+        if (!cv.isConnected || !$("prelecao").classList.contains("open")) return; const dt = t0 ? Math.min(.05, (ts - t0) / 1000) : 0; t0 = ts;
+        // toca sozinha, com uma pausa curta em cada etapa para dar tempo de ler, e recomeça no fim
+        if ($("cine").hidden && !calmo.matches) { if (espera > 0) espera -= dt; else if (tt >= M.total) { tt = 0; espera = 1.4; } else { const antes = M.em(tt).k; tt = Math.min(M.total, tt + dt); if (tt >= M.total) espera = 2.4; else if (M.em(tt).k !== antes) espera = 1.1; } }
+        const s = M.em(tt), q = tt >= M.total ? M.K.length - 1 : tt === 0 ? 0 : Math.min(M.K.length - 1, s.k + 1), v = { W: c.W, H: c.H, C: M.C, mod: M.j.mod, deitado: c.deitado, cam: 0, z: 1, zx: 0, zy: 0 };
+        if (!c.deitado) { const a = Cena.camera(v, M, tt); cam = cam == null ? a : cam + (a - cam) * .08; v.cam = cam; }
+        Cena.quadro(c.cx, v, M, tt, q, { gente, rivais: true, cores: op && [op.col1] }); if (q !== q0) { q0 = q; leg.innerHTML = textoJog(M.K[q].e.n || t.pl.desc || "", gente); }
+        prel.raf = requestAnimationFrame(anda); };
+      prel.raf = requestAnimationFrame(anda);
+    }
+    function abrirPrelecao() {
+      prel.telas = montaPrelecao(); prel.ini = Date.now(); $("prelecao").classList.add("open"); document.body.classList.add("cine-aberto"); armarVoltar(); prMostra(0); manterTelaAcesa(); clearInterval(prel.rel);
+      const rl = () => { $("prTempo").textContent = fmtClock(Math.floor((Date.now() - prel.ini) / 1000)); }; rl(); prel.rel = setInterval(rl, 1000);
+      try { const f = $("prelecao").requestFullscreen; if (f) f.call($("prelecao").parentNode === document.body ? document.documentElement : $("prelecao")).catch(() => {}); } catch {}
+    }
+    function fecharPrelecao() { cancelAnimationFrame(prel.raf); clearInterval(prel.rel); $("prelecao").classList.remove("open"); document.body.classList.remove("cine-aberto"); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
+    $("prelecaoBtn").addEventListener("click", abrirPrelecao); $("prClose").addEventListener("click", fecharPrelecao);
+    $("prAnt").addEventListener("click", () => prMostra(prel.i - 1)); $("prProx").addEventListener("click", () => prel.i === prel.telas.length - 1 ? fecharPrelecao() : prMostra(prel.i + 1));
+    $("prPalco").addEventListener("click", e => { const b = e.target.closest("[data-prjog]"); if (b) cineAbre(b.dataset.prjog); });
+    { let x0 = null; $("prPalco").addEventListener("pointerdown", e => { x0 = [e.clientX, e.clientY]; }); $("prPalco").addEventListener("pointerup", e => { if (!x0) return; const dx = e.clientX - x0[0], dy = e.clientY - x0[1]; x0 = null; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) prMostra(prel.i + (dx < 0 ? 1 : -1)); }); }
+    addEventListener("keydown", e => { if (!$("prelecao").classList.contains("open") || !$("cine").hidden) return; if (e.key === "Escape") fecharPrelecao(); else if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { e.preventDefault(); if (prel.i < prel.telas.length - 1) prMostra(prel.i + 1); } else if (e.key === "ArrowLeft" || e.key === "PageUp") prMostra(prel.i - 1); });
+    addEventListener("resize", () => { if ($("prelecao").classList.contains("open") && $("cine").hidden) { clearTimeout(prel.rs); prel.rs = setTimeout(() => prMostra(prel.i), 200); } });
 
     // NAVEGAÇÃO
     function abrirAba(t, focar) {
