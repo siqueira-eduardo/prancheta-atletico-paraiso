@@ -1358,7 +1358,7 @@ body.cine-aberto { overflow: hidden; }
       const afasta = (p, outros, min) => { let q = p; outros.forEach(a => { const d = dist(q, a); if (d < min) q = d < .01 ? [a[0] + min, a[1]] : [a[0] + (q[0] - a[0]) / d * min, a[1] + (q[1] - a[1]) / d * min]; }); return q; };
       const andar = (de, para, max) => { const d = dist(de, para); return d <= max ? para.slice() : [de[0] + (para[0] - de[0]) * max / d, de[1] + (para[1] - de[1]) * max / d]; };
       function monta(j) {
-        const C = MOD[j.mod], livreBloco = j.parada || j.mod !== "campo11", N = C.n, K = [], visto = {}; let fixo = {}, fixoR = {};
+        const C = MOD[j.mod], livreBloco = j.parada || j.mod !== "campo11", N = C.n, K = [], visto = {}, vistoR = {}; let fixo = {}, fixoR = {};
         j.etapas.forEach((e, k) => {
           const ant = K[k - 1], fase = e.fase || (ant ? ant.fase : j.fase || "atq");
           if (e.solta === "todos") fixo = {}; else (e.solta || []).forEach(i => delete fixo[i]);
@@ -1366,6 +1366,8 @@ body.cine-aberto { overflow: hidden; }
           Object.assign(fixo, e.pos || {}); Object.assign(fixoR, e.rv || {});
           Object.keys(e.pos || {}).concat(typeof e.quem === "number" ? e.quem : []).forEach(i => { visto[i] = k; });
           if (!livreBloco) Object.keys(fixo).forEach(i => { if (+i && k - visto[i] >= 2) delete fixo[i]; }); // já fez a parte dele: volta a formar o bloco
+          Object.keys(e.rv || {}).forEach(i => { vistoR[i] = k; }); if (typeof e.quem === "string") vistoR[+e.quem.slice(1)] = k;
+          if (!livreBloco) Object.keys(fixoR).forEach(i => { if (+i && k - vistoR[i] >= 2) delete fixoR[i]; }); // o rival também recompõe, ninguém deles fica de estátua
           const rivalTem = typeof e.quem === "string"; // "r5" = rival 5 com a bola
           let ref = e.bola || (rivalTem ? fixoR[+e.quem.slice(1)] : (fixo[e.quem] || (ant && ant.n[e.quem]))) || [C.W / 2, C.H / 2];
           const bl = j.mod === "campo11" ? blocoNosso(fase, ref) : null;
@@ -1385,7 +1387,9 @@ body.cine-aberto { overflow: hidden; }
           let r = Array.from({ length: j.rivais || N }, (_, i) => { const p = fixoR[i] || base[i]; return ant ? andar(ant.r[i], p, (i ? (e.livre ? .7 : 1) : .9) * C.corre * dur) : p.slice(); });
           if (!livreBloco) r = r.map((p, i) => { if (fixoR[i]) return p; let q = p; n.forEach(a => { const d = dist(q, a); if (d < C.rival && d > .01) q = [a[0] + (q[0] - a[0]) / d * C.rival, a[1] + (q[1] - a[1]) / d * C.rival]; }); return q; });
           const prox = j.etapas[k + 1], alvoProx = prox && prox.tipo !== "conduz" && (prox.bola || (prox.pos && prox.pos[prox.quem])), vao = C.corte * 1.7;
-          r = r.map((p, i) => { if (!i || fixoR[i]) return p; let q = p; if (ant && tipo !== "conduz") q = foraDaLinha(q, ant.b, ref, vao); if (alvoProx) q = foraDaLinha(q, ref, alvoProx, vao); return q; });
+          r = r.map((p, i) => { if (!i || fixoR[i]) return p; let q = p; if (ant && tipo !== "conduz") q = foraDaLinha(q, ant.b, ref, vao); if (alvoProx) q = foraDaLinha(q, ref, alvoProx, vao);
+            n.forEach(a => { const d = dist(q, a); if (d < C.perto * .45) q = d < .01 ? [q[0], q[1] - C.perto * .45] : [a[0] + (q[0] - a[0]) / d * C.perto * .45, a[1] + (q[1] - a[1]) / d * C.perto * .45]; });
+            return ant ? andar(ant.r[i], q, C.corre * 1.04 * dur) : q; });
           K.push({ e, n, r, b: ref, fase, dur, t: ant ? ant.t + dur : 0, tipo });
         });
         const T = K.map(k => k.t), total = T[T.length - 1] || .01, ultima = T.length - 1;
@@ -1410,7 +1414,7 @@ body.cine-aberto { overflow: hidden; }
           else {
             const t0 = soltura(k + 1);
             if (t < t0) b = saida(k, t);
-            else { voo = true; f = lim((t - t0) / Math.max(.05, T[k + 1] - t0), 0, 1), alto = B.tipo === "alto" || B.tipo === "cruza", s = alto ? f : 1 - Math.pow(1 - f, 1.25), o = saida(k, t0), c = chegada(k + 1);
+            else { voo = true; f = lim((t - t0) / Math.max(.05, T[k + 1] - t0), 0, 1); const alto = B.tipo === "alto" || B.tipo === "cruza", s = alto ? f : 1 - Math.pow(1 - f, 1.25), o = saida(k, t0), c = chegada(k + 1);
               b = [o[0] + (c[0] - o[0]) * s, o[1] + (c[1] - o[1]) * s]; if (alto) z = Math.sin(Math.PI * f) * (B.tipo === "alto" ? 1 : .7); }
           }
           return { n, r, b, z, voo, f, k, etapa: t >= total ? ultima : k };
@@ -1448,15 +1452,15 @@ body.cine-aberto { overflow: hidden; }
         { quem: 4, tipo: "passe", livre: true, pos: { 4: [41, 60], 5: [5, 48] }, t: "Virar o corpo", n: "{4} recebe já virado para a esquerda. {5} abre bem na linha." },
         { quem: 5, tipo: "alto", livre: true, pos: { 5: [6, 39] }, t: "Inverter", n: "Bola longa. O lateral deles tem 20 metros para correr e não chega." },
         { quem: 5, tipo: "conduz", livre: true, solta: [4], pos: { 5: [9, 22], 9: [28, 20], 10: [42, 19], 8: [36, 30] }, t: "Atacar o espaço", n: "{5} conduz em velocidade. Os atacantes seguram a linha dos zagueiros." },
-        { quem: 10, tipo: "cruza", pos: { 10: [43, 9.5], 9: [31, 10], 8: [36, 19] }, t: "Segundo poste", n: "Cruzamento por cima dos zagueiros, que estão olhando para a bola." },
-        { quem: 10, tipo: "cabeca", bola: [32.2, -1.4], pos: { 10: [42, 8.5] }, t: "Gol", n: "{10} cabeceia no canto contrário ao que a bola veio." }] },
+        { quem: 10, tipo: "cruza", pos: { 10: [43, 9.5], 9: [31, 10], 8: [36, 19] }, rv: { 0: [34.5, 1.5] }, t: "Segundo poste", n: "Cruzamento por cima dos zagueiros, que estão olhando para a bola." },
+        { quem: 10, tipo: "cabeca", bola: [33.4, -1.4], pos: { 10: [42, 8.5] }, rv: { 0: [34.5, 1.5] }, t: "Gol", n: "{10} cabeceia no canto contrário ao que a bola veio." }] },
       { id: "c4", mod: "campo11", form: "4-4-2-los", cat: "Transição & Gegenpress", name: "Perdeu, pressiona (5 segundos)", desc: "Os três mais perto fecham na hora. Recuperar logo é o melhor ataque.", fase: "def", recupera: { etapa: 3, s: 5 }, gol: true, etapas: [
         { quem: "r6", rv: { 0: [34, 5], 1: [14, 28], 2: [25, 24], 3: [42, 24], 4: [54, 28], 5: [13, 38], 6: [34, 38], 7: [47, 36], 8: [58, 42], 9: [28, 55], 10: [42, 57] }, pos: { 0: [34, 76], 1: [57, 53], 2: [25, 61], 3: [43, 61], 4: [37, 52], 5: [10, 53], 6: [23, 47], 7: [48, 46], 8: [32, 43], 9: [25, 33], 10: [43, 32] }, t: "Perdemos a bola", n: "Ninguém reclama, ninguém volta. O relógio começou: 5 segundos." },
         { quem: "r6", tipo: "conduz", rv: { 6: [36, 40.5] }, pos: { 8: [34, 44.5], 10: [41, 36], 7: [43, 44], 9: [30, 33], 4: [38, 50] }, t: "Fechar a gaiola", n: "{8} de frente, {10} por trás, {7} no lado. {4} tira o passe para a frente." },
-        { quem: "r3", tipo: "passe", rv: { 3: [43, 24.5] }, pos: { 10: [44, 30], 9: [31, 28], 8: [36, 40], 7: [48, 39] }, t: "Só sobrou voltar", n: "O passe vai para trás, forçado. {10} já corre antes da bola chegar." },
+        { quem: "r3", tipo: "passe", rv: { 3: [43, 24.5] }, pos: { 10: [44, 30], 9: [31, 28], 8: [38, 41.5], 7: [48, 39] }, t: "Só sobrou voltar", n: "O passe vai para trás, forçado. {10} já corre antes da bola chegar." },
         { quem: 10, tipo: "passe", fase: "trans", solta: [4, 6, 7], rv: { 4: [56, 25] }, pos: { 10: [48, 24], 9: [34, 24.5], 8: [39, 33] }, t: "Roubou", n: "{10} corta o passe seguinte. Zaga deles aberta, porque estava saindo para jogar." },
         { quem: 10, tipo: "conduz", pos: { 10: [43, 14], 9: [31, 15] }, rv: { 3: [38, 16.5], 2: [27, 15], 0: [36, 2.5] }, t: "Direto para o gol", n: "Nada de recomeçar a jogada: {10} vai para cima." },
-        { quem: 10, tipo: "chute", bola: [31.4, -1.4], pos: { 10: [42.4, 13] }, t: "Gol", n: "Recuperou no ataque, finalizou no ataque." }] },
+        { quem: 10, tipo: "chute", bola: [31.3, -1.4], pos: { 10: [42.4, 13] }, rv: { 0: [36, 2.5] }, t: "Gol", n: "Recuperou no ataque, finalizou no ataque." }] },
       { id: "c5", mod: "campo11", form: "4-4-2-los", cat: "Defesa & Compactação", name: "Bloco que anda junto", desc: "Dez jogadores presos por um elástico: a bola puxa todos ao mesmo tempo.", fase: "def", etapas: [
         { quem: "r2", rv: { 2: [27, 40] }, t: "Bloco montado", n: "27 metros da zaga ao ataque. A bola está com o zagueiro deles: sem pressa." },
         { quem: "r5", tipo: "passe", rv: { 5: [7, 51], 2: [25, 40] }, pos: { 5: [10, 57], 6: [18, 62] }, min: 1.9, t: "Bola no lado", n: "O bloco inteiro anda para a esquerda. {5} sai no ponta, {6} dobra, {1} fecha por dentro." },
@@ -1480,14 +1484,14 @@ body.cine-aberto { overflow: hidden; }
         { quem: 1, tipo: "passe", pos: { 1: [64, 45] }, rv: { 4: [60, 38], 3: [44, 29], 2: [33, 29] }, t: "Chamar o lateral", n: "{1} recebe alto. O lateral deles sai para marcar: esse é o gatilho." },
         { quem: 7, tipo: "passe", livre: true, pos: { 7: [53, 47], 10: [47, 35] }, rv: { 4: [60, 37] }, t: "Um toque para trás", n: "{1} devolve de primeira. {10} já começou a corrida em curva." },
         { quem: 10, tipo: "alto", pos: { 10: [58, 18], 9: [33, 23], 8: [39, 30] }, rv: { 3: [51, 17], 4: [58, 27], 2: [37, 16], 1: [26, 16] }, t: "No espaço vazio", n: "Por cima, no lugar que o lateral deixou. {10} chega antes do zagueiro." },
-        { quem: 8, tipo: "passe", livre: true, pos: { 8: [42, 18], 9: [33, 10.5] }, rv: { 3: [52, 13.5], 2: [35, 7.5], 1: [28, 8], 7: [48, 24] }, t: "Voltar para quem chega", n: "{9} puxa a zaga para dentro do gol. {8} fica livre na entrada da área." },
-        { quem: 8, tipo: "chute", bola: [31.2, -1.4], pos: { 8: [41.5, 17] }, t: "Gol", n: "Chute colocado de quem vem de frente." }] },
+        { quem: 8, tipo: "passe", livre: true, pos: { 8: [42, 18], 9: [33, 10.5] }, rv: { 0: [35, 1.5], 3: [52, 13.5], 2: [35, 7.5], 1: [28, 8], 7: [48, 24] }, t: "Voltar para quem chega", n: "{9} puxa a zaga para dentro do gol. {8} fica livre na entrada da área." },
+        { quem: 8, tipo: "chute", bola: [31.3, -1.4], pos: { 8: [41.5, 17] }, rv: { 0: [35, 1.5] }, t: "Gol", n: "Chute colocado de quem vem de frente." }] },
       { id: "c9", mod: "campo11", form: "4-4-2-los", cat: "Ataque Organizado", name: "Tabela na ponta do losango", desc: "O atacante segura, devolve e o segundo atacante aproveita o buraco.", gol: true, etapas: [
         { quem: 8, pos: { 8: [34, 40], 9: [29, 28], 10: [44, 24], 7: [47, 46], 6: [21, 46] }, rv: { 0: [34, 5], 1: [16, 22], 2: [28, 21], 3: [41, 21], 4: [53, 22], 5: [16, 32], 6: [27, 33.5], 7: [41, 33.5], 8: [53, 32] }, t: "Entre os volantes", n: "{8} com a bola na frente dos volantes deles. {9} sai da zaga e pede no pé." },
         { quem: 9, tipo: "passe", pos: { 9: [32.5, 27], 8: [36, 35] }, rv: { 2: [31, 23] }, t: "Parede", n: "{9} protege de costas. O zagueiro cola nele: abriu um buraco." },
         { quem: 8, tipo: "passe", pos: { 8: [38, 28.5], 10: [46, 25] }, rv: { 7: [43, 31], 2: [32, 23], 10: [46, 43] }, t: "Devolver de primeira", n: "Um toque só. {8} recebe em movimento, de frente." },
         { quem: 10, tipo: "passe", livre: true, pos: { 10: [40, 14.5], 9: [28, 20] }, rv: { 3: [44.5, 18], 2: [31, 17], 0: [35, 2.5] }, t: "No buraco", n: "{10} corta por dentro, no lugar do zagueiro que saiu." },
-        { quem: 10, tipo: "chute", bola: [32, -1.4], pos: { 10: [39.5, 13.5] }, t: "Gol", n: "Finalização cruzada, longe do goleiro." }] },
+        { quem: 10, tipo: "chute", bola: [31.3, -1.4], pos: { 10: [39.5, 13.5] }, rv: { 0: [35, 2.5] }, t: "Gol", n: "Finalização cruzada, longe do goleiro." }] },
       { id: "c10", mod: "campo11", form: "4-4-2-los", cat: "Ataque Organizado", name: "Ultrapassagem por fora", desc: "O meia leva a marcação para dentro e o lateral passa por fora.", gol: true, etapas: [
         { quem: 7, pos: { 7: [53, 46], 1: [62, 57], 10: [43, 31], 9: [29, 31], 8: [37, 39], 4: [32, 57] }, t: "Esperar a passagem", n: "{7} segura a bola e olha para dentro. {1} ainda está atrás dele, escondido." },
         { quem: 7, tipo: "conduz", pos: { 7: [47, 42], 1: [65, 43] }, t: "Levar para dentro", n: "{7} conduz para o meio e carrega o lateral deles junto." },
@@ -1515,31 +1519,31 @@ body.cine-aberto { overflow: hidden; }
         { quem: 5, tipo: "passe", pos: { 5: [5, 50], 6: [18, 45] }, t: "Chegar antes deles", n: "{5} na linha. O marcador ainda está a caminho." },
         { quem: 6, tipo: "passe", pos: { 6: [18, 41], 8: [31, 33], 9: [24, 25] }, t: "Dentro outra vez", n: "Agora o espaço apareceu: {6} gira." },
         { quem: 8, tipo: "passe", pos: { 8: [32, 29], 9: [25, 22], 10: [42, 22] }, rv: { 2: [29, 20], 3: [40, 18], 1: [18, 17], 4: [51, 18], 7: [44, 31] }, t: "O passe forte", n: "Rasteiro e forte em {8}, nas costas dos volantes. É para esse passe que a bola rodou." },
-        { quem: 10, tipo: "passe", livre: true, pos: { 10: [43, 12], 9: [27, 14] }, rv: { 3: [37, 13], 2: [31, 12], 4: [51, 10], 0: [36, 2.5] }, t: "Na saída do zagueiro", n: "O zagueiro saiu em {8}. {10} ataca o lugar dele." },
-        { quem: 10, tipo: "chute", bola: [31.6, -1.4], pos: { 10: [42.4, 11] }, t: "Gol", n: "Nove etapas, um só passe arriscado, na hora certa." }] },
+        { quem: 10, tipo: "passe", livre: true, pos: { 10: [43, 12], 9: [27, 14] }, rv: { 3: [37, 13], 2: [31, 12], 4: [51, 10], 0: [36.6, 2.5] }, t: "Na saída do zagueiro", n: "O zagueiro saiu em {8}. {10} ataca o lugar dele." },
+        { quem: 10, tipo: "chute", bola: [30.8, -1.4], pos: { 10: [42.4, 11] }, rv: { 0: [36.6, 2.5] }, t: "Gol", n: "Nove etapas, um só passe arriscado, na hora certa." }] },
       { id: "c19", mod: "campo11", form: "4-4-2-los", cat: "Transição & Gegenpress", name: "Contra-ataque pelo lado", desc: "Do roubo ao chute em menos de 10 segundos, sempre para a frente.", fase: "trans", gol: true, meta: 10, etapas: [
         { quem: 1, pos: { 1: [59, 63], 7: [52, 56], 8: [38, 49], 9: [26, 41], 10: [45, 40], 4: [44, 66], 6: [24, 58] }, rv: { 1: [10, 45], 2: [27, 37], 3: [40, 37], 4: [58, 47], 5: [12, 60], 6: [29, 55], 7: [46, 52], 8: [61, 61], 9: [30, 67], 10: [42, 69] }, t: "Roubar", n: "{1} ganha do ponta deles. O lateral rival subiu: tem um corredor aberto." },
         { quem: 7, tipo: "passe", pos: { 7: [53, 54], 4: [43, 62], 6: [21, 54] }, rv: { 4: [57, 44], 8: [59, 57] }, t: "Primeiro passe para a frente", n: "Nada de voltar a bola. {7} já está de lado para o gol." },
         { quem: 8, tipo: "passe", pos: { 8: [40, 45], 10: [48, 38], 4: [37, 56], 6: [21, 50] }, rv: { 7: [47, 48], 6: [33, 50] }, t: "Quebrar o meio", n: "{8} recebe nas costas dos volantes deles." },
-        { quem: 8, tipo: "conduz", pos: { 8: [39, 36], 10: [50, 33], 9: [25, 32], 6: [21, 43], 4: [36, 48] }, rv: { 3: [40, 30], 2: [28, 30], 4: [55, 36], 1: [15, 37], 6: [35, 43], 7: [44, 42] }, t: "Conduzir até alguém sair", n: "{8} carrega na direção do zagueiro. Os atacantes abrem e esperam a linha." },
+        { quem: 8, tipo: "conduz", pos: { 8: [39, 36], 10: [50, 35], 9: [25, 32], 6: [21, 43], 4: [36, 48] }, rv: { 3: [40, 30], 2: [28, 30], 4: [55, 36], 1: [15, 37], 6: [35, 43], 7: [44, 42] }, t: "Conduzir até alguém sair", n: "{8} carrega na direção do zagueiro. Os atacantes abrem e esperam a linha." },
         { quem: 10, tipo: "passe", pos: { 10: [50, 19], 9: [28, 21] }, rv: { 3: [43, 25], 2: [31, 21], 4: [55, 26], 1: [20, 28] }, t: "Nas costas", n: "O zagueiro saiu: passe na frente de {10}, no espaço que ele deixou." },
         { quem: 9, tipo: "passe", pos: { 9: [33, 11], 10: [47, 13] }, rv: { 2: [36, 14.5], 3: [44, 17], 0: [38, 4], 1: [25, 20] }, t: "2 contra 1", n: "O goleiro fecha {10}. Um toque para o lado e {9} está sozinho." },
         { quem: 9, tipo: "chute", bola: [32, -1.4], pos: { 9: [33, 10] }, t: "Gol", n: "Quatro passes, todos para a frente." }] },
       { id: "c11", mod: "campo11", form: "4-4-2-los", cat: "Bolas Paradas", name: "Escanteio: casquinha no 1º poste", desc: "Um ataca o primeiro poste, outro já está no segundo.", parada: true, gol: true, etapas: [
         { quem: 7, bola: [67.5, .5], pos: { 0: [34, 84], 7: [67.4, 1.6], 3: [44, 16], 2: [34, 16], 9: [38, 14.5], 10: [29, 13], 8: [41, 22], 6: [24, 21], 4: [34, 41], 1: [50, 45], 5: [18, 45] }, rv: { 0: [34, 1.2], 1: [37.4, 1.4], 2: [39.5, 5], 3: [34.6, 5.2], 4: [30, 5.2], 5: [42.4, 13.4], 6: [33, 13], 7: [29.5, 10.2], 8: [40, 18.6], 9: [36, 30], 10: [46, 11] }, t: "Todo mundo no lugar", n: "{7} na bandeirinha. Três ficam atrás ({4}, {1}, {5}) para o contra-ataque deles." },
-        { quem: 3, tipo: "alto", pos: { 3: [40.6, 4.4], 9: [36.5, 8], 10: [30.2, 5], 2: [33.5, 10.5], 8: [39, 17], 6: [26, 17] }, rv: { 2: [39, 4.4], 5: [42.4, 6.4], 3: [35.2, 4.6], 6: [33.6, 7.5], 7: [30.8, 7.4], 10: [43, 8] }, t: "Atacar o 1º poste", n: "{3} corre na bola, na frente do marcador. {9} e {2} arrastam gente no meio." },
+        { quem: 3, tipo: "alto", pos: { 3: [40.6, 4.4], 9: [36.5, 8], 10: [30.2, 5], 2: [33.5, 10.5], 8: [39, 17], 6: [26, 17] }, rv: { 2: [39, 4.4], 4: [31.8, 4.2], 5: [42.4, 6.4], 3: [35.2, 4.6], 6: [33.6, 7.5], 7: [30.8, 7.4], 10: [43, 8] }, t: "Atacar o 1º poste", n: "{3} corre na bola, na frente do marcador. {9} e {2} arrastam gente no meio." },
         { quem: 10, tipo: "cabeca", pos: { 10: [31.6, 2.9] }, rv: { 0: [36, 1], 3: [35.4, 3.6], 4: [29.8, 4.6] }, t: "Casquinha", n: "Desvio curto por cima do goleiro. {10} fecha o segundo poste." },
         { quem: 10, tipo: "chute", bola: [32.4, -1.4], pos: { 10: [31.9, 2.4] }, t: "Gol", n: "De perto, só empurrar. {8} e {6} esperam o rebote na entrada da área." }] },
       { id: "c12", mod: "campo11", form: "4-4-2-los", cat: "Bolas Paradas", name: "Escanteio curto 2 contra 1", desc: "Cobrança curta tira a zaga do lugar e o cruzamento vem de frente.", parada: true, gol: true, etapas: [
         { quem: 7, bola: [67.5, .5], pos: { 0: [34, 84], 7: [67.4, 1.6], 1: [59, 6], 8: [52, 20], 3: [38, 17], 2: [31, 15], 9: [35, 13], 10: [42, 13], 6: [25, 23], 4: [34, 41], 5: [20, 45] }, rv: { 0: [34, 1.2], 1: [37.4, 1.6], 2: [40, 5], 3: [35, 5.2], 4: [30.6, 5.2], 5: [54, 9], 6: [38, 12.6], 7: [31.6, 11], 8: [43, 9.4], 9: [36, 31], 10: [36, 9.4] }, t: "Dois no canto", n: "{7} e {1} contra um marcador. Se eles mandarem mais gente, a área esvazia." },
         { quem: 1, tipo: "passe", pos: { 1: [58, 7] }, rv: { 5: [55.4, 5] }, t: "Curto", n: "{7} toca e sai da linha de fundo para não ficar impedido." },
         { quem: 8, tipo: "passe", pos: { 8: [52, 17], 7: [64, 9], 3: [34, 18], 2: [28, 16] }, rv: { 5: [56, 5.4], 2: [40, 8.6], 3: [35, 8.8], 4: [30.6, 8.8], 1: [37.4, 5.4], 8: [45, 13] }, t: "Virar o ângulo", n: "{8} recebe de frente para a área. A zaga sobe para deixar todo mundo impedido." },
-        { quem: 3, tipo: "alto", pos: { 3: [31, 7], 2: [26.5, 9], 9: [36, 9.5], 10: [41, 10] }, rv: { 3: [34, 7.6], 4: [28.8, 7.4], 2: [39, 7.6], 6: [36.5, 11], 0: [34, 1.6] }, t: "Atacar de trás", n: "{3} e {2} saem de trás da linha, em velocidade. Quem marca está parado." },
-        { quem: 3, tipo: "cabeca", bola: [36.2, -1.4], pos: { 3: [31.4, 6.2] }, t: "Gol", n: "Cabeçada no contrapé do goleiro." }] },
+        { quem: 3, tipo: "alto", pos: { 3: [31, 7], 2: [26.5, 9], 9: [36, 9.5], 10: [41, 10] }, rv: { 3: [34, 7.6], 4: [28.8, 7.4], 2: [39, 7.6], 6: [36.5, 11], 10: [38, 8.8], 0: [34, 1.6] }, t: "Atacar de trás", n: "{3} e {2} saem de trás da linha, em velocidade. Quem marca está parado." },
+        { quem: 3, tipo: "cabeca", bola: [33.9, -1.4], pos: { 3: [31.4, 6.2] }, rv: { 0: [34, 1.6] }, t: "Gol", n: "Cabeçada no contrapé do goleiro." }] },
       { id: "c13", mod: "campo11", form: "4-4-2-los", cat: "Bolas Paradas", name: "Falta lateral no 2º poste", desc: "A bola passa de todos e volta para o meio da área.", parada: true, gol: true, etapas: [
         { quem: 7, bola: [60, 23], pos: { 0: [34, 82], 7: [61.5, 24], 3: [40, 18.6], 2: [34, 19], 9: [37, 20.4], 10: [44, 18.6], 8: [30, 20.5], 6: [38, 29], 4: [34, 46], 1: [52, 46], 5: [18, 46] }, rv: { 0: [35, 2], 1: [52.5, 17], 2: [53.6, 18.4], 3: [42, 17], 4: [38, 17], 5: [35.6, 17], 6: [32, 17], 7: [28.5, 17], 8: [45.6, 16.6], 9: [40, 26], 10: [36, 36] }, t: "Linha na entrada da área", n: "Todos partem de trás da linha deles. {6} fica no rebote, {4}, {1} e {5} seguram o contra-ataque." },
         { quem: 2, tipo: "alto", pos: { 2: [27.4, 7.4], 3: [36, 9.4], 9: [32.6, 9], 10: [41, 10], 8: [24, 11] }, rv: { 3: [40, 9], 4: [36, 7], 5: [33.4, 7.2], 6: [29.6, 8.6], 7: [26, 10], 8: [43.4, 9.4], 0: [32.5, 2] }, t: "Passar de todo mundo", n: "Bola alta no segundo poste. {2} ataca de frente, os marcadores correm de costas." },
-        { quem: 9, tipo: "cabeca", pos: { 9: [33, 5.4], 3: [36.6, 7.2] }, rv: { 0: [30.8, 1.6] }, t: "Devolver para o meio", n: "{2} não tenta o gol: escora para {9}, na frente do gol aberto." },
+        { quem: 9, tipo: "cabeca", pos: { 9: [33, 5.4], 3: [36.6, 7.2] }, rv: { 0: [30.8, 1.6], 4: [35, 6] }, t: "Devolver para o meio", n: "{2} não tenta o gol: escora para {9}, na frente do gol aberto." },
         { quem: 9, tipo: "chute", bola: [35, -1.4], pos: { 9: [33.4, 4.6] }, t: "Gol", n: "O goleiro foi para um lado, a bola entrou no outro." }] },
       { id: "c14", mod: "campo11", form: "4-4-2-los", cat: "Bolas Paradas", name: "Falta frontal com rolada", desc: "Um finge, outro rola e o terceiro chuta fora da barreira.", parada: true, gol: true, etapas: [
         { quem: 8, bola: [37, 23], pos: { 0: [34, 80], 8: [38.4, 25], 7: [36, 25.6], 6: [28, 27], 3: [44, 15.4], 2: [26, 15.6], 9: [30.5, 14.6], 10: [48, 17], 4: [36, 45], 1: [54, 45], 5: [16, 45] }, rv: { 0: [32.6, 1.4], 1: [34.8, 14.2], 2: [36, 14], 3: [37.2, 14], 4: [38.4, 14.2], 5: [45, 14.2], 6: [25, 14.2], 7: [47.4, 15.4], 8: [40, 20], 9: [40, 32], 10: [30, 33] }, t: "Três na bola", n: "{8}, {7} e {6}. A barreira não sabe quem vai chutar." },
@@ -1549,7 +1553,7 @@ body.cine-aberto { overflow: hidden; }
       { id: "c15", mod: "campo11", form: "4-4-2-los", cat: "Bolas Paradas", name: "Escanteio contra: zona e individual", desc: "Quatro guardam a pequena área, três marcam os mais altos, um puxa o contra-ataque.", parada: true, fase: "def", etapas: [
         { quem: "r8", bola: [67.5, 104.5], pos: { 0: [34, 103.4], 1: [37.9, 103.4], 3: [39.4, 99.6], 2: [35, 99.4], 4: [30.6, 99.6], 5: [31, 93.4], 6: [36, 92.6], 7: [40.6, 93], 9: [36, 86.5], 8: [47, 90], 10: [36, 60] }, rv: { 0: [34, 30], 1: [18, 58], 2: [30, 90.6], 3: [36.4, 90], 4: [50, 58], 5: [28, 84], 6: [42, 84], 7: [35.6, 101.6], 8: [67.4, 103.4], 9: [41.6, 90.6], 10: [33, 62] }, t: "Cada um no seu lugar", n: "{1} no primeiro poste. {3}, {2} e {4} guardam a pequena área. {5}, {6} e {7} colam nos três mais altos deles." },
         { quem: 3, tipo: "alto", pos: { 3: [39.6, 98.4], 2: [36, 98.8], 5: [32, 97.2], 6: [36.6, 96], 7: [41.6, 95.4] }, rv: { 2: [32.6, 95], 3: [37.8, 94], 9: [42, 97.4] }, t: "Atacar a bola", n: "Quem está na zona não espera: {3} sobe de frente e tira." },
-        { quem: 8, tipo: "cabeca", pos: { 8: [47, 86], 9: [38, 80], 7: [44, 90], 1: [42, 97] }, rv: { 6: [43, 84] }, t: "Para o lado, nunca para o meio", n: "A bola sai pelo lado. {8} fica com a sobra." },
+        { quem: 8, tipo: "cabeca", pos: { 8: [47, 86], 9: [38, 80], 7: [44, 90], 1: [42, 97] }, rv: { 6: [43, 84], 9: [40.4, 95.6] }, t: "Para o lado, nunca para o meio", n: "A bola sai pelo lado. {8} fica com a sobra." },
         { quem: 10, tipo: "passe", min: 1.6, pos: { 10: [40, 62], 8: [47, 82], 3: [39, 88], 2: [32, 88], 4: [28, 88], 1: [50, 88], 5: [22, 88], 6: [30, 82], 7: [48, 77], 9: [34, 72], 0: [34, 99] }, rv: { 2: [31, 84], 3: [36, 80], 9: [42, 86], 7: [36, 90], 5: [28, 74], 6: [43, 76] }, t: "Sair todo mundo junto", n: "{10} segura lá na frente e o time inteiro sai da área. Quem deles ficar está impedido." }] },
       { id: "c16", mod: "campo11", form: "4-4-2-los", cat: "Bolas Paradas", name: "Lateral ofensivo em triângulo", desc: "Quem cobra o lateral é o homem livre: joga e corre.", parada: true, gol: true, etapas: [
         { quem: 1, bola: [67.8, 32], pos: { 0: [34, 82], 1: [67.8, 33], 7: [57, 40], 10: [53, 25], 9: [36, 22], 8: [45, 33], 6: [27, 36], 4: [38, 50], 3: [46, 58], 2: [26, 58], 5: [12, 48] }, rv: { 0: [36, 3], 1: [24, 19], 2: [36, 17], 3: [47, 17], 4: [58, 21], 5: [28, 30], 6: [41, 29], 7: [53, 33], 8: [62, 31], 9: [40, 43], 10: [52, 45] }, t: "Cobrar rápido", n: "Com a mão não existe impedimento. {10} mostra no pé, {7} vem por trás." },
@@ -1577,8 +1581,8 @@ body.cine-aberto { overflow: hidden; }
         { quem: 2, pos: { 0: [15, 46], 1: [8, 36], 2: [20, 33], 3: [5, 30], 4: [15, 28], 5: [26, 28], 6: [15, 20] }, rv: { 0: [15, 3], 1: [10, 15], 2: [19, 15], 3: [8, 33], 4: [14, 33], 5: [23, 34], 6: [17, 38] }, t: "Roubar", n: "{2} rouba com quatro deles à frente da bola. Ficaram só dois atrás." },
         { quem: 4, tipo: "passe", pos: { 4: [16, 25], 3: [4.5, 24], 5: [26, 23], 6: [13, 15] }, rv: { 1: [10, 13], 2: [18, 13] }, t: "Bola no meio", n: "Quem conduz vem pelo meio: assim tem dois lados para tocar." },
         { quem: 4, tipo: "conduz", pos: { 4: [15.5, 17], 3: [5, 15], 5: [25, 14.5], 6: [9.5, 11] }, rv: { 2: [17, 12], 1: [9, 8.6], 4: [14, 24], 5: [21, 25] }, t: "Atrair", n: "{4} vai no zagueiro até ele escolher. {6} leva o outro embora." },
-        { quem: 5, tipo: "passe", pos: { 5: [22.5, 8] }, rv: { 2: [18, 10.5], 0: [16.6, 2.4] }, t: "Soltar no lado", n: "O zagueiro veio: {5} está livre." },
-        { quem: 5, tipo: "chute", bola: [13.4, -.9], pos: { 5: [22, 7.2] }, t: "Gol", n: "Chute cruzado, com {3} fechando no segundo poste." }] },
+        { quem: 5, tipo: "passe", pos: { 5: [22.5, 8] }, rv: { 2: [18, 10.5], 0: [16.2, 2.4] }, t: "Soltar no lado", n: "O zagueiro veio: {5} está livre." },
+        { quem: 5, tipo: "chute", bola: [14, -.9], pos: { 5: [22, 7.2] }, rv: { 0: [16.2, 2.4] }, t: "Gol", n: "Chute cruzado, com {3} fechando no segundo poste." }] },
       { id: "g3", mod: "fut7", form: "2-3-1", cat: "Bolas Paradas", name: "Escanteio rasteiro para trás", desc: "Todos entram na área e a bola vai para quem ficou fora.", parada: true, gol: true, etapas: [
         { quem: 5, bola: [29.7, .3], pos: { 0: [15, 38], 5: [29.6, 1.2], 6: [17.5, 8], 2: [14, 9.5], 3: [11, 8], 4: [19, 14.5], 1: [13, 25] }, rv: { 0: [15, .8], 1: [18, 3.4], 2: [14.6, 4], 3: [11.4, 4.6], 4: [17, 7.4], 5: [24, 5], 6: [16, 18] }, t: "Montar", n: "Três na área, {4} na entrada como quem não quer nada, {1} na sobra." },
         { quem: 4, tipo: "passe", pos: { 4: [20.6, 11.4], 6: [15, 3.6], 2: [11.6, 4.6], 3: [8.6, 5] }, rv: { 1: [16.6, 2.4], 2: [12.8, 3], 3: [9.8, 3.4], 4: [14.6, 5.4], 5: [24.4, 4.2] }, t: "Todos para dentro, bola para fora", n: "Os três correm para o gol e levam a marcação. O passe vem rasteiro para {4}." },
