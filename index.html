@@ -346,7 +346,17 @@
     .sb-faltas { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 4px; }
     #pane-diajogo .sb-faltas button { min-width: 44px; padding: 6px 0; font-size: var(--fs-lg); }
     .sb-faltas strong { min-width: 24px; font-size: var(--fs-lg); }
-    .sb-clock { display: flex; gap: 8px; justify-content: center; margin-top: 8px; flex-wrap: wrap; }
+    .sb-clock { display: flex; gap: 8px; justify-content: center; margin-top: 8px; flex-wrap: wrap; } .sb-clock [hidden], .sug-aviso[hidden] { display: none; }
+    .sb-tempo { font-size: 15px; font-weight: 600; margin: 2px 0 10px; }
+    .fase-bt { width: 100%; min-height: 56px; font-size: 17px; font-weight: 800; } .fase-bt[data-u="vai"] { background: #15803d; border-color: #15803d; color: #fff; } .fase-bt[data-u="acabou"] { background: #c5020a; border-color: #c5020a; color: #fff; }
+    .sug-aviso { width: 100%; min-height: 48px; margin-top: 8px; background: #fff; color: #01173e; font-size: 15px; font-weight: 800; } body.sun .sug-aviso { background: #01173e; color: #fff; }
+    .dobra { border-top: 1px solid var(--border); margin-top: 10px; } .dobra summary { min-height: 48px; display: flex; align-items: center; font-size: 15px; font-weight: 700; cursor: pointer; } .dobra summary::before { content: "＋"; width: 26px; color: var(--muted); } .dobra[open] summary::before { content: "−"; }
+    .ev { display: grid; grid-template-columns: 74px 26px minmax(0, 1fr) 44px; align-items: center; gap: 6px; border-bottom: 1px solid var(--border); min-height: 48px; font-size: 15px; } .ev > b { font-variant-numeric: tabular-nums; } .ev button { min-height: 44px; padding: 0; background: none; border: 0; color: var(--muted); }
+    .rot-lim { display: flex; align-items: center; gap: 6px; font-size: 13px; } .rot-lim input { width: 58px; min-height: 44px; text-align: center; }
+    .rod-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0 28px; } .rod { display: grid; grid-template-columns: minmax(0, 1.2fr) 1fr 58px; gap: 10px; align-items: center; min-height: 36px; font-size: 15px; border-bottom: 1px solid var(--border); } .rod span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .rod i { height: 8px; background: var(--card2); display: block; border-radius: 4px; } .rod i b { display: block; height: 100%; background: var(--text); border-radius: 4px; } .rod em { font-style: normal; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+    .sug-lista { display: grid; gap: 8px; margin-bottom: 10px; } .sug { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: center; background: var(--card2); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; } .sug-par { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px; align-items: center; } .sug small { display: block; color: var(--muted); font-size: 12px; } .sug strong { font-size: 15px; line-height: 1.15; overflow-wrap: anywhere; } .sug button { min-height: 48px; padding: 8px 14px; font-size: 15px; font-weight: 800; }
+    #focusDrawer .sug { background: #0f2d61; border-color: #23447d; color: #fff; } #focusDrawer .sug small { color: #b9c9e6; } @media (max-width: 480px) { .sug { grid-template-columns: 1fr 1fr; } .sug button { grid-column: 1 / -1; } }
+    .lc-min { margin-left: auto; color: #b9c9e6 !important; } #focusDrawerBody .fase-bt { margin-top: 10px; min-height: 56px; font-size: 17px; } .pj-relogio span { flex: 1; font-size: 14px; line-height: 1.25; }
     #pane-diajogo .sb-clock button { min-height: 48px; min-width: 48px; font-size: var(--fs-md); }
     /* Card estreito (celular): times lado a lado, cronômetro numa linha própria embaixo */
     @container (max-width: 560px) {
@@ -667,7 +677,7 @@ body.cine-aberto { overflow: hidden; }
     <select id="focusForm" aria-label="Formação"></select>
     <button id="focusPlayersBtn" type="button" aria-label="Jogadores">👥<span class="fb-txt"> Jogadores</span></button>
     <button id="focusPlaysBtn" type="button" aria-label="Jogadas">📋<span class="fb-txt"> Jogadas</span></button>
-    <button id="focusPlacarBtn" type="button" aria-label="Placar e relógio. Toque para abrir o painel do jogo"><span class="fp-t">ATL</span><b id="fpH">0</b><span class="fp-x" aria-hidden="true">×</span><b id="fpA">0</b><span class="fp-t" id="fpOpp">ADV</span><span class="fp-clock" id="fpClock">00:00</span></button>
+    <button id="focusPlacarBtn" type="button" aria-label="Placar e relógio. Toque para abrir o painel do jogo"><span class="fp-t" id="fpPer"></span><span class="fp-t">ATL</span><b id="fpH">0</b><span class="fp-x" aria-hidden="true">×</span><b id="fpA">0</b><span class="fp-t" id="fpOpp">ADV</span><span class="fp-clock" id="fpClock">00:00</span></button>
   </div>
   <div id="focusDrawer" style="position:fixed;inset:auto 0 0 0;z-index:42;max-height:46dvh;overflow-y:auto;background:rgba(1,23,62,.97);border-top:2px solid #c5020a;border-radius:16px 16px 0 0;padding:12px;display:none">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
@@ -879,10 +889,7 @@ body.cine-aberto { overflow: hidden; }
         <!-- PLACAR / CRONÔMETRO / FALTAS -->
         <div class="card sb-card" data-sub="placar">
           <div class="card-h">
-            <h2 class="card-t">Placar, Cronômetro & Faltas</h2>
-            <select id="matchPeriod" aria-label="Período" style="padding:8px 10px;font-size:var(--fs-sm);min-height:44px">
-              <option>1ºT</option><option>Intervalo</option><option>2ºT</option><option>Prorrogação</option>
-            </select>
+            <h2 class="card-t">Placar</h2>
           </div>
           <div id="foulBanner"></div>
           <div class="scoreboard">
@@ -902,13 +909,14 @@ body.cine-aberto { overflow: hidden; }
             </div>
             <div class="sb-centro">
               <div class="clock-num" id="clockDisplay">00:00</div>
-              <div class="sb-rotulo" id="clockTarget">2×45 min</div>
+              <div class="sb-tempo" id="clockTarget" aria-live="polite"></div>
+              <button id="faseBtn" class="fase-bt" type="button"></button>
               <div class="sb-clock">
-                <button id="clkStartBtn" class="btn-green" type="button" aria-label="Iniciar cronômetro">▶</button>
-                <button id="clkPauseBtn" type="button" aria-label="Pausar cronômetro">⏸</button>
-                <button id="clkPlusBtn" type="button" aria-label="Mais um minuto">+1m</button>
-                <button id="clkResetBtn" type="button" aria-label="Zerar cronômetro">↺</button>
+                <button id="clkStartBtn" class="btn-green" type="button">▶ Continuar</button>
+                <button id="clkPauseBtn" type="button">⏸ Pausar</button>
+                <button id="faseDesfaz" type="button" hidden>Foi engano, voltar</button>
               </div>
+              <button id="sugAviso" class="sug-aviso" type="button" hidden></button>
               <div class="sb-lances" role="group" aria-label="Lances rápidos">
                 <button id="lanceAmarelo" type="button">🟨 Amarelo</button>
                 <button id="lanceVermelho" type="button">🟥 Vermelho</button>
@@ -933,16 +941,23 @@ body.cine-aberto { overflow: hidden; }
 
           <!-- Súmula rápida -->
           <div style="margin-top:10px">
-            <h3 class="card-t" style="margin-bottom:6px">Súmula Rápida</h3>
-            <div class="g2">
-              <div class="fld"><label>Atleta</label><select id="evPlayer"></select></div>
-              <div class="fld"><label>Evento</label><select id="evType"><option value="Gol">⚽ Gol</option><option value="Amarelo">🟨 Cartão Amarelo</option><option value="Vermelho">🟥 Cartão Vermelho</option></select></div>
-            </div>
-            <div style="display:flex;gap:6px;align-items:end;margin-bottom:8px">
-              <div class="fld" style="flex:1;margin:0"><label>Assistência (opcional)</label><select id="evAssist"></select></div>
+            <h3 class="card-t" style="margin-bottom:6px">Súmula</h3>
+            <div id="eventsLog" class="ev-lista"></div>
+            <details class="dobra"><summary>Lançar na mão</summary>
+              <div class="g2">
+                <div class="fld"><label for="evPlayer">Atleta</label><select id="evPlayer"></select></div>
+                <div class="fld"><label for="evType">Lance</label><select id="evType"><option value="Gol">Gol</option><option value="Amarelo">Cartão amarelo</option><option value="Vermelho">Cartão vermelho</option></select></div>
+                <div class="fld"><label for="evAssist">Assistência (opcional)</label><select id="evAssist"></select></div>
+              </div>
               <button id="addEventBtn" class="btn-gold" type="button">Registrar</button>
-            </div>
-            <div id="eventsLog" class="list" style="max-height:150px"></div>
+            </details>
+            <details class="dobra"><summary>Ajustar relógio e tempos</summary>
+              <div class="linha-bt"><button id="clkMenosBtn" type="button">− 1 min</button><button id="clkPlusBtn" type="button">+ 1 min</button><button id="clkResetBtn" type="button">Zerar relógio</button></div>
+              <div class="g2" style="margin-top:10px">
+                <div class="fld"><label for="tempoMin">Duração de cada tempo (min)</label><input id="tempoMin" type="number" inputmode="numeric" min="5" max="60"></div>
+                <div class="fld"><label for="matchPeriod">Momento do jogo</label><select id="matchPeriod"><option value="1ºT">1º tempo</option><option>Intervalo</option><option value="2ºT">2º tempo</option><option>Prorrogação</option><option value="Fim">Fim de jogo</option></select></div>
+              </div>
+            </details>
           </div>
         </div>
 
@@ -976,10 +991,10 @@ body.cine-aberto { overflow: hidden; }
       <!-- RODÍZIO -->
       <div class="card" data-sub="rodizio">
         <div class="card-h">
-          <h2 class="card-t">Tempo em Campo / Banco & Alerta de Rodízio</h2>
-          <label style="font-size:var(--fs-xs)">Alertar reserva após <input id="rotLimit" type="number" min="1" max="90" style="width:54px;padding:3px 5px" /> min</label>
+          <h2 class="card-t">Rodízio</h2>
+          <label class="rot-lim">Avisar depois de <input id="rotLimit" type="number" inputmode="numeric" min="1" max="90"> min no banco</label>
         </div>
-        <div id="rotationGrid" class="kpis"></div>
+        <div id="rotationGrid"></div>
       </div>
 
       <!-- HISTÓRICO DE PARTIDAS -->
@@ -1947,6 +1962,8 @@ body.cine-aberto { overflow: hidden; }
     }
 
     // TROCA / SUBSTITUIÇÃO FIFA/PES
+    // Todo lance guarda o minuto de jogo (com acréscimo: 45+2), além do relógio
+    function novoLance(l) { state.day.events.unshift({ id: "e" + Date.now() + Math.floor(Math.random() * 99), min: fmtClock(state.day.sec), mj: minutoJogo(), per: state.day.period, ...l }); }
     const jogoComecou = () => state.day.sec > 0 || rel.rodando; // antes do apito, trocar é montar o time: não entra na súmula
     // Tira atletas da escalação sem deslocar os outros: entra alguém da mesma posição, ou o primeiro do banco
     function tirarDaEscalacao(ids) {
@@ -1966,10 +1983,10 @@ body.cine-aberto { overflow: hidden; }
         [st[iA], st[iB]] = [st[iB], st[iA]];
       } else if (iA !== -1) {
         st[iA] = idB;
-        if (jogoComecou()) state.day.events.unshift({ min: fmtClock(state.day.sec), type:"Sub", text:`Saiu ${esc(getP(idA)?.name)} → Entrou ${esc(getP(idB)?.name)}` });
+        if (jogoComecou()) novoLance({ type: "Sub", text:`Saiu ${esc(getP(idA)?.name)} → Entrou ${esc(getP(idB)?.name)}` });
       } else if (iB !== -1) {
         st[iB] = idA;
-        if (jogoComecou()) state.day.events.unshift({ min: fmtClock(state.day.sec), type:"Sub", text:`Saiu ${esc(getP(idB)?.name)} → Entrou ${esc(getP(idA)?.name)}` });
+        if (jogoComecou()) novoLance({ type: "Sub", text:`Saiu ${esc(getP(idB)?.name)} → Entrou ${esc(getP(idA)?.name)}` });
       }
       save(); renderAll();
       toast(`⇄ ${esc(getP(idA)?.name)} ↔ ${esc(getP(idB)?.name)}`);
@@ -2869,7 +2886,7 @@ rotulo = [x, a, b]; } }
     window._score = (w, d) => {
       if (w === "h" && d > 0) { abrirLance("gol"); return; }
       const opp = getOpp()?.name || "Adversário", tipo = w === "h" ? "Gol" : "GolAdv";
-      if (d > 0) { state.day.scoreA++; state.day.events.unshift({ id: "e" + Date.now(), min: fmtClock(state.day.sec), type: "GolAdv", text: `Gol do ${esc(opp)}` }); if (navigator.vibrate) navigator.vibrate(120); }
+      if (d > 0) { state.day.scoreA++; novoLance({ type: "GolAdv", text: `Gol do ${esc(opp)}` }); if (navigator.vibrate) navigator.vibrate(120); }
       else {
         if (w === "h") state.day.scoreH = Math.max(0, state.day.scoreH - 1); else state.day.scoreA = Math.max(0, state.day.scoreA - 1);
         const i = state.day.events.findIndex(e => e.type === tipo); if (i !== -1) state.day.events.splice(i, 1);
@@ -2879,7 +2896,7 @@ rotulo = [x, a, b]; } }
     // LANCES RÁPIDOS (gol, cartão, troca) em folha inferior com botões grandes
     let lance = { tipo: "", idSai: "", evId: "" };
     const emCampo = () => curM().starterIds.map((id, i) => ({ p: getP(id), slot: (curForm().slots[i] || {}).l || "" })).filter(x => x.p);
-    const botoesJog = (lista, acao) => `<div class="lc-grid">${lista.map(x => `<button type="button" data-lance="${acao}" data-id="${x.p.id}"><small>${esc(x.slot || x.p.pos)}</small><b>${esc(numTxt(x.p))}</b> ${esc(x.p.name)}${x.p.pres !== "Confirmado" ? ` <small>${esc(x.p.pres)}</small>` : ""}</button>`).join("")}</div>`;
+    const botoesJog = (lista, acao) => `<div class="lc-grid">${lista.map(x => `<button type="button" data-lance="${acao}" data-id="${x.p.id}"><small>${esc(x.slot || x.p.pos)}</small><b>${esc(numTxt(x.p))}</b> ${esc(x.p.name)}${x.p.pres !== "Confirmado" ? ` <small>${esc(x.p.pres)}</small>` : ""}${jogoComecou() ? ` <small class="lc-min">${minDe(jogou(x.p.id))} min</small>` : ""}</button>`).join("")}</div>`;
     function abrirLance(tipo) {
       lance = { tipo, idSai: "", evId: "" };
       if (tipo === "gol") openDrawer("⚽ Gol do Atlético: quem fez?", botoesJog(emCampo(), "autor") + `<div class="lc-extra"><button type="button" data-lance="semautor">Sem autor</button><button type="button" data-lance="fechar">Cancelar</button></div>`, "64dvh");
@@ -2893,8 +2910,8 @@ rotulo = [x, a, b]; } }
       openDrawer(titulo, banco.length ? botoesJog(banco.map(x => ({ p: x, slot: x.pos })), "entra") + `<div class="lc-extra"><button type="button" data-lance="fechar">${sair}</button></div>` : `<p style="color:#fff">Banco vazio.</p>`, "64dvh");
     }
     function registrarGol(p) {
-      const ev = { id: "e" + Date.now(), min: fmtClock(state.day.sec), type: "Gol", player: p ? p.name : "", assist: "", text: p ? `Gol: ${esc(numTxt(p))} ${esc(p.name)}` : "Gol (sem autor)" };
-      state.day.events.unshift(ev); state.day.scoreH++; lance.evId = ev.id;
+      novoLance({ type: "Gol", player: p ? p.name : "", assist: "", text: p ? `Gol: ${esc(numTxt(p))} ${esc(p.name)}` : "Gol (sem autor)" });
+      const ev = state.day.events[0]; state.day.scoreH++; lance.evId = ev.id;
       if (navigator.vibrate) navigator.vibrate(120);
       save(); renderDay();
     }
@@ -2921,7 +2938,7 @@ rotulo = [x, a, b]; } }
       }
       if (k === "cartao" && p) {
         const t = lance.tipo === "amarelo" ? "Amarelo" : "Vermelho";
-        state.day.events.unshift({ id: "e" + Date.now(), min: fmtClock(state.day.sec), type: t, player: p.name, assist: "", text: `${t}: ${esc(numTxt(p))} ${esc(p.name)}` });
+        novoLance({ type: t, player: p.name, assist: "", text: `${t}: ${esc(numTxt(p))} ${esc(p.name)}` });
         save(); renderDay(); closeDrawer(); toast(`Cartão ${t.toLowerCase()} para ${p.name}`); return;
       }
       if (k === "sai" && p) { quemEntra(p, `⇄ Sai ${p.name}: quem entra?`, "Cancelar"); return; }
@@ -2941,17 +2958,53 @@ rotulo = [x, a, b]; } }
     const guardarLocal = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }; // ponto de segurança, sem enviar à nuvem
     let relUltimoSalvo = 0;
     const segReal = () => rel.rodando ? rel.base + Math.max(0, Math.floor((Date.now() - rel.inicio) / 1000)) : state.day.sec;
+    // MOMENTO DO JOGO: um botão só conduz a partida (começar, encerrar o 1º tempo, começar o 2º, fim, salvar)
+    const NOME_PER = { "1ºT": "1º tempo", "Intervalo": "Intervalo", "2ºT": "2º tempo", "Prorrogação": "Prorrogação", "Fim": "Fim de jogo" };
+    const tempoMin = () => (state.day.tempos || {})[state.mode] || MODES[state.mode].halfMin;
+    const emJogo = () => ["1ºT", "2ºT", "Prorrogação"].includes(state.day.period);
+    const inicioPer = () => { const d = state.day; return d.period === "2ºT" ? (d.ini2 == null ? tempoMin() * 60 : d.ini2) : d.period === "Prorrogação" ? d.ini3 || tempoMin() * 120 : 0; };
+    const fimPer = () => inicioPer() + (state.day.period === "Prorrogação" ? (state.mode === "campo11" ? 15 : 5) : tempoMin()) * 60;
+    function minutoJogo() { const m = Math.floor(state.day.sec / 60) + 1, f = Math.round(fimPer() / 60); return emJogo() && state.day.sec >= fimPer() ? `${f}+${m - f}` : String(m); }
+    const minutoLance = e => e.per === "Intervalo" ? "intervalo" : `${e.mj || (parseInt(String(e.min || "0").split(":")[0], 10) || 0) + 1}'`;
+    const podeVoltar = () => Boolean(state.day.antes) && Date.now() - state.day.parouEm < 90000;
+    function avancarFase() {
+      const d = state.day, p = d.period;
+      if (p === "Fim") { $("saveMatchBtn").click(); return; }
+      if (p === "Intervalo") {
+        // o 2º tempo começa no minuto certo (45:00), mesmo com acréscimo no 1º; se o 1º acabou antes, segue de onde parou
+        d.ini2 = d.sec >= tempoMin() * 60 - 90 ? tempoMin() * 60 : d.sec; d.sec = d.ini2; d.period = "2ºT"; d.antes = "";
+        if (state.mode === "futsal") { d.faltas1 = { h: d.foulsH, a: d.foulsA }; d.foulsH = d.foulsA = 0; } // no futsal as faltas acumuladas zeram no intervalo
+        iniciarRelogio();
+      } else if (!jogoComecou()) iniciarRelogio();
+      else { d.rodava = rel.rodando; pausarRelogio(); d.antes = p; d.parouEm = Date.now(); d.period = p === "1ºT" ? "Intervalo" : "Fim"; setTimeout(pintarRelogio, 90500); }
+      if (navigator.vibrate) navigator.vibrate(60); save(); renderDay();
+    }
+    // Encerrou o tempo sem querer: volta e o relógio recupera os segundos que passaram
+    function voltarFase() { const d = state.day; if (!podeVoltar()) return; d.period = d.antes; d.antes = ""; if (d.rodava) { rel = { rodando: true, inicio: d.parouEm, base: d.sec }; guardarRel(); iniciarTicker(); tickRelogio(); } save(); renderDay(); }
+    function textoFase() {
+      const d = state.day, f = fimPer(), ac = d.sec - f;
+      if (!emJogo()) return NOME_PER[d.period] || d.period;
+      if (!jogoComecou()) return `2 tempos de ${tempoMin()} min`;
+      return `${NOME_PER[d.period]}, ${ac >= 0 ? "acréscimo de " + fmtClock(ac) : "faltam " + Math.ceil(-ac / 60) + " min"}${rel.rodando ? "" : ", parado"}`;
+    }
+    const botaoFase = () => { const p = state.day.period; return p === "Fim" ? "Salvar partida e ver resumo" : p === "Intervalo" ? "▶ Começar o 2º tempo" : !jogoComecou() ? "▶ Começar o jogo" : p === "1ºT" ? "Encerrar o 1º tempo" : "Encerrar o jogo"; };
+    const faseUrgente = () => !emJogo() || !jogoComecou() ? "vai" : state.day.sec >= fimPer() ? "acabou" : "";
     function pintarRelogio() {
       const el = $("clockDisplay"); el.textContent = fmtClock(state.day.sec); el.classList.toggle("rodando", rel.rodando);
-      $("clkStartBtn").disabled = rel.rodando; $("clkPauseBtn").disabled = !rel.rodando;
+      const t = textoFase(); if ($("clockTarget").textContent !== t) $("clockTarget").textContent = t;
+      $("clkStartBtn").hidden = rel.rodando || !emJogo() || !jogoComecou(); $("clkPauseBtn").hidden = !rel.rodando; $("faseDesfaz").hidden = !podeVoltar();
+      ["faseBtn", "pjFase"].forEach(id => { const b = $(id); if (!b) return; if (b.textContent !== botaoFase()) b.textContent = botaoFase(); b.dataset.u = faseUrgente(); });
       pintarPlacarFoco();
     }
+    $("faseBtn").addEventListener("click", avancarFase);
+    $("faseDesfaz").addEventListener("click", voltarFase);
     // Mini-placar da tela cheia: placar e relógio sempre à vista, sem sair do campo
     function pintarPlacarFoco() {
       $("fpH").textContent = state.day.scoreH; $("fpA").textContent = state.day.scoreA;
       $("fpOpp").textContent = (getOpp()?.name || "ADV").slice(0, 3).toUpperCase();
       const c = $("fpClock"); c.textContent = fmtClock(state.day.sec); c.classList.toggle("rodando", rel.rodando);
-      const pj = $("pjClock"); if (pj) pj.textContent = fmtClock(state.day.sec);
+      $("fpPer").textContent = !jogoComecou() ? "" : state.day.period === "Intervalo" ? "INT" : state.day.period === "Prorrogação" ? "PRO" : state.day.period.toUpperCase();
+      const pj = $("pjClock"); if (pj) { pj.textContent = fmtClock(state.day.sec); $("pjTexto").textContent = textoFase(); }
     }
     // Painel do jogo (abre ao tocar no mini-placar): gol, falta e relógio com botões grandes
     function abrirPainelJogo() {
@@ -2961,8 +3014,9 @@ rotulo = [x, a, b]; } }
           ${bloco("Atlético", d.scoreH, "gh+", "gh-", "btn-green")}${bloco(opp, d.scoreA, "ga+", "ga-", "btn-red")}
           ${bloco("Faltas Atlético", d.foulsH, "fh+", "fh-", "")}${bloco("Faltas " + opp, d.foulsA, "fa+", "fa-", "")}
         </div>
-        <div class="pj-relogio"><b id="pjClock">${fmtClock(d.sec)}</b><button type="button" class="${rel.rodando ? "" : "btn-green"}" data-pj="rel">${rel.rodando ? "⏸ Pausar" : "▶ Iniciar"}</button></div>
-        <div class="pj-lances"><button type="button" data-pj="l-amarelo">🟨 Amarelo</button><button type="button" data-pj="l-vermelho">🟥 Vermelho</button><button type="button" data-pj="l-troca">⇄ Troca</button></div>`, "62dvh");
+        <div class="pj-relogio"><b id="pjClock">${fmtClock(d.sec)}</b><span id="pjTexto">${textoFase()}</span>${emJogo() && jogoComecou() ? `<button type="button" data-pj="rel">${rel.rodando ? "⏸ Pausar" : "▶ Continuar"}</button>` : ""}</div>
+        <button id="pjFase" class="fase-bt" type="button" data-pj="fase" data-u="${faseUrgente()}">${botaoFase()}</button>${podeVoltar() ? `<div class="pj-lances"><button type="button" data-pj="volta">Foi engano, voltar</button></div>` : ""}
+        <div class="pj-lances"><button type="button" data-pj="l-troca">⇄ Troca</button><button type="button" data-pj="l-amarelo">🟨 Amarelo</button><button type="button" data-pj="l-vermelho">🟥 Vermelho</button></div>`, "78dvh");
     }
     $("focusPlacarBtn").addEventListener("click", abrirPainelJogo);
     $("focusDrawerBody").addEventListener("click", e => {
@@ -2970,7 +3024,9 @@ rotulo = [x, a, b]; } }
       const k = b.dataset.pj;
       if (k === "gh+") { abrirLance("gol"); return; }
       if (k.startsWith("l-")) { abrirLance(k.slice(2)); return; }
-      if (k === "rel") { rel.rodando ? pausarRelogio() : iniciarRelogio(); }
+      if (k === "fase") { if (state.day.period === "Fim") closeDrawer(); avancarFase(); if (state.day.period === "Fim" && !state.day.antes) return; }
+      else if (k === "volta") voltarFase();
+      else if (k === "rel") { rel.rodando ? pausarRelogio() : iniciarRelogio(); }
       else { const w = k[1] === "h" ? "h" : "a", d = k[2] === "+" ? 1 : -1; (k[0] === "g" ? window._score : window._foul)(w, d); }
       abrirPainelJogo();
     });
@@ -2979,8 +3035,9 @@ rotulo = [x, a, b]; } }
       const agora = segReal(), delta = agora - state.day.sec;
       if (delta < 0) { rel.base = state.day.sec; rel.inicio = Date.now(); guardarRel(); return; } // estado trazido de outro aparelho
       if (delta === 0) return;
-      const stSet = new Set(curM().starterIds); // quem estava em campo recebe o tempo (inclusive o que passou com a tela apagada)
-      state.players.forEach(p => { const k = stSet.has(p.id) ? "timePlayed" : "timeBench"; state.day[k][p.id] = (state.day[k][p.id] || 0) + delta; });
+      if (emJogo() && state.day.sec < fimPer() && agora >= fimPer()) { if (navigator.vibrate) navigator.vibrate([400, 150, 400]); toast(`${tempoMin()} minutos: fim do tempo normal`); }
+      const stSet = new Set(curM().starterIds), fora = expulsos(); // quem estava em campo recebe o tempo (inclusive o que passou com a tela apagada)
+      state.players.forEach(p => { if (fora.has(p.name)) return; const k = stSet.has(p.id) ? "timePlayed" : "timeBench"; state.day[k][p.id] = (state.day[k][p.id] || 0) + delta; });
       state.day.sec = agora;
       pintarRelogio(); renderRodizio();
       if (Date.now() - relUltimoSalvo > 5000) { guardarLocal(); relUltimoSalvo = Date.now(); }
@@ -2995,30 +3052,35 @@ rotulo = [x, a, b]; } }
       if (!rel.rodando) return;
       tickRelogio(); pararTicker(); rel = { rodando: false, inicio: 0, base: state.day.sec }; guardarRel(); pintarRelogio(); renderRodizio(); save();
     }
-    function zerarRelogio() { pararTicker(); rel = { rodando: false, inicio: 0, base: 0 }; guardarRel(); state.day.sec = 0; save(); renderDay(); }
+    function zerarRelogio() { pararTicker(); rel = { rodando: false, inicio: 0, base: 0 }; guardarRel(); Object.assign(state.day, { sec: 0, period: "1ºT", antes: "", ini2: null, ini3: null }); save(); renderDay(); }
     window._relogio = { iniciar: iniciarRelogio, pausar: pausarRelogio, zerar: zerarRelogio, rodando: () => rel.rodando };
     $("clkStartBtn").addEventListener("click", iniciarRelogio);
     $("clkPauseBtn").addEventListener("click", pausarRelogio);
-    $("clkPlusBtn").addEventListener("click", () => { state.day.sec += 60; if (rel.rodando) { rel.base += 60; guardarRel(); } save(); renderDay(); });
+    const acertarRelogio = d => { tickRelogio(); d = Math.max(-state.day.sec, d); state.day.sec += d; if (rel.rodando) { rel.base += d; guardarRel(); } save(); renderDay(); };
+    $("clkPlusBtn").addEventListener("click", () => acertarRelogio(60)); $("clkMenosBtn").addEventListener("click", () => acertarRelogio(-60));
+    $("tempoMin").addEventListener("change", e => { const v = Motor.lim(Math.round(+e.target.value || 0), 5, 60); state.day.tempos = { ...(state.day.tempos || {}), [state.mode]: v }; save(); renderDay(); });
     // Zerar pede um segundo toque (4 s) para não apagar o tempo do jogo por engano
     let zerarArmado = 0;
     $("clkResetBtn").addEventListener("click", () => {
       const b = $("clkResetBtn");
       if (!zerarArmado) {
-        zerarArmado = setTimeout(() => { zerarArmado = 0; b.textContent = "↺"; b.classList.remove("btn-red"); }, 4000);
-        b.textContent = "Zerar?"; b.classList.add("btn-red"); toast("Toque de novo para zerar o relógio"); return;
+        zerarArmado = setTimeout(() => { zerarArmado = 0; b.textContent = "Zerar relógio"; b.classList.remove("btn-red"); }, 4000);
+        b.textContent = "Toque de novo para zerar"; b.classList.add("btn-red"); toast("Toque de novo para zerar o relógio"); return;
       }
-      clearTimeout(zerarArmado); zerarArmado = 0; b.textContent = "↺"; b.classList.remove("btn-red"); zerarRelogio();
+      clearTimeout(zerarArmado); zerarArmado = 0; b.textContent = "Zerar relógio"; b.classList.remove("btn-red"); zerarRelogio();
     });
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") tickRelogio(); else if (rel.rodando) guardarLocal(); });
     addEventListener("pagehide", () => { if (rel.rodando) { tickRelogio(); guardarLocal(); } });
-    $("matchPeriod").addEventListener("change", e => { state.day.period = e.target.value; save(); });
+    $("matchPeriod").addEventListener("change", e => { const d = state.day, v = e.target.value; if (v === "Intervalo" || v === "Fim") pausarRelogio(); if (v === "2ºT" && d.ini2 == null) d.ini2 = Math.min(d.sec, tempoMin() * 60); if (v === "Prorrogação") d.ini3 = d.sec; d.period = v; d.antes = ""; save(); renderDay(); });
     $("rotLimit").addEventListener("change", e => { state.day.rotLimit = Math.max(1, Number(e.target.value)||15); save(); renderDay(); });
 
+    $("eventsLog").addEventListener("click", e => { const b = e.target.closest("[data-evdel]"); if (!b) return; const ev = state.day.events[+b.dataset.evdel];
+      if (!ev || !confirm(`Apagar da súmula: ${decodificar(ev.text)}?${ev.type.startsWith("Gol") ? " O placar também desce." : ev.type === "Sub" ? " A escalação fica como está." : ""}`)) return;
+      if (ev.type === "Gol") state.day.scoreH = Math.max(0, state.day.scoreH - 1); if (ev.type === "GolAdv") state.day.scoreA = Math.max(0, state.day.scoreA - 1); state.day.events.splice(+b.dataset.evdel, 1); save(); renderDay(); });
     $("addEventBtn").addEventListener("click", () => {
       const p = getP($("evPlayer").value); if (!p) return;
       const t = $("evType").value, a = getP($("evAssist").value);
-      state.day.events.unshift({ min: fmtClock(state.day.sec), type:t, player:p.name, assist:(t==="Gol"&&a)?a.name:"", text:`${t}: ${esc(numTxt(p))} ${esc(p.name)}${t==="Gol"&&a?` (assist. ${esc(a.name)})`:""}` });
+      novoLance({ type: t, player:p.name, assist:(t==="Gol"&&a)?a.name:"", text:`${t}: ${esc(numTxt(p))} ${esc(p.name)}${t==="Gol"&&a?` (assist. ${esc(a.name)})`:""}` });
       if (t==="Gol") state.day.scoreH++;
       save(); renderDay(); toast(`${t} registrado!`);
     });
@@ -3113,18 +3175,17 @@ rotulo = [x, a, b]; } }
     $("matchTourn").addEventListener("change", e => { state.activeTournamentId = e.target.value; save(); });
     // RESUMO DA PARTIDA PARA O WHATSAPP: placar, gols com autor/assistência e minuto, cartões, trocas e minutos jogados
     const decodificar = t => String(t || "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
-    const minutoDe = mm => (parseInt(String(mm || "0").split(":")[0], 10) || 0) + 1; // 00:00-00:59 = 1º minuto
     function resumoPartida(m) {
       const ev = (m.events || []).slice().reverse(); // a súmula guarda o mais novo primeiro
       const l = [`*ATLÉTICO PARAÍSO ${m.scoreH} × ${m.scoreA} ${String(m.opp || "ADVERSÁRIO").toUpperCase()}*`,
         `📅 ${m.date} • ${m.modeLabel}${m.tournament ? ` • 🏆 ${m.tournament}` : ""}`];
       if (m.foulsH || m.foulsA) l.push(`Faltas: ${m.foulsH} × ${m.foulsA}`);
       const gols = ev.filter(e => e.type === "Gol" || e.type === "GolAdv");
-      if (gols.length) { l.push("", "⚽ *GOLS*"); gols.forEach(e => l.push(`• ${minutoDe(e.min)}' ${decodificar(e.text).replace(/^Gol: /, "")}`)); }
+      if (gols.length) { l.push("", "⚽ *GOLS*"); gols.forEach(e => l.push(`• ${minutoLance(e)} ${decodificar(e.text).replace(/^Gol: /, "")}`)); }
       const cart = ev.filter(e => e.type === "Amarelo" || e.type === "Vermelho");
-      if (cart.length) { l.push("", "🟨 *CARTÕES*"); cart.forEach(e => l.push(`• ${minutoDe(e.min)}' ${decodificar(e.text).replace(/^(Amarelo|Vermelho): /, "")} (${e.type.toLowerCase()})`)); }
+      if (cart.length) { l.push("", "🟨 *CARTÕES*"); cart.forEach(e => l.push(`• ${minutoLance(e)} ${decodificar(e.text).replace(/^(Amarelo|Vermelho): /, "")} (${e.type.toLowerCase()})`)); }
       const subs = ev.filter(e => e.type === "Sub");
-      if (subs.length) { l.push("", "🔄 *TROCAS*"); subs.forEach(e => l.push(`• ${minutoDe(e.min)}' ${decodificar(e.text)}`)); }
+      if (subs.length) { l.push("", "🔄 *TROCAS*"); subs.forEach(e => l.push(`• ${minutoLance(e)} ${decodificar(e.text)}`)); }
       const mins = Object.entries(m.minutes || {}).sort((a, b) => b[1] - a[1]);
       if (mins.length) { l.push("", "⏱ *MINUTOS JOGADOS*", mins.map(([n, sec]) => `${n} ${Math.round(sec / 60)}'`).join(" • ")); }
       return l.join("\n");
@@ -3144,7 +3205,7 @@ rotulo = [x, a, b]; } }
       copyStr(resumoAtual, "Resumo copiado! Cole no WhatsApp");
     });
     $("saveMatchBtn").addEventListener("click", () => {
-      const opp = getOpp();
+      tickRelogio(); const opp = getOpp(), f1 = state.day.faltas1 || { h: 0, a: 0 };
       const resumo = `Atlético ${state.day.scoreH}×${state.day.scoreA} ${opp ? opp.name : "Adversário"}`;
       const golsSumula = state.day.events.filter(e => e.type === "Gol").length;
       const aviso = golsSumula !== state.day.scoreH ? `\n\nAtenção: o placar tem ${state.day.scoreH} gol(s) do Atlético e a súmula tem ${golsSumula}.` : "";
@@ -3158,14 +3219,14 @@ rotulo = [x, a, b]; } }
         tournament: ((state.tournaments||[]).find(t=>t.id===(($("matchTourn")&&$("matchTourn").value)||state.activeTournamentId))||{}).name || "",
         mode: state.mode, modeLabel: MODES[state.mode].label,
         scoreH: state.day.scoreH, scoreA: state.day.scoreA,
-        foulsH: state.day.foulsH, foulsA: state.day.foulsA,
+        foulsH: state.day.foulsH + f1.h, foulsA: state.day.foulsA + f1.a,
         events: JSON.parse(JSON.stringify(state.day.events || [])),
         starters: curM().starterIds.map(id => { const p = getP(id); return p ? p.name : id; }),
         minutes: Object.fromEntries(Object.entries(state.day.timePlayed||{}).map(([id,sec]) => { const p = getP(id); return [p ? p.name : id, sec]; }).filter(([,sec]) => sec > 0))
       });
       pararTicker(); rel = { rodando: false, inicio: 0, base: 0 }; guardarRel();
       state.day.scoreH = 0; state.day.scoreA = 0; state.day.foulsH = 0; state.day.foulsA = 0;
-      state.day.sec = 0; state.day.period = "1ºT"; state.day.events = [];
+      Object.assign(state.day, { sec: 0, period: "1ºT", events: [], antes: "", ini2: null, ini3: null, faltas1: null });
       state.day.timePlayed = {}; state.day.timeBench = {};
       save(); renderDay(); toast("Partida salva no histórico! 🏁");
       mostrarResumo(state.history[0]);
@@ -3177,8 +3238,7 @@ rotulo = [x, a, b]; } }
       $("foulsHome").textContent = state.day.foulsH; $("foulsAway").textContent = state.day.foulsA;
       $("scoreAwayName").textContent = getOpp()?.name.toUpperCase() || "ADVERSÁRIO";
       pintarRelogio();
-      $("clockTarget").textContent = `2×${MODES[state.mode].halfMin} min`;
-      $("matchPeriod").value = state.day.period;
+      $("matchPeriod").value = state.day.period; $("tempoMin").value = tempoMin();
       const lim = MODES[state.mode].foulLimit;
       const maxF = Math.max(state.day.foulsH, state.day.foulsA);
       $("foulBanner").innerHTML = state.mode==="futsal" && maxF >= 6 ? `<div class="alert danger pulse-red">🚨 <strong>TIRO LIVRE 10m!</strong> (${state.day.foulsH}×${state.day.foulsA} faltas)</div>`
@@ -3186,7 +3246,7 @@ rotulo = [x, a, b]; } }
 
       const opts = state.players.map(p => `<option value="${p.id}">${esc(numTxt(p))} ${esc(p.name)}</option>`).join("");
       $("evPlayer").innerHTML = opts; $("evAssist").innerHTML = `<option value="">— Nenhuma —</option>` + opts;
-      $("eventsLog").innerHTML = state.day.events.map(ev => `<div class="row"><span class="rpos">${ev.min}</span><div class="rname">${ev.text}</div></div>`).join("") || `<div style="font-size:var(--fs-xs);color:var(--muted)">Nenhum evento registrado.</div>`;
+      $("eventsLog").innerHTML = state.day.events.map((ev, i) => `<div class="ev"><b>${esc(minutoLance(ev))}</b><span>${{ Gol: "⚽", GolAdv: "⚽", Amarelo: "🟨", Vermelho: "🟥", Sub: "⇄" }[ev.type] || ""}</span><div>${ev.text}</div><button type="button" data-evdel="${i}" aria-label="Apagar este lance">✕</button></div>`).join("") || `<p class="legenda">Os lances aparecem aqui: gols, cartões e trocas.</p>`;
 
       const r = state.day.rateio;
       $("rtInsc").value=r.insc; $("rtTransp").value=r.transp; $("rtCampo").value=r.campo; $("rtOutros").value=r.outros; $("rtMode").value=r.mode; $("rtManual").value=r.manual;
@@ -3201,15 +3261,33 @@ rotulo = [x, a, b]; } }
       $("rotLimit").value = state.day.rotLimit;
       renderRodizio();
     }
-    function renderRodizio() {
-      const stSet = new Set(curM().starterIds);
-      $("rotationGrid").innerHTML = getBenchIds().slice(0,12).map(id => {
-        const p = getP(id); if (!p) return "";
-        const bm = Math.floor((state.day.timeBench[id]||0)/60);
-        const alert = bm >= state.day.rotLimit;
-        return `<div class="kpi" style="${alert?'border-color:var(--red);background:var(--red-soft)':''}"><b>${bm}m</b><span>${esc(p.name)}${alert?' (RODÍZIO!)':''}</span></div>`;
-      }).join("") || `<div style="font-size:var(--fs-xs);color:var(--muted)">Inicie o cronômetro para acompanhar o rodízio.</div>`;
+    // RODÍZIO: quem jogou menos entra no lugar de quem jogou mais, respeitando a posição
+    const expulsos = () => new Set(state.day.events.filter(e => e.type === "Vermelho").map(e => e.player));
+    const jogou = id => state.day.timePlayed[id] || 0, minDe = seg => Math.floor((seg || 0) / 60);
+    function sugestoes() {
+      if (!jogoComecou() || state.day.period === "Fim") return [];
+      const lim = state.day.rotLimit * 60, slots = curForm().slots, fora = expulsos(), linha = pos => LINHAS.findIndex(l => l[1] && l[1].includes(pos)), usado = new Set(), out = [];
+      const campo = curM().starterIds.map((id, i) => ({ p: getP(id), l: (slots[i] || {}).l })).filter(x => x.p && x.l !== "GOL" && !fora.has(x.p.name));
+      getBenchIds().map(getP).filter(p => p && p.pres !== "Ausente" && p.pos !== "GOL" && !fora.has(p.name) && (state.day.timeBench[p.id] || 0) >= lim).sort((a, b) => jogou(a.id) - jogou(b.id)).forEach(entra => {
+        const alt = String(entra.alt || "").toUpperCase().split(/[^A-ZÀ-Ú]+/), custo = x => x.l === entra.pos ? 0 : alt.includes(x.l) ? 4 : entra.pos === "A DEF" ? 8 : linha(x.l) === linha(entra.pos) ? 8 : null;
+        const c = campo.filter(x => !usado.has(x.p.id) && custo(x) != null && jogou(x.p.id) - jogou(entra.id) >= 300).sort((a, b) => minDe(jogou(b.p.id)) - custo(b) - minDe(jogou(a.p.id)) + custo(a))[0];
+        if (c && out.length < 4) { usado.add(c.p.id); out.push({ entra, sai: c.p, l: c.l }); }
+      });
+      return out;
     }
+    const sugHtml = l => `<div class="sug-lista">${l.map(x => `<div class="sug"><div class="sug-par">${avatarHtml(x.entra, 40)}<div><small>Entra</small><strong>${esc(x.entra.name)}</strong><small>jogou ${minDe(jogou(x.entra.id))} min</small></div></div><div class="sug-par">${avatarHtml(x.sai, 40)}<div><small>Sai (${esc(x.l)})</small><strong>${esc(x.sai.name)}</strong><small>jogou ${minDe(jogou(x.sai.id))} min</small></div></div><button type="button" class="btn-green" data-sug="${esc(x.sai.id)}|${esc(x.entra.id)}">Trocar</button></div>`).join("")}</div>`;
+    let _rodHtml = "";
+    function renderRodizio() {
+      const sug = sugestoes(), av = $("sugAviso"), total = Math.max(60, ...state.players.map(p => jogou(p.id)), state.day.sec);
+      av.hidden = !sug.length; av.textContent = sug.length === 1 ? "⇄ 1 troca sugerida" : `⇄ ${sug.length} trocas sugeridas`;
+      const col = (tit, ids) => `<section><h3 class="el-grupo">${tit}</h3>${ids.map(getP).filter(Boolean).map(p => `<div class="rod"><span>${esc(p.name)}</span><i><b style="width:${Math.min(100, jogou(p.id) / total * 100).toFixed(0)}%"></b></i><em>${minDe(jogou(p.id))} min</em></div>`).join("")}</section>`;
+      const html = (sug.length ? sugHtml(sug) : "") + (jogoComecou() ? "" : `<p class="legenda">Os minutos contam sozinhos quando o jogo começa. Quem passar de ${state.day.rotLimit} min no banco aparece aqui com a troca pronta.</p>`) +
+        `<div class="rod-cols">${col("Jogou menos: no banco", getBenchIds().filter(id => (getP(id) || {}).pres !== "Ausente").sort((a, b) => jogou(a) - jogou(b)))}${col("Em campo", [...curM().starterIds].sort((a, b) => jogou(b) - jogou(a)))}</div>`;
+      if (html !== _rodHtml) { _rodHtml = html; $("rotationGrid").innerHTML = html; } // só troca quando muda, para não engolir o toque
+    }
+    function aoTocarSugestao(e) { const b = e.target.closest("[data-sug]"); if (!b) return; const [sai, entra] = b.dataset.sug.split("|"); swapIds(sai, entra); closeDrawer(); save(); renderAll(); if (navigator.vibrate) navigator.vibrate(80); toast(`Entra ${getP(entra).name}, sai ${getP(sai).name}`); }
+    $("rotationGrid").addEventListener("click", aoTocarSugestao); $("focusDrawerBody").addEventListener("click", aoTocarSugestao);
+    $("sugAviso").addEventListener("click", () => openDrawer("Trocas sugeridas", sugHtml(sugestoes()), "64dvh"));
 
     // EXPORTAR WHATSAPP & PNG MULTI-FORMATO
     async function copyStr(txt, msg) {
