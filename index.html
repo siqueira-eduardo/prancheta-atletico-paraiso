@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b0f14" />
+  <meta name="theme-color" content="#01173e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="AP 2027 v7" />
-  <title>Prancheta Tática Pro — Atlético Paraíso 2027 (v7 Completa)</title>
+  <meta name="apple-mobile-web-app-title" content="AP 2027" />
+  <title>Prancheta Tática Pro, Atlético Paraíso 2027</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4L56 14v17c0 14-11 24-24 29C19 55 8 45 8 31V14z' fill='%230b0f14' stroke='%23dc2626' stroke-width='4'/%3E%3Ctext x='32' y='39' text-anchor='middle' fill='%23f59e0b' font-size='20' font-weight='900' font-family='sans-serif'%3EAP%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="manifest" href="manifest.webmanifest" />
@@ -47,8 +47,8 @@
       --muted: #334155;
       --red: #b91c1c;
       --red-soft: rgba(185, 28, 28, .12);
-      --gold: #b45309;
-      --gold-soft: rgba(180, 83, 9, .14);
+      --gold: #01173e;
+      --gold-soft: rgba(1, 23, 62, .1);
       --green: #15803d;
       --cyan: #0f766e;
       --cyan-soft: rgba(15, 118, 110, .14);
@@ -143,7 +143,7 @@
 
     /* LAYOUT CAMPO */
     .campo-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, .95fr); gap: 11px; }
-    @media (max-width: 980px) { .campo-layout { grid-template-columns: 1fr; } }
+    @media (max-width: 980px) { .campo-layout { grid-template-columns: minmax(0, 1fr); } }
 
     .toolbar { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-bottom: 8px; }
     .tool-btn.active { background: var(--gold); color: #0b0f14; border-color: var(--gold); }
@@ -271,7 +271,7 @@
     .b-av { background: var(--cyan-soft); color: var(--av-text); border: 1px dashed var(--av-border); }
     .b-posq { background: rgba(148,163,184,.2); color: #e2e8f0; border: 1px solid #64748b; }
     body.sun .b-red { color: #991b1b; }
-    body.sun .b-gold { color: #92400e; }
+    body.sun .b-gold { color: #01173e; }
     body.sun .b-green { color: #166534; }
     body.sun .b-posq { color: #334155; }
 
@@ -394,9 +394,9 @@
     @media (orientation: landscape) and (min-width: 640px) { .pr-escala, .pr-jogada { grid-template: minmax(0, 1fr) / minmax(0, 1.5fr) minmax(220px, 1fr); gap: 28px; } .pr-escala > div, .pr-jogada > div { align-self: center; } .pr-jogada { grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr); } .pr-escala { grid-template-columns: minmax(0, 1fr) minmax(220px, .8fr); } }
 
     .toast {
-      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(18px);
-      background: #0f172a; border: 1px solid var(--gold); color: #fff;
-      padding: 8px 14px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 800;
+      position: fixed; top: calc(70px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%) translateY(-14px);
+      background: #fff; border: 2px solid #01173e; color: #01173e; width: max-content; max-width: min(92vw, 560px); text-align: center;
+      padding: 10px 16px; border-radius: 14px; font-size: 15px; font-weight: 700; box-shadow: 0 6px 20px rgba(0, 0, 0, .35);
       opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 300;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -476,7 +476,7 @@ body.sun #sunBtn { background: var(--gold); border-color: var(--gold); color: #f
 }
 
 /* LEGIBILIDADE NO SOL (V5): texto escuro sobre âmbar dava 3,8:1; branco dá 5,0:1 (AA) */
-body.sun .tab-btn.active, body.sun .mod-btn.active, body.sun .tool-btn.active, body.sun .btn-gold { color: #fff; }
+body.sun .chip.active, body.sun .tab-btn.active, body.sun .mod-btn.active, body.sun .tool-btn.active, body.sun .btn-gold { color: #fff; }
 
 /* AUDITORIA MOBILE 20/12 */
 /* ELENCO: a chamada é a própria lista, com um toque por atleta */
@@ -559,6 +559,13 @@ body.focus .players-layer, body.focus .pitch-svg, body.focus .zones-svg, body.fo
   .cine { grid-template: "topo topo" auto "campo lado" minmax(0, 1fr) / minmax(0, 1fr) minmax(260px, 330px); } .cine-topo { grid-area: topo; } .cine-campo { grid-area: campo; } .cine-lado { grid-area: lado; align-content: start; overflow-y: auto; } #cineFala { min-height: 132px; }
 }
 body.cine-aberto { overflow: hidden; }
+
+/* SEUS DADOS E AVISOS */
+.nv-frase { font-size: var(--fs-lg); font-weight: 800; line-height: 1.25; margin: 2px 0 4px; display: flex; gap: 10px; align-items: baseline; } .nv-frase::before { content: ""; flex: 0 0 12px; height: 12px; border-radius: 50%; background: var(--muted); } .nv-frase[data-e="bom"]::before { background: var(--green); } .nv-frase[data-e="ruim"]::before { background: var(--red); } .nv-frase[data-e="espera"]::before { background: #f0b429; } .nv-frase[data-e="anda"]::before { background: #60a5fa; }
+.copia { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--border); } .copia small { display: block; color: var(--muted); font-size: var(--fs-sm); margin-top: 2px; } .copia button { min-height: 46px; } .copia-nada { color: var(--muted); margin: 8px 0 0; }
+.mais-op { margin-top: 12px; border-top: 1px solid var(--border); } .mais-op summary { min-height: 46px; display: flex; align-items: center; cursor: pointer; font-weight: 700; color: var(--muted); } .mais-op summary::before { content: "›"; margin-right: 8px; font-size: 20px; } .mais-op[open] summary::before { transform: rotate(90deg); }
+#pane-mais .card > .linha-bt { margin-top: 12px; } #pane-mais div[data-sub="sync"] { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); align-items: start; } @media (min-width: 720px) { #pane-mais div[data-sub="sync"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } } #pane-mais .bt-arq { padding: 8px 14px; } #pane-mais .linha-bt + .legenda { margin-top: 10px; } .copia button { font-size: var(--fs-sm); } #pane-mais div[data-sub="sync"][hidden] { display: none; }
+.aviso { position: fixed; z-index: 280; left: 50%; transform: translateX(-50%); top: calc(8px + env(safe-area-inset-top)); width: min(94vw, 560px); background: #fff; color: #01173e; border: 2px solid #01173e; border-radius: 14px; padding: 8px 8px 8px 16px; display: flex; gap: 8px; align-items: center; box-shadow: 0 8px 26px rgba(0, 0, 0, .4); font-size: 15px; font-weight: 700; } .aviso[hidden] { display: none; } .aviso span { flex: 1; } .aviso button { min-height: 46px; background: transparent; border: 0; color: #01173e; } .aviso [data-av="sim"] { background: #01173e; color: #fff; }
 
 /* IMAGEM PARA O GRUPO */
 .cz-opc { display: grid; gap: 8px; margin-bottom: 10px; } .seg2 { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; } .seg2 button { border: 0; border-radius: 0; min-height: 46px; font-size: 15px; } .seg2 button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
@@ -645,7 +652,7 @@ body.cine-aberto { overflow: hidden; }
     <div class="brand">
       <img src="escudo.png" alt="Escudo do Atlético Paraíso" width="36" height="47" />
       <div class="brand-txt">
-        <h1>Prancheta Tática Pro<span class="h1-extra"> — Atlético Paraíso 2027 (v7)</span></h1>
+        <h1>Prancheta Tática Pro<span class="h1-extra">, Atlético Paraíso 2027</span></h1>
         <div class="brand-meta">
           <span id="hdrCounts"></span>
           <span id="hdrModeForm">Campo 11 • 4-4-2 Losango</span>
@@ -856,14 +863,14 @@ body.cine-aberto { overflow: hidden; }
     <section id="pane-adversarios" class="pane">
       <div class="card">
         <div class="card-h">
-          <h2 class="card-t">Perfis de Adversário (Scouting Rápido)</h2>
+          <h2 class="card-t">Adversários</h2>
           <button id="newOppBtn" class="btn-gold" type="button">+ Novo Adversário</button>
         </div>
         <div id="oppGrid" class="g2"></div>
       </div>
       <div class="card" style="margin-top:10px">
         <div class="card-h">
-          <h2 class="card-t">🏆 Torneios & Campeonatos</h2>
+          <h2 class="card-t">Campeonatos</h2>
           <button id="newTournBtn" class="btn-gold" type="button">+ Novo Torneio</button>
         </div>
         <div id="tournList" class="list"></div>
@@ -1036,13 +1043,10 @@ body.cine-aberto { overflow: hidden; }
     <!-- ABA 6: EXPORTAR -->
     <section id="pane-mais" class="pane">
       <div class="chips subnav" role="tablist" aria-label="Seções de Mais">
-        <button class="chip active" type="button" role="tab" data-sub="sync">Sincronizar</button>
-        <button class="chip" type="button" role="tab" data-sub="exportar">Exportar</button>
-        <button class="chip" type="button" role="tab" data-sub="backup">Backup e auditoria</button>
+        <button class="chip active" type="button" role="tab" data-sub="exportar">Mandar no grupo</button>
+        <button class="chip" type="button" role="tab" data-sub="sync">Seus dados</button>
       </div>
-      <div class="card" data-sub="sync"><h2 class="card-t">☁️ Sincronização</h2><button id="syncStatus" type="button" onclick="window._sync&&window._sync.entrar()">☁️ Sincronizar</button></div>
       <div data-sub="exportar">
-      <h2 style="margin:4px 0 10px;font-size:var(--fs-md)">📤 Exportar</h2>
       <div class="g2">
         <div class="card">
           <h2 class="card-t" style="margin-bottom:8px">Texto para WhatsApp</h2>
@@ -1076,44 +1080,36 @@ body.cine-aberto { overflow: hidden; }
       </div>
 
       </div>
-      <div data-sub="backup">
-      <h2 style="margin:4px 0 10px;font-size:var(--fs-md)">📊 Auditoria & Backup</h2>
-      <div class="g2">
-        <div class="card">
-          <h2 class="card-t" style="margin-bottom:8px">Auditoria do Elenco & Alertas ao Vivo</h2>
-          <div id="auditAlerts"></div>
-          <div id="auditKpis" class="kpis"></div>
-          <div class="alert" style="font-size:var(--fs-xs)">
-            <strong>Histórico consolidado v7:</strong><br/>
-            • Pompom e Alexandre removidos definitivamente.<br/>
-            • Biel (#20) assumiu titularidade no lugar de Ialisson (#8), mantendo a nota tática de Ialisson no banco.<br/>
-            • Vitor Dantas (#21) e Henrique Look (#22) adicionados como <code>A DEF</code> / <code>POS?</code>.<br/>
-            • Modalidades Futsal 5 e Fut7 adicionadas (pronto para Copa Santa Cruz 09/01/2027 vs Borussia Futsal).
-          </div>
-          <div id="migrationLog" style="font-size:var(--fs-xs);color:var(--muted)"></div>
+      <div data-sub="sync">
+        <div class="card" id="syncCard">
+          <h2 class="card-t">Nuvem</h2>
+          <p class="nv-frase" id="nvFrase" role="status"></p><p class="legenda" id="nvDet"></p>
+          <div class="linha-bt"><button id="syncStatus" class="btn-gold" type="button">Entrar com Google</button><button id="syncConferir" type="button">Conferir agora</button><button id="syncSair" type="button">Sair da conta</button></div>
         </div>
         <div class="card">
-          <h2 class="card-t" style="margin-bottom:8px">Backup .JSON & Sistema (PWA)</h2>
-          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">
-            <button id="expJsonBtn" class="btn-gold" type="button">⬇ Exportar Backup (.json)</button>
-            <label class="btn-green" style="display:inline-flex;align-items:center;cursor:pointer;padding:7px 10px;border-radius:10px;font-size:var(--fs-xs);font-weight:700">
-              ⬆ Importar Backup (.json)<input id="impJsonInput" type="file" accept=".json,application/json" style="display:none" />
-            </label>
-            <button id="resetV7Btn" class="btn-red" type="button">↺ Restaurar Padrões v7</button>
-          </div>
-          <div class="alert">
-            <strong>📲 Instalar no celular / tablet:</strong><br/>
-            • Android (Chrome): menu ⋮ → <em>Adicionar à tela inicial</em>.<br/>
-            • iPhone / iPad (Safari): botão Compartilhar → <em>Adicionar à Tela de Início</em>.<br/>
-            • Funciona 100% offline mesmo aberto via <code>file://</code>.
-          </div>
+          <h2 class="card-t">Cópias guardadas neste aparelho</h2>
+          <p class="legenda">Antes de trocar os dados, o app guarda sozinho a versão anterior.</p>
+          <div id="copias"></div>
+        </div>
+        <div class="card">
+          <h2 class="card-t">Backup em arquivo</h2>
+          <p class="legenda">Guarde o arquivo no Drive ou mande para você mesmo no WhatsApp.</p>
+          <div class="linha-bt"><button id="expJsonBtn" class="btn-gold" type="button">Exportar backup</button><label class="bt-arq" for="impJsonInput">Importar backup<input id="impJsonInput" type="file" accept=".json,application/json"></label></div>
+          <details class="mais-op"><summary>Começar do zero</summary><p class="legenda">Volta ao elenco e às configurações iniciais. A versão atual fica guardada nas cópias acima.</p><button id="resetV7Btn" class="btn-red" type="button">Voltar ao padrão</button></details>
+        </div>
+        <div class="card">
+          <h2 class="card-t">O app</h2>
+          <p class="legenda" id="appVersao"></p>
+          <div class="linha-bt"><button id="instalarBtn" class="btn-gold" type="button" hidden>Instalar neste aparelho</button><button id="versaoBtn" type="button">Procurar versão nova</button></div>
+          <p class="legenda" id="instalarDica">Para instalar no Android, abra o menu do Chrome e toque em Adicionar à tela inicial. No iPhone, use Compartilhar e Adicionar à Tela de Início.</p>
         </div>
       </div>
-          </div>
     </section>
   </main>
 
-  <footer>Prancheta Tática Pro — Atlético Paraíso 2027 (v7 Completa) • <span class="sig">Siqueira designer</span> • 100% Offline</footer>
+  <footer>Prancheta Tática Pro, Atlético Paraíso 2027. <span class="sig">Siqueira designer</span></footer>
+
+  <div id="aviso" class="aviso" role="status" hidden><span></span><button type="button" data-av="sim"></button><button type="button" data-av="nao" aria-label="Fechar aviso">Depois</button></div>
 
   <!-- MODAL ATLETA -->
   <div id="playerModal" class="modal-bg"><div class="modal">
@@ -1773,7 +1769,21 @@ body.cine-aberto { overflow: hidden; }
     const getOpp = () => state.opps.find(o => o.id === state.activeOppId) || state.opps[0];
     const getBenchIds = () => state.players.map(p => p.id).filter(id => !curM().starterIds.includes(id));
 
-    function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); if (window._sync) window._sync.push(); } catch {} }
+    let travado = false; // ligado enquanto os dados são trocados: nada pode gravar por cima
+    function gravar() { if (travado) return false; try { localStorage.setItem(KEY, JSON.stringify(state)); return true; } catch { if (Date.now() - (gravar.aviso || 0) > 20000) { gravar.aviso = Date.now(); toast("Sem espaço neste aparelho: a última mudança não foi salva. Exporte um backup em Mais"); } return false; } }
+    function save() { if (gravar() && window._sync) window._sync.push(); }
+    // CÓPIAS DE SEGURANÇA: antes de trocar os dados, a versão que sai fica guardada e pode ser recuperada em Mais
+    const COPIAS = { sync: "Antes de receber a versão da nuvem", nuvem: "Versão que estava na nuvem", import: "Antes de importar um backup", reset: "Antes de voltar ao padrão", volta: "Antes de recuperar uma cópia" };
+    function guardarCopia(motivo, txt) { if (!txt) return true; try { localStorage.setItem(KEY + "_antes_" + motivo, txt); localStorage.setItem(KEY + "_antes_" + motivo + "_ts", String(Date.now())); return true; } catch { return false; } }
+    // Troca tudo de uma vez: guarda cópia, trava o salvamento e recarrega já com os dados novos. ts: data da versão da nuvem
+    function trocarDados(txt, motivo, msg, ts) {
+      const antes = localStorage.getItem(KEY);
+      if (!guardarCopia(motivo, antes)) return false;
+      travado = true;
+      try { localStorage.setItem(KEY, txt); if (ts) { localStorage.setItem(KEY + "_ts", String(ts)); localStorage.setItem(KEY + "_base", String(ts)); } else if (localStorage.getItem(KEY + "_conta")) localStorage.setItem(KEY + "_ts", String(Date.now())); if (msg) localStorage.setItem(KEY + "_msg", msg); }
+      catch { try { localStorage.setItem(KEY, antes); } catch {} travado = false; return false; }
+      location.reload(); return true;
+    }
     function toast(m) {
       const el = $("toast"); el.textContent = m; el.classList.add("show");
       clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2300);
@@ -1964,9 +1974,9 @@ body.cine-aberto { overflow: hidden; }
     function novoLance(l) { state.day.events.unshift({ id: "e" + Date.now() + Math.floor(Math.random() * 99), min: fmtClock(state.day.sec), mj: minutoJogo(), per: state.day.period, ...l }); }
     const jogoComecou = () => state.day.sec > 0 || rel.rodando; // antes do apito, trocar é montar o time: não entra na súmula
     // Tira atletas da escalação sem deslocar os outros: entra alguém da mesma posição, ou o primeiro do banco
-    function tirarDaEscalacao(ids) {
-      Object.entries(state.modes).forEach(([mod, m]) => {
-        const slots = MODES[mod].forms[m.form].slots, livres = state.players.filter(p => !m.starterIds.includes(p.id) && !ids.includes(p.id));
+    function tirarDaEscalacao(ids, mods, so) {
+      Object.entries(state.modes).forEach(([mod, m]) => { if (mods && !mods.includes(mod)) return;
+        const slots = MODES[mod].forms[m.form].slots, livres = state.players.filter(p => !m.starterIds.includes(p.id) && !ids.includes(p.id) && (!so || so.includes(p.id)));
         const tira = teste => { const k = livres.findIndex(teste); return k < 0 ? null : livres.splice(k, 1)[0]; };
         m.starterIds = m.starterIds.map((id, i) => { if (!ids.includes(id)) return id; const l = (slots[i] || {}).l, vai = p => p.pres !== "Ausente";
           const quem = tira(p => p.pos === l && vai(p)) || tira(vai) || tira(() => true); return quem ? quem.id : id; });
@@ -2597,7 +2607,7 @@ rotulo = [x, a, b]; } }
       if (ft) ft.addEventListener("change", () => {
         state.activeTournamentId = ft.value;
         const t = (state.tournaments||[]).find(x=>x.id===ft.value);
-        if (t && (t.squadIds||[]).length >= 11) curM().starterIds = t.squadIds.slice(0,11);
+        const st = curM().starterIds; if (t && (t.squadIds||[]).length >= st.length) { const fora = st.filter(id => !t.squadIds.includes(id)); if (fora.length) { pushHistory(); tirarDaEscalacao(fora, [state.mode], t.squadIds); } }
         save(); closeDrawer(); renderAll();
         toast("Elenco: " + (t ? t.name : ""));
       });
@@ -2759,7 +2769,7 @@ rotulo = [x, a, b]; } }
           </div>
           <div style="font-size:var(--fs-xs);color:var(--muted);line-height:1.45;margin-bottom:8px">
             ${o.comp?`<div><strong>${esc(o.comp)}</strong></div>`:""}
-            ${o.date||o.loc?`<div>📅 ${esc(o.date||"—")} • 📍 ${esc(o.loc||"—")}</div>`:""}
+            ${o.date||o.loc?`<div>${esc([o.date,o.loc].filter(Boolean).join(", "))}</div>`:""}
             ${o.star?`<div>⭐ Destaque: ${esc(o.star)}</div>`:""}
             <div>${esc(o.notes||"")}</div>
           </div>
@@ -2781,7 +2791,7 @@ rotulo = [x, a, b]; } }
         const v = hs.filter(m=>m.scoreH>m.scoreA).length, e = hs.filter(m=>m.scoreH===m.scoreA).length, d = hs.length-v-e;
         return `<div class="row"><span class="rpos">🏆</span>
           <div class="rname"><strong>${esc(t.name)}</strong> <span style="color:var(--muted);font-size:var(--fs-xs)">${esc(t.year||"")} • ${MODES[t.mod]?.label||""}</span>
-          <div style="font-size:var(--fs-xs);color:var(--muted)">${hs.length} jogo(s)${hs.length?` • ${v}V ${e}E ${d}D`:""}</div></div>
+          <div style="font-size:var(--fs-xs);color:var(--muted)">${hs.length} ${hs.length===1?"jogo":"jogos"}${hs.length?` • ${v}V ${e}E ${d}D`:""}</div></div>
           <button type="button" onclick="window._squadTourn('${t.id}')">👥 Elenco (${(t.squadIds||[]).length})</button>
           <button type="button" onclick="window._editTourn('${t.id}')">✎</button>
           <button type="button" onclick="window._delTourn('${t.id}')">🗑</button></div>`;
@@ -2967,7 +2977,7 @@ rotulo = [x, a, b]; } }
     let rel = { rodando: false, inicio: 0, base: 0 };
     try { const r = JSON.parse(localStorage.getItem(REL_KEY) || "null"); if (r && r.rodando && r.inicio > 0) rel = r; } catch {}
     const guardarRel = () => { try { localStorage.setItem(REL_KEY, JSON.stringify(rel)); } catch {} };
-    const guardarLocal = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }; // ponto de segurança, sem enviar à nuvem
+    const guardarLocal = gravar; // ponto de segurança, sem enviar à nuvem
     let relUltimoSalvo = 0;
     const segReal = () => rel.rodando ? rel.base + Math.max(0, Math.floor((Date.now() - rel.inicio) / 1000)) : state.day.sec;
     // MOMENTO DO JOGO: um botão só conduz a partida (começar, encerrar o 1º tempo, começar o 2º, fim, salvar)
@@ -3058,11 +3068,11 @@ rotulo = [x, a, b]; } }
     function pararTicker() { clearInterval(clk.timer); clk.timer = null; }
     function iniciarRelogio() {
       if (rel.rodando) return;
-      rel = { rodando: true, inicio: Date.now(), base: state.day.sec }; guardarRel(); iniciarTicker(); pintarRelogio(); save();
+      rel = { rodando: true, inicio: Date.now(), base: state.day.sec }; guardarRel(); iniciarTicker(); pintarRelogio(); save(); pintaAviso();
     }
     function pausarRelogio() {
       if (!rel.rodando) return;
-      tickRelogio(); pararTicker(); rel = { rodando: false, inicio: 0, base: state.day.sec }; guardarRel(); pintarRelogio(); renderRodizio(); save();
+      tickRelogio(); pararTicker(); rel = { rodando: false, inicio: 0, base: state.day.sec }; guardarRel(); pintarRelogio(); renderRodizio(); save(); pintaAviso();
     }
     function zerarRelogio() { pararTicker(); rel = { rodando: false, inicio: 0, base: 0 }; guardarRel(); Object.assign(state.day, { sec: 0, period: "1ºT", antes: "", ini2: null, ini3: null }); save(); renderDay(); }
     window._relogio = { iniciar: iniciarRelogio, pausar: pausarRelogio, zerar: zerarRelogio, rodando: () => rel.rodando };
@@ -3397,28 +3407,40 @@ rotulo = [x, a, b]; } }
     $("sharePngBtn").addEventListener("click", comCartaz(enviarArquivo));
     async function enviarResultado(m) { const cv = document.createElement("canvas"); try { await Cartaz.placar(cv, "feed", m); await enviarArquivo(await Cartaz.arquivo(cv, "atletico-paraiso-resultado.jpg")); } catch { toast("Não consegui montar a imagem. Tente de novo"); } }
 
-    // AUDITORIA & BACKUP JSON
-    function renderAudit() {
-      const fixos = state.players.filter(p=>!p.isGuest).length;
-      const avs = state.players.filter(p=>p.isGuest).length;
-      const posQ = state.players.filter(p=>p.posQ).length;
-      const noFoot = state.players.filter(p=>p.foot==="?").length;
-      const duv = state.players.filter(p=>p.pres==="Dúvida").length;
-      const aus = state.players.filter(p=>p.pres==="Ausente").length;
-      $("auditKpis").innerHTML = `
-        <div class="kpi"><b>${fixos}</b><span>Fixos</span></div>
-        <div class="kpi"><b style="color:var(--av-text)">+${avs}</b><span>Avulsos</span></div>
-        <div class="kpi"><b style="color:var(--gold)">${duv}</b><span>Dúvidas</span></div>
-        <div class="kpi"><b style="color:var(--red)">${aus}</b><span>Ausentes</span></div>
-        <div class="kpi"><b>${posQ}</b><span>POS?</span></div>
-        <div class="kpi"><b>${noFoot}</b><span>Sem pé (?)</span></div>`;
-      $("auditAlerts").innerHTML = findDupNumbers().length ? `<div class="alert danger">⚠️ Existem camisas duplicadas — confira na aba Elenco/Campo.</div>` : "";
-      $("migrationLog").innerHTML = (state.migLog||[]).map(l => `<div>• ${esc(l)}</div>`).join("");
+    // SEUS DADOS: nuvem, cópias guardadas e backup em arquivo
+    const VERSAO = "8.0"; // ao publicar, mude aqui e no CACHE do sw.js (tests/app.js confere se são iguais)
+    let _nuvem = { fase: "fora", email: "", quando: 0, erro: "" };
+    const quandoFoi = t => { const d = new Date(t), h = d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); return d.toDateString() === new Date().toDateString() ? "hoje, " + h : d.toLocaleDateString("pt-BR") + ", " + h; };
+    const FASES = {
+      fora: ["Só neste aparelho", "Entre com o Google para usar a mesma prancheta no celular e no tablet.", ""],
+      semnuvem: ["Só neste aparelho", "Abra o app com internet uma vez para ligar a nuvem.", ""],
+      conferindo: ["Conferindo a nuvem", "", "anda"], enviando: ["Enviando para a nuvem", "", "anda"], salvo: ["Tudo salvo na nuvem", "", "bom"],
+      semrede: ["Salvo neste aparelho, sem internet", "Vai para a nuvem quando a internet voltar.", "espera"],
+      outro: ["Outro aparelho tem uma versão mais nova", "Toque em Atualizar no aviso para usar a versão dele.", "espera"], erro: ["Não foi para a nuvem", "", "ruim"]
+    };
+    function renderDados() {
+      const n = _nuvem, f = FASES[n.fase] || FASES.fora, dentro = !!n.email;
+      $("nvFrase").textContent = f[0]; $("nvFrase").dataset.e = f[2];
+      $("nvDet").textContent = [n.erro || f[1], n.fase === "salvo" && n.quando ? "Última vez: " + quandoFoi(n.quando) + "." : "", dentro ? "Conta: " + n.email : ""].filter(Boolean).join(" ");
+      $("syncStatus").hidden = dentro; $("syncConferir").hidden = $("syncSair").hidden = !dentro;
+      $("copias").innerHTML = Object.entries(COPIAS).map(([k, nome]) => { const txt = localStorage.getItem(KEY + "_antes_" + k); if (!txt) return ""; let d; try { d = JSON.parse(txt); } catch { return ""; } if (!d || !Array.isArray(d.players)) return "";
+        const t = Number(localStorage.getItem(KEY + "_antes_" + k + "_ts") || 0), np = (d.history || []).length; return { t, h: `<div class="copia"><span><strong>${nome}</strong><small>${t ? quandoFoi(t) : "Data não registrada"}. ${d.players.length} atletas, ${np} ${np === 1 ? "partida" : "partidas"}</small></span><button type="button" data-volta="${k}">Recuperar</button></div>` }; }).filter(Boolean).sort((a, b) => b.t - a.t).map(x => x.h).join("") || `<p class="copia-nada">Nenhuma cópia ainda.</p>`;
+      $("appVersao").textContent = `Versão ${VERSAO}. Funciona sem internet depois da primeira abertura.`;
     }
+    $("copias").addEventListener("click", e => { const b = e.target.closest("[data-volta]"); if (!b) return; const k = b.dataset.volta, txt = localStorage.getItem(KEY + "_antes_" + k); if (!txt || !confirm(`Recuperar a cópia "${COPIAS[k]}"? A versão de agora também fica guardada, e dá para voltar.`)) return; if (!trocarDados(txt, "volta", "Cópia recuperada")) toast("Falta espaço neste aparelho para fazer a troca com segurança"); });
+    $("syncStatus").addEventListener("click", () => window._sync && window._sync.entrar());
+    $("syncConferir").addEventListener("click", () => window._sync && window._sync.conferir());
+    $("syncSair").addEventListener("click", () => { if (confirm("Sair da conta? A prancheta continua neste aparelho e deixa de ir para a nuvem.")) window._sync.sair(); });
+    // AVISO no topo com uma ação (versão nova, outro aparelho). Espera o relógio parar para não atrapalhar o jogo
+    let _aviso = null;
+    function avisar(txt, bt, fn) { _aviso = txt ? { txt, bt, fn } : null; pintaAviso(); }
+    function pintaAviso() { const a = $("aviso"); a.hidden = !_aviso || rel.rodando; if (_aviso) { a.querySelector("span").textContent = _aviso.txt; a.querySelector('[data-av="sim"]').textContent = _aviso.bt; } }
+    $("aviso").addEventListener("click", e => { const b = e.target.closest("[data-av]"); if (!b || !_aviso) return; const f = _aviso.fn; _aviso = null; pintaAviso(); if (b.dataset.av === "sim") f(); });
+    window._dados = { travado: () => travado, copia: guardarCopia, trocar: trocarDados, avisar, nuvem: n => { _nuvem = n; renderDados(); } };
     $("expJsonBtn").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], {type:"application/json"});
       const a = document.createElement("a"); a.download = `ap2027-backup-${new Date().toISOString().slice(0,10)}.json`; a.href = URL.createObjectURL(blob); a.click();
-      toast("Backup .json exportado!");
+      toast("Backup salvo no aparelho");
     });
     $("impJsonInput").addEventListener("change", e => {
       const f = e.target.files[0]; if (!f) return;
@@ -3432,21 +3454,21 @@ rotulo = [x, a, b]; } }
           if (!ok) throw new Error("inválido");
           // Foto só é aceita como imagem embutida (data:image/...); qualquer outra coisa é descartada
           data.players.forEach(p => { if (p.photo && !(typeof p.photo === "string" && /^data:image\//.test(p.photo))) p.photo = ""; });
-          if (!confirm(`Restaurar backup com ${data.players.length} atletas? O estado atual fica guardado e dá pra voltar importando de novo.`)) { e.target.value=""; return; }
-          try { localStorage.setItem(KEY+"_antes_import", JSON.stringify(state)); } catch {}
-          state = data; save(); fillFormSelect(); renderAll(); toast("Backup restaurado!");
-        } catch { toast("Arquivo .json inválido!"); }
+          e.target.value = "";
+          if (!confirm(`Usar este backup, com ${data.players.length} atletas? A versão de agora fica guardada em Mais, Seus dados.`)) return;
+          gravar(); if (!trocarDados(JSON.stringify(data), "import", "Backup restaurado")) toast("Falta espaço neste aparelho para importar com segurança");
+        } catch { toast("Esse arquivo não é um backup da prancheta"); }
       };
       rd.readAsText(f);
     });
     $("resetV7Btn").addEventListener("click", () => {
-      if (!confirm("Restaurar padrões v7? Isso apaga elenco, jogadas e súmula atuais. Exporte um backup antes se quiser guardar.")) return;
-      try { localStorage.setItem(KEY+"_antes_reset", JSON.stringify(state)); } catch {}
-      state = makeDefaultState(); save(); fillFormSelect(); renderAll(); toast("Padrões v7 restaurados!");
+      if (!confirm("Voltar ao elenco e às configurações iniciais? A versão de agora fica guardada em Mais, Seus dados.")) return;
+      gravar(); if (!trocarDados(JSON.stringify(makeDefaultState()), "reset", "Prancheta de volta ao padrão")) toast("Falta espaço neste aparelho para guardar a cópia. Exporte um backup antes");
     });
 
     // MODO SOL & PRELEÇÃO
-    $("sunBtn").addEventListener("click", () => { document.body.classList.toggle("sun"); $("sunBtn").setAttribute("aria-pressed", document.body.classList.contains("sun")); renderPlayersOnPitch(); });
+    $("sunBtn").addEventListener("click", () => { document.body.classList.toggle("sun"); const sol = document.body.classList.contains("sun"); $("sunBtn").setAttribute("aria-pressed", sol); try { localStorage.setItem(KEY + "_sol", sol ? "1" : ""); } catch {} renderPlayersOnPitch(); });
+    if (localStorage.getItem(KEY + "_sol")) { document.body.classList.add("sun"); $("sunBtn").setAttribute("aria-pressed", "true"); }
     // PRELEÇÃO: uma ideia por tela, para mostrar no tablet com o time em volta
     const prel = { telas: [], i: 0, raf: 0, ini: 0, rel: 0 };
     function montaPrelecao() {
@@ -3508,7 +3530,7 @@ rotulo = [x, a, b]; } }
       if (t==="adversarios") renderOpps();
       if (t==="taticas") { renderPlaybook(); renderPlan(); }
       if (t==="diajogo") renderDay();
-      if (t==="mais") { renderExport(); renderAudit(); }
+      if (t==="mais") { renderExport(); renderDados(); }
     }
     // Item 4: pinos e nomes sem sobreposição. Mede os retângulos reais e vai encolhendo o pino (até 30 px);
     // se ainda houver choque, tira a barra de posição/número e deixa o nome em 1 linha.
@@ -3558,7 +3580,7 @@ rotulo = [x, a, b]; } }
         const top = wrap.getBoundingClientRect().top + scrollY;
         const abaixo = lateral ? 0 : dock.offsetHeight + 8;
         const livre = innerHeight - top - tabs - abaixo - 12;
-        const w = Math.max(240, Math.min(card.clientWidth - 2, livre * ratio));
+        const w = Math.max(240, Math.min(card.clientWidth - parseFloat(getComputedStyle(card).paddingLeft) * 2, livre * ratio));
         wrap.style.width = Math.floor(w) + "px";
       }
       window.ajustarCampo = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(layout); };
@@ -3600,14 +3622,22 @@ rotulo = [x, a, b]; } }
     function renderAll() {
       renderDupAlerts(); renderPitchLines(); renderZones(); renderTele();
       renderPlayersOnPitch(); renderSide(); renderElenco(); renderOpps();
-      renderPlaybook(); renderPlan(); renderDay(); renderExport(); renderAudit(); renderTournaments();
+      renderPlaybook(); renderPlan(); renderDay(); renderExport(); renderDados(); renderTournaments();
       updateUndoUi();
     }
 
     // PWA: service worker, compartilhar, tela acesa no jogo
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-      navigator.serviceWorker.register("sw.js").catch(() => {});
-    }
+      const sw = navigator.serviceWorker; let tinha = !!sw.controller, reg = null;
+      sw.register("sw.js").then(r => reg = r).catch(() => {});
+      sw.addEventListener("controllerchange", () => { if (tinha) avisar("Tem versão nova da prancheta.", "Atualizar", () => { gravar(); location.reload(); }); tinha = true; });
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && reg) reg.update().catch(() => {}); });
+      $("versaoBtn").addEventListener("click", async () => { try { await reg.update(); toast(reg.installing || reg.waiting ? "Baixando a versão nova" : "Você já está na versão mais nova"); } catch { toast("Sem internet para procurar agora"); } });
+    } else $("versaoBtn").hidden = true;
+    let _instalar = null;
+    addEventListener("beforeinstallprompt", e => { e.preventDefault(); _instalar = e; $("instalarBtn").hidden = false; });
+    $("instalarBtn").addEventListener("click", async () => { if (!_instalar) return; _instalar.prompt(); await _instalar.userChoice.catch(() => {}); _instalar = null; $("instalarBtn").hidden = true; });
+    if (matchMedia("(display-mode: standalone)").matches) $("instalarDica").hidden = true;
     $("shareWaBtn").addEventListener("click", async () => {
       const txt = buildWa();
       if (navigator.share) { try { await navigator.share({ title:"Atlético Paraíso 2027", text:txt }); return; } catch {} }
@@ -3640,8 +3670,10 @@ rotulo = [x, a, b]; } }
     if (!localStorage.getItem(KEY+"_mig_escala_pos")) { assignByPosition(); save(); localStorage.setItem(KEY+"_mig_escala_pos","1"); }
     renderAll();
     // Se o app foi fechado com o jogo rodando, o relógio volta rodando e já com o tempo que passou
+    if (rel.rodando && segReal() - state.day.sec > 7200) { rel = { rodando: false, inicio: 0, base: state.day.sec }; guardarRel(); setTimeout(() => toast(`O relógio tinha ficado ligado. Parei em ${fmtClock(state.day.sec)}`), 600); }
     if (rel.rodando) { tickRelogio(); iniciarTicker(); }
     pintarRelogio();
+    try { const m = localStorage.getItem(KEY + "_msg"); if (m) { localStorage.removeItem(KEY + "_msg"); toast(m); } } catch {}
     /* sempre abre no campo em tela cheia */
   })();
   </script>
@@ -3650,52 +3682,62 @@ rotulo = [x, a, b]; } }
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script>
-  // SINCRONIZAÇÃO Firebase: offline primeiro, sincroniza quando a internet volta
+  // SINCRONIZAÇÃO Firebase: offline primeiro. A última alteração vence, e a versão que perde fica guardada em Mais > Seus dados
   window._sync = (function(){
     const cfg = {apiKey:"AIzaSyCLYST8wcmIELS9s_g4sVv8uY8iEr_xcPc",authDomain:"prancheta-atletico.firebaseapp.com",projectId:"prancheta-atletico",storageBucket:"prancheta-atletico.firebasestorage.app",messagingSenderId:"108108597732",appId:"1:108108597732:web:9e4abda526597f5330dff1"};
-    let user=null, timer=null, aplicando=false;
-    try {
-      firebase.initializeApp(cfg);
-      firebase.firestore().enablePersistence({synchronizeTabs:true}).catch(()=>{});
-      firebase.auth().onAuthStateChanged(async u => {
-        user = u;
-        const el = document.getElementById("syncStatus");
-        if (el) el.textContent = u ? "☁️ Sincronizado: " + u.email : "☁️ Toque para sincronizar";
-        if (u) {
-          try {
-            const doc = await firebase.firestore().collection("pranchetas").doc(u.uid).get();
-            const remoto = doc.exists ? doc.data() : null;
-            const localTs = Number(localStorage.getItem("ap2027_prancheta_v7_ts")||0);
-            if (remoto && remoto.estado && remoto.ts > localTs) {
-              aplicando = true;
-              // Guarda o estado local antes de sobrescrever (mesmo padrão de _antes_import)
-              const localAtual = localStorage.getItem("ap2027_prancheta_v7");
-              if (localAtual) {
-                try { localStorage.setItem("ap2027_prancheta_v7_antes_sync", localAtual); localStorage.setItem("ap2027_prancheta_v7_antes_sync_ts", String(Date.now())); } catch(e) {}
-              }
-              localStorage.setItem("ap2027_prancheta_v7", remoto.estado);
-              localStorage.setItem("ap2027_prancheta_v7_ts", String(remoto.ts));
-              location.reload();
-            } else push();
-          } catch(e) {}
-        }
-      });
-    } catch(e) {}
-    function push(){
-      if (!user || aplicando) return;
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        const estado = localStorage.getItem("ap2027_prancheta_v7");
-        if (!estado) return;
-        const ts = Date.now();
-        localStorage.setItem("ap2027_prancheta_v7_ts", String(ts));
-        firebase.firestore().collection("pranchetas").doc(user.uid)
-          .set({estado, ts}, {merge:true}).catch(()=>{});
-      }, 1500);
+    const K = "ap2027_prancheta_v7", le = k => localStorage.getItem(K + k), poe = (k, v) => { try { localStorage.setItem(K + k, v); } catch(e) {} }, D = window._dados;
+    if (!D) return { push(){}, entrar(){}, sair(){}, conferir(){} }; // o app não abriu direito: não toca na nuvem
+    const inicio = Date.now(), tsNoInicio = Number(le("_ts") || 0);
+    let user = null, timer = null, espera = null, conferido = 0, novo = null, ultimo = le("");
+    const est = { fase: "fora", email: "", quando: 0, erro: "" };
+    const mostra = (fase, erro) => { est.fase = fase; est.erro = erro || ""; est.email = user ? user.email : ""; D.nuvem(est); };
+    const ref = () => firebase.firestore().collection("pranchetas").doc(user.uid);
+    const falhou = e => { const c = String(e && e.code || ""); if (/unavailable|offline|network|deadline/.test(c + (e && e.message || ""))) mostra("semrede"); else mostra("erro", /invalid-argument|exceed/.test(c + (e && e.message || "")) ? "Os dados passaram do tamanho que a nuvem aceita. Exporte um backup e tire algumas fotos." : "A nuvem recusou" + (c ? " (" + c + ")" : "") + ". Seus dados continuam neste aparelho."); };
+    // Compara com a nuvem ao abrir, ao voltar para o app e quando a internet volta
+    async function conferir() {
+      if (!user || D.travado()) return;
+      if (navigator.onLine === false) return mostra("semrede");
+      clearTimeout(timer); mostra("conferindo"); let r;
+      try { const d = await ref().get({ source: "server" }); r = d.exists ? d.data() : null; } catch(e) { return falhou(e); }
+      const abrindo = !conferido && Date.now() - inicio < 15000, meu = abrindo ? tsNoInicio : Number(le("_ts") || 0), base = Number(le("_base") || (abrindo ? tsNoInicio : 0)); conferido = Date.now();
+      if (!r || !r.estado) return enviar();
+      if (r.estado === le("")) { poe("_ts", String(r.ts)); poe("_base", String(r.ts)); est.quando = r.ts; return mostra("salvo"); }
+      if (r.ts > meu) {
+        if (abrindo) { if (!D.trocar(r.estado, "sync", "Dados atualizados com a versão do outro aparelho", r.ts)) mostra("erro", "Há uma versão mais nova na nuvem, mas falta espaço neste aparelho para guardar a cópia de segurança."); return; }
+        novo = r; mostra("outro"); return D.avisar("Outro aparelho mudou a prancheta.", "Atualizar", () => novo && D.trocar(novo.estado, "sync", "Dados atualizados com a versão do outro aparelho", novo.ts));
+      }
+      if (r.ts > base) novo = r; // este aparelho é mais recente, mas nunca viu o que está lá: guarda antes de enviar
+      if (r.ts >= Number(le("_ts") || 0)) poe("_ts", String(Date.now()));
+      enviar();
     }
+    async function enviar() {
+      if (!user || D.travado()) return;
+      if (navigator.onLine === false) return mostra("semrede");
+      if (!conferido) return conferir();
+      const estado = le(""), ts = Number(le("_ts") || 0) || Date.now(); if (!estado) return;
+      if (novo) { if (!D.copia("nuvem", novo.estado)) return mostra("erro", "Falta espaço neste aparelho para guardar a versão da nuvem antes de enviar a sua."); novo = null; D.avisar(""); }
+      poe("_ts", String(ts)); mostra("enviando"); clearTimeout(espera); espera = setTimeout(() => est.fase === "enviando" && mostra("semrede"), 9000);
+      try { await ref().set({ estado, ts }, { merge: true }); poe("_base", String(ts)); est.quando = Date.now(); if (Number(le("_ts")) === ts) mostra("salvo"); } catch(e) { falhou(e); }
+      clearTimeout(espera);
+    }
+    function push() {
+      const e = le(""); if (e === ultimo || D.travado()) return; ultimo = e;
+      if (!user && !le("_conta")) return; // sem conta neste aparelho: ao entrar, vale o que já está na nuvem
+      poe("_ts", String(Date.now())); if (!user) return;
+      if (est.fase === "salvo") mostra("enviando"); clearTimeout(timer); timer = setTimeout(enviar, 1500);
+    }
+    let pronto = false;
+    try {
+      firebase.initializeApp(cfg); pronto = true;
+      firebase.firestore().enablePersistence({synchronizeTabs:true}).catch(()=>{});
+      firebase.auth().onAuthStateChanged(u => { user = u; if (!u) return mostra("fora"); const c = le("_conta"); if (c && c !== u.uid) { poe("_ts", "0"); poe("_base", "0"); } poe("_conta", u.uid); conferir(); });
+    } catch(e) { mostra("semnuvem"); }
+    addEventListener("online", () => conferir()); addEventListener("offline", () => user && mostra("semrede"));
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && conferido && Date.now() - conferido > 300000) conferir(); });
     return {
-      push,
-      entrar(){ if (user) return; firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>{ const el=document.getElementById("syncStatus"); if(el) el.textContent="☁️ Erro: "+(e.code||e.message); alert("Sincronização falhou: "+(e.message||e.code)); }); }
+      push, conferir,
+      entrar() { if (user) return; if (!pronto) return mostra("semnuvem"); firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e => { if (/popup-closed|cancelled-popup/.test(e.code || "")) return; est.fase = "fora"; mostra("fora", /network/.test(e.code || "") ? "Sem internet para entrar agora." : "Não consegui entrar" + (e.code ? " (" + e.code + ")" : "") + ". Tente de novo."); }); },
+      sair() { if (!user) return; localStorage.removeItem(K + "_conta"); firebase.auth().signOut().catch(() => {}); }
     };
   })();
   </script>
