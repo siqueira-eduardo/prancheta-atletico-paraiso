@@ -11,3 +11,11 @@ Ninguém parado: o time inteiro sobe, desce e bascula com a bola. Sem espaço no
   aceita cruzamento; liberdade pros talentos dentro da estrutura; gestão de jogo.
 Aplicado na prancheta: bloco inteiro desloca com a bola (sobe no ataque/contra-ataque,
 desce defendendo, bascula pro lado), linhas compactadas nas jogadas.
+
+## O que o validador cobra (`node tests/jogadas.js`)
+Cada jogada é escrita em metros e passa por regras de um campo de verdade antes de entrar:
+- bloco compacto com a bola rolando: no Campo 11, no máximo 35 m entre a primeira e a última linha (menos no Fut7 e no Futsal; bola parada fica de fora);
+- ninguém passa da velocidade de um atleta amador, sai do campo ou atropela o companheiro;
+- passe sem impedimento e com caminho livre, e gol só quando a bola entra;
+- cada passo tem uma frase curta que diz o que olhar.
+Para criar ou mudar uma jogada, edite `BASE_PLAYS` no `index.html` e rode o validador.

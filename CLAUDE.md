@@ -30,4 +30,6 @@ Instruções do projeto para o Claude Code. Definidas pelo Eduardo (dono do proj
 
 - Playwright com o Chromium pré-instalado (sem `playwright install`), abrindo `index.html` via `file://`.
 - Bloquear/mocar os scripts do Firebase (`gstatic.com`) nos testes. **Nunca escrever no Firebase de produção sem avisar o Eduardo.**
+- `node tests/todos.js` roda todas as baterias (celular e tablet, nuvem simulada, sem internet) em cerca de 20 s.
+- Ao publicar, `VERSAO` no `index.html` e `CACHE` no `sw.js` mudam juntos: é o que mostra o aviso de versão nova.
 - Validar sem erros de console (`pageerror`) e nos viewports de celular Android e tablet.
