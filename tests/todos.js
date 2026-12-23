@@ -1,6 +1,6 @@
 // Roda tudo ao mesmo tempo. Uso: node tests/todos.js (TUDO=1 mostra cada conferência)
 const { spawn } = require("child_process"), path = require("path");
-const TESTES = ["jogadas", "tela-jogada", "elenco", "jogo", "plano", "imagens", "nuvem", "offline", "telas", "botoes", "ataque"];
+const TESTES = ["jogadas", "tela-jogada", "elenco", "jogo", "plano", "imagens", "nuvem", "offline", "telas", "botoes", "ataque", "seletiva"];
 Promise.all(TESTES.map(t => new Promise(ok => {
   const f = spawn(process.execPath, [path.join(__dirname, t + ".js")], { env: process.env }); let s = "";
   f.stdout.on("data", d => s += d); f.stderr.on("data", d => s += d);

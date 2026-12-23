@@ -1,6 +1,6 @@
 // Rede primeiro, com limite de tempo: no campo, com sinal fraco, o app abre da cópia guardada em vez de ficar esperando.
 // A cada publicação, mude o CACHE junto com VERSAO no index.html: é isso que mostra o aviso de versão nova.
-const CACHE = "ap2027-8.1", LIMITE = 3000;
+const CACHE = "ap2027-8.2", LIMITE = 3000;
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./escudo.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));

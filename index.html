@@ -1680,7 +1680,7 @@ body.cine-aberto { overflow: hidden; }
 
     // SELETIVA 2027: campeonato + elenco definidos pelo Eduardo em 20/12/2026
     function seedSeletiva2027() {
-      const nomes = ["Eugênio Goleiro","Bruno Elves","Dioney","Eduardo Siqueira","Jonatas","Riquelme","Biel","Kimzera","Enrique Magalhães","Daniel Araújo","Jó Alves","Glêyck Isidio","Jorge","Wesley Victor","Gabriel Honorato","Lukas Honorato","Chico","Carequinha","Jorge Isidio"];
+      const nomes = ["Eugênio Goleiro","Bruno Elves","Dioney","Eduardo Siqueira","Jonatas","Riquelme","Biel","Kimzera","Enrique Magalhães","Daniel Araújo","Jó Alves","Glêyck Isidio","Wesley Victor","Gabriel Honorato","Lukas Honorato","Chico","Carequinha","Jorge Isidio"];
       const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
       const ids = [];
       nomes.forEach(n => {
@@ -1690,7 +1690,7 @@ body.cine-aberto { overflow: hidden; }
           p = { id:"p_sel_"+norm(n).replace(/[^a-z0-9]/g,""), name:n, num:"", pos:"A DEF", alt:"", foot:"?", pres:"Confirmado", isGuest:false, isNew:true, posQ:true, role:"Seletiva 2027", note:"" };
           state.players.push(p);
         }
-        ids.push(p.id);
+        if (!ids.includes(p.id)) ids.push(p.id); // mesmo atleta não entra duas vezes
       });
       let t = (state.tournaments||[]).find(x => x.id === "t_seletiva2027");
       if (!t) { t = { id:"t_seletiva2027", name:"Seletiva 2027", mod:"campo11", year:"2027", squadIds:ids };
@@ -3394,7 +3394,7 @@ rotulo = [x, a, b]; } }
     async function enviarResultado(m) { const cv = document.createElement("canvas"); try { await Cartaz.placar(cv, "feed", m); await enviarArquivo(await Cartaz.arquivo(cv, "atletico-paraiso-resultado.jpg")); } catch { toast("Não consegui montar a imagem. Tente de novo"); } }
 
     // SEUS DADOS: nuvem, cópias guardadas e backup em arquivo
-    const VERSAO = "8.1"; // ao publicar, mude aqui e no CACHE do sw.js (tests/app.js confere se são iguais)
+    const VERSAO = "8.2"; // ao publicar, mude aqui e no CACHE do sw.js (tests/app.js confere se são iguais)
     let _nuvem = { fase: "fora", email: "", quando: 0, erro: "" };
     const quandoFoi = t => { const d = new Date(t), h = d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); return d.toDateString() === new Date().toDateString() ? "hoje, " + h : d.toLocaleDateString("pt-BR") + ", " + h; };
     const FASES = {
@@ -3652,6 +3652,7 @@ rotulo = [x, a, b]; } }
     // Jorge Isidio é meia (Eduardo, 20/12/2026)
     if (!localStorage.getItem(KEY+"_mig_jorge_mei")) { const j = state.players.find(p=>p.name==="Jorge Isidio"); if (j && j.pos!=="MEI") { j.pos="MEI"; j.posQ=false; save(); } localStorage.setItem(KEY+"_mig_jorge_mei","1"); }
     if (!localStorage.getItem(KEY+"_mig_jonatas_ld")) { const j = state.players.find(p=>p.name==="Jonatas"); if (j && j.pos==="A DEF") { j.pos="LD"; j.posQ=false; save(); } localStorage.setItem(KEY+"_mig_jonatas_ld","1"); } if (!localStorage.getItem(KEY+"_seletiva2027")) { seedSeletiva2027(); localStorage.setItem(KEY+"_seletiva2027","1"); }
+    if (!localStorage.getItem(KEY+"_mig_seletiva_sem_repetido")) { const t = (state.tournaments||[]).find(x => x.id === "t_seletiva2027"); if (t) { const unicos = [...new Set(t.squadIds||[])]; if (unicos.length !== (t.squadIds||[]).length) { t.squadIds = unicos; save(); } } localStorage.setItem(KEY+"_mig_seletiva_sem_repetido","1"); }
     // Encaixa os titulares pela posição cadastrada UMA vez. Rodar em toda abertura desfazia as trocas feitas à mão.
     if (!localStorage.getItem(KEY+"_mig_escala_pos")) { assignByPosition(); save(); localStorage.setItem(KEY+"_mig_escala_pos","1"); }
     renderAll();
