@@ -530,7 +530,7 @@ body.focus .players-layer, body.focus .pitch-svg, body.focus .zones-svg, body.fo
 #golFesta { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #c5020a; color: #fff; font-size: 56px; font-weight: 900; line-height: 1; padding: 14px 30px; border: 4px solid #fff; border-radius: 16px; pointer-events: none; animation: golEntra .45s cubic-bezier(.2,1.5,.4,1); }
 @keyframes golEntra { from { transform: translate(-50%, -50%) scale(.4); opacity: 0; } }
 .cine-lado { padding: 8px 10px 10px; display: grid; gap: 8px; }
-#cineFala { min-height: 82px; } #cineFala h3 { margin: 0 0 2px; font-size: var(--fs-lg); line-height: 1.15; } #cineFala p { margin: 0; font-size: var(--fs-md); line-height: 1.4; color: #c9d6ee; } #cineFala b { color: #fff; }
+#cineFicha { float: right; margin: 0 0 4px 10px; padding: 0 16px; font-weight: 700; } #cineFala { min-height: 82px; } #cineFala h3 { margin: 0 0 2px; font-size: var(--fs-lg); line-height: 1.15; } #cineFala p { margin: 0; font-size: var(--fs-md); line-height: 1.4; color: #c9d6ee; } #cineFala b { color: #fff; }
 .cine .cine-ir { min-height: 40px; margin: 4px 6px 0 0; padding: 6px 10px; }
 #cineTempo { display: flex; gap: 3px; } .cine #cineTempo button { flex: 1; min-width: 0; min-height: 28px; padding: 10px 0; background: none; border: 0; border-radius: 0; background-clip: content-box; background-color: #23447d; } #cineTempo i { display: block; height: 8px; background: #fff; transform: scaleX(0); transform-origin: left; }
 .cine-toque { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px; } .cine .cine-toque button { min-height: 52px; font-size: var(--fs-lg); } .cine #cineTocar { background: #c5020a; border-color: #c5020a; font-size: var(--fs-md); font-weight: 800; }
@@ -558,6 +558,10 @@ body.cine-aberto { overflow: hidden; }
 .jg-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; background: var(--card2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; } .jg-card.active { border-color: #fff; } body.sun .jg-card.active { border-color: var(--text); }
 .jg-abre { display: grid; grid-template-columns: 63px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px; text-align: left; background: none; border: 0; border-radius: 0; font-weight: 400; } .jg-abre img { border-radius: 6px; display: block; background: #17623a; }
 .jg-abre small { display: block; font-size: var(--fs-xs); color: var(--muted); } .jg-abre strong { display: block; font-size: var(--fs-md); line-height: 1.2; margin: 1px 0 3px; } .jg-abre em { font-style: normal; font-size: var(--fs-sm); line-height: 1.3; color: var(--muted); display: block; }
+.jg-abre small:empty { display: none; } .jg-abre em + small { margin-top: 4px; font-weight: 700; }
+.jg-setor { margin-top: 18px; } .jg-setor h3, .jg-marca-t { margin: 0; font-size: var(--fs-lg); line-height: 1.2; } .jg-setor > p { margin: 2px 0 10px; font-size: var(--fs-sm); color: var(--muted); } .jg-filtro .chip b { font-weight: 400; opacity: .75; margin-left: 2px; } .jg-marca-t { color: #fff; margin: 16px 0 4px; }
+#focusDrawer .jg-setor h3 { color: #fff; } #focusDrawer .jg-setor > p { color: #b9c9e6; }
+.ficha { color: #fff; } .ficha-grito { margin: 0 0 6px; padding: 12px 16px; background: #fff; color: #01173e; border-radius: 12px; font-size: var(--fs-xl); font-weight: 900; line-height: 1.15; } .ficha-grito small { display: block; font-size: var(--fs-sm); font-weight: 400; color: #33466b; margin-bottom: 2px; } .ficha dl { margin: 0; } .ficha dl div { padding: 10px 0; border-bottom: 1px solid #23447d; } .ficha dl div:last-child { border-bottom: 0; } .ficha dt { font-size: var(--fs-sm); color: #b9c9e6; } .ficha dd { margin: 2px 0 0; font-size: var(--fs-md); line-height: 1.4; }
 .jg-apaga { align-self: center; margin-right: 8px; min-height: 44px; }
 .jg-filtro .chip { min-height: 44px; padding: 6px 14px; font-size: var(--fs-sm); }
 #focusDrawer .jg-card { background: #0f2d61; border-color: #23447d; } #focusDrawer .jg-abre { color: #fff; } #focusDrawer .jg-abre small, #focusDrawer .jg-abre em { color: #b9c9e6; } #focusDrawer .jg-card.active { border-color: #fff; }
@@ -680,7 +684,7 @@ body.cine-aberto { overflow: hidden; }
     <button id="focusPlaysBtn" type="button" aria-label="Jogadas">📋<span class="fb-txt"> Jogadas</span></button>
     <button id="focusPlacarBtn" type="button" aria-label="Placar e relógio. Toque para abrir o painel do jogo"><span class="fp-t" id="fpPer"></span><span class="fp-t">ATL</span><b id="fpH">0</b><span class="fp-x" aria-hidden="true">×</span><b id="fpA">0</b><span class="fp-t" id="fpOpp">ADV</span><span class="fp-clock" id="fpClock">00:00</span></button>
   </div>
-  <div id="focusDrawer" style="position:fixed;inset:auto 0 0 0;z-index:42;max-height:46dvh;overflow-y:auto;background:rgba(1,23,62,.97);border-top:2px solid #c5020a;border-radius:16px 16px 0 0;padding:12px;display:none">
+  <div id="focusDrawer" style="position:fixed;inset:auto 0 0 0;z-index:42;max-height:46dvh;overflow-y:auto;background:#01173e;border-top:2px solid #c5020a;border-radius:16px 16px 0 0;padding:12px;display:none">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
       <strong id="focusDrawerTitle" style="color:#fff"></strong>
       <button id="focusDrawerClose" type="button" class="btn-red">✕ Fechar</button>
@@ -1203,7 +1207,7 @@ body.cine-aberto { overflow: hidden; }
     </header>
     <div class="cine-campo"><canvas id="cineCampo" role="img" aria-label="Campo com a jogada animada. Toque em um jogador para ver só o caminho dele."></canvas><div id="golFesta" hidden>GOL!</div></div>
     <div class="cine-lado">
-      <div id="cineFala" aria-live="polite"><h3></h3><p></p></div>
+      <div class="cine-txt"><button id="cineFicha" type="button" title="Quando usar, o grito, o erro comum e como treinar">Ficha</button><div id="cineFala" aria-live="polite"><h3></h3><p></p></div></div>
       <div id="cineTempo"></div>
       <div class="cine-toque"><button id="cineAnt" type="button" aria-label="Etapa anterior">‹</button><button id="cineTocar" type="button">Tocar</button><button id="cineProx" type="button" aria-label="Próxima etapa">›</button></div>
       <div class="cine-opc">
@@ -1294,7 +1298,6 @@ body.cine-aberto { overflow: hidden; }
       {id:"op2", name:"Borussia Futsal", mod:"futsal",  comp:"Copa Santa Cruz de Futsal 2027", date:"09/01/2027", loc:"Santa Cruz - PE", form:"3-1",   col1:"#eab308", col2:"#111827", star:"", notes:"Scouting da Copa Santa Cruz — monitorar pivô e contra-ataque."}
     ];
 
-    // 16 CAMPO 11 + 6 FUTSAL/FUT7
     // MOTOR DE JOGADAS. Tudo em metros: X = largura (0 = lado esquerdo), Y = comprimento (0 = gol deles, H = nosso gol).
     // Função pura, não desenha nada: Motor.monta(jogada) devolve em(t) com a posição de todo mundo no segundo t.
     const Motor = (() => {
@@ -2722,7 +2725,7 @@ rotulo = [x, a, b]; } }
       if (pl.custom && (pl.steps || []).length < 2 && !pl.etapas) { toast("Esta jogada gravada tem só uma etapa"); }
       cine.pl = pl; cine.M = montada(pl); cine.gente = genteDa(comoJogada(pl)); cine.foco = null;
       if (allPlays().some(p => p.id === pl.id) && state.activePlayId !== pl.id) { state.activePlayId = pl.id; save(); renderPlaybook(); }
-      $("cineNome").textContent = pl.name; $("cineCat").textContent = catDe(pl) + (pl.custom ? ", gravada por você" : "");
+      $("cineNome").textContent = pl.name; const fc = fichaDe(pl); $("cineCat").textContent = [catDe(pl), fc && NIVEIS[fc.nivel], pl.custom && "gravada por você"].filter(Boolean).join(" · "); $("cineFicha").hidden = !fc;
       $("cineRivais").hidden = Boolean(cine.M.j.semRivais); $("cineEstrela").setAttribute("aria-pressed", (state.plan.jogadas || []).includes(pl.id)); $("cineEstrela").hidden = !allPlays().some(p => p.id === pl.id);
       $("cineTempo").innerHTML = cine.M.T.slice(1).map((_, i) => `<button type="button" aria-label="Etapa ${i + 2}"><i></i></button>`).join("");
       if ($("cine").hidden) { $("cine").hidden = false; document.body.classList.add("cine-aberto"); armarVoltar(); }
@@ -2770,6 +2773,7 @@ rotulo = [x, a, b]; } }
     $("cineRivais").addEventListener("click", e => { cine.rivais = !cine.rivais; e.currentTarget.setAttribute("aria-pressed", cine.rivais); });
     $("cineEstrela").addEventListener("click", e => { const l = state.plan.jogadas = (state.plan.jogadas || []).filter(id => allPlays().some(p => p.id === id)), i = l.indexOf(cine.pl.id); if (i >= 0) l.splice(i, 1); else l.push(cine.pl.id); e.currentTarget.setAttribute("aria-pressed", i < 0); save(); renderPlaybook(); toast(i < 0 ? "Jogada incluída na preleção" : "Jogada fora da preleção"); });
     $("cineFechar").addEventListener("click", cineFecha);
+    $("cineFicha").addEventListener("click", () => { cinePara(); openDrawer(cine.pl.name, fichaHtml(cine.pl), "82dvh"); });
     $("cineLista").addEventListener("click", () => { cinePara(); abrirListaJogadas(); });
     $("cineCampo").addEventListener("click", e => { const b = $("cineCampo").getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, L = cine.lente; if (!L) return; let k = null, md = Math.max(26, L.raio * 1.5); L.s.n.forEach((p, i) => { const q = L.P(p), d = Math.hypot(q[0] - x, q[1] - y); if (d < md) { md = d; k = i; } }); cine.foco = k === cine.foco ? null : k; });
     if (window.ResizeObserver) new ResizeObserver(() => { if (!$("cine").hidden) cineMede(); }).observe($("cineCampo"));
@@ -2778,10 +2782,17 @@ rotulo = [x, a, b]; } }
     // LISTA DE JOGADAS com desenho de cada uma e filtro por tipo
     let filtroJog = "Todas";
     const jogadasDa = mod => allPlays().filter(p => p.mod === mod);
+    const porSetor = l => { const g = new Map(SETORES.map(x => [x, []])); l.forEach(p => { const k = catDe(p); g.has(k) ? g.get(k).push(p) : g.set(k, [p]); }); const nv = p => (fichaDe(p) || { nivel: 0 }).nivel; g.forEach(l => l.sort((a, b) => nv(a) - nv(b))); return [...g].filter(x => x[1].length); };
+    const cardJog = (pl, todas, na) => { const f = fichaDe(pl), info = [f && NIVEIS[f.nivel], f && f.ideia && "ideia de " + f.ideia, todas && MODES[pl.mod].label, pl.custom && "gravada por você", na.includes(pl.id) && "na preleção"].filter(Boolean);
+      return `<div class="jg-card ${pl.id === state.activePlayId ? "active" : ""}"><button type="button" class="jg-abre" data-jog="${esc(pl.id)}"><img src="${miniDe(pl)}" alt="" width="63" height="78"><span><strong>${esc(pl.name)}</strong><em>${esc(pl.desc || "")}</em><small>${esc(info.join(" · "))}</small></span></button>${pl.custom ? `<button type="button" class="jg-apaga" data-japaga="${esc(pl.id)}" aria-label="Apagar a jogada ${esc(pl.name)}">Apagar</button>` : ""}</div>`; };
     function cardsJogadas(todas) {
-      const base = todas ? allPlays() : jogadasDa(state.mode), cats = ["Todas", ...new Set(base.map(catDe))]; if (!cats.includes(filtroJog)) filtroJog = "Todas"; const na = state.plan.jogadas || [];
-      return `<div class="chips jg-filtro">${cats.map(c => `<button type="button" class="chip ${c === filtroJog ? "active" : ""}" data-jcat="${esc(c)}">${esc(c)}</button>`).join("")}</div><div class="jg-lista">` +
-        base.filter(p => filtroJog === "Todas" || catDe(p) === filtroJog).map(pl => `<div class="jg-card ${pl.id === state.activePlayId ? "active" : ""}"><button type="button" class="jg-abre" data-jog="${esc(pl.id)}"><img src="${miniDe(pl)}" alt="" width="63" height="78" loading="lazy"><span><small>${esc(catDe(pl))}${todas ? ", " + esc(MODES[pl.mod].label) : ""}${pl.custom ? ", gravada" : ""}${na.includes(pl.id) ? ", na preleção" : ""}</small><strong>${esc(pl.name)}</strong><em>${esc(pl.desc || "")}</em></span></button>${pl.custom ? `<button type="button" class="jg-apaga" data-japaga="${esc(pl.id)}" aria-label="Apagar a jogada ${esc(pl.name)}">Apagar</button>` : ""}</div>`).join("") + `</div>`;
+      const base = todas ? allPlays() : jogadasDa(state.mode), grupos = porSetor(base), na = state.plan.jogadas || []; if (!grupos.some(g => g[0] === filtroJog)) filtroJog = "Todas";
+      return `<div class="chips jg-filtro">${[["Todas", base], ...grupos].map(([c, l]) => `<button type="button" class="chip ${c === filtroJog ? "active" : ""}" aria-pressed="${c === filtroJog}" data-jcat="${esc(c)}">${esc(c)} <b>${l.length}</b></button>`).join("")}</div>` +
+        grupos.filter(g => filtroJog === "Todas" || g[0] === filtroJog).map(([c, l]) => `<section class="jg-setor"><h3>${esc(c)}</h3>${SETOR_DIZ[c] ? `<p>${SETOR_DIZ[c]}</p>` : ""}<div class="jg-lista">${l.map(p => cardJog(p, todas, na)).join("")}</div></section>`).join("");
+    }
+    function fichaHtml(pl) {
+      const f = fichaDe(pl); if (!f) return ""; const l = (t, x) => `<div><dt>${t}</dt><dd>${esc(x)}</dd></div>`;
+      return `<div class="ficha"><p class="ficha-grito"><small>Grito em campo</small>${esc(f.grito)}</p><dl>${l("Quando usar", f.quando)}${l("Erro comum", f.erro)}${l("Como treinar", f.treino)}${l("Dificuldade", NIVEIS[f.nivel])}${f.ideia ? l("De onde vem", `Princípio usado por ${f.ideia}, adaptado para o nosso time.`) : ""}</dl></div>`;
     }
     function abrirListaJogadas() { openDrawer(`Jogadas de ${MODES[state.mode].label}`, cardsJogadas(false), "82dvh"); }
     function aoTocarJogada(e, redesenha) {
@@ -3208,7 +3219,7 @@ rotulo = [x, a, b]; } }
       if (e.target.closest("#escolherJogadas")) escolherJogadas(); if (e.target.closest("#abrirPrelecao")) abrirPrelecao();
     });
     function escolherJogadas() {
-      const na = state.plan.jogadas || []; openDrawer("Jogadas da preleção", `<div class="jg-marca">${jogadasDa(state.mode).map(p => `<label><input type="checkbox" data-marca="${esc(p.id)}" ${na.includes(p.id) ? "checked" : ""}><img src="${miniDe(p)}" alt="" width="42" height="52"><span><strong>${esc(p.name)}</strong><small>${esc(catDe(p))}</small></span></label>`).join("")}</div>`, "82dvh");
+      const na = state.plan.jogadas || []; openDrawer("Jogadas da preleção", porSetor(jogadasDa(state.mode)).map(([c, l]) => `<h3 class="jg-marca-t">${esc(c)}</h3><div class="jg-marca">${l.map(p => `<label><input type="checkbox" data-marca="${esc(p.id)}" ${na.includes(p.id) ? "checked" : ""}><img src="${miniDe(p)}" alt="" width="42" height="52"><span><strong>${esc(p.name)}</strong><small>${esc(p.desc || "")}</small></span></label>`).join("")}</div>`).join(""), "82dvh");
     }
     $("focusDrawerBody").addEventListener("change", e => { const c = e.target.closest("[data-marca]"); if (!c) return; const l = (state.plan.jogadas || []).filter(i => i !== c.dataset.marca); if (c.checked) l.push(c.dataset.marca); state.plan.jogadas = l; save(); renderPlan(); });
 
