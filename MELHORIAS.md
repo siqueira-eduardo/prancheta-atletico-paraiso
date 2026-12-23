@@ -6,7 +6,7 @@
 - **Aparelho**: instala, abre sem internet e com sinal fraco, tela acesa durante o jogo, compartilhar direto, aviso de versão nova.
 - **Campo**: tela cheia, botões de 44 px ou mais, modo Sol lembrado, relógio que sobrevive a fechar o app.
 - **Jogo**: um botão por fase, lances em 2 toques, rodízio que sugere a troca, resumo e imagem do resultado, histórico e números por atleta.
-- **Time**: 28 jogadas com validador, chamada, preleção em telas, imagem da escalação.
+- **Time**: 67 jogadas em oito setores, com ficha de treino e validador, chamada, preleção em telas, imagem da escalação.
 
 ## Em aberto
 
