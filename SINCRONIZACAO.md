@@ -1,26 +1,28 @@
-# Sincronização futura da prancheta (v8)
+# Sincronização
 
-Decisão do Eduardo em 19/12/2026: quando fizer a sincronização, usar **outro banco gratuito**, não o Supabase do portal.
+Firebase Firestore, plano grátis, com login Google. Escolha do Eduardo em 19/12/2026. Um documento por conta, `pranchetas/{uid}`, com `{estado, ts}`: `estado` é a prancheta inteira em JSON e `ts`, a hora da última alteração.
 
-## Recomendação: Firebase Firestore (plano Spark, grátis)
+## Regras
 
-- Offline embutido no SDK web: salva no aparelho sem internet e sincroniza sozinho quando a conexão volta — exatamente o uso no campo.
-- Grátis sem cartão: 1 GiB de dados, 50 mil leituras e 20 mil escritas por dia — a prancheta usa uma fração disso.
-- Sem pausa por inatividade (diferente de Supabase/Appwrite Free, que pausam após ~1 semana).
-- Login com a conta Google que ele já tem; regra de segurança: só o dono lê/escreve o documento dele.
+1. **O aparelho vem primeiro.** Tudo é salvo em `localStorage` (`ap2027_prancheta_v7`) e o app nunca espera a nuvem.
+2. **A última alteração vence**, e a versão que perde fica guardada em Mais, Seus dados.
+3. **Nada é enviado antes de conferir a nuvem.** O app confere ao abrir, ao voltar depois de 5 minutos e quando a internet volta.
+4. Em um aparelho que nunca entrou na conta, vale o que já está na nuvem.
+5. Se outro aparelho mudou a prancheta com o app aberto, aparece um aviso com o botão Atualizar. Com o relógio rodando, o aviso espera.
+6. **Toda troca de dados passa por `trocarDados()`**: guarda cópia, trava o salvamento e recarrega. Gravar direto na chave e recarregar perde dados, porque o relógio salva ao sair da página.
 
-Ressalvas: é NoSQL (documento JSON, combina com o estado atual da prancheta), exportação completa é limitada no plano grátis (manter o backup .json como saída), e fica preso ao ecossistema Google.
+## Chaves no aparelho
 
-## Alternativas descartadas
+| Chave (`ap2027_prancheta_v7` +) | O que guarda |
+| --- | --- |
+| `_ts` | Hora da última alteração feita neste aparelho |
+| `_base` | Última versão da nuvem que este aparelho conhece |
+| `_conta` | Conta usada neste aparelho |
+| `_antes_sync`, `_antes_nuvem`, `_antes_import`, `_antes_reset`, `_antes_volta` | Cópias recuperáveis, cada uma com `_ts` |
 
-- **Appwrite Cloud Free**: pausa após 7 dias sem atividade no console e apaga após 90 dias pausado.
-- **Turso Free**: generoso (5 GB), mas sem login pronto nem sincronização offline web pronta; foi adquirido pela Supabase em out/2026.
-- **Supabase**: ele decidiu não usar o do portal para isso; além disso pausa por inatividade no Free.
+## Limites
 
-## Desenho quando implementar
+- Cada documento aceita até 1 MB. Muitas fotos próprias podem chegar perto. Se passar, a aba Mais explica e os dados continuam no aparelho.
+- As regras de acesso ficam no console do Firebase, fora deste repositório. O esperado é cada conta ler e gravar só o próprio documento (`request.auth.uid == uid`).
 
-1. Estado atual (localStorage `ap2027_prancheta_v7`) vira um documento por usuário no Firestore.
-2. Offline primeiro: aparelho é a fonte imediata; Firestore sincroniza em segundo plano.
-3. Conflito entre aparelhos: última alteração vence (uso de uma pessoa só).
-4. Manter exportar/importar .json como backup manual e saída.
-5. Testar: mexer offline no tablet, abrir no celular com internet e conferir que igualou.
+Os testes (`tests/nuvem.js`) usam uma nuvem simulada. Nunca escreva no Firebase de produção sem avisar o Eduardo.

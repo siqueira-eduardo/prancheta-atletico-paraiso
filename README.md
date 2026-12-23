@@ -1,21 +1,29 @@
-# Prancheta Tática Pro — Atlético Paraíso 2027
+# Prancheta Tática Pro, Atlético Paraíso 2027
 
-Prancheta tática do Atlético Paraíso (Ouricuri/PE) em um único arquivo HTML, sem dependências. Funciona offline e salva os dados no navegador (localStorage), com backup/exportação em JSON.
+Prancheta do Atlético Paraíso (Ouricuri/PE) em um único `index.html`, sem build. Funciona sem internet, instala no celular e no tablet, e guarda os dados no aparelho, com sincronização opcional pela conta Google.
+
+No ar: https://siqueira-eduardo.github.io/prancheta-atletico-paraiso/
 
 ## O que tem
 
-- Campo 11, Fut7 e Futsal 5, com formações e playbook (16 campo + 6 futsal/fut7)
-- Elenco completo: 22 fixos + avulsos, titulares e banco
-- Scouting rápido de adversários
-- Plano de jogo e cobradores dinâmicos
-- Placar, cronômetro e faltas para o dia de jogo
-- Tempo em campo / banco com alerta de rodízio
-- Rateio e viagem, texto pronto para WhatsApp
-- Exportação em PNG multi-formato e backup .json
-- Modo Sol e modo Preleção, instalável como PWA
+- **Campo**: Campo 11, Fut7 e Futsal 5, em tela cheia, com placar e relógio sempre à vista.
+- **Jogadas**: 28 jogadas animadas em metros de verdade, com rivais, passo a passo, ritmo real, função de cada atleta e GIF para o grupo. Dá para gravar as suas.
+- **Jogo**: um botão conduz a partida (1º tempo, intervalo, 2º tempo, fim). Gol, cartão e troca em 2 toques, minuto com acréscimo, rodízio que sugere a troca, rateio, histórico e números por atleta.
+- **Elenco**: chamada com um toque por atleta, texto pronto para o grupo, foto com enquadramento.
+- **Rivais** e campeonatos.
+- **Plano**: três ideias, jogadas marcadas e cobradores. Vira uma preleção em telas.
+- **Mais**: imagem da escalação e do resultado para o WhatsApp, estado da nuvem, cópias recuperáveis e backup em arquivo.
 
-## Como usar
+## Para quem mexe no código
 
-Abra o `index.html` no navegador ou acesse pela GitHub Pages do repositório. No celular, use "Adicionar à tela inicial" para instalar como app.
+| Arquivo | O que é |
+| --- | --- |
+| `index.html` | O app inteiro |
+| `sw.js` | Uso sem internet |
+| `tests/` | Testes. `node tests/todos.js` roda tudo em cerca de 20 s |
+| [TATICAS.md](TATICAS.md) | Princípios das jogadas e as regras que o validador cobra |
+| [SINCRONIZACAO.md](SINCRONIZACAO.md) | Como a nuvem funciona |
+| [AUDITORIA.md](AUDITORIA.md) | O que os testes cobrem e o que só dá para conferir no aparelho |
+| [MELHORIAS.md](MELHORIAS.md) | O que já foi feito e o que ficou em aberto |
 
-Versão atual: v7 completa. Auditoria de funcionamento em [AUDITORIA.md](AUDITORIA.md).
+**Ao publicar**, mude `VERSAO` no `index.html` e `CACHE` no `sw.js` para o mesmo número. É isso que mostra o aviso de versão nova. `tests/offline.js` reprova se os dois não baterem.
