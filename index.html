@@ -560,6 +560,10 @@ body.focus .players-layer, body.focus .pitch-svg, body.focus .zones-svg, body.fo
 }
 body.cine-aberto { overflow: hidden; }
 
+/* IMAGEM PARA O GRUPO */
+.cz-opc { display: grid; gap: 8px; margin-bottom: 10px; } .seg2 { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; } .seg2 button { border: 0; border-radius: 0; min-height: 46px; font-size: 15px; } .seg2 button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+#pngPreview { width: auto; max-width: 100%; max-height: 62vh; display: block; margin: 0 auto; border-radius: 10px; } #pngPreview[hidden] { display: none; } #sharePngBtn { flex: 1 1 200px; }
+
 /* LISTA DE JOGADAS */
 .jg-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 8px; }
 .jg-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; background: var(--card2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; } .jg-card.active { border-color: #fff; } body.sun .jg-card.active { border-color: var(--text); }
@@ -1060,17 +1064,14 @@ body.cine-aberto { overflow: hidden; }
           </div>
         </div>
         <div class="card">
-          <h2 class="card-t" style="margin-bottom:8px">PNG Multi-Formato (Siqueira designer)</h2>
-          <div class="g2" style="margin-bottom:8px">
-            <select id="pngFmt">
-              <option value="story">Story (9:16 — 1080×1920)</option>
-              <option value="feed">Feed (4:5 — 1080×1350)</option>
-              <option value="land">Paisagem (16:9 — 1920×1080)</option>
-            </select>
-            <button id="genPngBtn" class="btn-green" type="button">🖼️ Gerar & Baixar PNG</button>
-            <button id="sharePngBtn" type="button">📤 Compartilhar PNG</button>
+          <h2 class="card-t" style="margin-bottom:8px">Imagem para o grupo</h2>
+          <div class="cz-opc">
+            <div class="seg2" id="czTipo" role="group" aria-label="O que mostrar"><button type="button" data-v="escala" aria-pressed="true">Escalação</button><button type="button" data-v="placar" aria-pressed="false">Resultado</button></div>
+            <div class="seg2" id="czFmt" role="group" aria-label="Formato"><button type="button" data-v="feed" aria-pressed="true">Feed</button><button type="button" data-v="story" aria-pressed="false">Stories</button><button type="button" data-v="land" aria-pressed="false">Deitada</button></div>
           </div>
-          <canvas id="pngPreview" style="width:100%;max-height:460px;object-fit:contain;border-radius:10px;border:1px solid var(--border);background:#0b0f14"></canvas>
+          <div class="fld" id="czJogoBox" hidden><label for="czJogo">Partida</label><select id="czJogo"></select></div>
+          <canvas id="pngPreview" role="img" aria-label="Prévia da imagem"></canvas>
+          <div class="linha-bt" style="margin-top:10px"><button id="sharePngBtn" class="btn-gold" type="button">Enviar imagem</button><button id="genPngBtn" type="button">Baixar</button></div>
         </div>
       </div>
 
@@ -3201,17 +3202,18 @@ rotulo = [x, a, b]; } }
       if (mins.length) { l.push("", "⏱ *MINUTOS JOGADOS*", mins.map(([n, sec]) => `${n} ${Math.round(sec / 60)}'`).join(" • ")); }
       return l.join("\n");
     }
-    let resumoAtual = "";
+    let resumoAtual = "", resumoJogo = null;
     function mostrarResumo(m) {
       if (!m) return;
-      resumoAtual = resumoPartida(m);
+      resumoAtual = resumoPartida(m); resumoJogo = m;
       openDrawer("🏁 Resumo da partida", `<textarea id="resumoTxt" readonly rows="9" style="width:100%;font-size:var(--fs-sm)">${esc(resumoAtual)}</textarea>
-        <div class="lc-extra"><button type="button" class="btn-green" data-res="share">📤 Compartilhar</button><button type="button" data-res="copy">📋 Copiar</button><button type="button" data-res="fechar">Fechar</button></div>`, "72dvh");
+        <div class="lc-extra"><button type="button" class="btn-green" data-res="img">Enviar imagem</button><button type="button" data-res="share">Enviar texto</button><button type="button" data-res="fechar">Fechar</button></div>`, "72dvh");
     }
     window._resumoMatch = id => mostrarResumo((state.history || []).find(x => x.id === id));
     $("focusDrawerBody").addEventListener("click", async e => {
       const b = e.target.closest("[data-res]"); if (!b) return;
       if (b.dataset.res === "fechar") { closeDrawer(); return; }
+      if (b.dataset.res === "img") { enviarResultado(resumoJogo); return; }
       if (b.dataset.res === "share" && navigator.share) { try { await navigator.share({ title: "Atlético Paraíso 2027", text: resumoAtual }); return; } catch {} }
       copyStr(resumoAtual, "Resumo copiado! Cole no WhatsApp");
     });
@@ -3326,51 +3328,74 @@ rotulo = [x, a, b]; } }
       lines.push(``, `_Siqueira designer_`);
       return lines.join("\n");
     }
-    function renderExport() { $("waText").value = buildWa(); }
+    function renderExport() { $("waText").value = buildWa(); if ($("pane-mais").classList.contains("active") && document.querySelector('#pane-mais .chip[data-sub="exportar"].active')) pintaCartaz(); }
     document.querySelectorAll("[data-wa]").forEach(ch => ch.addEventListener("change", renderExport));
     $("refreshWaBtn").addEventListener("click", renderExport);
     $("copyWaBtn").addEventListener("click", () => copyStr(buildWa(), "Copiado para WhatsApp!"));
 
-    $("genPngBtn").addEventListener("click", () => {
-      const fmt = $("pngFmt").value;
-      const dims = { story:[1080,1920], feed:[1080,1350], land:[1920,1080] }[fmt];
-      const [W, H] = dims;
-      const cv = $("pngPreview"); cv.width = W; cv.height = H;
-      const ctx = cv.getContext("2d");
-      const opp = getOpp();
-      ctx.fillStyle = "#0b0f14"; ctx.fillRect(0,0,W,H);
-      ctx.fillStyle = "#f59e0b"; ctx.font = "900 42px system-ui,sans-serif"; ctx.textAlign = "center";
-      ctx.fillText(`ATLÉTICO PARAÍSO × ${opp.name.toUpperCase()}`, W/2, 68);
-      ctx.fillStyle = "#94a3b8"; ctx.font = "700 24px system-ui,sans-serif";
-      ctx.fillText(`${MODES[state.mode].label} • ${curForm().label} ${opp.date?"• "+opp.date:""}`, W/2, 106);
-
-      const px = fmt==="land"?80:60, py = 135, pw = fmt==="land"?W*0.62:W-120, ph = H - 245;
-      for (let i=0;i<8;i++){ ctx.fillStyle = state.mode==="futsal"?(i%2?"#1e40af":"#1d4ed8"):(i%2?"#14532d":"#166534"); ctx.fillRect(px, py+(ph/8)*i, pw, ph/8); }
-      ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 5; ctx.strokeRect(px,py,pw,ph);
-      ctx.beginPath(); ctx.moveTo(px,py+ph/2); ctx.lineTo(px+pw,py+ph/2); ctx.stroke();
-      ctx.beginPath(); ctx.arc(px+pw/2,py+ph/2,Math.min(pw,ph)*0.11,0,Math.PI*2); ctx.stroke();
-
-      curM().starterIds.forEach((id,i) => {
-        const p = getP(id); if(!p) return;
-        const c = curM().coords[i], cx = px+(c.x/100)*pw, cy = py+(c.y/100)*ph;
-        ctx.save(); ctx.fillStyle="rgba(11,15,20,.94)"; ctx.strokeStyle=p.isGuest?"#22d3ee":"#dc2626"; ctx.lineWidth=4;
-        if(p.isGuest) ctx.setLineDash([10,6]);
-        ctx.beginPath(); ctx.roundRect(cx-82,cy-42,164,84,14); ctx.fill(); ctx.stroke(); ctx.restore();
-        ctx.fillStyle="#f59e0b"; ctx.font="900 16px system-ui,sans-serif"; ctx.fillText(`${numTxt(p)} ${curForm().slots[i].l}`, cx, cy-14);
-        ctx.fillStyle="#f8fafc"; ctx.font="800 20px system-ui,sans-serif"; ctx.fillText(p.name.slice(0,14), cx, cy+18);
-      });
-
-      if (fmt==="land") {
-        ctx.textAlign="left"; ctx.fillStyle="#f59e0b"; ctx.font="900 26px system-ui,sans-serif";
-        ctx.fillText("BANCO DE RESERVAS", px+pw+45, py+36);
-        ctx.fillStyle="#f8fafc"; ctx.font="700 21px system-ui,sans-serif";
-        getBenchIds().slice(0,12).forEach((id,i)=>{ const p=getP(id); if(p) ctx.fillText(`${numTxt(p)} ${p.name} (${p.pos})`, px+pw+45, py+78+i*38); });
+    // IMAGENS PARA O GRUPO (escalação e resultado) com escudo, cores do clube e fotos do elenco
+    const Cartaz = (() => {
+      const TAM = { feed: [1080, 1350], story: [1080, 1920], land: [1920, 1080] }, AZUL = "#01173e", VERM = "#c5020a", CLARO = "#c9d6ee", F = "system-ui,Roboto,sans-serif";
+      let _esc = null; const escudo = () => _esc = _esc || new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => { _esc = null; r(null); }; i.src = "escudo.png"; });
+      // texto que diminui até caber na largura
+      function tx(cx, t, x, y, larg, tam, peso, cor, lado) { t = t == null ? "" : String(t); cx.textAlign = lado || "left"; cx.textBaseline = "alphabetic"; cx.fillStyle = cor || "#fff"; do { cx.font = `${peso || 800} ${tam}px ${F}`; tam -= 1; } while (cx.measureText(t).width > larg && tam > 14); cx.fillText(t, x, y); return tam + 1; }
+      function linhas(cx, itens, x, y, larg, tam, alt, max) { cx.font = `600 ${tam}px ${F}`; cx.textAlign = "left"; cx.textBaseline = "alphabetic"; let l = "", n = 1; itens.forEach((it, i) => { const p = (l ? ", " : "") + it; if (cx.measureText(l + p).width > larg && l) { if (n >= max) return; cx.fillText(l + ",", x, y); y += alt; n++; l = it; } else l += p; if (i === itens.length - 1) cx.fillText(l, x, y); }); return y; }
+      function fundo(cx, W, H) { cx.fillStyle = AZUL; cx.fillRect(0, 0, W, H); for (let i = 0; i * 60 < W; i++) { cx.fillStyle = i % 2 ? "#fff" : VERM; cx.fillRect(i * 60, 0, 60, 26); cx.fillRect(i * 60, H - 12, 60, 12); } }
+      const foto = (cx, p, nome, x, y, t) => { const i = p && Cena.foto(p); cx.save(); cx.beginPath(); cx.roundRect(x, y, t, t, t * .2); cx.fillStyle = "#123a7a"; cx.fill(); cx.clip(); if (i) cx.drawImage(i, x, y, t, t); else tx(cx, iniciais(nome), x + t / 2, y + t * .64, t, t * .4, 800, "#fff", "center"); cx.restore(); cx.lineWidth = Math.max(3, t * .03); cx.strokeStyle = "#fff"; cx.beginPath(); cx.roundRect(x, y, t, t, t * .2); cx.stroke(); };
+      async function escala(cv, fmt) {
+        const [W, H] = TAM[fmt], cx = cv.getContext("2d"), o = getOpp() || {}, e = await escudo(), gente = curM().starterIds.map(getP); await Cena.carrega(gente); cv.width = W; cv.height = H; fundo(cx, W, H);
+        const meta = [o.comp, o.date, o.loc].filter(Boolean).join(", "), banco = getBenchIds().map(getP).filter(p => p && p.pres !== "Ausente").map(nomeCurto), deit = fmt === "land";
+        const topo = fmt === "story" ? 170 : 62, campo = deit ? [760, 62, W - 800, H - 116] : [40, topo + 200, W - 80, H - topo - 200 - (fmt === "story" ? 330 : 176)];
+        if (deit) {
+          if (e) cx.drawImage(e, 60, 70, 170, 221); tx(cx, "Atlético Paraíso", 60, 392, 640, 82, 900); tx(cx, "contra " + (o.name || "adversário"), 60, 456, 640, 50, 700); tx(cx, meta, 60, 508, 640, 30, 500, CLARO);
+          tx(cx, curForm().label, 60, 612, 640, 38, 800); tx(cx, "No banco", 60, 676, 640, 26, 600, CLARO); linhas(cx, banco, 60, 720, 640, 32, 44, 6);
+        } else {
+          if (e) cx.drawImage(e, 44, topo, 132, 171); tx(cx, "Atlético Paraíso", 206, topo + 66, W - 246, 74, 900); tx(cx, "contra " + (o.name || "adversário"), 206, topo + 120, W - 246, 46, 700); tx(cx, meta || MODES[state.mode].label, 206, topo + 163, W - 246, 28, 500, CLARO);
+          const y = campo[1] + campo[3] + 48; tx(cx, curForm().label, 44, y, W * .6, 30, 800); if (banco.length) { cx.fillStyle = CLARO; linhas(cx, ["Banco: " + banco[0], ...banco.slice(1)], 44, y + 42, W - 88, 26, 36, fmt === "story" ? 4 : 2); }
+        }
+        cx.save(); cx.beginPath(); cx.roundRect(campo[0], campo[1], campo[2], campo[3], 26); cx.clip(); cx.translate(campo[0], campo[1]); Cena.escalacao(cx, { W: campo[2], H: campo[3], deitado: false }, state.mode, curForm(), gente, { cap: state.plan.takers.captain, coords: curM().coords }); cx.restore();
+        assina(cx, W, H, deit, fmt);
       }
-      ctx.textAlign="center"; ctx.fillStyle="#f59e0b"; ctx.font="900 26px system-ui,sans-serif";
-      ctx.fillText("Siqueira designer • Atlético Paraíso 2027 (v7)", W/2, H-44);
-      const a = document.createElement("a"); a.download = `ap2027-v7-${fmt}.png`; a.href = cv.toDataURL("image/png"); a.click();
-      toast(`PNG ${fmt.toUpperCase()} baixado!`);
-    });
+      const assina = (cx, W, H, deit, fmt) => tx(cx, "Siqueira designer", deit ? 60 : W - 44, deit ? H - 48 : fmt === "story" ? H - 60 : H - 30, 300, 20, 600, "#8fa6cf", deit ? "left" : "right");
+      async function placar(cv, fmt, m) {
+        const [W, H] = TAM[fmt], cx = cv.getContext("2d"), e = await escudo(), opp = state.opps.find(o => o.id === m.oppId) || state.opps.find(o => o.name === m.opp) || {}, gols = new Map();
+        (m.events || []).slice().reverse().filter(v => v.type === "Gol").forEach(v => { const n = v.player || "Sem autor"; if (!gols.has(n)) gols.set(n, []); gols.get(n).push(minutoLance(v)); });
+        const autores = [...gols], jog = n => state.players.find(p => p.name === n); await Cena.carrega(autores.map(a => jog(a[0])).filter(Boolean)); cv.width = W; cv.height = H; fundo(cx, W, H);
+        const deit = fmt === "land", L = deit ? W * .56 : W, cols = !deit && autores.length > 3 ? 2 : 1, lin = Math.ceil(autores.length / cols), folga = fmt === "story" ? 230 : 70;
+        // o conjunto fica centralizado na altura, com poucos ou muitos gols
+        const base = 66 + 220 + (deit ? 350 : 340), cabe = H - folga * 2 - (deit ? 0 : base + 74), t = Math.min(150, cabe / Math.max(1, lin) - 18), usado = deit || !lin ? base : base + 74 + lin * (t + 18), y0 = Math.max(folga, (H - usado) / 2), cxm = L / 2, ec = deit ? 210 : 220, x1 = L * .25, x2 = L * .75;
+        tx(cx, [m.tournament, m.modeLabel, m.date].filter(Boolean).join(", "), cxm, y0 + 20, L - 100, 30, 600, CLARO, "center");
+        const yb = y0 + 66; if (e) cx.drawImage(e, x1 - ec * .385, yb, ec * .77, ec); // rival: disco na cor dele, com as iniciais
+        cx.beginPath(); cx.arc(x2, yb + ec / 2, ec * .42, 0, 7); cx.fillStyle = opp.col1 || "#1d4ed8"; cx.fill(); cx.lineWidth = 8; cx.strokeStyle = opp.col2 || "#fff"; cx.stroke(); cx.lineWidth = 2; cx.strokeStyle = "rgba(255,255,255,.5)"; cx.beginPath(); cx.arc(x2, yb + ec / 2, ec * .42 + 5, 0, 7); cx.stroke();
+        cx.lineJoin = "round"; cx.lineWidth = 8; cx.strokeStyle = "rgba(0,0,0,.35)"; cx.font = `900 ${ec * .3}px ${F}`; cx.textAlign = "center"; const ini = iniciais(m.opp || "Adv"); cx.strokeText(ini, x2, yb + ec / 2 + ec * .11); tx(cx, ini, x2, yb + ec / 2 + ec * .11, ec * .7, ec * .3, 900, "#fff", "center");
+        tx(cx, "Atlético Paraíso", x1, yb + ec + 54, L * .44, 40, 800, "#fff", "center"); tx(cx, m.opp || "Adversário", x2, yb + ec + 54, L * .44, 40, 800, "#fff", "center");
+        const yp = yb + ec + (deit ? 350 : 340); tx(cx, m.scoreH, x1, yp, L * .4, 300, 900, "#fff", "center"); tx(cx, m.scoreA, x2, yp, L * .4, 300, 900, "#fff", "center"); cx.fillStyle = VERM; cx.save(); cx.translate(cxm, yp - 105); cx.rotate(Math.PI / 4); cx.fillRect(-38, -8, 76, 16); cx.fillRect(-8, -38, 16, 76); cx.restore();
+        // autores dos gols, com foto e minuto
+        const gx = deit ? L + 30 : 60, larg = deit ? W - gx - 60 : W - 120, gy = deit ? (H - lin * (t + 18)) / 2 : yp + 74, lc = larg / cols;
+        autores.slice(0, 10).forEach(([n, ms], i) => { const x = gx + (i % cols) * lc, y = gy + Math.floor(i / cols) * (t + 18), w = lc - t - 44; foto(cx, jog(n), n, x, y, t); tx(cx, n, x + t + 24, y + t * .46, w, Math.min(46, t * .34), 800); tx(cx, ms.join(", "), x + t + 24, y + t * .82, w, Math.min(34, t * .26), 500, CLARO); });
+        if (!autores.length && m.scoreH) tx(cx, "Gols sem autor na súmula", gx, gy + 60, larg, 30, 500, CLARO);
+        assina(cx, W, H, false, fmt);
+      }
+      async function arquivo(cv, nome) { const b = await new Promise(r => cv.toBlob(r, "image/jpeg", .93)); if (!b) throw new Error("sem imagem"); return new File([b], nome, { type: "image/jpeg" }); }
+      return { escala, placar, arquivo };
+    })();
+    function baixar(file) { const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 30000); }
+    async function enviarArquivo(file) { if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e && e.name === "AbortError") return; } } baixar(file); toast("Imagem salva no aparelho. É só mandar no grupo"); }
+    const cz = { tipo: "escala", fmt: "feed" };
+    const jogoAgora = () => ({ id: "agora", opp: (getOpp() || {}).name, oppId: state.activeOppId, modeLabel: MODES[state.mode].label, date: new Date().toLocaleDateString("pt-BR"), tournament: ((state.tournaments || []).find(t => t.id === state.activeTournamentId) || {}).name, scoreH: state.day.scoreH, scoreA: state.day.scoreA, events: state.day.events });
+    function pintaCartaz() {
+      const jogos = [...(jogoComecou() ? [jogoAgora()] : []), ...(state.history || [])], sel = $("czJogo"), v = sel.value; $("czJogoBox").hidden = cz.tipo !== "placar";
+      sel.innerHTML = jogos.map(m => `<option value="${esc(m.id)}">${m.id === "agora" ? "Jogo de agora: " : ""}${m.scoreH} × ${m.scoreA} ${esc(m.opp || "")}${m.id === "agora" ? "" : ", " + esc(m.date)}</option>`).join("") || `<option value="">Nenhuma partida salva ainda</option>`; if (jogos.some(m => m.id === v)) sel.value = v;
+      ["czTipo", "czFmt"].forEach(k => $(k).querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === (k === "czTipo" ? cz.tipo : cz.fmt))));
+      const m = jogos.find(x => x.id === sel.value) || jogos[0], cv = $("pngPreview"), vazio = cz.tipo === "placar" && !m; cv.hidden = vazio; $("sharePngBtn").disabled = $("genPngBtn").disabled = vazio; if (vazio) return Promise.resolve();
+      return cz.tipo === "placar" ? Cartaz.placar(cv, cz.fmt, m) : Cartaz.escala(cv, cz.fmt);
+    }
+    ["czTipo", "czFmt"].forEach(k => $(k).addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; cz[k === "czTipo" ? "tipo" : "fmt"] = b.dataset.v; pintaCartaz(); }));
+    $("czJogo").addEventListener("change", pintaCartaz);
+    const comCartaz = f => async () => { try { await pintaCartaz(); f(await Cartaz.arquivo($("pngPreview"), `atletico-paraiso-${cz.tipo === "placar" ? "resultado" : "escalacao"}-${cz.fmt}.jpg`)); } catch { toast("Não consegui montar a imagem. Tente de novo"); } };
+    $("genPngBtn").addEventListener("click", comCartaz(f => { baixar(f); toast("Imagem salva no aparelho"); }));
+    $("sharePngBtn").addEventListener("click", comCartaz(enviarArquivo));
+    async function enviarResultado(m) { const cv = document.createElement("canvas"); try { await Cartaz.placar(cv, "feed", m); await enviarArquivo(await Cartaz.arquivo(cv, "atletico-paraiso-resultado.jpg")); } catch { toast("Não consegui montar a imagem. Tente de novo"); } }
 
     // AUDITORIA & BACKUP JSON
     function renderAudit() {
@@ -3483,8 +3508,7 @@ rotulo = [x, a, b]; } }
       if (t==="adversarios") renderOpps();
       if (t==="taticas") { renderPlaybook(); renderPlan(); }
       if (t==="diajogo") renderDay();
-      if (t==="exportar") renderExport();
-      if (t==="auditoria") renderAudit();
+      if (t==="mais") { renderExport(); renderAudit(); }
     }
     // Item 4: pinos e nomes sem sobreposição. Mede os retângulos reais e vai encolhendo o pino (até 30 px);
     // se ainda houver choque, tira a barra de posição/número e deixa o nome em 1 linha.
@@ -3550,6 +3574,7 @@ rotulo = [x, a, b]; } }
       const mostrar = k => {
         nav.querySelectorAll("button").forEach(b => { const on = b.dataset.sub === k; b.classList.toggle("active", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
         pane.querySelectorAll("[data-sub]").forEach(e => { if (!e.closest(".subnav")) e.hidden = e.dataset.sub !== k; });
+        if (k === "exportar") setTimeout(renderExport, 0);
       };
       nav.addEventListener("click", e => { const b = e.target.closest("button[data-sub]"); if (b) mostrar(b.dataset.sub); });
       mostrar(nav.querySelector("button").dataset.sub);
@@ -3587,18 +3612,6 @@ rotulo = [x, a, b]; } }
       const txt = buildWa();
       if (navigator.share) { try { await navigator.share({ title:"Atlético Paraíso 2027", text:txt }); return; } catch {} }
       copyStr(txt, "Copiado para WhatsApp!");
-    });
-    $("sharePngBtn").addEventListener("click", () => {
-      $("genPngBtn").click();
-      const cv = $("pngPreview");
-      cv.toBlob(async blob => {
-        if (!blob) return;
-        const file = new File([blob], "ap2027-prancheta.png", { type:"image/png" });
-        if (navigator.canShare && navigator.canShare({ files:[file] })) {
-          try { await navigator.share({ files:[file], title:"Atlético Paraíso 2027" }); return; } catch {}
-        }
-        toast("PNG baixado — anexa no WhatsApp");
-      }, "image/png");
     });
     let wakeLock = null;
     async function manterTelaAcesa() {
