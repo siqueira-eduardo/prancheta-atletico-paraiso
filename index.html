@@ -393,11 +393,6 @@
     body.focus .campo-layout { display: block; }
     body.focus #pane-campo .card { padding: 0; border: none; background: transparent; }
     body.focus .pitch-wrap { height: 100dvh; max-height: none; aspect-ratio: auto; border: none; border-radius: 0; }
-    #simBar { transition: opacity .45s, transform .45s; }
-    body.playing #simBar { opacity: .18; transform: translateY(58%) scale(.96); }
-    body.playing #simBar:hover, body.playing #simBar:active { opacity: 1; transform: none; }
-    body.focus #simBar { position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 40; margin: 0; background: rgba(1,23,62,.88); padding: 5px 8px !important; }
-    body.focus .players-layer, body.focus .pitch-svg, body.focus .zones-svg, body.focus .tele-svg { bottom: 86px !important; top: 54px !important; height: calc(100% - 140px) !important; }
     #focusBar { position: fixed; top: 8px; left: 8px; right: 8px; z-index: 41; display: none; justify-content: space-between; pointer-events: none; }
     body.focus #focusBar { display: flex; }
     #focusBar { gap:6px; } #focusBar button { pointer-events: auto; white-space:nowrap; background: rgba(1,23,62,.94); color: #fff; border: 1px solid #c5020a; border-radius: 999px; padding: 9px 11px; font-weight: 900; font-size: var(--fs-xs); }
@@ -414,7 +409,6 @@
 
 /* Pacote completo 20/12 */
 #pane-dia button{min-height:52px;font-size:var(--fs-md)}
-.sim-caption,.play-caption,#simCaption{top:64px!important;bottom:auto!important}
 .pin{z-index:2}
 
 /* CABEÇALHO, MENUS E ABAS (V4)
@@ -512,28 +506,58 @@ body:not([data-aba="campo"]) .hdr-tools { display: none; }
   .topbar.recolhido .top-controls { display: none; }
 }
 
-/* Item 3: legenda e controles da jogada ficam ABAIXO do campo (nunca por cima); o campo se ajusta para caber inteiro */
+/* CAMPO: barra da jogada embaixo; em tela cheia sobra o máximo de gramado */
 #simDock { margin-top: 8px; }
 #simDock.card { margin-top: 0; }
-#playCaption { min-height: calc(3 * 1.35em + 14px); max-height: calc(3 * 1.35em + 14px); overflow-y: auto; margin-bottom: 8px; padding: 6px 9px; border-radius: 10px;
-  background: var(--card2); border: 1px solid var(--border); font-size: var(--fs-xs); font-weight: 700; line-height: 1.35; }
-#simDock #simBar { margin-bottom: 0; }
+#jogadaBar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+#trocarJogadaBtn { min-height: 52px; padding: 6px 12px; text-align: left; display: grid; align-content: center; }
+#trocarJogadaBtn small { color: var(--muted); font-size: var(--fs-xs); font-weight: 600; }
+#trocarJogadaBtn strong { font-size: var(--fs-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#verJogadaBtn { min-height: 52px; padding: 8px 18px; font-size: var(--fs-md); font-weight: 800; }
 @media (max-width: 820px) { #pane-campo .swap-banner:not(.on) { display: none; } }
 body.focus #simDock { margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
-body.focus #playCaption { position: fixed; left: 8px; right: 8px; bottom: 108px; z-index: 40; margin: 0; background: rgba(1,23,62,.92); border: 1px solid #c5020a; color: #fff; }
-body.focus .players-layer, body.focus .pitch-svg, body.focus .zones-svg, body.focus .tele-svg { bottom: 176px !important; height: calc(100% - 230px) !important; }
-@media (min-width: 821px) {
-  /* Tela larga: controles à esquerda, legenda ao lado (não rouba altura do campo) */
-  body.focus #simBar { right: auto; width: min(520px, 46vw); }
-  body.focus #playCaption { left: min(536px, calc(46vw + 16px)); bottom: 8px; height: 90px; max-height: 90px; }
-  body.focus .players-layer, body.focus .pitch-svg, body.focus .zones-svg, body.focus .tele-svg { bottom: 112px !important; height: calc(100% - 166px) !important; }
+body.focus #jogadaBar { position: fixed; left: 8px; right: 8px; bottom: max(8px, env(safe-area-inset-bottom)); z-index: 40; max-width: 620px; }
+body.focus #trocarJogadaBtn { background: rgba(1,23,62,.94); border-color: #23447d; color: #fff; } body.focus #trocarJogadaBtn small { color: #b9c9e6; }
+body.focus .players-layer, body.focus .pitch-svg, body.focus .zones-svg, body.focus .tele-svg { top: 98px !important; bottom: 70px !important; height: calc(100% - 168px) !important; }
+@media (min-width: 821px) { body.focus .players-layer, body.focus .pitch-svg, body.focus .zones-svg, body.focus .tele-svg { top: 54px !important; height: calc(100% - 124px) !important; } }
+
+/* TELA DA JOGADA */
+.cine[hidden], #golFesta[hidden], .cine [hidden] { display: none !important; }
+.cine { position: fixed; inset: 0; z-index: 120; background: #01173e; color: #fff; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+.cine button { min-height: 44px; background: #0a2552; border: 1px solid #23447d; color: #fff; font-size: var(--fs-sm); }
+.cine button[aria-pressed="true"] { background: #fff; color: #01173e; border-color: #fff; }
+.cine-topo { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 10px; }
+.cine-topo strong { display: block; font-size: var(--fs-md); line-height: 1.15; } .cine-topo span { font-size: var(--fs-xs); color: #b9c9e6; }
+#cineFechar { font-size: var(--fs-md); padding: 0; }
+.cine-campo { position: relative; min-height: 0; } #cineCampo { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: manipulation; cursor: pointer; }
+#golFesta { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #c5020a; color: #fff; font-size: 56px; font-weight: 900; line-height: 1; padding: 14px 30px; border: 4px solid #fff; border-radius: 16px; pointer-events: none; animation: golEntra .45s cubic-bezier(.2,1.5,.4,1); }
+@keyframes golEntra { from { transform: translate(-50%, -50%) scale(.4); opacity: 0; } }
+.cine-lado { padding: 8px 10px 10px; display: grid; gap: 8px; }
+#cineFala { min-height: 82px; } #cineFala h3 { margin: 0 0 2px; font-size: var(--fs-lg); line-height: 1.15; } #cineFala p { margin: 0; font-size: 15px; line-height: 1.4; color: #c9d6ee; } #cineFala b { color: #fff; }
+.cine .cine-ir { min-height: 40px; margin: 4px 6px 0 0; padding: 6px 10px; }
+#cineTempo { display: flex; gap: 3px; } .cine #cineTempo button { flex: 1; min-width: 0; min-height: 28px; padding: 10px 0; background: none; border: 0; border-radius: 0; background-clip: content-box; background-color: #23447d; } #cineTempo i { display: block; height: 8px; background: #fff; transform: scaleX(0); transform-origin: left; }
+.cine-toque { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px; } .cine .cine-toque button { min-height: 52px; font-size: 22px; } .cine #cineTocar { background: #c5020a; border-color: #c5020a; font-size: var(--fs-md); font-weight: 800; }
+.cine-opc { display: flex; flex-wrap: wrap; gap: 6px; } .cine-opc > button { flex: 1 1 auto; }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid #23447d; border-radius: 10px; overflow: hidden; flex: 2 1 150px; } .cine .seg button { border: 0; border-radius: 0; padding: 7px 8px; min-height: 42px; }
+@media (orientation: landscape) and (min-width: 640px) {
+  .cine { grid-template: "topo topo" auto "campo lado" minmax(0, 1fr) / minmax(0, 1fr) minmax(260px, 330px); } .cine-topo { grid-area: topo; } .cine-campo { grid-area: campo; } .cine-lado { grid-area: lado; align-content: start; overflow-y: auto; } #cineFala { min-height: 132px; }
 }
+body.cine-aberto { overflow: hidden; }
+
+/* LISTA DE JOGADAS */
+.jg-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 8px; }
+.jg-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; background: var(--card2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; } .jg-card.active { border-color: #fff; } body.sun .jg-card.active { border-color: var(--text); }
+.jg-abre { display: grid; grid-template-columns: 63px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px; text-align: left; background: none; border: 0; border-radius: 0; font-weight: 400; } .jg-abre img { border-radius: 6px; display: block; background: #17623a; }
+.jg-abre small { display: block; font-size: var(--fs-xs); color: var(--muted); } .jg-abre strong { display: block; font-size: 15px; line-height: 1.2; margin: 1px 0 3px; } .jg-abre em { font-style: normal; font-size: 13px; line-height: 1.3; color: var(--muted); display: block; }
+.jg-apaga { align-self: center; margin-right: 8px; min-height: 44px; }
+.jg-filtro .chip { min-height: 40px; padding: 6px 14px; font-size: 13px; }
+#focusDrawer .jg-card { background: #0f2d61; border-color: #23447d; } #focusDrawer .jg-abre { color: #fff; } #focusDrawer .jg-abre small, #focusDrawer .jg-abre em { color: #b9c9e6; } #focusDrawer .jg-card.active { border-color: #fff; }
+#focusDrawer .chip { background: #0f2d61; color: #d5e0f3; border-color: #23447d; } #focusDrawer .chip.active { background: #fff; color: #01173e; }
 
 /* Item 4: a bola usa o mesmo quadro dos pinos (antes ficava ~16 px fora em tela cheia); em repouso fica por baixo dos pinos,
    só sobe por cima durante a jogada. Nomes dos pinos nunca ficam sob foto de outro (ver desencavalar()). */
 .ball-layer { z-index: 9; pointer-events: none; touch-action: none; }
 .ball-layer .ball { pointer-events: auto; border-color: #fff; }
-body.playing .ball-layer { z-index: 19; }
 #playersLayer.compacto .pino:not(.opp) .pbarra { display: none; }
 #playersLayer.compacto .pino:not(.opp) .pname { -webkit-line-clamp: 1; }
 
@@ -567,9 +591,6 @@ body.playing .ball-layer { z-index: 19; }
 #focusPlacarBtn .fp-x { opacity: .6; }
 #focusPlacarBtn .fp-clock { margin-left: 6px; color: var(--gold); }
 #focusPlacarBtn .fp-clock.rodando { color: #4ade80; }
-@media (max-width: 820px) {
-  body.focus .players-layer, body.focus .pitch-svg, body.focus .zones-svg, body.focus .tele-svg { top: 98px !important; height: calc(100% - 274px) !important; }
-}
 @media (min-width: 821px) {
   #focusBar #focusPlacarBtn { order: 3; flex: 0 0 auto; margin: 0 auto; min-height: 44px; height: auto; }
   #focusBar #focusPlayersBtn { margin-left: 0; }
@@ -586,7 +607,7 @@ body.playing .ball-layer { z-index: 19; }
 .pj-relogio b { font-size: var(--fs-2xl); color: var(--gold); font-variant-numeric: tabular-nums; }
 
 /* J3: lances rápidos (gol, cartão, troca) */
-#focusDrawer { z-index: 70 !important; }
+#focusDrawer { z-index: 125 !important; }
 .lc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 @media (min-width: 821px) { .lc-grid { grid-template-columns: repeat(3, 1fr); } }
 #focusDrawerBody .lc-grid button { min-height: 52px; display: flex; align-items: center; gap: 6px; padding: 8px 10px; text-align: left; font-size: var(--fs-sm); }
@@ -667,7 +688,6 @@ body.playing .ball-layer { z-index: 19; }
           <div class="card-h">
             <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center">
               <select id="formSelect" aria-label="Formação"></select>
-              <button id="gifBtn" type="button">🎞 GIF da jogada</button>
             </div>
             <div style="display:flex;gap:5px;flex-wrap:wrap">
               <button id="swapModeBtn" class="tool-btn active" type="button">⇄ Troca/Livre</button>
@@ -740,31 +760,16 @@ body.playing .ball-layer { z-index: 19; }
               </defs>
               <g id="teleLayer"></g>
               <g id="telePrev"></g>
-              <g id="trailLayer"></g>
               <g id="offsideLayer"></g>
-              <g id="playArrows"></g>
             </svg>
             <div id="playersLayer" class="players-layer"></div>
             <div id="ballLayer" class="players-layer ball-layer"><div id="ballSh" class="ball-sh"></div><div id="ballEl" class="ball"></div></div>
-            <div id="goalBanner" style="position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) scale(.6);z-index:30;background:#c5020a;color:#fff;font-size:var(--fs-2xl);font-weight:900;padding:10px 26px;border-radius:14px;border:3px solid #fff;display:none;letter-spacing:2px">⚽ GOL!</div>
           </div>
           <div id="simDock">
-            <div id="playCaption" role="status" aria-live="polite"></div>
-          <div id="simBar" style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:8px;padding:7px 9px;border-radius:10px;background:var(--card2);border:1px solid var(--border);font-size:var(--fs-xs)">
-            <strong id="simPlayTitle" style="color:var(--gold)">Jogada: —</strong>
-            <div style="margin-left:auto;display:flex;flex-wrap:wrap;gap:4px;align-items:center">
-              <button id="simPrevBtn" type="button" title="Etapa anterior" aria-label="Etapa anterior">◀</button>
-              <button id="simPlayBtn" class="btn-green" type="button">▶ Tocar</button>
-              <button id="simNextBtn" type="button" title="Próxima etapa" aria-label="Próxima etapa">▶|</button>
-              <button id="simLoopBtn" type="button" title="Repetir a jogada" aria-label="Repetir a jogada">🔁</button>
-              <select id="simSpeed" aria-label="Velocidade da jogada" style="padding:4px 6px;font-size:var(--fs-xs)">
-                <option value="0.5">0.5x</option>
-                <option value="1" selected>1x</option>
-                <option value="1.5">1.5x</option>
-              </select>
+            <div id="jogadaBar">
+              <button id="trocarJogadaBtn" type="button" aria-label="Escolher outra jogada"><small id="jogadaCat"></small><strong id="jogadaNome"></strong></button>
+              <button id="verJogadaBtn" class="btn-green" type="button">▶ Ver jogada</button>
             </div>
-            <input id="simScrub" type="range" min="0" max="100" value="0" style="width:100%;margin-top:4px;accent-color:var(--gold)" />
-          </div>
           </div>
         </div>
 
@@ -777,7 +782,7 @@ body.playing .ball-layer { z-index: 19; }
                 <input id="showAllPlays" type="checkbox" style="width:auto" /> Todas modalidades
               </label>
             </div>
-            <div id="playbookList" style="max-height:420px;overflow-y:auto"></div>
+            <div id="playbookList"></div>
           </div>
           <div class="card">
             <div class="card-h">
@@ -1194,6 +1199,27 @@ body.playing .ball-layer { z-index: 19; }
   </div></div>
 
   <!-- PRELEÇÃO -->
+  <!-- TELA DA JOGADA -->
+  <div id="cine" class="cine" role="dialog" aria-modal="true" aria-labelledby="cineNome" hidden>
+    <header class="cine-topo">
+      <button id="cineFechar" type="button" aria-label="Fechar a jogada">✕</button>
+      <div><strong id="cineNome"></strong><span id="cineCat"></span></div>
+      <button id="cineLista" type="button">Jogadas</button>
+    </header>
+    <div class="cine-campo"><canvas id="cineCampo" role="img" aria-label="Campo com a jogada animada. Toque em um jogador para ver só o caminho dele."></canvas><div id="golFesta" hidden>GOL!</div></div>
+    <div class="cine-lado">
+      <div id="cineFala" aria-live="polite"><h3></h3><p></p></div>
+      <div id="cineTempo"></div>
+      <div class="cine-toque"><button id="cineAnt" type="button" aria-label="Etapa anterior">‹</button><button id="cineTocar" type="button">Tocar</button><button id="cineProx" type="button" aria-label="Próxima etapa">›</button></div>
+      <div class="cine-opc">
+        <div id="cineRitmo" class="seg" role="group" aria-label="Ritmo"><button type="button" data-r="explica" aria-pressed="true">Explicar</button><button type="button" data-r="real" aria-pressed="false">Real</button></div>
+        <button id="cineRivais" type="button" aria-pressed="true">Rivais</button>
+        <button id="cineEstrela" type="button" aria-pressed="false" title="Mostrar esta jogada na preleção">Preleção</button>
+        <button id="cineGif" type="button" title="Enviar a jogada como GIF">GIF</button>
+      </div>
+    </div>
+  </div>
+
   <div id="prelecao" class="prelecao">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
       <div>
@@ -1201,9 +1227,7 @@ body.playing .ball-layer { z-index: 19; }
         <div style="font-size:var(--fs-xs);color:var(--muted)" id="prSub"></div>
       </div>
       <div style="display:flex;gap:5px;flex-wrap:wrap">
-        <button id="prPrevPlay" type="button">◀ Jogada</button>
         <button id="prPlay" class="btn-green" type="button">▶ Tocar</button>
-        <button id="prNextPlay" type="button">Jogada ▶</button>
         <button id="prClose" class="btn-red" type="button">✕ Sair (Esc)</button>
       </div>
     </div>
@@ -1289,142 +1313,323 @@ body.playing .ball-layer { z-index: 19; }
     ];
 
     // 16 CAMPO 11 + 6 FUTSAL/FUT7
-    const BASE_PLAYS = [
-      // Slots 4-4-2 losango: 0 GOL, 1 LD, 2 ZAG, 3 ZAG, 4 VOL, 5 LE, 6 MEI, 7 MEI, 8 MEI(ponta), 9 ATA, 10 ATA
-      {id:"c1", mod:"campo11", cat:"Saída de Jogo", name:"Saída 3+2 com Riquelme entre zagueiros", desc:"Riquelme afunda entre os zagueiros, laterais sobem e a bola sai pelo corredor.", keys:["Riquelme","Laterais"], steps:[
-        {ball:[50,79],note:"Eugênio com a bola. Riquelme afunda entre os zagueiros e os laterais abrem o campo.",sh:{4:[50,69],2:[32,67],3:[68,67],1:[86,59],5:[14,59]}},
-        {ball:[50,69],note:"Eugênio toca curto em Riquelme, que recebe de frente pro jogo.",sh:{4:[50,69],1:[86,51],5:[14,51]}},
-        {ball:[86,51],note:"Riquelme vira o jogo em Carequinha livre no corredor direito.",sh:{1:[86,51],7:[72,41],10:[66,28]}},
-        {ball:[72,41],note:"Carequinha toca por dentro no meia, que já gira pra atacar.",sh:{7:[72,41],1:[84,40],9:[42,27]}},
-        {ball:[66,28],high:true,note:"Meia enfia nas costas da defesa pro atacante atacar o espaço.",sh:{10:[66,26],9:[44,24]}}]},
-      {id:"c2", mod:"campo11", cat:"Ataque Organizado", name:"Triangulação corredor esquerdo", desc:"Troca curta pela esquerda até o cruzamento.", keys:["Eduardo","Kimzera"], steps:[
-        {ball:[28,46],note:"Meia esquerdo recebe por dentro e atrai a marcação.",sh:{6:[28,46],5:[14,51]}},
-        {ball:[14,51],note:"Toca em Eduardo aberto na lateral, sem marcador.",sh:{5:[14,51],6:[26,40],9:[38,28]}},
-        {ball:[26,40],note:"Eduardo devolve por dentro, tabela rápida.",sh:{6:[26,40],5:[13,38]}},
-        {ball:[13,38],note:"Meia enfia em Eduardo passando por fora, linha de fundo.",sh:{5:[13,36],9:[40,26],10:[62,27],8:[50,34]}},
-        {ball:[50,24],high:true,note:"Cruzamento pra área: atacantes atacam 1º e 2º poste.",sh:{9:[42,23],10:[60,25],8:[50,28]}}]},
-      {id:"c3", mod:"campo11", cat:"Ataque Organizado", name:"Inversão rápida de corredor", desc:"Atrai pela direita e vira longa pra esquerda livre.", keys:["Riquelme","Eduardo"], steps:[
-        {ball:[72,46],note:"Time todo carregado pra direita, adversário bascula junto.",sh:{7:[72,46],1:[85,50],5:[14,54]}},
-        {ball:[50,56],note:"Meia volta em Riquelme, que já olha o lado fraco.",sh:{4:[50,56],5:[13,49]}},
-        {ball:[13,49],high:true,note:"Inversão longa em Eduardo sozinho no corredor esquerdo.",sh:{5:[13,49],6:[28,41],9:[40,28]}},
-        {ball:[28,41],note:"Eduardo toca por dentro e passa por fora pra receber.",sh:{6:[28,41],5:[12,34]}},
-        {ball:[12,34],note:"Recebe na linha de fundo pra cruzar ou cortar pra dentro.",sh:{5:[12,33],9:[42,25],10:[62,26]}}]},
-      {id:"c4", mod:"campo11", cat:"Transição & Gegenpress", name:"Pressão alta pós-perda (5 segundos)", desc:"Perdeu, cerca o portador em 5 segundos.", keys:["Atacantes","Meias"], steps:[
-        {ball:[50,36],note:"Perdemos a bola no meio. Quem está perto cerca na hora, sem recuar.",sh:{8:[50,36],9:[38,30],10:[62,30]}},
-        {ball:[50,36],note:"Atacantes fecham as linhas de passe, meias sobem pra segunda bola.",sh:{9:[42,33],10:[58,33],6:[34,41],7:[66,41],4:[50,47]}},
-        {ball:[44,38],note:"Portador forçado a tocar pra trás ou errar: recuperamos e atacamos de frente.",sh:{6:[44,38],8:[48,34],9:[40,28]}}]},
-      {id:"c5", mod:"campo11", cat:"Defesa & Compactação", name:"Basculação defensiva em bloco médio", desc:"Bloco desliza junto pro lado da bola.", keys:["Bloco"], steps:[
-        {ball:[82,43],note:"Bola do adversário na direita deles: bloco inteiro desliza pra esse lado.",sh:{1:[82,56],2:[52,66],3:[70,66],5:[30,59],4:[58,53],6:[40,47],7:[72,46]}},
-        {ball:[50,46],note:"Eles voltam pelo meio: bloco recentraliza junto, sem abrir buraco.",sh:{1:[80,57],2:[38,67],3:[62,67],5:[20,59],4:[50,54],6:[32,47],7:[68,47]}},
-        {ball:[18,43],note:"Virada pra esquerda: bascula de novo, lateral fecha e meia ajuda.",sh:{5:[18,56],2:[30,66],3:[50,66],1:[70,59],4:[42,53],6:[28,46],7:[60,47]}}]},
-      {id:"c6", mod:"campo11", cat:"Defesa & Compactação", name:"Compactação na entrada da área", desc:"Volante protege a meia-lua, linhas juntas.", keys:["Riquelme"], steps:[
-        {ball:[50,43],note:"Adversário com a bola no meio: time recua junto, linhas a 10 metros uma da outra.",sh:{4:[50,57],2:[36,67],3:[64,67],6:[32,51],7:[68,51],8:[50,46]}},
-        {ball:[64,41],note:"Bola vai pro lado: Riquelme tampa a entrada da área, ninguém chuta de frente.",sh:{4:[56,59],7:[70,50],3:[66,67]}},
-        {ball:[50,38],note:"Chute de longe é o que sobra pra eles: Eugênio bem posicionado.",sh:{0:[50,76],4:[50,59]}}]},
-      {id:"c7", mod:"campo11", cat:"Transição & Gegenpress", name:"Contra-ataque relâmpago em 3 toques", desc:"Recupera e estica vertical sem prender a bola.", keys:["Riquelme","Atacantes"], steps:[
-        {ball:[50,56],note:"Riquelme recupera no meio e já levanta a cabeça.",sh:{4:[50,56],9:[38,33],10:[62,33]}},
-        {ball:[50,37],note:"Primeiro toque vertical no ponta do losango, de frente pro gol.",sh:{8:[50,37],9:[36,28],10:[64,28]}},
-        {ball:[36,28],note:"Ponta enfia no atacante atacando o espaço nas costas.",sh:{9:[36,26],10:[60,27]}},
-        {ball:[50,21],note:"Atacante cruza rasteiro pro outro fechar no segundo poste.",sh:{10:[58,23],9:[38,23]}}]},
-      {id:"c8", mod:"campo11", cat:"Ataque Organizado", name:"Bola longa nas costas do lateral", desc:"Lançamento parabólico pro atacante atacar o espaço.", keys:["Ponta","Atacante"], steps:[
-        {ball:[50,37],note:"Ponta do losango recebe entre linhas e gira.",sh:{8:[50,37],9:[40,30],10:[66,31]}},
-        {ball:[66,23],high:true,note:"Lançamento nas costas do lateral adversário, bola no espaço.",sh:{10:[66,24],9:[44,26]}},
-        {ball:[50,21],note:"Atacante domina e cruza pra trás, onde o outro chega livre.",sh:{10:[62,23],9:[48,24],8:[50,30]}}]},
-      {id:"c9", mod:"campo11", cat:"Ataque Organizado", name:"Tabela na ponta do losango", desc:"Pivô rápido do atacante abrindo espaço.", keys:["Ponta","Atacantes"], steps:[
-        {ball:[50,37],note:"Ponta toca no atacante de costas, que faz a parede.",sh:{8:[50,37],9:[44,28]}},
-        {ball:[44,28],note:"Atacante devolve de primeira e gira pro espaço.",sh:{9:[44,28],8:[48,31]}},
-        {ball:[48,31],note:"Ponta recebe de frente e enfia no outro atacante.",sh:{8:[48,31],10:[62,26]}},
-        {ball:[62,26],note:"Finalização de frente pro gol.",sh:{10:[62,24]}}]},
-      {id:"c10",mod:"campo11", cat:"Ataque Organizado", name:"Ultrapassagem do lateral por fora", desc:"Lateral passa por fora e cruza da linha de fundo.", keys:["Carequinha","Meia"], steps:[
-        {ball:[72,46],note:"Meia direito segura a bola e espera a passagem.",sh:{7:[72,46],1:[84,53]}},
-        {ball:[84,38],note:"Carequinha ultrapassa por fora e recebe em velocidade.",sh:{1:[84,37],10:[64,28],9:[42,27]}},
-        {ball:[50,23],high:true,note:"Cruzamento da linha de fundo pros atacantes.",sh:{1:[82,34],10:[60,24],9:[42,25],8:[50,30]}}]},
-      {id:"c11",mod:"campo11", cat:"Bolas Paradas", name:"Escanteio no 1º poste (casquinha)", desc:"Cobrança fechada no primeiro pau pra desvio.", keys:["Cobrador","Zagueiro"], steps:[
-        {ball:[96,18],note:"Cobrança fechada, bola rápida no primeiro poste.",sh:{3:[40,26],9:[50,24],10:[60,27],2:[34,30]}},
-        {ball:[42,23],high:true,note:"Zagueiro ataca o primeiro pau e desvia de casquinha.",sh:{3:[42,23],9:[52,23]}},
-        {ball:[50,20],note:"Desvio pro gol ou pra confusão na pequena área, atacantes fecham.",sh:{9:[50,21],10:[58,23]}}]},
-      {id:"c12",mod:"campo11", cat:"Bolas Paradas", name:"Escanteio curto 2x1 + cruzamento", desc:"Saída curta atrai marcação e cruza com tempo.", keys:["Cobrador","Lateral"], steps:[
-        {ball:[96,18],note:"Dois jogadores no escanteio: cobrança curta pra sair da marcação.",sh:{7:[90,23],1:[82,26]}},
-        {ball:[90,23],note:"Toca curto e recebe de volta já de frente.",sh:{7:[90,23],1:[84,28]}},
-        {ball:[84,28],note:"Cruza com tempo e espaço, defesa adversária saindo da área.",sh:{1:[84,28],9:[44,24],10:[60,26],3:[52,27]}},
-        {ball:[52,23],high:true,note:"Bola na marca do pênalti pra quem ataca de frente.",sh:{3:[52,23],9:[44,23]}}]},
-      {id:"c13",mod:"campo11", cat:"Bolas Paradas", name:"Falta lateral no 2º poste", desc:"Bola alta na segunda trave.", keys:["Cobrador","Zagueiros"], steps:[
-        {ball:[88,34],note:"Falta lateral: todo mundo posicionado, zagueiros sobem.",sh:{2:[44,26],3:[58,24],9:[50,28],10:[64,30]}},
-        {ball:[60,23],high:true,note:"Bola alta no segundo poste, fora do alcance do goleiro.",sh:{3:[60,23],2:[48,24]}},
-        {ball:[50,20],note:"Cabeçada pro gol ou escorada pro meio da área.",sh:{3:[58,22],9:[50,23]}}]},
-      {id:"c14",mod:"campo11", cat:"Bolas Paradas", name:"Falta frontal com rolada e chute", desc:"Toque curto tira a barreira da frente.", keys:["Cobrador"], steps:[
-        {ball:[50,33],note:"Falta frontal: um finge que vai chutar, outro rola pro lado.",sh:{8:[50,33],7:[58,33]}},
-        {ball:[58,33],note:"Rolada curta tira a barreira da linha do chute.",sh:{7:[58,33]}},
-        {ball:[50,20],note:"Chute colocado por cima da barreira, no canto.",sh:{7:[58,33]}}]},
-      {id:"c15",mod:"campo11", cat:"Bolas Paradas", name:"Marcação mista no escanteio defensivo", desc:"Zona na pequena área e individual nos altos.", keys:["Defesa"], steps:[
-        {ball:[4,18],note:"Escanteio contra: três na zona da pequena área, altos marcados individual.",sh:{2:[42,74],3:[58,74],4:[50,72],1:[84,73],5:[16,73],0:[50,79]}},
-        {ball:[50,74],high:true,note:"Bola na área: quem está na zona ataca a bola, não espera.",sh:{3:[54,74],0:[50,77]}},
-        {ball:[50,59],note:"Rebote pra fora e time sai junto pra não ficar preso.",sh:{4:[50,62],6:[34,56],7:[66,56]}}]},
-      {id:"c16",mod:"campo11", cat:"Bolas Paradas", name:"Lateral ofensivo rápido em triângulo", desc:"Reposição ágil no corredor.", keys:["Lateral","Meia"], steps:[
-        {ball:[92,43],note:"Lateral rápido, sem deixar a defesa se arrumar.",sh:{1:[92,43],7:[76,44],10:[66,34]}},
-        {ball:[76,44],note:"Toca no meia e já passa por fora pra receber.",sh:{7:[76,44],1:[86,36]}},
-        {ball:[86,36],note:"Recebe na frente e cruza ou corta pra dentro.",sh:{1:[86,34],9:[44,26],10:[62,27]}}]},
+    // MOTOR DE JOGADAS. Tudo em metros: X = largura (0 = lado esquerdo), Y = comprimento (0 = gol deles, H = nosso gol).
+    // Função pura, não desenha nada: Motor.monta(jogada) devolve em(t) com a posição de todo mundo no segundo t.
+    const Motor = (() => {
+      const MOD = {
+        campo11: { W: 68, H: 105, gol: 7.32, n: 11, corre: 5.6, pico: 8.8, perto: 3.2, corte: 1.4, impedimento: true, bloco: 35, rival: 3.6, vel: { passe: 14, alto: 17, cruza: 15, conduz: 5.6, chute: 24, cabeca: 13 } },
+        fut7:    { W: 30, H: 50, gol: 5, n: 7, corre: 5, pico: 8, perto: 2, corte: .9, bloco: 30, rival: 2, vel: { passe: 12, alto: 13, cruza: 12, conduz: 4.8, chute: 21, cabeca: 11 } },
+        futsal:  { W: 20, H: 40, gol: 3, n: 5, corre: 4.6, pico: 7.4, perto: 1.5, corte: .65, bloco: 28, rival: 1.5, vel: { passe: 11, alto: 11, cruza: 10, conduz: 4.4, chute: 19, cabeca: 9 } }
+      };
+      const lim = (v, a, b) => Math.max(a, Math.min(b, v));
+      const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+      // Campo 11: lugar de cada função do losango dentro do bloco. u = largura (-1..1), v = profundidade (0 = mais adiantado)
+      const NOSSO = {
+        def:   { L: 27, W: 40, uv: [null, [.92, .92], [-.33, 1], [.33, 1], [0, .66], [-.92, .92], [-.56, .5], [.56, .5], [0, .3], [-.3, .02], [.3, .02]] },
+        atq:   { L: 31, W: 56, uv: [null, [1, .5], [-.36, 1], [.36, 1], [0, .72], [-1, .5], [-.46, .42], [.46, .42], [0, .24], [-.26, 0], [.26, 0]] },
+        trans: { L: 31, W: 46, uv: [null, [.95, .72], [-.36, 1], [.36, 1], [0, .74], [-.95, .72], [-.5, .45], [.5, .45], [0, .24], [-.34, 0], [.34, 0]] }
+      };
+      function blocoNosso(fase, b) {
+        const m = NOSSO[fase], out = [];
+        const frente = fase === "def" ? lim(b[1] + 3, 20, 93 - m.L) : lim(b[1] - 20, 9, 95 - m.L);
+        const cx = 34 + (b[0] - 34) * (fase === "def" ? .5 : .22);
+        m.uv.forEach((p, i) => { out[i] = p ? [lim(cx + p[0] * m.W / 2, 3, 65), frente + p[1] * m.L] : [34 + (b[0] - 34) * .12, lim(frente + m.L + 13, 60, 101)]; });
+        return { pos: out, frente, L: m.L };
+      }
+      // Rival do Campo 11 em 4-4-2, sempre entre a bola e o gol dele, com o mais próximo pressionando
+      function blocoRival(b, comBola, livre) {
+        const p = [];
+        if (comBola) {
+          const base = lim(b[1] - 8, 26, 60), cx = 34 + (b[0] - 34) * .18;
+          p[0] = [34, lim(base - 24, 5, 30)];
+          [[-24, 4], [-9, 0], [9, 0], [24, 4]].forEach((q, i) => p[1 + i] = [lim(cx + q[0], 3, 65), base + q[1]]);
+          [[-27, 14], [-8, 11], [8, 13], [27, 14]].forEach((q, i) => p[5 + i] = [lim(cx + q[0], 3, 65), base + q[1]]);
+          [[-7, 27], [7, 26]].forEach((q, i) => p[9 + i] = [cx + q[0], base + q[1]]);
+          return p;
+        }
+        let at = Math.min(b[1] - 3, 70), me = at - 12, de = me - 10;
+        if (de < 9) de = 9; if (me < de + 6) me = de + 6; if (at < me + 9) at = me + 9;
+        const cx = 34 + (b[0] - 34) * .55;
+        p[0] = [34 + (b[0] - 34) * .12, lim(de - 14, 1.5, 14)];
+        [-17, -6, 6, 17].forEach((x, i) => { p[1 + i] = [lim(cx + x, 3, 65), de + (Math.abs(x) > 10 ? 1 : 0)]; p[5 + i] = [lim(cx + x, 3, 65), me]; });
+        [-6, 6].forEach((x, i) => p[9 + i] = [cx + x, at]);
+        if (livre) return p; // quem recebe está sozinho: ninguém chega a tempo
+        let k = 1, md = 1e9; for (let i = 1; i < 11; i++) { const d = dist(p[i], b); if (d < md) { md = d; k = i; } }
+        const g = [34 - b[0], -b[1]], n = Math.hypot(...g) || 1; p[k] = [b[0] + g[0] / n * 4, b[1] + g[1] / n * 4];
+        return p;
+      }
+      // Futsal e Fut7: cada rival marca o seu, do lado do gol, mais perto de quem está com a bola
+      function marcacao(C, n, b, quem) {
+        const gol = [C.W / 2, 0]; return n.map((p, i) => {
+          if (!i) return [gol[0] + (b[0] - gol[0]) * .16, Math.max(.7, C.H * .02)];
+          const d = dist(p, gol) || 1, a = i === quem ? C.rival + .3 : C.rival + .7 + dist(p, b) * .09;
+          return [lim(p[0] + (gol[0] - p[0]) / d * a, .6, C.W - .6), Math.max(1, p[1] - p[1] / d * a)]; });
+      }
+      // Tira o ponto p de cima da linha a-b, para o lado em que ele já está (rival não fica parado dentro da linha de passe)
+      function foraDaLinha(p, a, b, min) {
+        const dx = b[0] - a[0], dy = b[1] - a[1], q = dx * dx + dy * dy; if (q < 1) return p;
+        const s = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / q; if (s < -.05 || s > 1.02) return p;
+        const c = [a[0] + dx * s, a[1] + dy * s], d = dist(p, c); if (d >= min) return p;
+        const m = Math.sqrt(q), lado = (p[0] - c[0]) * -dy + (p[1] - c[1]) * dx >= 0 ? 1 : -1; return [c[0] - dy / m * min * lado, c[1] + dx / m * min * lado];
+      }
+      // Afasta quem está no lugar automático de um colega que já ocupa o espaço
+      const afasta = (p, outros, min) => { let q = p; outros.forEach(a => { const d = dist(q, a); if (d < min) q = d < .01 ? [a[0] + min, a[1]] : [a[0] + (q[0] - a[0]) / d * min, a[1] + (q[1] - a[1]) / d * min]; }); return q; };
+      const andar = (de, para, max) => { const d = dist(de, para); return d <= max ? para.slice() : [de[0] + (para[0] - de[0]) * max / d, de[1] + (para[1] - de[1]) * max / d]; };
+      function monta(j) {
+        const C = MOD[j.mod], livreBloco = j.parada || j.mod !== "campo11", N = C.n, K = [], visto = {}; let fixo = {}, fixoR = {};
+        j.etapas.forEach((e, k) => {
+          const ant = K[k - 1], fase = e.fase || (ant ? ant.fase : j.fase || "atq");
+          if (e.solta === "todos") fixo = {}; else (e.solta || []).forEach(i => delete fixo[i]);
+          if (e.soltaRv === "todos") fixoR = {}; else (e.soltaRv || []).forEach(i => delete fixoR[i]);
+          Object.assign(fixo, e.pos || {}); Object.assign(fixoR, e.rv || {});
+          Object.keys(e.pos || {}).concat(typeof e.quem === "number" ? e.quem : []).forEach(i => { visto[i] = k; });
+          if (!livreBloco) Object.keys(fixo).forEach(i => { if (+i && k - visto[i] >= 2) delete fixo[i]; }); // já fez a parte dele: volta a formar o bloco
+          const rivalTem = typeof e.quem === "string"; // "r5" = rival 5 com a bola
+          let ref = e.bola || (rivalTem ? fixoR[+e.quem.slice(1)] : (fixo[e.quem] || (ant && ant.n[e.quem]))) || [C.W / 2, C.H / 2];
+          const bl = j.mod === "campo11" ? blocoNosso(fase, ref) : null;
+          const alvo = Array.from({ length: N }, (_, i) => {
+            if (e.pos && e.pos[i]) return e.pos[i];
+            if (fixo[i]) return livreBloco ? fixo[i] : [fixo[i][0], i ? lim(fixo[i][1], bl.frente, bl.frente + bl.L) : fixo[i][1]]; // quem ficou sobe junto com o bloco
+            return bl ? bl.pos[i] : ant ? ant.n[i] : [C.W / 2, C.H / 2]; });
+          if (bl && !j.parada) for (let v = 0; v < 2; v++) for (let i = 1; i < N; i++) if (!(e.pos && e.pos[i]) && !fixo[i]) alvo[i] = afasta(alvo[i], alvo.filter((_, q) => q && q !== i), 6);
+          const tipo = e.tipo || "inicio"; let dur = 0; // a bola precisa chegar e quem tem corrida desenhada precisa ter tempo
+          if (ant) {
+            dur = Math.max(dist(ant.b, ref) / C.vel[tipo] + .15, .9, e.min || 0);
+            Object.keys(e.pos || {}).forEach(i => { dur = Math.max(dur, dist(ant.n[i], alvo[i]) / C.corre); });
+          }
+          const n = ant ? alvo.map((p, i) => andar(ant.n[i], p, C.corre * dur)) : alvo.map(p => p.slice());
+          if (!rivalTem && !e.bola) ref = n[e.quem];
+          const base = j.mod === "campo11" ? blocoRival(ref, rivalTem, e.livre) : marcacao(C, n, ref, e.livre ? -1 : e.quem);
+          let r = Array.from({ length: j.rivais || N }, (_, i) => { const p = fixoR[i] || base[i]; return ant ? andar(ant.r[i], p, (i ? (e.livre ? .7 : 1) : .9) * C.corre * dur) : p.slice(); });
+          if (!livreBloco) r = r.map((p, i) => { if (fixoR[i]) return p; let q = p; n.forEach(a => { const d = dist(q, a); if (d < C.rival && d > .01) q = [a[0] + (q[0] - a[0]) / d * C.rival, a[1] + (q[1] - a[1]) / d * C.rival]; }); return q; });
+          const prox = j.etapas[k + 1], alvoProx = prox && prox.tipo !== "conduz" && (prox.bola || (prox.pos && prox.pos[prox.quem])), vao = C.corte * 1.7;
+          r = r.map((p, i) => { if (!i || fixoR[i]) return p; let q = p; if (ant && tipo !== "conduz") q = foraDaLinha(q, ant.b, ref, vao); if (alvoProx) q = foraDaLinha(q, ref, alvoProx, vao); return q; });
+          K.push({ e, n, r, b: ref, fase, dur, t: ant ? ant.t + dur : 0, tipo });
+        });
+        const T = K.map(k => k.t), total = T[T.length - 1] || .01, ultima = T.length - 1;
+        // curva suave (Hermite) passando pelas etapas: ninguém para e arranca a cada passe
+        const inter = (P, t) => {
+          let k = 0; while (k < ultima - 1 && t >= T[k + 1]) k++; if (!ultima) return P(0).slice();
+          const h = T[k + 1] - T[k], s = lim((t - T[k]) / h, 0, 1), s2 = s * s, s3 = s2 * s;
+          const tan = (q, c) => { if (q <= 0 || q >= ultima) return 0; const a = (P(q)[c] - P(q - 1)[c]) / (T[q] - T[q - 1]), b = (P(q + 1)[c] - P(q)[c]) / (T[q + 1] - T[q]); return a * b <= 0 ? 0 : 2 * a * b / (a + b); };
+          return [0, 1].map(c => (2 * s3 - 3 * s2 + 1) * P(k)[c] + (s3 - 2 * s2 + s) * tan(k, c) * h + (-2 * s3 + 3 * s2) * P(k + 1)[c] + (s3 - s2) * tan(k + 1, c) * h);
+        };
+        const quemPos = (q, t) => typeof q === "string" ? inter(k => K[k].r[+q.slice(1)], t) : inter(k => K[k].n[q], t);
+        const pe = (q, p) => [p[0], p[1] + (typeof q === "string" ? 1 : -1) * C.H / 105]; // a bola anda no pé, um pouco à frente
+        const saida = (k, t) => K[k].e.bola ? K[k].b : pe(K[k].e.quem, quemPos(K[k].e.quem, t));
+        const chegada = k => K[k].e.bola ? K[k].b : pe(K[k].e.quem, quemPos(K[k].e.quem, T[k]));
+        const soltura = k => { const v = Math.min(K[k].dur, dist(saida(k - 1, T[k - 1]), chegada(k)) / C.vel[K[k].tipo]); return K[k].tipo === "conduz" ? null : T[k] - v; };
+        function em(t) {
+          t = lim(t, 0, total); let k = 0; while (k < ultima - 1 && t >= T[k + 1]) k++;
+          const n = [], r = []; for (let i = 0; i < N; i++) n.push(inter(q => K[q].n[i], t)); for (let i = 0; i < K[0].r.length; i++) r.push(inter(q => K[q].r[i], Math.max(0, t - .22)));
+          if (!ultima) return { n, r, b: chegada(0), z: 0, k: 0, etapa: 0, voo: false };
+          const B = K[k + 1]; let b, z = 0, voo = false, f = 0;
+          if (B.tipo === "conduz") b = pe(B.e.quem, quemPos(B.e.quem, t));
+          else {
+            const t0 = soltura(k + 1);
+            if (t < t0) b = saida(k, t);
+            else { voo = true; f = lim((t - t0) / Math.max(.05, T[k + 1] - t0), 0, 1), alto = B.tipo === "alto" || B.tipo === "cruza", s = alto ? f : 1 - Math.pow(1 - f, 1.25), o = saida(k, t0), c = chegada(k + 1);
+              b = [o[0] + (c[0] - o[0]) * s, o[1] + (c[1] - o[1]) * s]; if (alto) z = Math.sin(Math.PI * f) * (B.tipo === "alto" ? 1 : .7); }
+          }
+          return { n, r, b, z, voo, f, k, etapa: t >= total ? ultima : k };
+        }
+        return { K, T, total, em, soltura, j, C };
+      }
+      const bloco = n => { const y = n.slice(1).map(p => p[1]); return Math.max(...y) - Math.min(...y); };
+      return { MOD, monta, bloco, dist, lim };
+    })();
 
-      {id:"c17",mod:"campo11", cat:"Saída de Jogo", name:"Saída elaborada completa (do goleiro ao gol)", desc:"11 movimentos: sai curto, atrai, vira, triangula e finaliza.", keys:["Time todo"], steps:[
-        {ball:[50,79],note:"Eugênio com a bola, zagueiros abrem e Riquelme afunda.",sh:{2:[30,69],3:[70,69],4:[50,70],1:[86,60],5:[14,60]}},
-        {ball:[30,69],note:"Eugênio toca no zagueiro esquerdo, pressão vem nele.",sh:{2:[30,69],5:[14,54]}},
-        {ball:[14,54],note:"Zagueiro abre em Eduardo livre no corredor.",sh:{5:[14,54],6:[28,47]}},
-        {ball:[28,47],note:"Eduardo toca por dentro no meia e passa por fora.",sh:{6:[28,47],5:[13,40]}},
-        {ball:[50,56],note:"Meia volta em Riquelme: atrai todo mundo pra esquerda.",sh:{4:[50,56],1:[86,50]}},
-        {ball:[86,50],high:true,note:"Riquelme vira longa em Carequinha sozinho na direita.",sh:{1:[86,50],7:[72,43]}},
-        {ball:[72,43],note:"Carequinha toca por dentro e ultrapassa por fora.",sh:{7:[72,43],1:[85,36]}},
-        {ball:[50,37],note:"Meia acha o ponta do losango entre linhas.",sh:{8:[50,37],9:[40,30],10:[64,30]}},
-        {ball:[40,30],note:"Ponta enfia no atacante atacando o espaço.",sh:{9:[40,27],10:[62,27]}},
-        {ball:[62,27],note:"Atacante cruza rasteiro pro outro fechar.",sh:{9:[40,25],10:[60,25]}},
-        {ball:[50,20],note:"GOL! Finalização de primeira, saída completa do goleiro à rede.",sh:{10:[56,22],9:[44,23]}}]},
-      {id:"c18",mod:"campo11", cat:"Ataque Organizado", name:"Triangulação completa pelos dois corredores", desc:"10 movimentos trocando de lado até o cruzamento.", keys:["Laterais","Meias"], steps:[
-        {ball:[72,46],note:"Meia direito recebe por dentro.",sh:{7:[72,46],1:[85,51]}},
-        {ball:[85,51],note:"Abre em Carequinha na lateral.",sh:{1:[85,51],7:[74,41]}},
-        {ball:[74,41],note:"Carequinha devolve por dentro, tabela.",sh:{7:[74,41],1:[84,37]}},
-        {ball:[50,37],note:"Meia acha o ponta do losango no centro.",sh:{8:[50,37],6:[30,44]}},
-        {ball:[30,44],note:"Ponta vira pro meia esquerdo, lado fraco.",sh:{6:[30,44],5:[14,50]}},
-        {ball:[14,50],note:"Meia abre em Eduardo livre.",sh:{5:[14,50],6:[27,40]}},
-        {ball:[27,40],note:"Eduardo devolve por dentro e passa por fora.",sh:{6:[27,40],5:[13,34]}},
-        {ball:[13,34],note:"Recebe na linha de fundo.",sh:{5:[13,33],9:[42,26],10:[62,27]}},
-        {ball:[50,23],high:true,note:"Cruzamento pra área.",sh:{9:[44,23],10:[60,25]}},
-        {ball:[50,20],note:"GOL de cabeça no segundo poste!",sh:{10:[58,22]}}]},
-      {id:"c19",mod:"campo11", cat:"Transição & Gegenpress", name:"Contra-ataque completo (recupera e mata)", desc:"10 movimentos da recuperação ao gol.", keys:["Bloco","Atacantes"], steps:[
-        {ball:[82,46],note:"Adversário ataca pela direita, bloco bascula.",sh:{1:[82,56],4:[58,53],7:[72,46]}},
-        {ball:[82,56],note:"Carequinha rouba a bola no corredor.",sh:{1:[82,56],7:[74,47]}},
-        {ball:[74,47],note:"Toca rápido no meia e já passa.",sh:{7:[74,47],8:[52,40]}},
-        {ball:[52,40],note:"Meia acha o ponta do losango de frente.",sh:{8:[52,40],9:[38,31],10:[64,31]}},
-        {ball:[64,31],note:"Ponta enfia no atacante direito no espaço.",sh:{10:[64,28],9:[40,28]}},
-        {ball:[64,24],note:"Atacante conduz até a linha de fundo.",sh:{10:[64,23],9:[46,26],8:[50,31]}},
-        {ball:[50,26],note:"Cruza rasteiro pra trás, na marca do pênalti.",sh:{9:[48,25],8:[50,28]}},
-        {ball:[50,28],note:"Ponta chega livre pra bater.",sh:{8:[50,28]}},
-        {ball:[50,20],note:"GOL! Contra-ataque perfeito, 3 toques verticais.",sh:{8:[50,26]}},
-        {ball:[50,20],note:"Time comemora: quem defende junto, ataca junto.",sh:{9:[46,24],10:[56,23],7:[66,36],6:[36,38]}}]},
-      {id:"f1", mod:"futsal", cat:"Saída de Jogo", name:"Saída 3-1 com pivô fixo (Futsal)", desc:"Circulação entre alas buscando o pivô.", keys:["Fixo","Pivô"], steps:[
-        {ball:[50,77],note:"Goleiro sai no fixo, alas abertos.",sh:{}},
-        {ball:[20,51],note:"Fixo toca no ala esquerdo e gira pra receber.",sh:{}},
-        {ball:[50,31],note:"Ala enfia firme no pivô de costas.",sh:{}},
-        {ball:[72,27],note:"Pivô gira e finaliza ou toca no ala que fecha.",sh:{}}]},
-      {id:"f2", mod:"futsal", cat:"Bolas Paradas", name:"Escanteio curto 1º pau (Futsal)", desc:"Batida rasteira no primeiro pau.", keys:["Ala","Pivô"], steps:[
-        {ball:[94,20],note:"Escanteio curto, bola rasteira e rápida.",sh:{}},
-        {ball:[78,26],note:"Ala recebe e bate cruzado rasteiro.",sh:{}},
-        {ball:[50,23],note:"Pivô desvia no primeiro pau.",sh:{}}]},
-      {id:"f3", mod:"futsal", cat:"Bolas Paradas", name:"Tiro livre ensaiado (Futsal)", desc:"Rolada rápida após a 5ª falta.", keys:["Cobrador"], steps:[
-        {ball:[50,36],note:"Tiro livre: um rola, outro já vem pra bater.",sh:{}},
-        {ball:[42,36],note:"Rolada pro lado tira o goleiro do centro.",sh:{}},
-        {ball:[50,20],note:"Bomba no canto aberto.",sh:{}}]},
-      {id:"f4", mod:"futsal", cat:"Ataque Organizado", name:"Goleiro-linha 5x4 em U", desc:"Superioridade circulando até o 2º poste.", keys:["Goleiro-linha"], steps:[
-        {ball:[50,72],note:"Goleiro-linha sobe, time abre em U.",sh:{}},
-        {ball:[18,47],note:"Circula pelo ala esquerdo atraindo a marcação.",sh:{}},
-        {ball:[50,36],note:"Volta pelo meio e vira pro lado fraco.",sh:{}},
-        {ball:[82,28],note:"Passe no segundo poste pra finalizar livre.",sh:{}}]},
-      {id:"f5", mod:"futsal", cat:"Transição & Gegenpress", name:"Contra-ataque 2x1 (Futsal/Fut7)", desc:"Condução atraindo o defensor.", keys:["Ala","Pivô"], steps:[
-        {ball:[30,57],note:"Recupera e conduz em velocidade, companheiro abre do outro lado.",sh:{}},
-        {ball:[34,38],note:"Atrai o defensor até o último momento.",sh:{}},
-        {ball:[66,31],note:"Toca pro companheiro finalizar livre.",sh:{}}]},
-      {id:"f6", mod:"fut7", cat:"Saída de Jogo", name:"Saída em L (Fut7 2-3-1)", desc:"Zagueiro conduz e abre no ala.", keys:["ZAG","ALA","ATA"], steps:[
-        {ball:[32,64],note:"Zagueiro conduz pra frente atraindo a pressão.",sh:{}},
-        {ball:[20,47],note:"Abre no ala livre no corredor.",sh:{}},
-        {ball:[50,28],high:true,note:"Ala cruza ou enfia no atacante.",sh:{}}]}
+    // JOGADAS ENSAIADAS (posições em metros). {n} na legenda vira o nome de quem está na função n na escalação atual.
+    // Campo 11 (losango): 0 GOL, 1 LD, 2 ZAG esq, 3 ZAG dir, 4 VOL, 5 LE, 6 MEI esq, 7 MEI dir, 8 ponta do losango, 9 ATA esq, 10 ATA dir.
+    // Fut7 (2-3-1): 0 GOL, 1 ZAG esq, 2 ZAG dir, 3 ALA esq, 4 MEI, 5 ALA dir, 6 ATA.  Futsal (1-2-1): 0 GOL, 1 FIXO, 2 ALA esq, 3 ALA dir, 4 PIVÔ.
+    const BASE_PLAYS = [
+      { id: "c1", mod: "campo11", form: "4-4-2-los", cat: "Saída de Jogo", name: "Saída de 3 pela direita", desc: "O volante desce entre os zagueiros: 3 contra 2 e sempre sobra um livre.", etapas: [
+        { quem: 0, pos: { 0: [34, 99], 2: [16, 88], 3: [52, 88], 4: [34, 87], 1: [63, 74], 5: [5, 74] }, t: "Montar a saída de 3", n: "{4} desce entre os zagueiros e os laterais sobem. Agora são 3 nossos contra 2 atacantes deles." },
+        { quem: 4, tipo: "passe", pos: { 4: [34, 85] }, t: "Chamar os atacantes", n: "{0} toca em {4}, de frente para o jogo. Se um atacante vier, sobra um zagueiro." },
+        { quem: 3, tipo: "passe", livre: true, pos: { 3: [53, 82] }, t: "Achar o livre", n: "O atacante saiu em {4}. {3} recebe sozinho." },
+        { quem: 3, tipo: "conduz", pos: { 3: [54, 73], 7: [51, 58] }, t: "Conduzir sem pressa", n: "{3} leva a bola até alguém sair nele. Zagueiro que conduz desmonta a marcação." },
+        { quem: 1, tipo: "passe", livre: true, pos: { 1: [64, 60] }, t: "Abrir no lado", n: "O meia deles veio? {1} está livre no corredor." },
+        { quem: 7, tipo: "passe", pos: { 7: [52, 51], 1: [64, 54] }, t: "Voltar para dentro", n: "{1} toca em {7}, que já recebe virado para o gol." },
+        { quem: 10, tipo: "passe", pos: { 10: [47, 31], 8: [37, 40], 9: [28, 27] }, t: "Passar por todas as linhas", n: "{10} sai da zaga e recebe entre as linhas. Do goleiro ao ataque sem dar chutão." }] },
+      { id: "c2", mod: "campo11", form: "4-4-2-los", cat: "Ataque Organizado", name: "Triângulo na esquerda", desc: "Três jogadores perto um do outro até alguém sair nas costas do lateral.", gol: true, etapas: [
+        { quem: 6, pos: { 6: [20, 50], 5: [6, 47], 9: [24, 35], 4: [33, 61] }, t: "Formar o triângulo", n: "{6}, {5} e {9} a menos de 20 metros um do outro. Quem tem a bola tem sempre duas opções." },
+        { quem: 5, tipo: "passe", pos: { 5: [5, 43], 6: [18, 45] }, t: "Primeira ponta", n: "{6} abre em {5} e se mexe na hora. Tocou, andou." },
+        { quem: 9, tipo: "passe", pos: { 9: [16, 32] }, rv: { 9: [28, 41] }, t: "Segunda ponta", n: "{9} encosta de costas e chama o zagueiro para longe do lugar dele." },
+        { quem: 6, tipo: "passe", livre: true, pos: { 6: [20, 38], 5: [5, 32] }, t: "Terceira ponta", n: "{9} devolve de primeira em {6}. {5} já disparou por fora." },
+        { quem: 5, tipo: "passe", pos: { 5: [6, 15], 10: [40, 22], 8: [35, 29], 9: [23, 24] }, t: "Nas costas do lateral", n: "{6} enfia. {5} chega na frente porque saiu antes do passe." },
+        { quem: 8, tipo: "cruza", livre: true, solta: [6], pos: { 8: [35, 14], 10: [42, 12], 9: [28, 12] }, t: "Três zonas na área", n: "{9} no primeiro poste, {10} no segundo, {8} na marca. O cruzamento procura quem chega de trás." },
+        { quem: 8, tipo: "chute", bola: [36.4, -1.4], pos: { 8: [35, 13] }, t: "Gol", n: "{8} bate de primeira. Chegar é melhor do que esperar parado." }] },
+      { id: "c3", mod: "campo11", form: "4-4-2-los", cat: "Ataque Organizado", name: "Inversão rápida", desc: "Junta todo mundo na direita e ataca a esquerda vazia.", gol: true, etapas: [
+        { quem: 7, pos: { 7: [54, 52], 1: [64, 46], 4: [40, 62], 5: [6, 54], 8: [46, 41] }, t: "Juntar na direita", n: "Muita gente perto da bola. O bloco deles vem junto e deixa o outro lado vazio." },
+        { quem: 1, tipo: "passe", pos: { 1: [64, 43] }, t: "Insistir", n: "Mais um toque na direita. Quanto mais eles vierem, melhor." },
+        { quem: 7, tipo: "passe", pos: { 7: [55, 51] }, t: "Voltar", n: "{1} volta em {7}. É a hora de levantar a cabeça." },
+        { quem: 4, tipo: "passe", livre: true, pos: { 4: [41, 60], 5: [5, 48] }, t: "Virar o corpo", n: "{4} recebe já virado para a esquerda. {5} abre bem na linha." },
+        { quem: 5, tipo: "alto", livre: true, pos: { 5: [6, 39] }, t: "Inverter", n: "Bola longa. O lateral deles tem 20 metros para correr e não chega." },
+        { quem: 5, tipo: "conduz", livre: true, solta: [4], pos: { 5: [9, 22], 9: [28, 20], 10: [42, 19], 8: [36, 30] }, t: "Atacar o espaço", n: "{5} conduz em velocidade. Os atacantes seguram a linha dos zagueiros." },
+        { quem: 10, tipo: "cruza", pos: { 10: [43, 9.5], 9: [31, 10], 8: [36, 19] }, t: "Segundo poste", n: "Cruzamento por cima dos zagueiros, que estão olhando para a bola." },
+        { quem: 10, tipo: "cabeca", bola: [32.2, -1.4], pos: { 10: [42, 8.5] }, t: "Gol", n: "{10} cabeceia no canto contrário ao que a bola veio." }] },
+      { id: "c4", mod: "campo11", form: "4-4-2-los", cat: "Transição & Gegenpress", name: "Perdeu, pressiona (5 segundos)", desc: "Os três mais perto fecham na hora. Recuperar logo é o melhor ataque.", fase: "def", recupera: { etapa: 3, s: 5 }, gol: true, etapas: [
+        { quem: "r6", rv: { 0: [34, 5], 1: [14, 28], 2: [25, 24], 3: [42, 24], 4: [54, 28], 5: [13, 38], 6: [34, 38], 7: [47, 36], 8: [58, 42], 9: [28, 55], 10: [42, 57] }, pos: { 0: [34, 76], 1: [57, 53], 2: [25, 61], 3: [43, 61], 4: [37, 52], 5: [10, 53], 6: [23, 47], 7: [48, 46], 8: [32, 43], 9: [25, 33], 10: [43, 32] }, t: "Perdemos a bola", n: "Ninguém reclama, ninguém volta. O relógio começou: 5 segundos." },
+        { quem: "r6", tipo: "conduz", rv: { 6: [36, 40.5] }, pos: { 8: [34, 44.5], 10: [41, 36], 7: [43, 44], 9: [30, 33], 4: [38, 50] }, t: "Fechar a gaiola", n: "{8} de frente, {10} por trás, {7} no lado. {4} tira o passe para a frente." },
+        { quem: "r3", tipo: "passe", rv: { 3: [43, 24.5] }, pos: { 10: [44, 30], 9: [31, 28], 8: [36, 40], 7: [48, 39] }, t: "Só sobrou voltar", n: "O passe vai para trás, forçado. {10} já corre antes da bola chegar." },
+        { quem: 10, tipo: "passe", fase: "trans", solta: [4, 6, 7], rv: { 4: [56, 25] }, pos: { 10: [48, 24], 9: [34, 24.5], 8: [39, 33] }, t: "Roubou", n: "{10} corta o passe seguinte. Zaga deles aberta, porque estava saindo para jogar." },
+        { quem: 10, tipo: "conduz", pos: { 10: [43, 14], 9: [31, 15] }, rv: { 3: [38, 16.5], 2: [27, 15], 0: [36, 2.5] }, t: "Direto para o gol", n: "Nada de recomeçar a jogada: {10} vai para cima." },
+        { quem: 10, tipo: "chute", bola: [31.4, -1.4], pos: { 10: [42.4, 13] }, t: "Gol", n: "Recuperou no ataque, finalizou no ataque." }] },
+      { id: "c5", mod: "campo11", form: "4-4-2-los", cat: "Defesa & Compactação", name: "Bloco que anda junto", desc: "Dez jogadores presos por um elástico: a bola puxa todos ao mesmo tempo.", fase: "def", etapas: [
+        { quem: "r2", rv: { 2: [27, 40] }, t: "Bloco montado", n: "27 metros da zaga ao ataque. A bola está com o zagueiro deles: sem pressa." },
+        { quem: "r5", tipo: "passe", rv: { 5: [7, 51], 2: [25, 40] }, pos: { 5: [10, 57], 6: [18, 62] }, min: 1.9, t: "Bola no lado", n: "O bloco inteiro anda para a esquerda. {5} sai no ponta, {6} dobra, {1} fecha por dentro." },
+        { quem: "r2", tipo: "passe", rv: { 2: [27, 37], 5: [9, 48] }, solta: "todos", min: 1.7, t: "Voltou para trás: sobe", n: "Passe para trás é o sinal. A linha sobe junto e ganha metros de graça." },
+        { quem: "r8", tipo: "alto", rv: { 8: [61, 49], 2: [27, 38] }, pos: { 1: [58, 55] }, min: 2.4, t: "Virada: atravessar junto", n: "Enquanto a bola voa, todos correm. {1} chega no ponta e {7} cobre." },
+        { quem: 4, tipo: "passe", fase: "trans", rv: { 7: [43, 63.5], 8: [61, 50] }, pos: { 4: [45.5, 60.5] }, t: "A armadilha", n: "Sobrou só o passe por dentro, e {4} já estava lá. Bola nossa, time perto para atacar." }] },
+      { id: "c6", mod: "campo11", form: "4-4-2-los", cat: "Defesa & Compactação", name: "Fechar a entrada da área", desc: "O volante guarda a meia-lua e ninguém chuta de frente.", fase: "def", etapas: [
+        { quem: "r6", rv: { 0: [34, 28], 1: [9, 58], 2: [25, 50], 3: [43, 50], 4: [58, 60], 5: [8, 74], 6: [25, 69], 7: [43, 66], 8: [61, 73], 9: [28, 85], 10: [41, 84] }, pos: { 4: [32, 79] }, t: "Linhas curtas", n: "Bloco baixo, menos de 10 metros entre a zaga e o volante. Por dentro não passa." },
+        { quem: "r7", tipo: "passe", rv: { 7: [42, 69] }, pos: { 4: [40, 78], 7: [46, 74] }, min: 1.5, t: "Passo para o lado", n: "A bola anda, {4} anda. Sempre entre a bola e o nosso gol." },
+        { quem: "r8", tipo: "passe", rv: { 8: [61, 76] }, pos: { 1: [57, 80], 7: [51, 77], 3: [46, 88], 4: [42, 82] }, min: 1.6, t: "Bola no canto", n: "{1} sai no ponta, {7} dobra, {3} cobre as costas. {4} não sai da meia-lua." },
+        { quem: "r6", tipo: "passe", rv: { 6: [37, 72], 7: [48, 66] }, pos: { 4: [37, 78], 7: [46, 76], 8: [34, 73] }, min: 1.6, t: "Voltou por dentro", n: "É aqui que se toma gol. {4} já está na frente dele e fecha o chute." },
+        { quem: 0, tipo: "chute", rv: { 6: [31, 73] }, pos: { 0: [34, 101.5] }, t: "Sobrou o chute de longe", n: "Sem espaço, ele arrisca de fora. {0} vê a bola o tempo todo e segura." }] },
+      { id: "c7", mod: "campo11", form: "4-4-2-los", cat: "Transição & Gegenpress", name: "Contra-ataque em 3 passes", desc: "Rouba no meio e chega ao gol só com bola para a frente.", fase: "trans", gol: true, meta: 8, etapas: [
+        { quem: 4, pos: { 4: [33, 57], 8: [36, 47], 9: [26, 42], 10: [43, 42], 6: [20, 59], 7: [48, 59], 1: [58, 66], 5: [9, 66], 2: [25, 71], 3: [43, 71] }, rv: { 0: [34, 8], 1: [12, 44], 2: [27, 37], 3: [41, 37], 4: [56, 44], 5: [11, 60], 6: [29, 61], 7: [40, 61], 8: [59, 58], 9: [28, 74], 10: [40, 74] }, t: "Roubar no meio", n: "Eles subiram com os laterais e os dois volantes. {4} rouba e já olha para a frente." },
+        { quem: 8, tipo: "passe", pos: { 8: [37, 43], 9: [22, 38], 10: [46, 38] }, solta: [6, 7], rv: { 3: [41, 34], 2: [31, 32] }, t: "Primeiro passe", n: "{8} recebe entre as linhas. {9} e {10} abrem para esticar os zagueiros." },
+        { quem: 9, tipo: "passe", pos: { 9: [22, 21], 10: [44, 25], 8: [35, 30] }, rv: { 2: [28, 16.5], 3: [40, 21], 1: [15, 30], 4: [54, 28] }, t: "Segundo passe", n: "Na frente de {9}, para ele não precisar frear." },
+        { quem: 10, tipo: "passe", livre: true, pos: { 10: [38, 11.5], 9: [23, 16] }, rv: { 2: [26, 11.5], 3: [35, 8], 0: [32, 3.5] }, t: "Terceiro passe", n: "Rasteira no segundo poste. {10} vem de trás da zaga." },
+        { quem: 10, tipo: "chute", bola: [36.6, -1.4], pos: { 10: [37.6, 10.5] }, t: "Gol", n: "Três passes e gol antes de o time deles voltar." }] },
+      { id: "c8", mod: "campo11", form: "4-4-2-los", cat: "Ataque Organizado", name: "Bola nas costas do lateral", desc: "Um chama o lateral para fora, o outro ataca o lugar que ele deixou.", gol: true, etapas: [
+        { quem: 7, pos: { 7: [49, 54], 1: [63, 53], 10: [43, 37], 9: [30, 36], 8: [38, 44] }, rv: { 1: [20, 31], 2: [31, 30], 3: [42, 30], 4: [54, 32] }, t: "Segurar a bola", n: "{7} de frente. Os atacantes parados na linha da zaga, esperando o gatilho." },
+        { quem: 1, tipo: "passe", pos: { 1: [64, 45] }, rv: { 4: [60, 38], 3: [44, 29], 2: [33, 29] }, t: "Chamar o lateral", n: "{1} recebe alto. O lateral deles sai para marcar: esse é o gatilho." },
+        { quem: 7, tipo: "passe", livre: true, pos: { 7: [53, 47], 10: [47, 35] }, rv: { 4: [60, 37] }, t: "Um toque para trás", n: "{1} devolve de primeira. {10} já começou a corrida em curva." },
+        { quem: 10, tipo: "alto", pos: { 10: [58, 18], 9: [33, 23], 8: [39, 30] }, rv: { 3: [51, 17], 4: [58, 27], 2: [37, 16], 1: [26, 16] }, t: "No espaço vazio", n: "Por cima, no lugar que o lateral deixou. {10} chega antes do zagueiro." },
+        { quem: 8, tipo: "passe", livre: true, pos: { 8: [42, 18], 9: [33, 10.5] }, rv: { 3: [52, 13.5], 2: [35, 7.5], 1: [28, 8], 7: [48, 24] }, t: "Voltar para quem chega", n: "{9} puxa a zaga para dentro do gol. {8} fica livre na entrada da área." },
+        { quem: 8, tipo: "chute", bola: [31.2, -1.4], pos: { 8: [41.5, 17] }, t: "Gol", n: "Chute colocado de quem vem de frente." }] },
+      { id: "c9", mod: "campo11", form: "4-4-2-los", cat: "Ataque Organizado", name: "Tabela na ponta do losango", desc: "O atacante segura, devolve e o segundo atacante aproveita o buraco.", gol: true, etapas: [
+        { quem: 8, pos: { 8: [34, 40], 9: [29, 28], 10: [44, 24], 7: [47, 46], 6: [21, 46] }, rv: { 0: [34, 5], 1: [16, 22], 2: [28, 21], 3: [41, 21], 4: [53, 22], 5: [16, 32], 6: [27, 33.5], 7: [41, 33.5], 8: [53, 32] }, t: "Entre os volantes", n: "{8} com a bola na frente dos volantes deles. {9} sai da zaga e pede no pé." },
+        { quem: 9, tipo: "passe", pos: { 9: [32.5, 27], 8: [36, 35] }, rv: { 2: [31, 23] }, t: "Parede", n: "{9} protege de costas. O zagueiro cola nele: abriu um buraco." },
+        { quem: 8, tipo: "passe", pos: { 8: [38, 28.5], 10: [46, 25] }, rv: { 7: [43, 31], 2: [32, 23], 10: [46, 43] }, t: "Devolver de primeira", n: "Um toque só. {8} recebe em movimento, de frente." },
+        { quem: 10, tipo: "passe", livre: true, pos: { 10: [40, 14.5], 9: [28, 20] }, rv: { 3: [44.5, 18], 2: [31, 17], 0: [35, 2.5] }, t: "No buraco", n: "{10} corta por dentro, no lugar do zagueiro que saiu." },
+        { quem: 10, tipo: "chute", bola: [32, -1.4], pos: { 10: [39.5, 13.5] }, t: "Gol", n: "Finalização cruzada, longe do goleiro." }] },
+      { id: "c10", mod: "campo11", form: "4-4-2-los", cat: "Ataque Organizado", name: "Ultrapassagem por fora", desc: "O meia leva a marcação para dentro e o lateral passa por fora.", gol: true, etapas: [
+        { quem: 7, pos: { 7: [53, 46], 1: [62, 57], 10: [43, 31], 9: [29, 31], 8: [37, 39], 4: [32, 57] }, t: "Esperar a passagem", n: "{7} segura a bola e olha para dentro. {1} ainda está atrás dele, escondido." },
+        { quem: 7, tipo: "conduz", pos: { 7: [47, 42], 1: [65, 43] }, t: "Levar para dentro", n: "{7} conduz para o meio e carrega o lateral deles junto." },
+        { quem: 1, tipo: "passe", livre: true, pos: { 1: [63, 27], 10: [41, 21], 9: [28, 21], 8: [37, 32] }, t: "Soltar na hora certa", n: "Quando {1} passa da linha da bola, ela sai. Nem antes, nem depois." },
+        { quem: 1, tipo: "conduz", pos: { 1: [59, 8], 10: [39, 11], 9: [27, 12], 8: [38, 20], 7: [51, 24] }, t: "Linha de fundo", n: "Até o fundo: a zaga precisa correr de costas para a bola." },
+        { quem: 9, tipo: "cruza", pos: { 9: [28.5, 8] }, t: "Segundo poste", n: "{10} arrasta o zagueiro no primeiro poste. {9} aparece sozinho no segundo." },
+        { quem: 9, tipo: "cabeca", bola: [32, -1.4], pos: { 9: [29, 7] }, t: "Gol", n: "Cabeçada para o chão." }] },
+      { id: "c17", mod: "campo11", form: "4-4-2-los", cat: "Saída de Jogo", name: "Do goleiro ao gol", desc: "Atrair o rival para um lado e achar o homem livre no outro.", gol: true, etapas: [
+        { quem: 0, pos: { 0: [34, 98], 2: [18, 90], 3: [50, 90], 4: [34, 84], 1: [62, 76], 5: [6, 76] }, t: "Abrir o campo", n: "Zagueiros nas quinas da área, {4} na frente deles, laterais altos. São 3 opções curtas para {0}." },
+        { quem: 2, tipo: "passe", pos: { 2: [17, 87] }, t: "Chamar a pressão", n: "{0} sai curto em {2}. O atacante deles vem: é isso que a gente quer." },
+        { quem: 5, tipo: "passe", pos: { 5: [5, 70] }, t: "Fugir pelo lado", n: "{2} solta em {5} antes do bote chegar." },
+        { quem: 6, tipo: "passe", pos: { 6: [15, 61], 4: [31, 72] }, t: "Entre as linhas", n: "{6} aparece atrás dos atacantes deles. O time rival todo já veio para a esquerda." },
+        { quem: 4, tipo: "passe", livre: true, pos: { 4: [31, 68], 1: [63, 60] }, t: "O terceiro homem", n: "Toque de primeira para trás: {4} recebe de frente, sem ninguém nele." },
+        { quem: 1, tipo: "alto", livre: true, solta: [0, 2, 3, 6], pos: { 1: [63, 48] }, t: "Virar o jogo", n: "Bola longa em {1}, sozinho na direita. O bloco deles precisa atravessar o campo." },
+        { quem: 7, tipo: "passe", pos: { 7: [53, 40], 8: [36, 32] }, t: "Atacar por dentro", n: "{1} toca em {7} e já passa por fora, levando um marcador." },
+        { quem: 8, tipo: "passe", pos: { 8: [39, 27], 1: [62, 33], 10: [46, 23] }, rv: { 3: [39, 22], 4: [57, 15] }, t: "Nas costas do meio", n: "{8} recebe entre a zaga e o meio deles e gira. O zagueiro precisa sair nele." },
+        { quem: 10, tipo: "passe", pos: { 10: [50, 9.5], 9: [35, 21] }, rv: { 3: [40, 10], 4: [58, 12], 2: [33, 10] }, t: "Atacar o espaço", n: "{10} corre no buraco que o zagueiro deixou, entre ele e o lateral." },
+        { quem: 9, tipo: "passe", livre: true, pos: { 9: [35, 14] }, rv: { 3: [41, 5.5], 2: [31, 8], 4: [54, 7], 7: [45, 20], 6: [33, 19] }, t: "Cruzar para trás", n: "Rasteira para {9}, que freia enquanto a zaga corre para o gol." },
+        { quem: 9, tipo: "chute", bola: [36.4, -1.4], pos: { 9: [35, 13] }, t: "Gol", n: "Finalização de primeira. Do goleiro à rede, todo mundo participou." }] },
+      { id: "c18", mod: "campo11", form: "4-4-2-los", cat: "Ataque Organizado", name: "Rodar até abrir", desc: "Dois lados, paciência e um passe forte quando o meio abrir.", gol: true, etapas: [
+        { quem: 1, pos: { 1: [63, 58], 7: [54, 50], 4: [37, 62], 3: [47, 70], 2: [22, 70], 5: [5, 56] }, t: "Começar na direita", n: "{1} com a bola. Sem espaço para a frente, não força." },
+        { quem: 7, tipo: "passe", pos: { 7: [53, 50] }, t: "Testar por dentro", n: "{7} recebe apertado. Testar é bom, insistir não." },
+        { quem: 4, tipo: "passe", livre: true, pos: { 4: [38, 61] }, t: "Voltar e girar", n: "{4} é o ponto de apoio. Toda volta passa por ele." },
+        { quem: 2, tipo: "passe", livre: true, pos: { 2: [22, 66], 5: [5, 53], 6: [17, 46] }, t: "Trocar o lado", n: "{2} recebe de frente. O bloco deles está correndo para o lado da bola." },
+        { quem: 5, tipo: "passe", pos: { 5: [5, 50], 6: [18, 45] }, t: "Chegar antes deles", n: "{5} na linha. O marcador ainda está a caminho." },
+        { quem: 6, tipo: "passe", pos: { 6: [18, 41], 8: [31, 33], 9: [24, 25] }, t: "Dentro outra vez", n: "Agora o espaço apareceu: {6} gira." },
+        { quem: 8, tipo: "passe", pos: { 8: [32, 29], 9: [25, 22], 10: [42, 22] }, rv: { 2: [29, 20], 3: [40, 18], 1: [18, 17], 4: [51, 18], 7: [44, 31] }, t: "O passe forte", n: "Rasteiro e forte em {8}, nas costas dos volantes. É para esse passe que a bola rodou." },
+        { quem: 10, tipo: "passe", livre: true, pos: { 10: [43, 12], 9: [27, 14] }, rv: { 3: [37, 13], 2: [31, 12], 4: [51, 10], 0: [36, 2.5] }, t: "Na saída do zagueiro", n: "O zagueiro saiu em {8}. {10} ataca o lugar dele." },
+        { quem: 10, tipo: "chute", bola: [31.6, -1.4], pos: { 10: [42.4, 11] }, t: "Gol", n: "Nove etapas, um só passe arriscado, na hora certa." }] },
+      { id: "c19", mod: "campo11", form: "4-4-2-los", cat: "Transição & Gegenpress", name: "Contra-ataque pelo lado", desc: "Do roubo ao chute em menos de 10 segundos, sempre para a frente.", fase: "trans", gol: true, meta: 10, etapas: [
+        { quem: 1, pos: { 1: [59, 63], 7: [52, 56], 8: [38, 49], 9: [26, 41], 10: [45, 40], 4: [44, 66], 6: [24, 58] }, rv: { 1: [10, 45], 2: [27, 37], 3: [40, 37], 4: [58, 47], 5: [12, 60], 6: [29, 55], 7: [46, 52], 8: [61, 61], 9: [30, 67], 10: [42, 69] }, t: "Roubar", n: "{1} ganha do ponta deles. O lateral rival subiu: tem um corredor aberto." },
+        { quem: 7, tipo: "passe", pos: { 7: [53, 54], 4: [43, 62], 6: [21, 54] }, rv: { 4: [57, 44], 8: [59, 57] }, t: "Primeiro passe para a frente", n: "Nada de voltar a bola. {7} já está de lado para o gol." },
+        { quem: 8, tipo: "passe", pos: { 8: [40, 45], 10: [48, 38], 4: [37, 56], 6: [21, 50] }, rv: { 7: [47, 48], 6: [33, 50] }, t: "Quebrar o meio", n: "{8} recebe nas costas dos volantes deles." },
+        { quem: 8, tipo: "conduz", pos: { 8: [39, 36], 10: [50, 33], 9: [25, 32], 6: [21, 43], 4: [36, 48] }, rv: { 3: [40, 30], 2: [28, 30], 4: [55, 36], 1: [15, 37], 6: [35, 43], 7: [44, 42] }, t: "Conduzir até alguém sair", n: "{8} carrega na direção do zagueiro. Os atacantes abrem e esperam a linha." },
+        { quem: 10, tipo: "passe", pos: { 10: [50, 19], 9: [28, 21] }, rv: { 3: [43, 25], 2: [31, 21], 4: [55, 26], 1: [20, 28] }, t: "Nas costas", n: "O zagueiro saiu: passe na frente de {10}, no espaço que ele deixou." },
+        { quem: 9, tipo: "passe", pos: { 9: [33, 11], 10: [47, 13] }, rv: { 2: [36, 14.5], 3: [44, 17], 0: [38, 4], 1: [25, 20] }, t: "2 contra 1", n: "O goleiro fecha {10}. Um toque para o lado e {9} está sozinho." },
+        { quem: 9, tipo: "chute", bola: [32, -1.4], pos: { 9: [33, 10] }, t: "Gol", n: "Quatro passes, todos para a frente." }] },
+      { id: "c11", mod: "campo11", form: "4-4-2-los", cat: "Bolas Paradas", name: "Escanteio: casquinha no 1º poste", desc: "Um ataca o primeiro poste, outro já está no segundo.", parada: true, gol: true, etapas: [
+        { quem: 7, bola: [67.5, .5], pos: { 0: [34, 84], 7: [67.4, 1.6], 3: [44, 16], 2: [34, 16], 9: [38, 14.5], 10: [29, 13], 8: [41, 22], 6: [24, 21], 4: [34, 41], 1: [50, 45], 5: [18, 45] }, rv: { 0: [34, 1.2], 1: [37.4, 1.4], 2: [39.5, 5], 3: [34.6, 5.2], 4: [30, 5.2], 5: [42.4, 13.4], 6: [33, 13], 7: [29.5, 10.2], 8: [40, 18.6], 9: [36, 30], 10: [46, 11] }, t: "Todo mundo no lugar", n: "{7} na bandeirinha. Três ficam atrás ({4}, {1}, {5}) para o contra-ataque deles." },
+        { quem: 3, tipo: "alto", pos: { 3: [40.6, 4.4], 9: [36.5, 8], 10: [30.2, 5], 2: [33.5, 10.5], 8: [39, 17], 6: [26, 17] }, rv: { 2: [39, 4.4], 5: [42.4, 6.4], 3: [35.2, 4.6], 6: [33.6, 7.5], 7: [30.8, 7.4], 10: [43, 8] }, t: "Atacar o 1º poste", n: "{3} corre na bola, na frente do marcador. {9} e {2} arrastam gente no meio." },
+        { quem: 10, tipo: "cabeca", pos: { 10: [31.6, 2.9] }, rv: { 0: [36, 1], 3: [35.4, 3.6], 4: [29.8, 4.6] }, t: "Casquinha", n: "Desvio curto por cima do goleiro. {10} fecha o segundo poste." },
+        { quem: 10, tipo: "chute", bola: [32.4, -1.4], pos: { 10: [31.9, 2.4] }, t: "Gol", n: "De perto, só empurrar. {8} e {6} esperam o rebote na entrada da área." }] },
+      { id: "c12", mod: "campo11", form: "4-4-2-los", cat: "Bolas Paradas", name: "Escanteio curto 2 contra 1", desc: "Cobrança curta tira a zaga do lugar e o cruzamento vem de frente.", parada: true, gol: true, etapas: [
+        { quem: 7, bola: [67.5, .5], pos: { 0: [34, 84], 7: [67.4, 1.6], 1: [59, 6], 8: [52, 20], 3: [38, 17], 2: [31, 15], 9: [35, 13], 10: [42, 13], 6: [25, 23], 4: [34, 41], 5: [20, 45] }, rv: { 0: [34, 1.2], 1: [37.4, 1.6], 2: [40, 5], 3: [35, 5.2], 4: [30.6, 5.2], 5: [54, 9], 6: [38, 12.6], 7: [31.6, 11], 8: [43, 9.4], 9: [36, 31], 10: [36, 9.4] }, t: "Dois no canto", n: "{7} e {1} contra um marcador. Se eles mandarem mais gente, a área esvazia." },
+        { quem: 1, tipo: "passe", pos: { 1: [58, 7] }, rv: { 5: [55.4, 5] }, t: "Curto", n: "{7} toca e sai da linha de fundo para não ficar impedido." },
+        { quem: 8, tipo: "passe", pos: { 8: [52, 17], 7: [64, 9], 3: [34, 18], 2: [28, 16] }, rv: { 5: [56, 5.4], 2: [40, 8.6], 3: [35, 8.8], 4: [30.6, 8.8], 1: [37.4, 5.4], 8: [45, 13] }, t: "Virar o ângulo", n: "{8} recebe de frente para a área. A zaga sobe para deixar todo mundo impedido." },
+        { quem: 3, tipo: "alto", pos: { 3: [31, 7], 2: [26.5, 9], 9: [36, 9.5], 10: [41, 10] }, rv: { 3: [34, 7.6], 4: [28.8, 7.4], 2: [39, 7.6], 6: [36.5, 11], 0: [34, 1.6] }, t: "Atacar de trás", n: "{3} e {2} saem de trás da linha, em velocidade. Quem marca está parado." },
+        { quem: 3, tipo: "cabeca", bola: [36.2, -1.4], pos: { 3: [31.4, 6.2] }, t: "Gol", n: "Cabeçada no contrapé do goleiro." }] },
+      { id: "c13", mod: "campo11", form: "4-4-2-los", cat: "Bolas Paradas", name: "Falta lateral no 2º poste", desc: "A bola passa de todos e volta para o meio da área.", parada: true, gol: true, etapas: [
+        { quem: 7, bola: [60, 23], pos: { 0: [34, 82], 7: [61.5, 24], 3: [40, 18.6], 2: [34, 19], 9: [37, 20.4], 10: [44, 18.6], 8: [30, 20.5], 6: [38, 29], 4: [34, 46], 1: [52, 46], 5: [18, 46] }, rv: { 0: [35, 2], 1: [52.5, 17], 2: [53.6, 18.4], 3: [42, 17], 4: [38, 17], 5: [35.6, 17], 6: [32, 17], 7: [28.5, 17], 8: [45.6, 16.6], 9: [40, 26], 10: [36, 36] }, t: "Linha na entrada da área", n: "Todos partem de trás da linha deles. {6} fica no rebote, {4}, {1} e {5} seguram o contra-ataque." },
+        { quem: 2, tipo: "alto", pos: { 2: [27.4, 7.4], 3: [36, 9.4], 9: [32.6, 9], 10: [41, 10], 8: [24, 11] }, rv: { 3: [40, 9], 4: [36, 7], 5: [33.4, 7.2], 6: [29.6, 8.6], 7: [26, 10], 8: [43.4, 9.4], 0: [32.5, 2] }, t: "Passar de todo mundo", n: "Bola alta no segundo poste. {2} ataca de frente, os marcadores correm de costas." },
+        { quem: 9, tipo: "cabeca", pos: { 9: [33, 5.4], 3: [36.6, 7.2] }, rv: { 0: [30.8, 1.6] }, t: "Devolver para o meio", n: "{2} não tenta o gol: escora para {9}, na frente do gol aberto." },
+        { quem: 9, tipo: "chute", bola: [35, -1.4], pos: { 9: [33.4, 4.6] }, t: "Gol", n: "O goleiro foi para um lado, a bola entrou no outro." }] },
+      { id: "c14", mod: "campo11", form: "4-4-2-los", cat: "Bolas Paradas", name: "Falta frontal com rolada", desc: "Um finge, outro rola e o terceiro chuta fora da barreira.", parada: true, gol: true, etapas: [
+        { quem: 8, bola: [37, 23], pos: { 0: [34, 80], 8: [38.4, 25], 7: [36, 25.6], 6: [28, 27], 3: [44, 15.4], 2: [26, 15.6], 9: [30.5, 14.6], 10: [48, 17], 4: [36, 45], 1: [54, 45], 5: [16, 45] }, rv: { 0: [32.6, 1.4], 1: [34.8, 14.2], 2: [36, 14], 3: [37.2, 14], 4: [38.4, 14.2], 5: [45, 14.2], 6: [25, 14.2], 7: [47.4, 15.4], 8: [40, 20], 9: [40, 32], 10: [30, 33] }, t: "Três na bola", n: "{8}, {7} e {6}. A barreira não sabe quem vai chutar." },
+        { quem: 7, tipo: "passe", bola: [36.4, 24], pos: { 8: [42, 20.5], 7: [36.2, 24.6] }, t: "Finta", n: "{8} corre e passa por cima da bola. O marcador e o goleiro se mexem." },
+        { quem: 6, tipo: "passe", pos: { 6: [29, 23.5], 9: [27.5, 11] }, rv: { 8: [37, 20.4], 1: [33.8, 14.8] }, t: "Rolar para o lado", n: "{7} rola dois metros para o lado: a barreira ficou fora do caminho." },
+        { quem: 6, tipo: "chute", bola: [31.3, -1.4], pos: { 6: [29.4, 22] }, rv: { 1: [33, 16], 0: [33, 1.4] }, t: "Gol", n: "{6} bate de primeira no canto aberto." }] },
+      { id: "c15", mod: "campo11", form: "4-4-2-los", cat: "Bolas Paradas", name: "Escanteio contra: zona e individual", desc: "Quatro guardam a pequena área, três marcam os mais altos, um puxa o contra-ataque.", parada: true, fase: "def", etapas: [
+        { quem: "r8", bola: [67.5, 104.5], pos: { 0: [34, 103.4], 1: [37.9, 103.4], 3: [39.4, 99.6], 2: [35, 99.4], 4: [30.6, 99.6], 5: [31, 93.4], 6: [36, 92.6], 7: [40.6, 93], 9: [36, 86.5], 8: [47, 90], 10: [36, 60] }, rv: { 0: [34, 30], 1: [18, 58], 2: [30, 90.6], 3: [36.4, 90], 4: [50, 58], 5: [28, 84], 6: [42, 84], 7: [35.6, 101.6], 8: [67.4, 103.4], 9: [41.6, 90.6], 10: [33, 62] }, t: "Cada um no seu lugar", n: "{1} no primeiro poste. {3}, {2} e {4} guardam a pequena área. {5}, {6} e {7} colam nos três mais altos deles." },
+        { quem: 3, tipo: "alto", pos: { 3: [39.6, 98.4], 2: [36, 98.8], 5: [32, 97.2], 6: [36.6, 96], 7: [41.6, 95.4] }, rv: { 2: [32.6, 95], 3: [37.8, 94], 9: [42, 97.4] }, t: "Atacar a bola", n: "Quem está na zona não espera: {3} sobe de frente e tira." },
+        { quem: 8, tipo: "cabeca", pos: { 8: [47, 86], 9: [38, 80], 7: [44, 90], 1: [42, 97] }, rv: { 6: [43, 84] }, t: "Para o lado, nunca para o meio", n: "A bola sai pelo lado. {8} fica com a sobra." },
+        { quem: 10, tipo: "passe", min: 1.6, pos: { 10: [40, 62], 8: [47, 82], 3: [39, 88], 2: [32, 88], 4: [28, 88], 1: [50, 88], 5: [22, 88], 6: [30, 82], 7: [48, 77], 9: [34, 72], 0: [34, 99] }, rv: { 2: [31, 84], 3: [36, 80], 9: [42, 86], 7: [36, 90], 5: [28, 74], 6: [43, 76] }, t: "Sair todo mundo junto", n: "{10} segura lá na frente e o time inteiro sai da área. Quem deles ficar está impedido." }] },
+      { id: "c16", mod: "campo11", form: "4-4-2-los", cat: "Bolas Paradas", name: "Lateral ofensivo em triângulo", desc: "Quem cobra o lateral é o homem livre: joga e corre.", parada: true, gol: true, etapas: [
+        { quem: 1, bola: [67.8, 32], pos: { 0: [34, 82], 1: [67.8, 33], 7: [57, 40], 10: [53, 25], 9: [36, 22], 8: [45, 33], 6: [27, 36], 4: [38, 50], 3: [46, 58], 2: [26, 58], 5: [12, 48] }, rv: { 0: [36, 3], 1: [24, 19], 2: [36, 17], 3: [47, 17], 4: [58, 21], 5: [28, 30], 6: [41, 29], 7: [53, 33], 8: [62, 31], 9: [40, 43], 10: [52, 45] }, t: "Cobrar rápido", n: "Com a mão não existe impedimento. {10} mostra no pé, {7} vem por trás." },
+        { quem: 10, tipo: "passe", min: 1.3, pos: { 10: [58.5, 26] }, rv: { 4: [59, 21.6], 3: [51, 17] }, t: "Primeiro lado", n: "{1} joga em {10} e entra em campo correndo." },
+        { quem: 7, tipo: "passe", livre: true, pos: { 7: [56, 34.5], 1: [66, 25] }, rv: { 8: [59.5, 30], 4: [60, 23] }, t: "Segundo lado", n: "De primeira para trás. Ninguém acompanhou quem cobrou." },
+        { quem: 1, tipo: "alto", livre: true, pos: { 1: [62, 11], 10: [50, 18], 9: [35, 14], 8: [42, 21] }, rv: { 4: [59, 16], 3: [47, 12], 2: [38, 11], 1: [27, 11] }, t: "Terceiro lado", n: "{7} põe nas costas do lateral deles. {1} chega na linha de fundo." },
+        { quem: 9, tipo: "cruza", pos: { 9: [31, 8], 10: [42, 10], 8: [38, 15] }, rv: { 2: [37, 7], 1: [28, 5.6], 3: [44, 7], 0: [36.6, 2] }, t: "Cruzar", n: "{10} chama o primeiro zagueiro, {9} vai no segundo poste." },
+        { quem: 9, tipo: "cabeca", bola: [33, -1.4], pos: { 9: [31.4, 7] }, t: "Gol", n: "De um lateral simples para dentro do gol." }] },
+
+      { id: "f6", mod: "fut7", form: "2-3-1", cat: "Saída de Jogo", name: "Saída em L", desc: "O zagueiro conduz para um lado e a bola termina no outro.", gol: true, etapas: [
+        { quem: 0, pos: { 0: [15, 47.5], 1: [8, 41], 2: [22, 41], 3: [2.5, 30], 4: [15, 32], 5: [27.5, 30], 6: [15, 17] }, t: "Dois para sair", n: "{1} e {2} abrem. {0} escolhe o lado com menos gente." },
+        { quem: 1, tipo: "passe", pos: { 1: [8, 38.5] }, t: "Perna do L", n: "{1} recebe virado para a frente." },
+        { quem: 1, tipo: "conduz", livre: true, pos: { 1: [9, 31.5], 3: [2, 24] }, t: "Conduzir", n: "Sem pressão, zagueiro anda com a bola até alguém sair nele." },
+        { quem: 3, tipo: "passe", pos: { 3: [2.5, 20], 4: [15, 25], 2: [20, 33] }, t: "Quina do L", n: "Saiu? {3} está livre na linha." },
+        { quem: 6, tipo: "passe", pos: { 6: [9, 11.5], 5: [25, 15], 4: [16, 17], 1: [9, 29], 2: [19, 28] }, t: "Pivô no lado", n: "{6} protege de costas e segura o zagueiro." },
+        { quem: 4, tipo: "passe", livre: true, pos: { 4: [15, 11], 5: [21, 7] }, t: "Quem chega de frente", n: "Rola para {4}, que vem do meio sem marcação." },
+        { quem: 4, tipo: "chute", bola: [16.6, -.9], pos: { 4: [15.1, 10.2] }, t: "Gol", n: "{5} fecha o segundo poste para o rebote." }] },
+      { id: "g1", mod: "fut7", form: "2-3-1", cat: "Ataque Organizado", name: "Ala por fora, meia por dentro", desc: "O meia segura, o ala passa por fora e a bola volta para o meio.", gol: true, etapas: [
+        { quem: 4, pos: { 0: [15, 42], 1: [9, 34], 2: [20, 33], 3: [4, 24], 4: [17, 24], 5: [27, 27], 6: [14, 12] }, t: "Meia com a bola", n: "{4} de frente. {5} ainda está atrás da linha da bola." },
+        { quem: 4, tipo: "conduz", pos: { 4: [14, 20.5], 5: [28, 19] }, t: "Puxar para dentro", n: "{4} leva o marcador para longe do corredor." },
+        { quem: 5, tipo: "passe", livre: true, pos: { 5: [27, 12.5], 6: [17, 9] }, t: "Soltar no corredor", n: "{5} já vem correndo e recebe na frente." },
+        { quem: 3, tipo: "cruza", pos: { 3: [9.5, 6], 6: [18, 5.5], 5: [27, 9] }, t: "Lado contrário", n: "{6} arrasta o zagueiro. {3} aparece no segundo poste." },
+        { quem: 3, tipo: "chute", bola: [13.6, -.9], pos: { 3: [10, 5] }, t: "Gol", n: "De primeira, sem dominar." }] },
+      { id: "g2", mod: "fut7", form: "2-3-1", cat: "Transição & Gegenpress", name: "Contra-ataque 3 contra 2", desc: "Bola no meio, um de cada lado, decidir na entrada da área.", gol: true, meta: 7, etapas: [
+        { quem: 2, pos: { 0: [15, 46], 1: [8, 36], 2: [20, 33], 3: [5, 30], 4: [15, 28], 5: [26, 28], 6: [15, 20] }, rv: { 0: [15, 3], 1: [10, 15], 2: [19, 15], 3: [8, 33], 4: [14, 33], 5: [23, 34], 6: [17, 38] }, t: "Roubar", n: "{2} rouba com quatro deles à frente da bola. Ficaram só dois atrás." },
+        { quem: 4, tipo: "passe", pos: { 4: [16, 25], 3: [4.5, 24], 5: [26, 23], 6: [13, 15] }, rv: { 1: [10, 13], 2: [18, 13] }, t: "Bola no meio", n: "Quem conduz vem pelo meio: assim tem dois lados para tocar." },
+        { quem: 4, tipo: "conduz", pos: { 4: [15.5, 17], 3: [5, 15], 5: [25, 14.5], 6: [9.5, 11] }, rv: { 2: [17, 12], 1: [9, 8.6], 4: [14, 24], 5: [21, 25] }, t: "Atrair", n: "{4} vai no zagueiro até ele escolher. {6} leva o outro embora." },
+        { quem: 5, tipo: "passe", pos: { 5: [22.5, 8] }, rv: { 2: [18, 10.5], 0: [16.6, 2.4] }, t: "Soltar no lado", n: "O zagueiro veio: {5} está livre." },
+        { quem: 5, tipo: "chute", bola: [13.4, -.9], pos: { 5: [22, 7.2] }, t: "Gol", n: "Chute cruzado, com {3} fechando no segundo poste." }] },
+      { id: "g3", mod: "fut7", form: "2-3-1", cat: "Bolas Paradas", name: "Escanteio rasteiro para trás", desc: "Todos entram na área e a bola vai para quem ficou fora.", parada: true, gol: true, etapas: [
+        { quem: 5, bola: [29.7, .3], pos: { 0: [15, 38], 5: [29.6, 1.2], 6: [17.5, 8], 2: [14, 9.5], 3: [11, 8], 4: [19, 14.5], 1: [13, 25] }, rv: { 0: [15, .8], 1: [18, 3.4], 2: [14.6, 4], 3: [11.4, 4.6], 4: [17, 7.4], 5: [24, 5], 6: [16, 18] }, t: "Montar", n: "Três na área, {4} na entrada como quem não quer nada, {1} na sobra." },
+        { quem: 4, tipo: "passe", pos: { 4: [20.6, 11.4], 6: [15, 3.6], 2: [11.6, 4.6], 3: [8.6, 5] }, rv: { 1: [16.6, 2.4], 2: [12.8, 3], 3: [9.8, 3.4], 4: [14.6, 5.4], 5: [24.4, 4.2] }, t: "Todos para dentro, bola para fora", n: "Os três correm para o gol e levam a marcação. O passe vem rasteiro para {4}." },
+        { quem: 4, tipo: "chute", bola: [16.8, -.9], pos: { 4: [20.3, 10.6] }, rv: { 0: [14.4, .8] }, t: "Gol", n: "Chute de frente, com o goleiro tapado." }] },
+
+      { id: "f1", mod: "futsal", form: "1-2-1", cat: "Saída de Jogo", name: "Saída 3-1 com pivô", desc: "Toca e corre: o fixo sai de trás e chega para finalizar.", gol: true, etapas: [
+        { quem: 0, pos: { 0: [10, 38.3], 1: [10, 31], 2: [2.6, 28], 3: [17.4, 28], 4: [12, 13] }, t: "Três atrás, um na frente", n: "{1} no meio, {2} e {3} abertos, {4} segura o fixo deles lá na frente." },
+        { quem: 1, tipo: "passe", pos: { 1: [9, 30] }, t: "Fixo recebe", n: "{0} sai curto em {1}." },
+        { quem: 2, tipo: "passe", pos: { 2: [2.2, 25] }, t: "Toca e corre", n: "{1} abre em {2} e dispara na diagonal. Quem toca não fica olhando." },
+        { quem: 4, tipo: "passe", pos: { 4: [3.6, 12.5], 1: [9, 21], 3: [16, 20] }, t: "Paralela no pivô", n: "Bola reta na linha. {4} protege com o corpo, de costas." },
+        { quem: 1, tipo: "passe", livre: true, pos: { 1: [9.4, 10.5], 3: [15, 8], 2: [4, 21] }, rv: { 1: [12, 15.5] }, t: "Devolver para quem vem", n: "{4} rola para {1}, que ninguém acompanhou desde lá de trás." },
+        { quem: 1, tipo: "chute", bola: [11, -.8], pos: { 1: [9.5, 9.7] }, t: "Gol", n: "Finalização de frente, {3} no segundo poste." }] },
+      { id: "f2", mod: "futsal", form: "1-2-1", cat: "Bolas Paradas", name: "Escanteio no 2º poste", desc: "Movimento no primeiro poste abre a chegada no segundo.", parada: true, gol: true, etapas: [
+        { quem: 3, bola: [19.8, .2], pos: { 0: [10, 30], 3: [19.7, .9], 4: [13.5, 7], 1: [11, 9.5], 2: [7, 9] }, rv: { 0: [10.4, .6], 1: [13, 2.6], 2: [10.6, 4], 3: [8, 4.6], 4: [17.8, 5.4] }, t: "Losango na área", n: "{4} na frente do gol, {1} atrás, {2} do outro lado. São 4 segundos para cobrar." },
+        { quem: 4, tipo: "passe", pos: { 4: [14.2, 5.4], 1: [8.5, 7], 2: [5.6, 6] }, rv: { 1: [13, 3], 2: [10.8, 5.8] }, t: "Primeiro poste chama", n: "{4} recebe curto e puxa a marcação toda." },
+        { quem: 2, tipo: "passe", pos: { 2: [7.2, 2.6], 1: [11, 8.4] }, rv: { 2: [10, 5.2], 1: [12.4, 1.8], 3: [7.8, 5.4], 0: [11, .6] }, t: "Atravessar a área", n: "De primeira, forte, no segundo poste." },
+        { quem: 2, tipo: "chute", bola: [9.3, -.8], pos: { 2: [7.6, 2.2] }, rv: { 0: [10.6, .6] }, t: "Gol", n: "{2} só empurra. {1} fica para o rebote e para o contra-ataque." }] },
+      { id: "f3", mod: "futsal", form: "1-2-1", cat: "Bolas Paradas", name: "Falta com barreira: rola e bate", desc: "Vale até a 5ª falta. Da 6ª em diante não pode passar: é chute direto, sem barreira.", parada: true, gol: true, etapas: [
+        { quem: 1, bola: [10, 12], pos: { 0: [10, 32], 1: [10.6, 13.2], 3: [15.5, 13], 2: [5.4, 5.6], 4: [14.2, 5.2] }, rv: { 0: [9.4, .7], 1: [9.6, 6.8], 2: [10.7, 6.8], 3: [6.4, 4.4], 4: [13.6, 3.8] }, t: "Dois na bola", n: "{1} e {3}. A barreira cobre o meio, o goleiro cobre o canto." },
+        { quem: 3, tipo: "passe", pos: { 3: [14.6, 11.4], 2: [6.4, 3], 4: [16, 6.6] }, rv: { 2: [12, 8.4], 4: [15, 5.2], 3: [7.4, 3.6] }, t: "Rolar para o lado", n: "Dois metros para o lado mudam o ângulo. {4} abre o corredor do chute." },
+        { quem: 3, tipo: "chute", bola: [11.2, -.8], pos: { 3: [14.2, 10.6] }, rv: { 0: [10, .7], 2: [11, 7.4] }, t: "Gol", n: "Forte e rasteiro. {2} fecha o segundo poste." }] },
+      { id: "f4", mod: "futsal", form: "5x4", cat: "Ataque Organizado", name: "Goleiro-linha 5 contra 4", desc: "Rodar em U até a quadra deles abrir no segundo poste.", gol: true, etapas: [
+        { quem: 0, pos: { 0: [10, 18], 1: [2.4, 12.5], 2: [17.6, 12.5], 3: [4.4, 4], 4: [15.6, 4] }, rv: { 0: [10, .8], 1: [6.6, 6.4], 2: [13.4, 6.4], 3: [7.4, 11.4], 4: [12.6, 11.4] }, t: "Abrir em U", n: "{0} sai do gol e vira mais um. São 5 contra 4: sempre tem um livre." },
+        { quem: 1, tipo: "passe", pos: { 1: [2.4, 12] }, rv: { 3: [5, 11], 4: [10.6, 11.2], 1: [6, 5.4], 2: [12, 6] }, t: "Um lado", n: "Toque firme em {1}. Eles escorregam para a esquerda." },
+        { quem: 0, tipo: "passe", pos: { 0: [10.5, 17] }, rv: { 3: [7.6, 12], 4: [12.4, 12.4], 1: [6.6, 6], 2: [13, 6.2] }, t: "Voltar", n: "Sem pressa. Perder a bola aqui é gol deles, com o gol vazio." },
+        { quem: 2, tipo: "passe", pos: { 2: [17.6, 11.5], 3: [5.4, 3] }, rv: { 4: [15.2, 10.6], 3: [10, 10.6], 2: [13.8, 5], 1: [9.4, 5.6] }, t: "O outro lado, mais rápido", n: "O segundo giro é mais rápido que o primeiro. {3} escapa nas costas." },
+        { quem: 3, tipo: "passe", pos: { 3: [6.6, 2.4], 4: [15.4, 4.6] }, rv: { 1: [9, 5.4], 2: [14.4, 6], 0: [12.2, .8] }, t: "Segundo poste", n: "Passe forte, atravessando a área." },
+        { quem: 3, tipo: "chute", bola: [9.2, -.8], pos: { 3: [7.1, 2] }, rv: { 0: [11.4, .7] }, t: "Gol", n: "Acabou a jogada, {0} volta correndo para o nosso gol." }] },
+      { id: "f5", mod: "futsal", form: "1-2-1", cat: "Transição & Gegenpress", name: "Contra-ataque 2 contra 1", desc: "Conduzir no defensor até ele escolher e soltar no outro.", gol: true, meta: 6, etapas: [
+        { quem: 1, pos: { 0: [10, 37], 1: [7, 25], 2: [4, 30], 3: [16, 26], 4: [12, 22] }, rv: { 0: [10, 2], 1: [10.5, 13], 2: [6, 31], 3: [15, 32], 4: [10, 29] }, t: "Roubar e olhar", n: "{1} rouba. Só um deles ficou atrás." },
+        { quem: 1, tipo: "conduz", pos: { 1: [7.6, 16], 3: [16, 17], 4: [12.6, 19] }, rv: { 1: [9.6, 10], 4: [9.4, 21] }, t: "Ir no defensor", n: "{1} conduz para cima dele. {3} corre do outro lado, na mesma linha." },
+        { quem: 3, tipo: "passe", pos: { 3: [14.6, 8], 1: [8, 12] }, rv: { 1: [9.8, 9.8], 0: [11.2, 2.4] }, t: "Soltar na hora", n: "O defensor veio para a bola: passe na frente de {3}." },
+        { quem: 3, tipo: "chute", bola: [9.2, -.8], pos: { 3: [14.2, 7.2] }, t: "Gol", n: "Rasteiro no segundo canto, com {1} chegando no rebote." }] }
     ];
 
     function makeDefaultState() {
@@ -1546,7 +1751,6 @@ body.playing .ball-layer { z-index: 19; }
     let teleTool = "move", teleColor = "#f59e0b", curTele = null;
     let elencoFilter = "Todos";
     let ball = { x:50, y:50, z:0 };
-    let sim = { on:false, loop:false, raf:null, t:0, speed:1, last:0 };
     let rec = { on:false, steps:[] };
     let clk = { timer:null };
 
@@ -1556,7 +1760,8 @@ body.playing .ball-layer { z-index: 19; }
     const curM = () => state.modes[state.mode];
     const curForm = () => MODES[state.mode].forms[curM().form];
     const allPlays = () => [...BASE_PLAYS, ...(state.customPlays || [])];
-    const getPlay = () => allPlays().find(p => p.id === state.activePlayId) || BASE_PLAYS[0];
+    // Jogada ativa: a escolhida, se for desta modalidade; senão a primeira da modalidade
+    const getPlay = () => allPlays().find(p => p.id === state.activePlayId && p.mod === state.mode) || allPlays().find(p => p.mod === state.mode) || BASE_PLAYS[0];
     const getOpp = () => state.opps.find(o => o.id === state.activeOppId) || state.opps[0];
     const getBenchIds = () => state.players.map(p => p.id).filter(id => !curM().starterIds.includes(id));
 
@@ -2028,250 +2233,267 @@ body.playing .ball-layer { z-index: 19; }
     }
     $("toggleOffsideBtn").addEventListener("click", e => { showOffside = !showOffside; e.target.classList.toggle("btn-gold", showOffside); renderOffside(); });
 
-    // DIDÁTICA DA JOGADA: legenda por etapa + setas do passe e das corridas
-    function slotName(idx) { const s = curForm().slots[idx]; const p = getP(curM().starterIds[idx]); return (s ? s.l : "") + (p ? " " + p.name : ""); }
-    function nearestSlot(x, y, sh) {
-      let best = -1, bd = 1e9;
-      curForm().slots.forEach((s,i) => { const c = (sh && sh[i]) || [s.x, s.y]; const d = Math.hypot(c[0]-x, c[1]-y); if (d < bd) { bd = d; best = i; } });
-      return bd < 16 ? best : -1;
-    }
-    function playDidactic(steps, i, a, b) {
-      const cap = $("playCaption"), arrows = $("playArrows");
-      const from = nearestSlot(a.ball[0], a.ball[1], a.sh);
-      const to = nearestSlot(b.ball[0], b.ball[1], b.sh);
-      const runs = [];
-      curForm().slots.forEach((s,idx) => {
-        const f0 = (a.sh && a.sh[idx]) || [s.x, s.y], t0 = (b.sh && b.sh[idx]) || f0;
-        if (Math.hypot(t0[0]-f0[0], t0[1]-f0[1]) > 9 && idx !== to) runs.push({ idx, f0, t0 });
-      });
-      let txt = `Etapa ${i+1} de ${steps.length-1}: `;
-      if (b.note) txt += b.note;
-      else if (from >= 0 && to >= 0 && from !== to) txt += `${slotName(from)} ${b.high ? "lança" : "toca"} para ${slotName(to)}.`;
-      else if (to >= 0) txt += `Bola chega em ${slotName(to)}.`;
-      else txt += b.high ? "Bola lançada no espaço." : "Bola rola pro espaço.";
-      if (runs.length) txt += " Correm sem bola: " + runs.slice(0,3).map(r => slotName(r.idx)).join(", ") + ".";
-      cap.textContent = txt; cap.style.display = "block";
-      let svg = "";
-      if (Math.hypot(b.ball[0]-a.ball[0], b.ball[1]-a.ball[1]) > 3)
-        svg += `<line x1="${a.ball[0]}" y1="${a.ball[1]}" x2="${b.ball[0]}" y2="${b.ball[1]}" stroke="#ffffff" stroke-width="0.7" stroke-dasharray="2.2 1.6" marker-end="url(#mk-f8fafc)" opacity="0.95"/>`;
-      runs.slice(0,4).forEach(r => {
-        svg += `<line x1="${r.f0[0]}" y1="${r.f0[1]}" x2="${r.t0[0]}" y2="${r.t0[1]}" stroke="#f59e0b" stroke-width="0.7" marker-end="url(#mk-f59e0b)" opacity="0.95"/>`;
-      });
-      arrows.innerHTML = svg;
-    }
-    function applySimT(norm) {
-      const pl = getPlay(); if (!pl || !pl.steps || !pl.steps.length) return;
-      // Jogada de etapa única (basculação, compactação, marcação): anima da formação base até o desenho da etapa.
-      const steps = pl.steps.length === 1 ? [{ ball: pl.steps[0].ball, high: false, sh: {} }, pl.steps[0]] : pl.steps;
-      const segs = steps.length - 1; sim._segs = segs;
-      const pos = norm * segs;
-      const i = Math.min(segs - 1, Math.floor(pos));
-      const f = pos - i;
-      const a = steps[i], b = steps[i+1];
-      if (sim._step !== i || sim._play !== pl.id) { sim._step = i; sim._play = pl.id; playDidactic(steps, i, a, b); }
-      // Física da bola: passe sai rápido e perde velocidade (atrito), com leve curva;
-      // bola alta sobe, cai e quica no fim. Jogador acelera e desacelera (easeInOut).
-      const easeOut = 1 - Math.pow(1 - f, 2.2);
-      const dx = b.ball[0] - a.ball[0], dy = b.ball[1] - a.ball[1];
-      const dist = Math.hypot(dx, dy);
-      const curve = Math.min(4, dist * 0.08) * Math.sin(Math.PI * easeOut);
-      const px = dist ? -dy / dist : 0, py = dist ? dx / dist : 0;
-      ball.x = a.ball[0] + dx * easeOut + px * curve;
-      ball.y = a.ball[1] + dy * easeOut + py * curve;
-      if (b.high) {
-        ball.z = f < 0.82 ? 4 * 0.8 * (f/0.82) * (1 - f/0.82) : 0.22 * Math.sin(Math.PI * (f - 0.82) / 0.18);
-      } else ball.z = 0;
-      ball.rot = (ball.rotBase || 0) + dist * easeOut * 14;
-      $("simScrub").value = Math.round(norm * 100);
-      // Jogada segue a FUNÇÃO (slot da formação), não a pessoa:
-      // trocar o atleta de posição não quebra a lógica, quem estiver na função executa.
-      const slots = curForm().slots;
-      const nodes = document.querySelectorAll("#playersLayer .pino:not(.opp)");
-      // BLOCO INTEIRO SE MEXE COM A BOLA: quem não tem movimento desenhado
-      // sobe/desce e bascula junto, como no jogo real — ninguém fica parado.
-      const shift = (ballY, ballX) => [(ballX - 50) * 0.16, (ballY - 50) * 0.52];
-      const [sax, say] = shift(a.ball[1], a.ball[0]);
-      const [sbx, sby] = shift(b.ball[1], b.ball[0]);
-      nodes.forEach(n => {
-        const idx = Number(n.dataset.idx);
-        const base = slots[idx] || curM().coords[idx];
-        const from = (a.sh && a.sh[idx]) ? [a.sh[idx][0] + sax*0.45, a.sh[idx][1] + say*0.45] : [base.x + sax, base.y + say];
-        const to = (b.sh && b.sh[idx]) ? [b.sh[idx][0] + sbx*0.45, b.sh[idx][1] + sby*0.45] : [base.x + sbx, base.y + sby];
-        const fe = f < .5 ? 2*f*f : 1 - Math.pow(-2*f+2,2)/2;
-        n.style.left = (from[0] + (to[0]-from[0])*fe) + "%";
-        n.style.top  = (from[1] + (to[1]-from[1])*fe) + "%";
-      });
-      // Adversário reage a partir da posição dele (arrastada ou padrão):
-      // bloco desliza pro lado da bola e recua pro gol de cima conforme o Atlético avança
-      // (bola sobe, ball.y cai, bloco sobe junto); bola recuada, bloco adianta.
-      document.querySelectorAll("#playersLayer .pino.opp").forEach((node,i) => {
-        const oc = state.oppCoords[i];
-        const s = slots[i];
-        const hx = oc ? oc.x : (s ? 100 - s.x : 50);
-        const hy = oc ? oc.y : (s ? 100 - s.y : 20);
-        const clamp = v => Math.max(4, Math.min(96, v));
-        node.style.left = clamp(hx + (ball.x - 50) * 0.22) + "%";
-        node.style.top = clamp(hy + Math.max(-8, Math.min(8, (ball.y - 50) * 0.16))) + "%";
-      });
-      // Rastro: caminho da bola e dos jogadores até aqui
-      const trail = $("trailLayer");
-      let tsvg = "";
-      const pts = [];
-      for (let s = 0; s <= i; s++) pts.push(steps[s].ball);
-      pts.push([ball.x, ball.y]);
-      tsvg += `<polyline points="${pts.map(p=>p[0]+","+p[1]).join(" ")}" fill="none" stroke="#ffffff" stroke-width="0.45" opacity="0.55"/>`;
-      curForm().slots.forEach((s,idx) => {
-        const pp = [];
-        for (let s2 = 0; s2 <= i; s2++) { const c = (steps[s2].sh && steps[s2].sh[idx]) || [s.x, s.y]; pp.push(c); }
-        const node = document.querySelector(`#playersLayer .pino[data-idx="${idx}"]:not(.opp)`);
-        if (node) pp.push([parseFloat(node.style.left), parseFloat(node.style.top)]);
-        if (pp.length > 1 && Math.hypot(pp[pp.length-1][0]-pp[0][0], pp[pp.length-1][1]-pp[0][1]) > 6)
-          tsvg += `<polyline points="${pp.map(p=>p[0]+","+p[1]).join(" ")}" fill="none" stroke="#f59e0b" stroke-width="0.4" opacity="0.5"/>`;
-      });
-      trail.innerHTML = tsvg;
-      renderOffside();
-      renderBall();
-    }
-    function tick(ts) {
-      if (!sim.on) return;
-      const dt = Math.min(0.05, (ts - sim.last)/1000); sim.last = ts;
-      if (sim.hold > 0) { sim.hold -= dt; sim.raf = requestAnimationFrame(tick); return; }
-      const prevSeg = Math.floor(sim.t * (sim._segs || 1));
-      sim.t += dt * 0.42 * sim.speed;
-      if (Math.floor(sim.t * (sim._segs || 1)) > prevSeg && sim.t < 1) sim.hold = 0.55;
-      if (sim.t >= 1) { const pl=getPlay(); const last=pl&&pl.steps[pl.steps.length-1];
-        if (last && last.ball[1] <= 10) { const g=$("goalBanner"); g.style.display="block";
-          g.animate([{transform:"translate(-50%,-50%) scale(.6)"},{transform:"translate(-50%,-50%) scale(1.15)"},{transform:"translate(-50%,-50%) scale(1)"}],{duration:500});
-          if (navigator.vibrate) navigator.vibrate([80,40,120]);
-          setTimeout(()=>g.style.display="none", 2600); }
-        if (sim.loop) sim.t = 0;
-        else { // fim: mostra o quadro final exato e deixa a legenda dizendo que acabou
-          sim.t = 1; applySimT(1); stopSim(); desencavalarDepois();
-          if (pl) $("playCaption").textContent = `Fim da jogada: ${pl.name}. Toque em Tocar para ver de novo.`;
-          return; } }
-      applySimT(sim.t);
-      sim.raf = requestAnimationFrame(tick);
-    }
-    function startSim() {
-      if (sim.on) { stopSim(); return; }
-      document.body.classList.add("playing");
-      sim.on = true; sim.last = performance.now(); sim.speed = parseFloat($("simSpeed").value)||1;
-      if (sim.t >= 1) { sim.t = 0; sim._step = -1; } // recomeço: a legenda volta a mostrar a etapa
-      $("simPlayBtn").textContent = "⏸ Pausar";
-      sim.raf = requestAnimationFrame(tick);
-    }
-    function stopSim() {
-      document.body.classList.remove("playing");
-      sim.on = false; if (sim.raf) cancelAnimationFrame(sim.raf); sim.raf = null;
-      $("simPlayBtn").textContent = "▶ Tocar";
-    }
-    // Volta a jogada ao começo: para, zera progresso/barra, bola no centro, tira setas e rastro, esconde "GOL!"
-    function resetJogada() {
-      stopSim(); sim.t = 0; sim._step = -1; sim._play = null;
-      ball.x = 50; ball.y = 50; ball.z = 0; ball.rot = 0; ball.rotBase = 0;
-      $("simScrub").value = 0; $("playArrows").innerHTML = ""; $("trailLayer").innerHTML = ""; $("goalBanner").style.display = "none";
-    }
-    window._resetJogada = resetJogada;
-    $("simPlayBtn").addEventListener("click", startSim);
-    $("simLoopBtn").addEventListener("click", e => { sim.loop = !sim.loop; e.target.classList.toggle("btn-gold", sim.loop); });
-    $("simSpeed").addEventListener("change", e => sim.speed = parseFloat(e.target.value)||1);
-    // Com a jogada parada (fim, barra, etapa anterior/próxima), refaz o ajuste de pinos depois que eles assentam
-    let _dsv = 0;
-    function desencavalarDepois() { clearTimeout(_dsv); _dsv = setTimeout(() => { if (!sim.on && window.desencavalar) window.desencavalar(); }, 300); }
-    $("simScrub").addEventListener("input", e => { stopSim(); sim.t = e.target.value/100; applySimT(sim.t); desencavalarDepois(); });
-    $("simPrevBtn").addEventListener("click", () => { stopSim(); sim.t = Math.max(0, sim.t - 0.25); applySimT(sim.t); desencavalarDepois(); });
-    $("simNextBtn").addEventListener("click", () => { stopSim(); sim.t = Math.min(1, sim.t + 0.25); applySimT(sim.t); desencavalarDepois(); });
+    // Bola de volta ao centro (troca de formação ou de modalidade)
+    function resetJogada() { ball.x = 50; ball.y = 50; ball.z = 0; ball.rot = 0; }
 
+    // ESCALAÇÃO DENTRO DA JOGADA: a jogada foi desenhada numa formação; quem joga em cada função vem da escalação atual.
+    function genteDa(j) {
+      const m = state.modes[j.mod], formAtual = MODES[j.mod].forms[m.form], formJog = MODES[j.mod].forms[j.form] || formAtual;
+      if (!j.form || j.form === m.form) return m.starterIds.map(getP);
+      const livres = m.starterIds.map((id, i) => ({ id, l: (formAtual.slots[i] || {}).l })), out = formJog.slots.map(s => { const k = livres.findIndex(x => x.l === s.l); return k < 0 ? null : livres.splice(k, 1)[0].id; });
+      return out.map(id => getP(id || (livres.shift() || {}).id));
+    }
+    // Primeiro nome quando só existe um no elenco; senão o nome inteiro ("Daniel Negão" e "Daniel" não se confundem)
+    function nomeCurto(p) { if (!p) return "?"; const w = p.name.split(" ")[0]; return state.players.filter(x => x.name.split(" ")[0] === w).length > 1 ? p.name : w; }
+    const CATS = { "Transição & Gegenpress": "Transição", "Defesa & Compactação": "Defesa", "Ataque Organizado": "Ataque", "Saída de Jogo": "Saída de jogo", "Bolas Paradas": "Bola parada" };
+    const catDe = pl => CATS[pl.cat] || pl.cat || "Outras";
+    // JOGADA GRAVADA NO APP (posições em % do campo desenhado) no formato do motor. O que foi gravado não muda: só ganha tempo de jogo real.
+    function comoJogada(pl) {
+      if (pl.etapas) return pl;
+      const C = Motor.MOD[pl.mod], y0 = pl.mod === "campo11" ? 3 : 4, slots = (MODES[pl.mod].forms[pl.form] || MODES[pl.mod].forms[state.modes[pl.mod].form]).slots;
+      const mt = p => [Motor.lim((p[0] - 4) / 92 * C.W, 0, C.W), Motor.lim((p[1] - y0) / (100 - 2 * y0) * C.H, 0, C.H)];
+      let dono = null; const base = {}; slots.forEach((s, i) => base[i] = mt([s.x, s.y]));
+      const etapas = (pl.steps || []).map((s, k) => {
+        const pos = k ? {} : { ...base }; Object.keys(s.sh || {}).forEach(i => { if (+i < C.n) pos[i] = mt(s.sh[i]); }); Object.assign(base, pos);
+        const b = mt(s.ball), perto = Object.keys(base).map(i => [+i, Motor.dist(base[i], b)]).sort((x, y) => x[1] - y[1])[0], comPe = perto[1] < C.W * .07, gol = k && b[1] < C.H * .03 && Math.abs(b[0] - C.W / 2) < C.gol;
+        const e = { quem: perto[0], pos, t: `Etapa ${k + 1}`, n: s.note || (gol ? "Finalização." : comPe && dono !== perto[0] ? "Bola em {" + perto[0] + "}." : "") };
+        if (gol) { e.bola = [Motor.lim(b[0], C.W / 2 - C.gol / 2 + .4, C.W / 2 + C.gol / 2 - .4), -C.H * .013]; e.quem = dono == null ? perto[0] : dono; } else if (!comPe) e.bola = b;
+        if (k) e.tipo = gol ? "chute" : s.high ? "alto" : comPe && dono === perto[0] ? "conduz" : "passe";
+        dono = comPe ? perto[0] : dono; return e; });
+      return { id: pl.id, mod: pl.mod, form: pl.form, cat: pl.cat, name: pl.name, desc: pl.desc, custom: true, parada: true, semRivais: true, gol: etapas.length > 1 && etapas[etapas.length - 1].tipo === "chute", etapas };
+    }
+    const _montadas = new Map();
+    function montada(pl) { if (pl.custom || !pl.etapas) return Motor.monta(comoJogada(pl)); if (!_montadas.has(pl.id)) _montadas.set(pl.id, Motor.monta(pl)); return _montadas.get(pl.id); }
 
+    // DESENHO DA JOGADA (canvas): serve à tela da jogada, à preleção, ao GIF e às miniaturas
+    const Cena = (() => {
+      const MARG = { campo11: 3, fut7: 1.7, futsal: 1.3 }, fotos = new Map();
+      function foto(p) { const src = p && (FOTOS_GRUPO[p.name] || p.photo); if (!src) return null; let i = fotos.get(p.id); if (!i || i.dataset.src !== src.slice(-60)) { i = new Image(); i.dataset.src = src.slice(-60); i.src = src; fotos.set(p.id, i); } return i.complete && i.naturalWidth ? i : null; }
+      const carrega = gente => Promise.all(gente.map(p => { foto(p); const i = p && fotos.get(p.id); return i && !i.complete ? new Promise(r => { i.addEventListener("load", r); i.addEventListener("error", r); }) : 0; }));
+      // v: { W, H, C (modalidade), mod, deitado, cam, z, zx } -> função que leva metros para pixels
+      function lente(v) {
+        const g = MARG[v.mod], C = v.C, e = v.deitado ? Math.min(v.W / (C.H + g * 2), v.H / (C.W + g * 2)) : v.W / (C.W + g * 2), ox = v.deitado ? (v.W - e * (C.H + g * 2)) / 2 : 0, oy = v.deitado ? (v.H - e * (C.W + g * 2)) / 2 : 0;
+        const base = v.deitado ? p => [ox + (C.H + g - p[1]) * e, oy + (p[0] + g) * e] : p => [(p[0] + g) * e, (p[1] - v.cam) * e];
+        const z = v.z || 1, a = base([v.zx < C.W / 2 ? -g : C.W + g, v.zy > C.H / 2 ? C.H + g : -g]);
+        return { P: z > 1.001 ? p => { const q = base(p); return [a[0] + (q[0] - a[0]) * z, a[1] + (q[1] - a[1]) * z]; } : base, e: e * z, g };
+      }
+      function campo(cx, v, L) {
+        const { P, e, g } = L, C = v.C, W = C.W, H = C.H, sala = v.mod === "futsal";
+        const cam = (pts, f) => { cx.beginPath(); pts.forEach((p, i) => { const q = P(p); i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1]); }); if (f) cx.closePath(); };
+        const ret = (x0, y0, x1, y1) => cam([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], 1), arco = (c, r, a0, a1) => { const p = []; for (let i = 0; i <= 24; i++) { const a = a0 + (a1 - a0) * i / 24; p.push([c[0] + Math.cos(a) * r, c[1] + Math.sin(a) * r]); } cam(p); cx.stroke(); };
+        cx.fillStyle = sala ? "#1d5f96" : "#17623a"; cx.fillRect(0, 0, v.W, v.H); cx.fillStyle = sala ? "#1a5688" : "#14582f";
+        const n = sala ? 8 : v.mod === "fut7" ? 10 : 20; for (let i = 0; i < n; i += 2) { ret(-g * 3, H / n * i, W + g * 3, H / n * (i + 1)); cx.fill(); }
+        cx.strokeStyle = "rgba(255,255,255,.78)"; cx.fillStyle = "rgba(255,255,255,.8)"; cx.lineWidth = Math.max(1.3, Math.min(2.6, e * .14));
+        const pt = (p, r) => { const q = P(p); cx.beginPath(); cx.arc(q[0], q[1], Math.max(1.5, r * e), 0, 7); cx.fill(); };
+        ret(0, 0, W, H); cx.stroke(); cam([[0, H / 2], [W, H / 2]]); cx.stroke(); arco([W / 2, H / 2], sala ? 3 : v.mod === "fut7" ? 4.5 : 9.15, 0, 7); pt([W / 2, H / 2], .28);
+        [0, H].forEach(y => { const s = y ? -1 : 1, m = W / 2, G = C.gol / 2;
+          if (v.mod === "campo11") { ret(m - 20.16, y, m + 20.16, y + 16.5 * s); cx.stroke(); ret(m - 9.16, y, m + 9.16, y + 5.5 * s); cx.stroke(); pt([m, y + 11 * s], .28); arco([m, y + 11 * s], 9.15, s * .648, s * (Math.PI - .648)); }
+          else if (sala) { cam([[m - G, y + 6 * s], [m + G, y + 6 * s]]); cx.stroke(); arco([m + G, y], 6, 0, s * Math.PI / 2); arco([m - G, y], 6, s * Math.PI / 2, s * Math.PI); pt([m, y + 6 * s], .12); pt([m, y + 10 * s], .12); }
+          else { ret(m - 7.5, y, m + 7.5, y + 8 * s); cx.stroke(); pt([m, y + 7 * s], .16); }
+          cx.save(); cx.fillStyle = "rgba(255,255,255,.25)"; ret(m - G, y, m + G, y - g * .72 * s); cx.fill(); cx.stroke(); cx.restore(); });
+        return { cam, ret };
+      }
+      function seta(cx, P, a, b, cor, tipo, r, alfa) {
+        const A = P(a), B = P(b), d = Math.hypot(B[0] - A[0], B[1] - A[1]); if (d < r * 1.3) return; const ux = (B[0] - A[0]) / d, uy = (B[1] - A[1]) / d, f = [B[0] - ux * r, B[1] - uy * r], o = [A[0] + ux * r * .8, A[1] + uy * r * .8], alto = tipo === "alto" || tipo === "cruza";
+        const c = [(o[0] + f[0]) / 2 - uy * d * .16, (o[1] + f[1]) / 2 + ux * d * .16];
+        cx.save(); cx.globalAlpha = alfa || 1; cx.strokeStyle = cx.fillStyle = cor; cx.lineWidth = tipo === "chute" ? 4.5 : 2.8; cx.lineCap = "round"; cx.beginPath(); cx.moveTo(o[0], o[1]);
+        if (tipo === "corrida") cx.setLineDash([6, 7]);
+        if (tipo === "conduz") { const n = Math.max(2, Math.round(d / 10)); for (let i = 1; i <= n * 5; i++) { const s = i / (n * 5), w = Math.sin(s * n * Math.PI * 2) * 3.4; cx.lineTo(o[0] + (f[0] - o[0]) * s - uy * w, o[1] + (f[1] - o[1]) * s + ux * w); } }
+        else if (alto) cx.quadraticCurveTo(c[0], c[1], f[0], f[1]); else cx.lineTo(f[0], f[1]);
+        cx.stroke(); cx.setLineDash([]); let vx = ux, vy = uy; if (alto) { const q = Math.hypot(f[0] - c[0], f[1] - c[1]) || 1; vx = (f[0] - c[0]) / q; vy = (f[1] - c[1]) / q; }
+        cx.beginPath(); cx.moveTo(f[0] + vx * 6, f[1] + vy * 6); cx.lineTo(f[0] - vx * 7 - vy * 6.5, f[1] - vy * 7 + vx * 6.5); cx.lineTo(f[0] - vx * 7 + vy * 6.5, f[1] - vy * 7 - vx * 6.5); cx.fill(); cx.restore();
+      }
+      const caixa = (cx, x, y, w, h, r) => { cx.beginPath(); cx.roundRect(x - w / 2, y - h / 2, w, h, r); };
+      const raio = e => Math.max(11.5, Math.min(20, 9 + e * .7));
+      function pino(cx, x, y, r, p, forte, apaga) {
+        cx.save(); if (apaga) cx.globalAlpha = .38; const f = foto(p), q = r * .42;
+        cx.shadowColor = "rgba(0,0,0,.45)"; cx.shadowBlur = 6; cx.shadowOffsetY = 2; caixa(cx, x, y, r * 2, r * 2, q); cx.fillStyle = "#123a7a"; cx.fill(); cx.shadowColor = "transparent";
+        if (f) { cx.save(); caixa(cx, x, y, r * 2, r * 2, q); cx.clip(); cx.drawImage(f, x - r, y - r, r * 2, r * 2); cx.restore(); }
+        else { cx.fillStyle = "#fff"; cx.font = `800 ${Math.round(r * .95)}px system-ui,sans-serif`; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText(p ? iniciais(p.name) : "?", x, y + 1); }
+        cx.lineWidth = forte ? 3 : 1.8; cx.strokeStyle = forte ? "#fff" : "rgba(255,255,255,.85)"; caixa(cx, x, y, r * 2, r * 2, q); cx.stroke(); cx.restore();
+      }
+      function bola(cx, x, y, z, r) {
+        const R = Math.max(5.5, r * .46) * (1 + z * .5), up = z * 18; cx.fillStyle = "rgba(0,0,0,.38)"; cx.beginPath(); cx.ellipse(x, y + 2, R, R * .55, 0, 0, 7); cx.fill();
+        cx.beginPath(); cx.arc(x, y - up, R, 0, 7); cx.fillStyle = "#fff"; cx.fill(); cx.lineWidth = 1.8; cx.strokeStyle = "#0b1220"; cx.stroke(); cx.beginPath(); cx.arc(x, y - up, R * .36, 0, 7); cx.fillStyle = "#0b1220"; cx.fill();
+      }
+      const protagonistas = (M, q) => { const s = new Set(), A = M.K[Math.max(0, q - 1)], B = M.K[q]; [A.e.quem, B.e.quem].forEach(x => typeof x === "number" && s.add(x)); if (q) Object.keys(B.e.pos || {}).forEach(i => { if (Motor.dist(A.n[i], B.n[i]) > M.C.W * .06) s.add(+i); }); (B.e.n.match(/\{(\d+)\}/g) || []).forEach(x => s.add(+x.slice(1, -1))); return s; };
+      // Quadro da jogada M no segundo t, com a etapa q em destaque
+      function quadro(cx, v, M, t, q, o) {
+        const L = lente(v), { P, e } = L, s = M.em(t), K = M.K, r = raio(e), A = K[Math.max(0, q - 1)], B = K[q], gente = o.gente, foco = o.foco, rivais = o.rivais && !M.j.semRivais; campo(cx, v, L);
+        const regra = M.j.mod === "campo11" && !M.j.parada && o.regua !== false; let bl = 0, rotulo = null;
+        if (regra) { const ys = s.n.slice(1).map(p => p[1]), a = Math.min(...ys), b = Math.max(...ys); bl = b - a; const c = [P([0, a]), P([M.C.W, b])]; cx.fillStyle = "rgba(255,255,255,.07)"; cx.fillRect(Math.min(c[0][0], c[1][0]), Math.min(c[0][1], c[1][1]), Math.abs(c[1][0] - c[0][0]), Math.abs(c[1][1] - c[0][1]));
+          if (foco == null) { const x = M.C.W - 1.3; cx.strokeStyle = "rgba(255,255,255,.9)"; cx.lineWidth = 2; const l = (p, w) => { const m = P(p), n = P(w); cx.beginPath(); cx.moveTo(m[0], m[1]); cx.lineTo(n[0], n[1]); cx.stroke(); }; l([x, a], [x, b]); l([x - 1.2, a], [x + 1, a]); l([x - 1.2, b], [x + 1, b]);
+rotulo = [x, a, b]; } }
+        const prot = protagonistas(M, q);
+        if (foco != null) { cx.strokeStyle = "#ffd166"; cx.lineWidth = 4; cx.lineJoin = "round"; cx.beginPath(); for (let i = 0; i <= 80; i++) { const p = P(M.em(M.total * i / 80).n[foco]); i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1]); } cx.stroke(); K.forEach((k, i) => { const p = P(k.n[foco]); cx.fillStyle = i <= q ? "#ffd166" : "#fff"; cx.beginPath(); cx.arc(p[0], p[1], 4.5, 0, 7); cx.fill(); }); }
+        else if (q > 0 && o.setas !== false) {
+          Object.keys(B.e.pos || {}).forEach(i => { if (!(B.tipo === "conduz" && +i === B.e.quem) && Motor.dist(A.n[i], B.n[i]) > M.C.W * .045) seta(cx, P, A.n[i], B.n[i], "#ffd166", "corrida", r * 1.1, .95); });
+          if (B.tipo !== "inicio") seta(cx, P, A.b, B.b, "#fff", B.tipo, B.tipo === "chute" ? 4 : r * 1.25);
+        }
+        if (rivais) { const c1 = o.cores && o.cores[0] || "#0b1220", c2 = "#e5ecf8"; s.r.forEach(p => { const m = P(p); cx.globalAlpha = foco != null ? .3 : 1; cx.beginPath(); cx.arc(m[0], m[1], r * .72, 0, 7); cx.fillStyle = c1; cx.fill(); cx.lineWidth = 2; cx.strokeStyle = c2; cx.stroke(); cx.globalAlpha = 1; }); }
+        const tam = i => foco != null ? (i === foco ? r * 1.35 : r * .85) : prot.has(i) ? r * 1.3 : r;
+        const ordem = s.n.map((_, i) => i).sort((a, b) => (prot.has(a) || a === foco ? 1 : 0) - (prot.has(b) || b === foco ? 1 : 0));
+        ordem.forEach(i => { const m = P(s.n[i]); pino(cx, m[0], m[1], tam(i), gente[i], foco != null ? i === foco : prot.has(i), foco != null && i !== foco); });
+        const postos = []; cx.font = "700 14px system-ui,sans-serif"; // nome só de quem participa da etapa
+        (foco != null ? [foco] : [...prot]).forEach(i => { const m = P(s.n[i]), tr = tam(i), nome = nomeCurto(gente[i]), w = cx.measureText(nome).width + 12, x = Motor.lim(m[0], w / 2 + 2, v.W - w / 2 - 2);
+          const bate = y => postos.some(k => Math.abs(k[0] - x) < (k[2] + w) / 2 && Math.abs(k[1] - y) < 21) || s.n.some((p, k) => { if (k === i) return false; const z = P(p), u = tam(k); return Math.abs(z[0] - x) < w / 2 + u - 3 && Math.abs(z[1] - y) < u + 8; });
+          let y = m[1] + tr + 13; if ((bate(y) || y > v.H - 11) && !bate(m[1] - tr - 13) && m[1] - tr - 13 > 11) y = m[1] - tr - 13; y = Motor.lim(y, 12, v.H - 12);
+          if (postos.some(k => Math.abs(k[0] - x) < (k[2] + w) / 2 && Math.abs(k[1] - y) < 20)) return; postos.push([x, y, w]);
+          cx.fillStyle = "rgba(1,23,62,.92)"; caixa(cx, x, y, w, 21, 6); cx.fill(); cx.fillStyle = "#fff"; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText(nome, x, y + 1); });
+        if (rotulo) { const [x, a, b] = rotulo, tx = Math.round(bl) + " m"; cx.font = "800 15px system-ui,sans-serif"; const w = cx.measureText(tx).width + 12, livre = [b + 3.6, a - 3.4, (a + b) / 2, a * .72 + b * .28, a * .28 + b * .72].map(y => { const m = P([x, y]); return [Math.min(m[0], v.W - w / 2 - 3), Motor.lim(m[1], 14, v.H - 14)]; });
+          const bate = m => s.n.some((p, i) => { const z = P(p), u = tam(i); return Math.abs(z[0] - m[0]) < w / 2 + u && Math.abs(z[1] - m[1]) < u + 12; }) || postos.some(k => Math.abs(k[0] - m[0]) < (k[2] + w) / 2 && Math.abs(k[1] - m[1]) < 23), m = livre.find(m => !bate(m)); if (m) { cx.fillStyle = "rgba(1,23,62,.92)"; caixa(cx, m[0], m[1], w, 24, 6); cx.fill(); cx.fillStyle = "#fff"; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText(tx, m[0], m[1] + 1); } }
+        // bola no canto do pino de quem está com ela, para nunca cobrir o rosto
+        const mb = P(s.b), fimGol = s.etapa === K.length - 1 && B.e.bola, pega = s.voo ? Math.max(0, 1 - s.f / .2, B.tipo === "chute" ? 0 : (s.f - .8) / .2) : 1; if (!fimGol) { mb[0] += r * 1.05 * pega; mb[1] += r * 1.2 * pega; } bola(cx, mb[0], mb[1], s.z, r); return { s, bloco: bl, P, raio: r };
+      }
+      // Câmera em pé: acompanha a jogada só na vertical, sem zoom que tonteie
+      function camera(v, M, t) { const e = v.W / (v.C.W + MARG[v.mod] * 2), vis = v.H / e, g = MARG[v.mod]; if (vis >= v.C.H + g * 2) return -g - (vis - v.C.H - g * 2) / 2; const s = M.em(t), ys = s.n.slice(1).map(p => p[1]); return Motor.lim(((Math.min(...ys) + Math.max(...ys)) / 2 * .45 + s.b[1] * .55) - vis / 2, -g, v.C.H + g - vis); }
+      function miniatura(pl) {
+        const M = montada(pl), cv = document.createElement("canvas"), d = 2, W = 84, H = 104; cv.width = W * d; cv.height = H * d; const cx = cv.getContext("2d"); cx.scale(d, d);
+        const C = M.C, bs = M.K.map(k => k.b), ys = bs.map(b => b[1]), v = { W, H, C, mod: M.j.mod, deitado: false, cam: 0 }; const e = W / (C.W + MARG[v.mod] * 2), vis = H / e; v.cam = vis >= C.H ? -(vis - C.H) / 2 : Motor.lim((Math.min(...ys) + Math.max(...ys)) / 2 - vis / 2, -MARG[v.mod], C.H + MARG[v.mod] - vis);
+        const L = lente(v); campo(cx, v, L); const P = L.P; cx.lineWidth = 2; cx.strokeStyle = "#fff"; cx.lineJoin = "round"; cx.beginPath(); bs.forEach((b, i) => { const p = P(b); i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1]); }); cx.stroke();
+        M.K.forEach(k => { if (k.e.quem == null) return; const p = P(typeof k.e.quem === "string" ? k.r[+k.e.quem.slice(1)] : k.n[k.e.quem]); cx.beginPath(); cx.arc(p[0], p[1], 4, 0, 7); cx.fillStyle = typeof k.e.quem === "string" ? "#0b1220" : "#c5020a"; cx.fill(); cx.lineWidth = 1.4; cx.stroke(); });
+        const f = P(bs[bs.length - 1]); cx.beginPath(); cx.arc(f[0], f[1], 3, 0, 7); cx.fillStyle = "#ffd166"; cx.fill(); return cv.toDataURL("image/png");
+      }
+      return { quadro, camera, miniatura, carrega, foto, lente, campo, MARG };
+    })();
+    const _minis = new Map();
+    function miniDe(pl) { const k = pl.id + (pl.custom ? (pl.steps || []).length : ""); if (!_minis.has(k)) { try { _minis.set(k, Cena.miniatura(pl)); } catch { _minis.set(k, ""); } } return _minis.get(k); }
+
+    // TELA DA JOGADA: campo inteiro, rivais, uma etapa por vez ou no tempo real, e o caminho de um jogador só
+    const cine = { pl: null, M: null, gente: [], t: 0, toca: false, real: false, rivais: true, foco: null, fala: null, espera: 0, cam: null, z: 1, saiu: false, fim: false, ate: null, raf: 0, ult: 0, W: 0, H: 0, comemorou: false };
+    const textoJog = (s, gente) => esc(s).replace(/\{(\d+)\}/g, (_, i) => `<b>${esc(nomeCurto(gente[i]))}</b>`);
+    const textoPuro = (s, gente) => String(s).replace(/\{(\d+)\}/g, (_, i) => nomeCurto(gente[i]));
+    const calmo = matchMedia("(prefers-reduced-motion: reduce)");
+    const lerEtapa = k => { const e = cine.M.K[k] && cine.M.K[k].e; return e ? .9 + e.n.length / 42 : 0; };
+    function cineAbre(id, opt) {
+      const pl = allPlays().find(p => p.id === id) || (opt && opt.pl); if (!pl) return;
+      if (pl.custom && (pl.steps || []).length < 2 && !pl.etapas) { toast("Esta jogada gravada tem só uma etapa"); }
+      cine.pl = pl; cine.M = montada(pl); cine.gente = genteDa(comoJogada(pl)); cine.foco = null;
+      if (allPlays().some(p => p.id === pl.id) && state.activePlayId !== pl.id) { state.activePlayId = pl.id; save(); renderPlaybook(); }
+      $("cineNome").textContent = pl.name; $("cineCat").textContent = catDe(pl) + (pl.custom ? ", gravada por você" : "");
+      $("cineRivais").hidden = Boolean(cine.M.j.semRivais); $("cineEstrela").setAttribute("aria-pressed", (state.plan.jogadas || []).includes(pl.id)); $("cineEstrela").hidden = !allPlays().some(p => p.id === pl.id);
+      $("cineTempo").innerHTML = cine.M.T.slice(1).map((_, i) => `<button type="button" aria-label="Etapa ${i + 2}"><i></i></button>`).join("");
+      if ($("cine").hidden) { $("cine").hidden = false; document.body.classList.add("cine-aberto"); armarVoltar(); }
+      Cena.carrega(cine.gente); cineMede(); cineZera(); if (!calmo.matches) cineToca(); cancelAnimationFrame(cine.raf); cine.ult = 0; cine.raf = requestAnimationFrame(cineQuadro);
+    }
+    function cineFecha() { cinePara(); cancelAnimationFrame(cine.raf); $("cine").hidden = true; $("golFesta").hidden = true; document.body.classList.remove("cine-aberto"); }
+    function cineMede() { const cv = $("cineCampo"), d = Math.min(3, devicePixelRatio || 1), b = cv.getBoundingClientRect(); cine.W = b.width; cine.H = b.height; cine.deitado = b.width > b.height * 1.15; cv.width = b.width * d; cv.height = b.height * d; cv.getContext("2d").setTransform(d, 0, 0, d, 0, 0); cine.cam = null; }
+    function cinePara() { cine.toca = false; $("cineTocar").textContent = cine.M && cine.t >= cine.M.total ? "Ver de novo" : "Tocar"; }
+    function cineZera() { Object.assign(cine, { t: 0, ate: null, fim: false, saiu: false, fala: null, cam: null, comemorou: false, espera: lerEtapa(0) }); $("golFesta").hidden = true; cinePara(); }
+    const cineEtapa = () => { const T = cine.M.T; let k = 0; while (k < T.length - 1 && T[k + 1] <= cine.t + .02) k++; return k; };
+    function cineToca() { if (cine.t >= cine.M.total) cineZera(); if (cine.fim && cine.ate == null && !cine.real) cine.espera = lerEtapa(cineEtapa() + 1); cine.fim = false; cine.fala = null; cine.toca = true; $("cineTocar").textContent = "Pausar"; }
+    function cineVai(k) { const T = cine.M.T; k = Motor.lim(k, 0, T.length - 1); Object.assign(cine, { ate: null, fim: true, t: T[k], saiu: k > 0, espera: 0, fala: null }); $("golFesta").hidden = true; cine.comemorou = false; cinePara(); }
+    function cineUma(k) { const T = cine.M.T; if (k > T.length - 1) return; if (calmo.matches) { cineVai(k); return; } if (cine.t < T[k - 1] - .01 || cine.t > T[k]) cine.t = T[k - 1]; cine.saiu = true; cine.ate = k; cineToca(); }
+    function cinePasso(dt) {
+      const M = cine.M; if (!cine.toca) return;
+      if (cine.ate == null && !cine.real && cine.espera > 0) { cine.espera -= dt; if (cine.espera <= 0 && !cine.saiu) { cine.saiu = true; cine.espera = lerEtapa(1); } return; }
+      const antes = M.em(cine.t).k; cine.saiu = true; cine.t = Math.min(M.total, cine.t + dt * (cine.real ? 1 : .8)); const k = M.em(cine.t).k;
+      if (cine.ate != null && cine.t >= M.T[cine.ate] - 1e-6) { cine.t = M.T[cine.ate]; cine.ate = null; cine.fim = true; cinePara(); }
+      else if (cine.ate == null && k !== antes && !cine.real && cine.t < M.total) { cine.t = M.T[k]; cine.espera = lerEtapa(k + 1); }
+      if (cine.t >= M.total) { cinePara(); if (M.j.gol && !cine.comemorou) { cine.comemorou = true; const g = $("golFesta"); g.hidden = false; if (navigator.vibrate) navigator.vibrate([80, 40, 120]); setTimeout(() => { g.hidden = true; }, 1500); } }
+    }
+    function cineQuadro(ts) {
+      const dt = cine.ult ? Math.min(.05, (ts - cine.ult) / 1000) : 0; cine.ult = ts; if ($("cine").hidden) return; cinePasso(dt);
+      const M = cine.M, s = M.em(cine.t), ult = M.K.length - 1, q = cine.fim ? s.etapa : cine.t >= M.total ? ult : !cine.saiu ? 0 : Math.min(ult, s.k + 1);
+      const v = { W: cine.W, H: cine.H, C: M.C, mod: M.j.mod, deitado: cine.deitado, zx: M.K[0].b[0], zy: M.K[0].b[1] };
+      if (!cine.deitado) { const alvo = Cena.camera(v, M, cine.t); cine.cam = cine.cam == null || calmo.matches ? alvo : cine.cam + (alvo - cine.cam) * .08; v.cam = cine.cam; }
+      const zi = M.j.mod === "campo11" && M.j.parada && !M.j.custom && q > 0 && M.j.fase !== "def" ? 1.55 : M.j.id === "c15" && q > 0 && q < 3 ? 1.55 : 1; cine.z += (zi - cine.z) * (calmo.matches ? 1 : .07); if (Math.abs(zi - cine.z) < .005) cine.z = zi; v.z = cine.z;
+      const op = getOpp(); cine.lente = Cena.quadro($("cineCampo").getContext("2d"), v, M, cine.t, q, { gente: cine.gente, foco: cine.foco, rivais: cine.rivais, cores: op && [op.col1] });
+      const chave = cine.foco != null ? "f" + cine.foco : q; if (cine.fala !== chave) { cine.fala = chave; cineFala(q); }
+      const seg = $("cineTempo").children; for (let i = 0; i < seg.length; i++) seg[i].firstChild.style.transform = `scaleX(${Motor.lim((cine.t - M.T[i]) / (M.T[i + 1] - M.T[i]), 0, 1).toFixed(3)})`;
+      cine.raf = requestAnimationFrame(cineQuadro);
+    }
+    function cineFala(q) {
+      const M = cine.M, h = $("cineFala").querySelector("h3"), p = $("cineFala").querySelector("p");
+      if (cine.foco != null) { const i = cine.foco, sl = (MODES[M.j.mod].forms[M.j.form] || curForm()).slots[i], meus = M.K.map((k, x) => [k.e, x]).filter(([e]) => e.quem === i || e.pos && e.pos[i] && !M.j.custom || e.n.includes(`{${i}}`));
+        h.textContent = `${cine.gente[i] ? cine.gente[i].name : "?"} (${sl ? sl.l : ""})`; p.innerHTML = meus.length ? meus.map(([e, x]) => `<button type="button" class="cine-ir" data-ir="${x}">${x + 1}. ${esc(e.t)}</button>`).join("") : "Sobe, desce e fecha junto com o time."; return; }
+      const e = M.K[q].e; h.textContent = M.j.custom ? `Etapa ${q + 1} de ${M.K.length}` : `${q + 1}. ${e.t}`; p.innerHTML = textoJog(e.n || M.j.desc || "", cine.gente);
+    }
+    $("cineTocar").addEventListener("click", () => cine.toca ? (cine.ate = null, cinePara()) : cineToca());
+    $("cineProx").addEventListener("click", () => cineUma(cineEtapa() + 1));
+    $("cineAnt").addEventListener("click", () => cineVai(cine.t - cine.M.T[cineEtapa()] > .15 ? cineEtapa() : cineEtapa() - 1));
+    $("cineTempo").addEventListener("click", e => { const i = [...$("cineTempo").children].indexOf(e.target.closest("button")); if (i >= 0) { cine.t = cine.M.T[i]; cineUma(i + 1); } });
+    $("cineFala").addEventListener("click", e => { const b = e.target.closest("[data-ir]"); if (b) { const k = +b.dataset.ir; k ? cineUma(k) : cineVai(0); } });
+    $("cineRitmo").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; cine.real = b.dataset.r === "real"; if (cine.real) cine.espera = 0; $("cineRitmo").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
+    $("cineRivais").addEventListener("click", e => { cine.rivais = !cine.rivais; e.currentTarget.setAttribute("aria-pressed", cine.rivais); });
+    $("cineEstrela").addEventListener("click", e => { const l = state.plan.jogadas = (state.plan.jogadas || []).filter(id => allPlays().some(p => p.id === id)), i = l.indexOf(cine.pl.id); if (i >= 0) l.splice(i, 1); else l.push(cine.pl.id); e.currentTarget.setAttribute("aria-pressed", i < 0); save(); renderPlaybook(); toast(i < 0 ? "Jogada incluída na preleção" : "Jogada fora da preleção"); });
+    $("cineFechar").addEventListener("click", cineFecha);
+    $("cineLista").addEventListener("click", () => { cinePara(); abrirListaJogadas(); });
+    $("cineCampo").addEventListener("click", e => { const b = $("cineCampo").getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, L = cine.lente; if (!L) return; let k = null, md = Math.max(26, L.raio * 1.5); L.s.n.forEach((p, i) => { const q = L.P(p), d = Math.hypot(q[0] - x, q[1] - y); if (d < md) { md = d; k = i; } }); cine.foco = k === cine.foco ? null : k; });
+    if (window.ResizeObserver) new ResizeObserver(() => { if (!$("cine").hidden) cineMede(); }).observe($("cineCampo"));
+    addEventListener("keydown", e => { if ($("cine").hidden || $("focusDrawer").style.display === "block") return; if (e.key === "Escape") cineFecha(); else if (e.key === " ") { e.preventDefault(); $("cineTocar").click(); } else if (e.key === "ArrowRight") $("cineProx").click(); else if (e.key === "ArrowLeft") $("cineAnt").click(); });
+
+    // LISTA DE JOGADAS com desenho de cada uma e filtro por tipo
+    let filtroJog = "Todas";
+    const jogadasDa = mod => allPlays().filter(p => p.mod === mod);
+    function cardsJogadas(todas) {
+      const base = todas ? allPlays() : jogadasDa(state.mode), cats = ["Todas", ...new Set(base.map(catDe))]; if (!cats.includes(filtroJog)) filtroJog = "Todas"; const na = state.plan.jogadas || [];
+      return `<div class="chips jg-filtro">${cats.map(c => `<button type="button" class="chip ${c === filtroJog ? "active" : ""}" data-jcat="${esc(c)}">${esc(c)}</button>`).join("")}</div><div class="jg-lista">` +
+        base.filter(p => filtroJog === "Todas" || catDe(p) === filtroJog).map(pl => `<div class="jg-card ${pl.id === state.activePlayId ? "active" : ""}"><button type="button" class="jg-abre" data-jog="${esc(pl.id)}"><img src="${miniDe(pl)}" alt="" width="63" height="78" loading="lazy"><span><small>${esc(catDe(pl))}${todas ? ", " + esc(MODES[pl.mod].label) : ""}${pl.custom ? ", gravada" : ""}${na.includes(pl.id) ? ", na preleção" : ""}</small><strong>${esc(pl.name)}</strong><em>${esc(pl.desc || "")}</em></span></button>${pl.custom ? `<button type="button" class="jg-apaga" data-japaga="${esc(pl.id)}" aria-label="Apagar a jogada ${esc(pl.name)}">Apagar</button>` : ""}</div>`).join("") + `</div>`;
+    }
+    function abrirListaJogadas() { openDrawer(`Jogadas de ${MODES[state.mode].label}`, cardsJogadas(false), "82dvh"); }
+    function aoTocarJogada(e, redesenha) {
+      const c = e.target.closest("[data-jcat]"), a = e.target.closest("[data-jog]"), x = e.target.closest("[data-japaga]");
+      if (c) { filtroJog = c.dataset.jcat; redesenha(); }
+      else if (x) { const pl = allPlays().find(p => p.id === x.dataset.japaga); if (pl && confirm(`Apagar a jogada "${pl.name}"? Não dá para desfazer.`)) { state.customPlays = state.customPlays.filter(p => p.id !== pl.id); state.plan.jogadas = (state.plan.jogadas || []).filter(i => i !== pl.id); if (state.activePlayId === pl.id) state.activePlayId = (jogadasDa(state.mode)[0] || BASE_PLAYS[0]).id; save(); renderPlaybook(); redesenha(); } }
+      else if (a) { closeDrawer(); cineAbre(a.dataset.jog); }
+    }
+    $("focusDrawerBody").addEventListener("click", e => aoTocarJogada(e, abrirListaJogadas));
+    $("playbookList").addEventListener("click", e => aoTocarJogada(e, renderPlaybook));
+    window._jog = { Motor, Cena, plays: BASE_PLAYS, abre: cineAbre, vai: cineVai, estado: cine, comoJogada, gif: gifDaJogada };
+    $("verJogadaBtn").addEventListener("click", () => cineAbre(getPlay().id));
+    $("trocarJogadaBtn").addEventListener("click", abrirListaJogadas);
 
     // GIF DA JOGADA: desenha quadros simplificados e codifica GIF89a no aparelho
-    function encodeGIF(frames,w,h,delay){
-      const bytes=[]; const push=s=>{for(const c of s)bytes.push(c.charCodeAt(0))};
-      const u16=v=>{bytes.push(v&255,(v>>8)&255)};
-      push('GIF89a'); u16(w); u16(h); bytes.push(0xF7,0,0);
-      for(let i=0;i<256;i++) bytes.push((i>>5)*36,((i>>2)&7)*36,(i&3)*85);
-      push('!\xFF\x0BNETSCAPE2.0\x03\x01\x00\x00\x00');
-      for(const fr of frames){
-        push('!\xF9\x04\x00'); u16(delay); bytes.push(0,0);
-        bytes.push(0x2C); u16(0);u16(0);u16(w);u16(h); bytes.push(0);
-        const idx=new Uint8Array(w*h);
-        for(let i=0;i<w*h;i++){idx[i]=((fr[i*4]>>5)<<5)|((fr[i*4+1]>>5)<<2)|(fr[i*4+2]>>6);}
-        bytes.push(8);
-        let dict=new Map(), codeSize=9, next=258;
-        let bitBuf=0, bitCnt=0; const out=[];
-        const emit=(code,size)=>{bitBuf|=code<<bitCnt; bitCnt+=size; while(bitCnt>=8){out.push(bitBuf&255); bitBuf>>=8; bitCnt-=8;}};
-        emit(256,codeSize);
-        let cur=[idx[0]];
-        for(let i=1;i<idx.length;i++){
-          const k=idx[i], key=cur.join(',')+','+k;
-          if(dict.has(key)){cur.push(k);}
-          else{
-            emit(cur.length===1?cur[0]:dict.get(cur.join(',')),codeSize);
-            if(next<4096){dict.set(key,next++); if(next-1>=(1<<codeSize)&&codeSize<12)codeSize++;}
-            else{emit(256,codeSize); dict=new Map(); next=258; codeSize=9;}
-            cur=[k];
-          }
-        }
-        emit(cur.length===1?cur[0]:dict.get(cur.join(',')),codeSize);
-        emit(257,codeSize);
-        if(bitCnt>0)out.push(bitBuf&255);
-        for(let i=0;i<out.length;i+=255){const chunk=out.slice(i,i+255); bytes.push(chunk.length,...chunk);}
-        bytes.push(0);
-      }
-      bytes.push(0x3B);
-      return new Uint8Array(bytes);
+    // GIF89a feito no aparelho: paleta tirada da própria jogada (255 cores) e só os pixels que mudaram em cada quadro
+    function encodeGIF(frames, w, h, tempos) {
+      const N = w * h, hist = new Uint32Array(32768); for (let f = 0; f < frames.length; f += Math.max(1, frames.length >> 3)) { const d = frames[f]; for (let i = 0; i < N * 4; i += 12) hist[(d[i] >> 3) << 10 | (d[i + 1] >> 3) << 5 | d[i + 2] >> 3]++; }
+      let cores = []; for (let c = 0; c < 32768; c++) if (hist[c]) cores.push([c >> 10, c >> 5 & 31, c & 31, hist[c]]);
+      let caixas = [cores]; // corte pela mediana, sempre na caixa com mais diferença de cor
+      const faixa = cx => { let m = [0, 0]; for (let k = 0; k < 3; k++) { let a = 32, b = 0; for (const c of cx) { if (c[k] < a) a = c[k]; if (c[k] > b) b = c[k]; } if (b - a > m[0]) m = [b - a, k]; } return m; };
+      while (caixas.length < 255) { let q = -1, v = 0, eixo = 0; caixas.forEach((cx, i) => { if (cx.length < 2) return; const [d, k] = faixa(cx), p = d * Math.log2(2 + cx.reduce((s, c) => s + c[3], 0)); if (p > v) { v = p; q = i; eixo = k; } }); if (q < 0) break;
+        const cx = caixas[q].sort((a, b) => a[eixo] - b[eixo]), tot = cx.reduce((s, c) => s + c[3], 0); let s = 0, m = 0; while (m < cx.length - 2 && s + cx[m][3] < tot / 2) s += cx[m++][3]; caixas.splice(q, 1, cx.slice(0, m + 1), cx.slice(m + 1)); }
+      const pal = caixas.map(cx => { const t = cx.reduce((s, c) => s + c[3], 0) || 1; return [0, 1, 2].map(k => Math.round(cx.reduce((s, c) => s + c[k] * c[3], 0) / t * 255 / 31)); }), tab = new Int16Array(32768).fill(-1);
+      const cor = c => { if (tab[c] < 0) { const r = (c >> 10) * 255 / 31, g = (c >> 5 & 31) * 255 / 31, b = (c & 31) * 255 / 31; let m = 1e9, k = 0; for (let i = 0; i < pal.length; i++) { const p = pal[i], d = (p[0] - r) ** 2 * .3 + (p[1] - g) ** 2 * .59 + (p[2] - b) ** 2 * .11; if (d < m) { m = d; k = i; } } tab[c] = k; } return tab[c]; };
+      let buf = new Uint8Array(1 << 20), n = 0; const poe = v => { if (n === buf.length) { const m = new Uint8Array(buf.length * 2); m.set(buf); buf = m; } buf[n++] = v; }, u16 = v => { poe(v & 255); poe(v >> 8 & 255); }, tx = t => { for (const c of t) poe(c.charCodeAt(0)); };
+      tx("GIF89a"); u16(w); u16(h); poe(0xF7); poe(0); poe(0); for (let i = 0; i < 256; i++) { const p = pal[i] || [0, 0, 0]; poe(p[0]); poe(p[1]); poe(p[2]); } tx("!\xFF\x0BNETSCAPE2.0\x03\x01\x00\x00\x00");
+      let ant = null; const TAM = 1 << 14, chaves = new Int32Array(TAM), vals = new Int16Array(TAM);
+      frames.forEach((d, f) => {
+        const idx = new Uint8Array(N); for (let i = 0, k = 0; i < N; i++, k += 4) idx[i] = cor((d[k] >> 3) << 10 | (d[k + 1] >> 3) << 5 | d[k + 2] >> 3);
+        const env = ant ? idx.map((v, i) => v === ant[i] ? 255 : v) : idx; ant = idx;
+        tx("!\xF9\x04"); poe(f ? 5 : 4); u16(Math.round(Array.isArray(tempos) ? tempos[f] : tempos)); poe(255); poe(0); poe(0x2C); u16(0); u16(0); u16(w); u16(h); poe(0); poe(8);
+        let bits = 0, nb = 0, bloco = [], tam = 9, prox = 258; const sai = c => { bits |= c << nb; nb += tam; while (nb >= 8) { bloco.push(bits & 255); bits >>>= 8; nb -= 8; if (bloco.length === 255) { poe(255); bloco.forEach(poe); bloco = []; } } };
+        chaves.fill(-1); sai(256); let cur = env[0];
+        for (let i = 1; i < N; i++) { const k = env[i], ch = cur << 8 | k; let p = (ch * 2654435 >>> 0) % TAM; while (chaves[p] !== -1 && chaves[p] !== ch) p = p + 1 & TAM - 1;
+          if (chaves[p] === ch) { cur = vals[p]; continue; } sai(cur);
+          if (prox < 4096) { chaves[p] = ch; vals[p] = prox++; if (prox > 1 << tam && tam < 12) tam++; } else { sai(256); chaves.fill(-1); prox = 258; tam = 9; }
+          cur = k; }
+        sai(cur); sai(257); if (nb > 0) bloco.push(bits & 255); if (bloco.length) { poe(bloco.length); bloco.forEach(poe); } poe(0);
+      });
+      poe(0x3B); return buf.slice(0, n);
     }
-    $("gifBtn").addEventListener("click", async () => {
-      const pl = getPlay(); if (!pl || !pl.steps || !pl.steps.length) return toast("Escolha uma jogada primeiro");
-      toast("🎞 Gerando GIF da jogada...");
-      await new Promise(r => setTimeout(r, 30));
-      const W = 360, H = 480, NF = 36, frames = [];
-      const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-      const ctx = cv.getContext("2d");
-      const slots = curForm().slots;
-      const steps = pl.steps.length === 1 ? [{ ball: pl.steps[0].ball, sh: {} }, pl.steps[0]] : pl.steps;
-      for (let fr = 0; fr < NF; fr++) {
-        const norm = fr / (NF - 1), segs = steps.length - 1;
-        const pos = norm * segs, i = Math.min(segs - 1, Math.floor(pos)), f = pos - i;
-        const a = steps[i], b = steps[i+1];
-        const e = 1 - Math.pow(1 - f, 2.2), fe = f < .5 ? 2*f*f : 1 - Math.pow(-2*f+2,2)/2;
-        ctx.fillStyle = "#166534"; ctx.fillRect(0,0,W,H);
-        ctx.strokeStyle = "rgba(255,255,255,.8)"; ctx.lineWidth = 2;
-        ctx.strokeRect(14,14,W-28,H-28);
-        ctx.beginPath(); ctx.moveTo(14,H/2); ctx.lineTo(W-14,H/2); ctx.stroke();
-        ctx.beginPath(); ctx.arc(W/2,H/2,42,0,7); ctx.stroke();
-        ctx.strokeRect(W/2-70,14,140,52); ctx.strokeRect(W/2-70,H-66,140,52);
-        const X = v => v/100*W, Y = v => v/100*H;
-        slots.forEach((s,idx) => {
-          const hx = 100-s.x, hy = 100-s.y;
-          ctx.fillStyle = "#334155"; ctx.beginPath(); ctx.arc(X(hx),Y(hy),9,0,7); ctx.fill();
-          ctx.strokeStyle = "#fff"; ctx.stroke();
-        });
-        slots.forEach((s,idx) => {
-          const from = (a.sh && a.sh[idx]) || [s.x,s.y], to = (b.sh && b.sh[idx]) || from;
-          const x = from[0]+(to[0]-from[0])*fe, y = from[1]+(to[1]-from[1])*fe;
-          const p = getP(curM().starterIds[idx]);
-          ctx.fillStyle = "#01173e"; ctx.beginPath(); ctx.arc(X(x),Y(y),11,0,7); ctx.fill();
-          ctx.strokeStyle = "#c5020a"; ctx.lineWidth = 2.5; ctx.stroke();
-          ctx.fillStyle = "#fff"; ctx.font = "bold 10px sans-serif"; ctx.textAlign = "center";
-          ctx.fillText(p ? p.num : "", X(x), Y(y)+3.5);
-        });
-        const bx = a.ball[0]+(b.ball[0]-a.ball[0])*e, by = a.ball[1]+(b.ball[1]-a.ball[1])*e;
-        ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(X(bx),Y(by),6,0,7); ctx.fill();
-        ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.5; ctx.stroke();
-        ctx.fillStyle = "rgba(1,23,62,.92)"; ctx.fillRect(0,H-30,W,30);
-        ctx.fillStyle = "#fff"; ctx.font = "bold 12px sans-serif"; ctx.textAlign = "left";
-        ctx.fillText("Atlético Paraíso • " + pl.name.slice(0,34), 10, H-11);
-        frames.push(ctx.getImageData(0,0,W,H).data);
-      }
-      const gif = encodeGIF(frames, W, H, 9);
-      const file = new File([gif], "jogada-atletico.gif", { type: "image/gif" });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        try { await navigator.share({ files: [file], title: pl.name }); return; } catch(err) {}
-      }
-      const aEl = document.createElement("a");
-      aEl.href = URL.createObjectURL(file); aEl.download = "jogada-atletico.gif"; aEl.click();
-      toast("🎞 GIF gerado! Manda no grupo do time.");
+    // Cada etapa vira uma pausa com a legenda e depois o movimento, para dar tempo de ler no grupo
+    async function gifDaJogada(pl) {
+      const M = montada(pl), gente = genteDa(comoJogada(pl)), W = 336, H = 504, HF = 420, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+      const cx = cv.getContext("2d", { willReadFrequently: true }), frames = [], tempos = []; await Cena.carrega(gente); const op = getOpp();
+      const quadro = (t, q, dur) => {
+        const v = { W, H: HF, C: M.C, mod: M.j.mod, deitado: false, cam: 0, zx: M.K[0].b[0], zy: M.K[0].b[1], z: 1 }; v.cam = Cena.camera(v, M, t);
+        cx.save(); cx.beginPath(); cx.rect(0, 0, W, HF); cx.clip(); Cena.quadro(cx, v, M, t, q, { gente, rivais: true, cores: op && [op.col1], regua: false }); cx.restore();
+        cx.fillStyle = "#01173e"; cx.fillRect(0, HF, W, H - HF); cx.fillStyle = "#c5020a"; cx.fillRect(0, HF, W, 3); cx.textAlign = "left"; cx.textBaseline = "alphabetic"; const e = M.K[q].e;
+        cx.fillStyle = "#fff"; cx.font = "800 15px system-ui,sans-serif"; cx.fillText((M.j.custom ? `Etapa ${q + 1}` : `${q + 1}. ${e.t}`).slice(0, 36), 10, HF + 22);
+        cx.font = "500 12.5px system-ui,sans-serif"; cx.fillStyle = "#c9d6ee"; let ln = "", y = HF + 40; textoPuro(e.n || M.j.desc || "", gente).split(" ").forEach(w => { if (cx.measureText(ln + w).width > W - 20 && y < H - 6) { cx.fillText(ln, 10, y); ln = ""; y += 15; } ln += w + " "; }); if (y < H - 2) cx.fillText(ln, 10, y);
+        frames.push(cx.getImageData(0, 0, W, H).data); tempos.push(dur); };
+      quadro(0, 0, 220); const passo = Math.max(.12, M.total / 60);
+      for (let k = 1; k < M.T.length; k++) { quadro(M.T[k - 1], k, 130 + M.K[k].e.n.length * 1.4); for (let t = M.T[k - 1] + passo; t < M.T[k]; t += passo) quadro(t, k, passo * 100); }
+      quadro(M.total, M.K.length - 1, 260); return new File([encodeGIF(frames, W, H, tempos)], "jogada-atletico.gif", { type: "image/gif" });
+    }
+    $("cineGif").addEventListener("click", async e => {
+      const b = e.currentTarget, pl = cine.pl; cinePara(); b.disabled = true; toast("Montando o GIF da jogada"); await new Promise(r => setTimeout(r, 60));
+      try {
+        const file = await gifDaJogada(pl);
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: pl.name }); return; } catch {} }
+        const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); toast("GIF salvo no aparelho. É só mandar no grupo");
+      } catch { toast("Não consegui montar o GIF. Tente de novo"); } finally { b.disabled = false; }
     });
 
 
@@ -2301,7 +2523,18 @@ body.playing .ball-layer { z-index: 19; }
     });
 
     // GAVETAS DA TELA CHEIA: trocar jogada, jogador e formação sem sair do campo
+    // BOTÃO VOLTAR DO APARELHO: fecha a janela aberta (ou volta ao Campo) em vez de sair do app
+    let voltarArmado = false;
+    function armarVoltar() { if (voltarArmado) return; voltarArmado = true; try { history.pushState({ camada: 1 }, ""); } catch { voltarArmado = false; } }
+    addEventListener("popstate", () => {
+      voltarArmado = false; const mod = document.querySelector(".modal-bg.open");
+      const fechou = mod ? (closeModal(mod.id), true) : $("focusDrawer").style.display === "block" ? (closeDrawer(), true) : !$("cine").hidden ? (cineFecha(), true) : $("prelecao").classList.contains("open") ? ($("prClose").click(), true) : !document.body.classList.contains("focus") && !$("pane-campo").classList.contains("active") ? (abrirAba("campo"), true) : false;
+      if (fechou && (document.querySelector(".modal-bg.open, .prelecao.open") || !$("cine").hidden || !$("pane-campo").classList.contains("active"))) armarVoltar();
+      else if (!fechou) history.back();
+    });
+    new MutationObserver(ms => { if (ms.some(m => m.target.classList.contains("open"))) armarVoltar(); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["class"] });
     function openDrawer(title, html, alto) {
+      armarVoltar();
       $("focusDrawer").style.maxHeight = alto || "46dvh";
       $("focusDrawerTitle").textContent = title;
       $("focusDrawerBody").innerHTML = html;
@@ -2309,17 +2542,7 @@ body.playing .ball-layer { z-index: 19; }
     }
     function closeDrawer() { $("focusDrawer").style.display = "none"; }
     $("focusDrawerClose").addEventListener("click", closeDrawer);
-    $("focusPlaysBtn").addEventListener("click", () => {
-      const list = allPlays().filter(p => p.mod === state.mode || (state.mode==="fut7" && p.mod==="futsal"));
-      openDrawer("📋 Jogadas ensaiadas", list.map(pl =>
-        `<div class="play-item ${pl.id===state.activePlayId?'active':''}" data-fplay="${pl.id}" style="cursor:pointer">
-           <div style="font-size:var(--fs-xs);color:#fca5a5;font-weight:900">${esc(pl.cat)}</div>
-           <div style="font-size:var(--fs-sm);font-weight:800;color:#fff">${esc(pl.name)}</div>
-         </div>`).join(""));
-      document.querySelectorAll("[data-fplay]").forEach(el => el.addEventListener("click", () => {
-        window._selPlay(el.dataset.fplay); closeDrawer(); sim.t = 0; startSim();
-      }));
-    });
+    $("focusPlaysBtn").addEventListener("click", abrirListaJogadas);
     $("focusPlayersBtn").addEventListener("click", () => {
       const bench = getBenchIds();
       const sel = selId ? getP(selId) : null;
@@ -2376,9 +2599,8 @@ body.playing .ball-layer { z-index: 19; }
     });
     $("recPreviewBtn").addEventListener("click", () => {
       if (rec.steps.length < 2) return toast("Capture pelo menos 2 etapas!");
-      const tmp = { id:"_tmp", name:"Preview", steps:rec.steps };
-      state.customPlays.push(tmp); state.activePlayId = "_tmp"; sim.t = 0; startSim();
-      setTimeout(() => { state.customPlays = state.customPlays.filter(x => x.id !== "_tmp"); }, 50);
+      const tmp = { id:"_tmp", mod:state.mode, form:curM().form, name:"Prévia da jogada", desc:"", custom:true, steps:rec.steps };
+      cineAbre(null, { pl: tmp });
     });
     $("recSaveBtn").addEventListener("click", () => {
       if (rec.steps.length < 2) return toast("Capture pelo menos 2 etapas!");
@@ -2386,7 +2608,7 @@ body.playing .ball-layer { z-index: 19; }
     });
     $("savePlayForm").addEventListener("submit", e => {
       e.preventDefault();
-      const np = { id:"cp_"+Date.now(), mod:state.mode, cat:$("spCat").value, name:$("spName").value.trim(), desc:$("spDesc").value.trim(), custom:true, keys:[], steps:rec.steps };
+      const np = { id:"cp_"+Date.now(), mod:state.mode, form:curM().form, cat:$("spCat").value, name:$("spName").value.trim(), desc:$("spDesc").value.trim(), custom:true, keys:[], steps:rec.steps };
       state.customPlays.unshift(np); state.activePlayId = np.id; rec.on = false; $("recBar").style.display="none";
       save(); closeModal("savePlayModal"); renderPlaybook(); toast("Jogada salva no Playbook!");
     });
@@ -2606,28 +2828,9 @@ body.playing .ball-layer { z-index: 19; }
 
     // PLAYBOOK & COBRADORES
     function renderPlaybook() {
-      const showAll = $("showAllPlays").checked;
-      const list = allPlays().filter(p => showAll || p.mod === state.mode || (state.mode==="fut7" && p.mod==="futsal"));
-      $("playbookList").innerHTML = list.map(pl => `
-        <div class="play-item ${pl.id===state.activePlayId?'active':''}" onclick="window._escolherJogada('${pl.id}')">
-          <div style="font-size:var(--fs-xs);color:var(--gold);font-weight:900">${pl.mod.toUpperCase()} • ${esc(pl.cat)}${pl.custom?" • CUSTOM":""}</div>
-          <div style="font-size:var(--fs-xs);font-weight:800">${esc(pl.name)}</div>
-          <div style="font-size:var(--fs-xs);color:var(--muted)">${esc(pl.desc)}</div>
-        </div>`).join("");
-      const ap = getPlay();
-      $("simPlayTitle").textContent = `Jogada: ${ap.name}`;
-      if (!(sim._step >= 0)) { const cap = $("playCaption"); cap.textContent = `${ap.cat}: ${ap.desc}`; } // legenda ociosa: o que a jogada ensina
+      $("playbookList").innerHTML = cardsJogadas($("showAllPlays").checked);
+      const ap = getPlay(); $("jogadaNome").textContent = ap.name; $("jogadaCat").textContent = catDe(ap);
     }
-    window._selPlay = id => {
-      stopSim(); state.activePlayId = id; sim.t = 0; applySimT(0); save(); renderPlaybook(); toast("Jogada selecionada!");
-    };
-    // Tocou numa jogada da lista: volta ao campo com o Play à vista (a lista fica abaixo do campo no celular)
-    window._escolherJogada = id => {
-      window._selPlay(id);
-      if (!$("pane-campo").classList.contains("active")) abrirAba("campo");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      if (window.ajustarCampo) window.ajustarCampo();
-    };
     $("showAllPlays").addEventListener("change", renderPlaybook);
 
     function renderPlan() {
@@ -3121,7 +3324,7 @@ body.playing .ball-layer { z-index: 19; }
     $("resetV7Btn").addEventListener("click", () => {
       if (!confirm("Restaurar padrões v7? Isso apaga elenco, jogadas e súmula atuais. Exporte um backup antes se quiser guardar.")) return;
       try { localStorage.setItem(KEY+"_antes_reset", JSON.stringify(state)); } catch {}
-      stopSim(); state = makeDefaultState(); save(); fillFormSelect(); renderAll(); toast("Padrões v7 restaurados!");
+      state = makeDefaultState(); save(); fillFormSelect(); renderAll(); toast("Padrões v7 restaurados!");
     });
 
     // MODO SOL & PRELEÇÃO
@@ -3134,19 +3337,8 @@ body.playing .ball-layer { z-index: 19; }
       $("prStage").appendChild(pWrap); $("prelecao").classList.add("open");
     });
 
-    function prNavPlay(dir) {
-      const list = allPlays().filter(p => p.mod === state.mode || (state.mode==="fut7" && p.mod==="futsal"));
-      if (!list.length) return;
-      let idx = list.findIndex(p => p.id === state.activePlayId);
-      idx = (idx + dir + list.length) % list.length;
-      window._selPlay(list[idx].id);
-      $("prSub").textContent = "Jogada: " + list[idx].name;
-      sim.t = 0; applySimT(0);
-    }
-    $("prPrevPlay").addEventListener("click", () => prNavPlay(-1));
-    $("prNextPlay").addEventListener("click", () => prNavPlay(1));
     $("prClose").addEventListener("click", () => { pHome.insertBefore(pWrap, pNext); $("prelecao").classList.remove("open"); });
-    $("prPlay").addEventListener("click", startSim);
+    $("prPlay").addEventListener("click", () => cineAbre(getPlay().id));
 
     // NAVEGAÇÃO
     function abrirAba(t, focar) {
@@ -3154,6 +3346,7 @@ body.playing .ball-layer { z-index: 19; }
       if (!b) return;
       document.querySelectorAll(".tab-btn").forEach(x => { x.classList.toggle("active", x===b); x.setAttribute("aria-selected", x===b ? "true" : "false"); });
       document.querySelectorAll(".pane").forEach(p => p.classList.toggle("active", p.id==="pane-"+t));
+      if (t !== "campo") armarVoltar();
       document.body.dataset.aba = t; // ferramentas do campo só aparecem na aba Campo (CSS)
       window.scrollTo(0, 0); // cada aba abre no topo, nunca no meio da anterior
       try { localStorage.setItem(KEY+"_aba", t); } catch {}
