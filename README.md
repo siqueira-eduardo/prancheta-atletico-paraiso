@@ -7,7 +7,7 @@ No ar: https://siqueira-eduardo.github.io/prancheta-atletico-paraiso/
 ## O que tem
 
 - **Campo**: Campo 11, Fut7 e Futsal 5, em tela cheia, com placar e relógio sempre à vista.
-- **Jogadas**: 28 jogadas animadas em metros de verdade, com rivais, passo a passo, ritmo real, função de cada atleta e GIF para o grupo. Dá para gravar as suas.
+- **Jogadas**: 67 jogadas em oito setores (Simples, Saída de jogo, Triangulações, Ataque, Contra-ataque, Pressão, Defesa e Bola parada), animadas em metros de verdade, com rivais, passo a passo, ritmo real, função de cada atleta e GIF para o grupo. Cada uma tem ficha com quando usar, o grito em campo, o erro comum e o treino. Dá para gravar as suas.
 - **Jogo**: um botão conduz a partida (1º tempo, intervalo, 2º tempo, fim). Gol, cartão e troca em 2 toques, minuto com acréscimo, rodízio que sugere a troca, rateio, histórico e números por atleta.
 - **Elenco**: chamada com um toque por atleta, texto pronto para o grupo, foto com enquadramento.
 - **Rivais** e campeonatos.

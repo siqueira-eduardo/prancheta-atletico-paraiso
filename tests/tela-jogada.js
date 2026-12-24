@@ -98,6 +98,23 @@ roda(async ({ p, c, n, chk, S }) => {
   await p.mouse.click(...xy);
   await p.waitForTimeout(300);
   chk("tocar no jogador mostra a função dele", /\(VOL\)/.test(await p.textContent("#cineFala h3")), await p.textContent("#cineFala h3"));
+  // setores e ficha
+  await p.click("#cineLista");
+  const st = await p.evaluate(() => ({ chips: [...document.querySelectorAll("#focusDrawerBody [data-jcat]")].map((x) => x.dataset.jcat), titulos: [...document.querySelectorAll("#focusDrawerBody .jg-setor h3")].map((x) => x.textContent) }));
+  chk("oito setores, nesta ordem", st.titulos.join() === "Simples,Saída de jogo,Triangulações,Ataque,Contra-ataque,Pressão,Defesa,Bola parada" && st.chips.join() === "Todas," + st.titulos.join(), st);
+  await p.click('#focusDrawerBody [data-jcat="Pressão"]');
+  const pr = await p.evaluate(() => [...document.querySelectorAll("#focusDrawerBody [data-jog]")].map((x) => x.dataset.jog));
+  chk("o filtro mostra só o setor", pr.length === 5 && pr.includes("p1") && !pr.includes("c7"), pr);
+  await p.click('#focusDrawerBody [data-jog="p1"]');
+  await p.click("#cineFicha");
+  await p.waitForTimeout(200);
+  const fi = await p.evaluate(() => { const d = document.getElementById("focusDrawer"); return { t: d.textContent, larga: d.scrollWidth > d.clientWidth + 1 }; });
+  chk("ficha completa e sem rolar de lado", ["Agora!", "Quando usar", "Erro comum", "Como treinar", "Klopp"].every((x) => fi.t.includes(x)) && !fi.larga, fi);
+  await p.goBack();
+  await p.waitForTimeout(200);
+  chk("voltar fecha só a ficha", await p.evaluate(() => document.getElementById("focusDrawer").style.display === "none" && !document.getElementById("cine").hidden));
+  await p.evaluate(() => window._jog.abre("cp_1"));
+  chk("jogada gravada não mostra ficha", await p.evaluate(() => document.getElementById("cineFicha").hidden));
   await p.evaluate(() => window._jog.abre("c11"));
   await p.waitForTimeout(200);
   await p.evaluate(() => window._jog.vai(1));

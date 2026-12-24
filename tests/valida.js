@@ -17,6 +17,11 @@ module.exports = function valida(Motor, j) {
     if (C.impedimento && passe && typeof A.e.quem === "number" && !reposicao) { const yR = s0.r.map(p => p[1]).sort((a, b) => a - b)[1], y = s0.n[e.quem][1]; if (y < C.H / 2 && y < yR - .3 && y < s0.b[1] - .1) err.push(`etapa ${k + 1}: ${e.quem} impedido por ${(yR - y).toFixed(1)} m`); }
     if (typeof A.e.quem === "number" && (K.tipo === "passe" && typeof e.quem === "number" || K.tipo === "chute")) { const lx = K.tipo === "chute" ? C.corte * .55 : C.corte;
       for (let t = t0 + .06; t < K.t - .08; t += .03) { const s = m.em(t); const i = s.r.findIndex((p, q) => q && dist(p, s.b) < lx); if (i > 0) { err.push(`etapa ${k + 1}: rival ${i} corta ${K.tipo === "chute" ? "o chute" : "o passe"} em ${t.toFixed(1)}s`); break; } } } });
+  // Rival é gente: não corre mais que um atleta, não fica dentro de um dos nossos e o goleiro não deixa a bola passar por dentro dele
+  { let r0 = null, vr = 0, qr = ""; for (let t = 0; t <= m.total + 1e-6; t += dt) { const s = m.em(t); if (r0) s.r.forEach((p, i) => { const v = dist(p, r0[i]) / dt; if (v > vr) { vr = v; qr = `rival ${i} na etapa ${s.k + 2}`; } }); r0 = s.r; }
+    if (vr > C.pico + .4) err.push(`rival corre a ${vr.toFixed(1)} m/s (${qr})`); }
+  m.K.forEach((K, k) => K.n.forEach((p, a) => K.r.forEach((q, b) => { if (dist(p, q) < C.perto * .28) err.push(`etapa ${k + 1}: função ${a} e rival ${b} no mesmo lugar`); })));
+  if (j.gol) { const u = m.K.length - 1; let g = 1e9; for (let t = m.soltura(u) + .04; t <= m.T[u] - .04; t += .02) { const s = m.em(t); g = Math.min(g, dist(s.r[0], s.b)); } if (g < C.gol * .16) err.push(`o chute passa a ${g.toFixed(1)} m do goleiro: ele pega`); }
   if (j.gol) { const f = m.K[m.K.length - 1].b; if (!(f[1] < 0 && Math.abs(f[0] - C.W / 2) < C.gol / 2 - .05)) err.push("diz gol e a bola não entra"); }
   if (j.meta && m.total > j.meta) err.push(`leva ${m.total.toFixed(1)} s (meta ${j.meta} s)`);
   if (j.recupera && m.T[j.recupera.etapa] > j.recupera.s) err.push(`recupera em ${m.T[j.recupera.etapa].toFixed(1)} s (meta ${j.recupera.s} s)`);
