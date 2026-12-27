@@ -74,11 +74,13 @@ const { servidor, placar, APARELHOS } = require("./apoio"),
                     k = (Math.max(a, b2) + 0.05) / (Math.min(a, b2) + 0.05);
                   if (k < 4.3) o.push(`contraste ${k.toFixed(1)} "${e.textContent.trim().slice(0, 24)}" ${e.id || e.className}`);
                 });
-              const escala = ["xs", "sm", "md", "lg", "xl", "2xl"].map((k) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--fs-" + k)));
+              const vale = (k) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(k)),
+                escala = ["xs", "sm", "md", "lg", "xl", "2xl"].map((k) => vale("--fs-" + k)),
+                placar = [1, 2, 3, 4].map((k) => vale("--pl-" + k)); // placar, relógio e camisa têm escala própria
               document.querySelectorAll(`#pane-${t} *`).forEach((e) => {
                 if (e.childElementCount || !e.textContent.trim() || !e.getClientRects().length || e.closest("svg,.pitch-wrap")) return;
                 const f = parseFloat(getComputedStyle(e).fontSize);
-                if (!escala.includes(f)) o.push(`letra ${f}px "${e.textContent.trim().slice(0, 20)}"`);
+                if (!(/Placar AP/.test(getComputedStyle(e).fontFamily) ? placar : escala).includes(f)) o.push(`letra ${f}px "${e.textContent.trim().slice(0, 20)}"`);
               });
               document.querySelectorAll(`#pane-${t} button, .tabs button`).forEach((e) => {
                 const r = e.getBoundingClientRect();

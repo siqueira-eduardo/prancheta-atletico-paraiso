@@ -629,53 +629,91 @@ body.cine-aberto { overflow: hidden; }
 #focusDrawerBody .lc-extra button, #focusDrawerBody .pj-lances button { min-height: 52px; font-size: var(--fs-md); font-weight: 800; }
 .sb-lances { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
 #pane-diajogo .sb-lances button { min-height: 48px; padding: 8px 14px; font-size: var(--fs-sm); }
+
+/* ================= VERSÃO 10 =================
+   Uma cor, um sentido: verde = vai (começar, entra, a favor, enviar); vermelho = contra, sai, apaga;
+   âmbar = atenção (dúvida, cartão amarelo); branco (marinho no sol) = está selecionado.
+   Dois raios (controle 10, folha 18). Uma letra só para números de placar, relógio e camisa. */
+@font-face { font-family: "Placar AP"; src: url(data:font/woff2;base64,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) format("woff2"); font-weight: 800; font-display: block; }
+:root { --pl-1: 24px; --pl-2: 34px; --pl-3: 60px; --pl-4: 108px; --placar: "Placar AP", "Arial Narrow", system-ui, sans-serif; --folha: #0a2450; --faixa: #01173e; --faixa-tx: #fff; --faixa-2: #b9c9e6; --faixa-bt: #0f2d61; --faixa-bo: #2a4c88; --ambar: #ffc233; --contra: #e01a22; --vai: #22c55e; --vai-tx: #052e16; --sai-tx: #ff8f88; }
+body.sun { --folha: #fff; --faixa: #fff; --faixa-tx: #01173e; --faixa-2: #334155; --faixa-bt: #e7ecf4; --faixa-bo: #94a3b8; --ambar: #9a5b00; --contra: #b91c1c; --vai: #15803d; --vai-tx: #fff; --sai-tx: #b91c1c; }
+.ic { width: 1.35em; height: 1.35em; flex: 0 0 auto; vertical-align: -.3em; } .ic.verm { color: var(--contra); } .ic.amar { color: #ffc233; } body.sun .ic.amar { color: #e0a100; } .ic.verde { color: var(--vai); }
+.so-leitor { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.btn-green { background: var(--vai); border-color: var(--vai); color: var(--vai-tx); } .btn-gold { background: transparent; border: 2px solid var(--text); color: var(--text); } body.sun .btn-gold { color: var(--text); }
+.btn-red { background: var(--contra); border-color: var(--contra); } .btn-tira { background: transparent; border-color: var(--border); color: var(--sai-tx); }
+
+/* Topo: listra do clube, o que vale agora, sol e menu; no tablet as abas entram na mesma linha */
+.topo { position: sticky; top: 0; z-index: 60; background: var(--card); border-bottom: 1px solid var(--border); }
+.topo::before { content: ""; display: block; height: 5px; background: repeating-linear-gradient(90deg, #c5020a 0 26px, #fff 26px 52px); } body.focus .topo { display: none; }
+.topbar, .topbar.recolhido { position: static; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 6px 10px; border: 0; background: none; }
+#hdrAgora { min-height: 48px; padding: 0; border: 0; background: none; text-align: left; font-weight: 400; } #hdrAgora strong { display: block; font-size: var(--fs-md); line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #hdrAgora small { font-size: var(--fs-sm); color: var(--muted); }
+.ag-n, .ag-r { font: 800 var(--pl-1)/1 var(--placar); } .ag-n b { font-size: var(--pl-2); } .ag-n i { font-style: normal; opacity: .6; margin: 0 5px; } .ag-r { margin-left: 14px; font-size: var(--pl-2); color: var(--ambar); } .ag-r.rodando { color: var(--vai); }
+.topbar .tool, .hdr-quick .tool { flex-direction: row; min-width: 48px; min-height: 48px; padding: 0 12px; justify-content: center; font-size: var(--fs-sm); } .hdr-quick #hdrToggle { display: inline-flex; } body.sun #sunBtn { background: var(--text); color: #fff; }
+@media (max-width: 640px) { .topbar { grid-template-columns: auto minmax(0, 1fr) auto; } .topbar > * { grid-column: auto; grid-row: 1; order: 0; } .topbar .hdr-quick { grid-column: 3; order: 0; } .hdr-quick .tt { display: none; } .hdr-quick .tool .ic { width: 24px; height: 24px; } }
+.tab-btn .ic { width: 22px; height: 22px; margin: 0; } .tab-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); } body.sun .tab-btn.active { color: #fff; }
+@media (min-width: 821px) {
+  .topo { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; } .topo::before { grid-column: 1 / -1; } .topbar { display: contents; }
+  .hdr-escudo { grid-column: 1; margin: 4px 0 4px 14px; } #hdrAgora { grid-column: 1; margin-left: 60px; } .hdr-escudo, #hdrAgora, .hdr-quick, .tabs { grid-row: 2; }
+  .topo { grid-template-columns: minmax(200px, auto) minmax(0, 1fr) auto; } .hdr-quick { grid-column: 3; padding-right: 14px; } .tabs { grid-column: 2; position: static; border: 0; background: none; justify-content: center; padding: 6px 10px; gap: 4px; }
+  .tab-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; border-radius: 10px; border-color: transparent; background: none; font-size: var(--fs-md); }
+}
+@media (min-width: 821px) and (max-width: 1240px) { .tab-btn { padding: 0 10px; font-size: var(--fs-sm); } .topbar .tt { display: none; } }
+@media (max-width: 820px) { .tabs { background: var(--card); } .tab-btn { background: none; border-color: transparent; } }
+
+/* Menos caixas: linhas no lugar de cartões dentro de cartões */
+.card { box-shadow: none; border-radius: 18px; padding: 14px; } .card-t { font-size: var(--fs-lg); line-height: 1.2; } .modal { border-radius: 18px; } button, input, select, textarea { border-radius: 10px; }
+.list { gap: 0; } .row { background: none; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; padding: 8px 2px; min-height: 52px; font-size: var(--fs-md); } .row.sel { background: var(--gold-soft); } .row button { min-width: 44px; } .rpos { background: none; color: var(--muted); font-size: var(--fs-sm); } body.sun .rpos { color: var(--muted); }
+.res-v, .res-e, .res-d, body.sun .res-v, body.sun .res-e, body.sun .res-d { font: 800 var(--pl-1)/1 var(--placar); color: var(--vai); } .res-e, body.sun .res-e { color: var(--muted); } .res-d, body.sun .res-d { color: var(--sai-tx); }
+.kpi { background: none; border: 0; border-left: 3px solid var(--border); border-radius: 0; text-align: left; padding: 2px 10px; } .kpi b { font: 800 var(--pl-2)/1 var(--placar); } .el-contas b { font: 800 var(--pl-2)/1 var(--placar); }
+.chip { border-radius: 10px; font-weight: 700; } .chip.active { background: var(--text); border-color: var(--text); color: var(--bg); } .subnav, #elencoChips, .jg-filtro { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -14px; padding-inline: 14px; scroll-padding: 14px; } .subnav { margin-inline: -12px; padding-inline: 12px; } .subnav::-webkit-scrollbar, #elencoChips::-webkit-scrollbar, .jg-filtro::-webkit-scrollbar { display: none; } .chips .chip { flex: 0 0 auto; }
+.falta-dado { margin: 0 0 10px; border: 0; } .falta-dado summary { color: var(--ambar); font-size: var(--fs-sm); min-height: 44px; }
+.avatar-sem, .psemfoto { font-family: var(--placar) !important; } .avatar-sem { font-size: var(--pl-1); }
+
+/* Folha de baixo: mesma cor do tema, fechar sempre no mesmo lugar e sem parecer perigo */
+#focusDrawer { position: fixed; inset: auto 0 0 0; max-height: 46dvh; overflow-y: auto; overscroll-behavior: contain; background: var(--folha); color: var(--text); border-top: 4px solid #c5020a; border-radius: 18px 18px 0 0; padding: 0 14px max(14px, env(safe-area-inset-bottom)); box-shadow: 0 -14px 40px rgba(0,0,0,.45); }
+.gv-topo { position: sticky; top: 0; z-index: 3; display: grid; grid-template-columns: auto minmax(0, 1fr) 48px; gap: 10px; align-items: center; margin: 0 -14px 8px; padding: 10px 14px; background: var(--folha); } .gv-topo strong { font-size: var(--fs-lg); line-height: 1.2; } #focusDrawerIco:empty { display: none; } #focusDrawerIco .ic { width: 28px; height: 28px; display: block; }
+.ic-gol { color: var(--vai); } .ic-cartao { color: #ffc233; } .ic-cartao.verm { color: var(--contra); }
+#focusDrawerClose { min-width: 48px; min-height: 48px; padding: 0; background: none; border-color: transparent; }
+#focusDrawer .jg-setor h3, #focusDrawer .jg-abre, .ficha, .jg-marca, .jg-marca-t, .pj-bloco, .pj-relogio { color: var(--text); } #focusDrawer .jg-setor > p, #focusDrawer .jg-abre small, #focusDrawer .jg-abre em, .jg-marca small { color: var(--muted); }
+#focusDrawer .jg-card { background: var(--card2); border-color: transparent; } #focusDrawer .jg-card.active { border-color: var(--text); } #focusDrawer .chip { background: var(--card2); color: var(--muted); border-color: var(--border); } #focusDrawer .chip.active { background: var(--text); color: var(--bg); }
+.lc-grid small { color: var(--muted); } .lc-grid b { font: 800 var(--pl-1)/1 var(--placar); color: var(--text); min-width: 38px; } #focusDrawerBody .lc-grid button { min-height: 56px; font-size: var(--fs-md); }
+@media (min-width: 821px) { #focusDrawer { max-width: 900px; margin: 0 auto; } }
+.toast { background: var(--text); color: var(--bg); border: 0; box-shadow: 0 6px 20px rgba(0,0,0,.4); } body.sun .toast { color: #fff; }
 </style>
 </head>
 <body class="focus">
 
-  <!-- TOPO -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-campo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M5 12h14"/><circle cx="12" cy="12" r="2.6"/><path d="M9 3v3h6V3M9 21v-3h6v3"/></symbol><symbol id="i-jogo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></symbol><symbol id="i-elenco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M16 5.2a3.5 3.5 0 0 1 0 6.1M18.5 15.4c1.7.7 2.7 2.2 3.1 4.6"/></symbol><symbol id="i-rivais" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol><symbol id="i-plano" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h6"/></symbol><symbol id="i-mais" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></symbol><symbol id="i-banco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h18M5 13V8h14v5M5 13v6M19 13v6M3 16h18"/></symbol><symbol id="i-formacao" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g fill="currentColor" stroke="none"><circle cx="12" cy="4.5" r="2.2"/><circle cx="6" cy="11" r="2.2"/><circle cx="18" cy="11" r="2.2"/><circle cx="8" cy="18.5" r="2.2"/><circle cx="16" cy="18.5" r="2.2"/></g></symbol><symbol id="i-desenhar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.2-4.6L16.6 4a2.2 2.2 0 0 1 3.2 3.2L8.4 18.7z"/><path d="M14.6 6l3.2 3.2"/></symbol><symbol id="i-jogadas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="18.5" r="2.5"/><path d="M8 18.5h6.5a3.4 3.4 0 0 0 0-6.8h-5a3.4 3.4 0 0 1 0-6.8H18M15 2l3.4 2.9L15 7.8"/></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.8v14.4L19 12z" fill="currentColor"/></symbol><symbol id="i-pausa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol><symbol id="i-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3L7 7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-troca" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4v15M4 15.5L7.5 19l3.5-3.5M16.5 20V5M13 8.5L16.5 5 20 8.5"/></symbol><symbol id="i-cartao" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="3.5" width="11" height="17" rx="1.6" fill="currentColor" stroke="none"/></symbol><symbol id="i-gol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.6l4 2.9-1.5 4.7h-5L8 10.5z" fill="currentColor"/><path d="M12 7.6V3M16 10.5l4.5-1.4M14.5 15.2l2.8 3.9M9.5 15.2l-2.8 3.9M8 10.5L3.5 9.1"/></symbol><symbol id="i-lixo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></symbol><symbol id="i-desfaz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5L4 9.5 8.5 14M4 9.5h10a5.2 5.2 0 0 1 0 10.5h-3"/></symbol><symbol id="i-refaz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 5L20 9.5 15.5 14M20 9.5H10a5.2 5.2 0 0 0 0 10.5h3"/></symbol><symbol id="i-caneta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 17c3.2-10 5.4-10.5 6.4-5.5s3 6 4.8.8 3.2-6.3 5.8-5.3"/></symbol><symbol id="i-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M9.5 5H19v9.5"/></symbol><symbol id="i-passe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19l2.5-2.5M10 14l2.5-2.5M15 9l4-4M11.5 5H19v7.5"/></symbol><symbol id="i-zona" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" stroke-dasharray="3.6 2.8"/></symbol><symbol id="i-tela" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12.5" rx="1.5"/><path d="M9 21h6M12 17v4"/></symbol><symbol id="i-envia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5V4M7.8 8L12 3.8 16.2 8M5 13v6.5h14V13"/></symbol><symbol id="i-ficha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></symbol><symbol id="i-taca" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5.5a5 5 0 0 1-10 0zM7 6H4c0 3 1.4 4.6 3.2 4.8M17 6h3c0 3-1.4 4.6-3.2 4.8M12 14.5V18M8 20.5h8M9.5 18h5"/></symbol><symbol id="i-soma" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-grava" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></symbol><symbol id="i-bandeira" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4l12.5 4.2L6 12.5"/></symbol><symbol id="i-trio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></symbol><symbol id="i-aviso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2.8 20h18.4zM12 10v4.5M12 17.2v.2"/></symbol><symbol id="i-edita" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.2-4.6L16.6 4a2.2 2.2 0 0 1 3.2 3.2L8.4 18.7z"/></symbol><symbol id="i-placa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M9 7V4h6v3M12 7v12"/></symbol><symbol id="i-capitao" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.8 8.6a5 5 0 1 0 0 6.8" stroke-width="2.6"/></symbol><symbol id="i-esq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-dir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-passes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="2.6"/><circle cx="18" cy="7" r="2.6"/><path d="M8.5 15l7-6" stroke-dasharray="3 2.4"/></symbol></svg>
+  <!-- TOPO: escudo, o que está valendo agora, sol e menu. No tablet as abas entram na mesma linha -->
+  <div class="topo">
   <header class="topbar">
-    <div class="brand">
-      <img src="escudo.png" alt="Escudo do Atlético Paraíso" width="36" height="47" />
-      <div class="brand-txt">
-        <h1>Prancheta Tática Pro<span class="h1-extra">, Atlético Paraíso 2027</span></h1>
-        <div class="brand-meta">
-          <span id="hdrCounts"></span>
-          <span id="hdrModeForm">Campo 11 • 4-4-2 Losango</span>
-          <span class="sig">Siqueira designer</span>
-        </div>
-      </div>
-    </div>
-    <div class="top-controls" id="hdrBody">
-      <div class="mod-switch" role="group" aria-label="Modalidade">
-        <button class="mod-btn active" data-mod="campo11" type="button">Campo 11</button>
-        <button class="mod-btn" data-mod="fut7" type="button">Fut7</button>
-        <button class="mod-btn" data-mod="futsal" type="button">Futsal 5</button>
-      </div>
-      <div class="hdr-grp hdr-hist" role="group" aria-label="Desfazer e refazer">
-        <button id="undoBtn" type="button" title="Desfazer (Ctrl+Z)"><span class="ti" aria-hidden="true">↶</span><span class="tt">Desfazer</span><span class="cnt" id="undoCnt" title="Ações que podem ser desfeitas">0</span></button>
-        <button id="redoBtn" type="button" title="Refazer (Ctrl+Y)"><span class="ti" aria-hidden="true">↷</span><span class="tt">Refazer</span><span class="cnt" id="redoCnt" title="Ações que podem ser refeitas">0</span></button>
-      </div>
-      <div class="hdr-grp hdr-tools" role="group" aria-label="Ferramentas">
-        <button id="prelecaoBtn" class="tool" type="button"><span class="ti" aria-hidden="true">📺</span><span class="tt">Preleção</span></button>
-        <button id="openAvulsoBtn" class="tool" type="button"><span class="ti" aria-hidden="true">＋</span><span class="tt">Avulso</span></button>
-      </div>
-    </div>
+    <img class="hdr-escudo" src="escudo.png" alt="" width="34" height="44" />
+    <h1 class="so-leitor">Prancheta Tática Pro, Atlético Paraíso 2027</h1>
+    <button id="hdrAgora" type="button"></button>
     <div class="hdr-quick">
-      <button id="sunBtn" class="tool" type="button" aria-pressed="false" title="Modo sol: mais contraste ao ar livre"><span class="ti" aria-hidden="true">☀️</span><span class="tt">Sol</span></button>
-      <button id="hdrToggle" class="tool" type="button" aria-expanded="false" aria-controls="hdrBody" title="Mostrar ou recolher o menu do topo"><span class="ti" aria-hidden="true">☰</span><span class="tt">Menu</span></button>
+      <button id="sunBtn" class="tool" type="button" aria-pressed="false" title="Modo sol: mais contraste ao ar livre"><svg class="ic" aria-hidden="true"><use href="#i-sol"/></svg><span class="tt">Sol</span></button>
+      <button id="hdrToggle" class="tool" type="button" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span class="tt">Menu</span></button>
     </div>
   </header>
+  <!-- Comandos que o Menu aciona -->
+  <div id="hdrBody" hidden>
+    <span id="hdrCounts"></span><span id="hdrModeForm"></span>
+    <button class="mod-btn active" data-mod="campo11" type="button">Campo 11</button><button class="mod-btn" data-mod="fut7" type="button">Fut7</button><button class="mod-btn" data-mod="futsal" type="button">Futsal 5</button>
+    <button id="undoBtn" type="button">Desfazer</button><button id="redoBtn" type="button">Refazer</button><span id="undoCnt"></span><span id="redoCnt"></span>
+    <button id="prelecaoBtn" type="button">Preleção</button><button id="openAvulsoBtn" type="button">Avulso</button>
+  </div>
 
   <!-- ABAS -->
   <nav class="tabs" role="tablist" aria-label="Abas da prancheta">
-    <button class="tab-btn active" data-tab="campo" type="button" role="tab" aria-selected="true" aria-controls="pane-campo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2z" fill="currentColor" stroke="none"/><path d="M12 3v4M21 9l-6 .2M18 20l-3.1-3.2M6 20l3.1-3.2M3 9l6 .2"/></svg><span class="tl">Campo</span></button>
-    <button class="tab-btn" data-tab="diajogo" type="button" role="tab" title="Dia de Jogo" aria-label="Dia de Jogo" aria-selected="false" aria-controls="pane-diajogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span class="tl">Jogo</span></button>
-    <button class="tab-btn" data-tab="elenco" type="button" role="tab" aria-selected="false" aria-controls="pane-elenco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M16 5.2a3.5 3.5 0 0 1 0 6.1M18.5 15.4c1.7.7 2.7 2.2 3.1 4.6"/></svg><span class="tl">Elenco</span></button>
-    <button class="tab-btn" data-tab="adversarios" type="button" role="tab" title="Adversários" aria-label="Adversários" aria-selected="false" aria-controls="pane-adversarios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><span class="tl">Rivais</span></button>
-    <button class="tab-btn" data-tab="taticas" type="button" role="tab" aria-selected="false" aria-controls="pane-taticas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h6"/></svg><span class="tl">Plano</span></button>
-    <button class="tab-btn" data-tab="mais" type="button" role="tab" aria-selected="false" aria-controls="pane-mais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg><span class="tl">Mais</span></button>
+    <button class="tab-btn active" data-tab="campo" type="button" role="tab" aria-selected="true" aria-controls="pane-campo"><svg class="ic" aria-hidden="true"><use href="#i-campo"/></svg><span class="tl">Campo</span></button>
+    <button class="tab-btn" data-tab="diajogo" type="button" role="tab" title="Dia de Jogo" aria-label="Dia de Jogo" aria-selected="false" aria-controls="pane-diajogo"><svg class="ic" aria-hidden="true"><use href="#i-jogo"/></svg><span class="tl">Jogo</span></button>
+    <button class="tab-btn" data-tab="elenco" type="button" role="tab" aria-selected="false" aria-controls="pane-elenco"><svg class="ic" aria-hidden="true"><use href="#i-elenco"/></svg><span class="tl">Elenco</span></button>
+    <button class="tab-btn" data-tab="adversarios" type="button" role="tab" title="Adversários" aria-label="Adversários" aria-selected="false" aria-controls="pane-adversarios"><svg class="ic" aria-hidden="true"><use href="#i-rivais"/></svg><span class="tl">Rivais</span></button>
+    <button class="tab-btn" data-tab="taticas" type="button" role="tab" aria-selected="false" aria-controls="pane-taticas"><svg class="ic" aria-hidden="true"><use href="#i-plano"/></svg><span class="tl">Plano</span></button>
+    <button class="tab-btn" data-tab="mais" type="button" role="tab" aria-selected="false" aria-controls="pane-mais"><svg class="ic" aria-hidden="true"><use href="#i-mais"/></svg><span class="tl">Mais</span></button>
   </nav>
+  </div>
 
   <div id="focusBar">
     <button id="focusMenuBtn" type="button" aria-label="Menu">☰</button>
@@ -684,10 +722,10 @@ body.cine-aberto { overflow: hidden; }
     <button id="focusPlaysBtn" type="button" aria-label="Jogadas">📋<span class="fb-txt"> Jogadas</span></button>
     <button id="focusPlacarBtn" type="button" aria-label="Placar e relógio. Toque para abrir o painel do jogo"><span class="fp-t" id="fpPer"></span><span class="fp-t">ATL</span><b id="fpH">0</b><span class="fp-x" aria-hidden="true">×</span><b id="fpA">0</b><span class="fp-t" id="fpOpp">ADV</span><span class="fp-clock" id="fpClock">00:00</span></button>
   </div>
-  <div id="focusDrawer" style="position:fixed;inset:auto 0 0 0;z-index:42;max-height:46dvh;overflow-y:auto;background:#01173e;border-top:2px solid #c5020a;border-radius:16px 16px 0 0;padding:12px;display:none">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-      <strong id="focusDrawerTitle" style="color:#fff"></strong>
-      <button id="focusDrawerClose" type="button" class="btn-red">✕ Fechar</button>
+  <div id="focusDrawer" role="dialog" aria-labelledby="focusDrawerTitle" style="display:none">
+    <div class="gv-topo"><span id="focusDrawerIco"></span>
+      <strong id="focusDrawerTitle"></strong>
+      <button id="focusDrawerClose" type="button" aria-label="Fechar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div id="focusDrawerBody"></div>
   </div>
@@ -702,7 +740,7 @@ body.cine-aberto { overflow: hidden; }
               <select id="formSelect" aria-label="Formação"></select>
             </div>
             <div style="display:flex;gap:5px;flex-wrap:wrap">
-              <button id="recStartBtn" class="btn-red" type="button">⏺ Gravar Jogada</button>
+              <button id="recStartBtn" class="btn-red" type="button"><svg class="ic" aria-hidden="true"><use href="#i-grava"/></svg> Gravar jogada</button>
             </div>
           </div>
 
@@ -807,7 +845,7 @@ body.cine-aberto { overflow: hidden; }
               <h2 class="card-t" style="cursor:pointer" onclick="document.getElementById('benchList').style.display=document.getElementById('benchList').style.display==='none'?'':'none'">Banco de Reservas ▾</h2>
               <div style="display:flex;gap:4px;align-items:center">
                 <span id="bnCnt" style="font-size:var(--fs-xs);color:var(--muted)"></span>
-                <button id="clearAvBtn" class="btn-red" type="button" style="display:none;padding:3px 7px;font-size:var(--fs-xs)">Limpar Av.</button>
+                <button id="clearAvBtn" class="btn-tira" type="button" style="display:none;padding:3px 7px;font-size:var(--fs-xs)">Limpar Av.</button>
               </div>
             </div>
             <div id="benchList" class="list"></div>
@@ -828,9 +866,9 @@ body.cine-aberto { overflow: hidden; }
         </div>
         <div id="elencoContas" class="el-contas" role="group" aria-label="Filtrar por presença"></div>
         <div class="linha-bt el-acoes">
-          <button id="enviarChamadaBtn" class="btn-gold" type="button">Enviar chamada</button>
+          <button id="enviarChamadaBtn" class="btn-green" type="button">Enviar chamada</button>
           <button id="novaChamadaBtn" type="button">Nova chamada</button>
-          <button id="clearAvElenco" class="btn-red" type="button" style="display:none">Limpar avulsos</button>
+          <button id="clearAvElenco" class="btn-tira" type="button" style="display:none">Limpar avulsos</button>
         </div>
         <div id="dupAlertElenco"></div>
         <div class="chips" id="elencoChips">
@@ -849,14 +887,14 @@ body.cine-aberto { overflow: hidden; }
       <div class="card">
         <div class="card-h">
           <h2 class="card-t">Adversários</h2>
-          <button id="newOppBtn" class="btn-gold" type="button">+ Novo Adversário</button>
+          <button id="newOppBtn" class="btn-gold" type="button">+ Rival</button>
         </div>
         <div id="oppGrid" class="g2"></div>
       </div>
       <div class="card" style="margin-top:10px">
         <div class="card-h">
           <h2 class="card-t">Campeonatos</h2>
-          <button id="newTournBtn" class="btn-gold" type="button">+ Novo Torneio</button>
+          <button id="newTournBtn" class="btn-gold" type="button">+ Campeonato</button>
         </div>
         <div id="tournList" class="list"></div>
       </div>
@@ -866,7 +904,7 @@ body.cine-aberto { overflow: hidden; }
     <section id="pane-taticas" class="pane">
       <div class="plano">
         <div class="card">
-          <div class="card-h"><h2 class="card-t">Preleção</h2><button id="abrirPrelecao" class="btn-green" type="button">▶ Abrir preleção</button></div>
+          <div class="card-h"><h2 class="card-t">Preleção</h2><button id="abrirPrelecao" class="btn-green" type="button"><svg class="ic" aria-hidden="true"><use href="#i-tela"/></svg> Abrir preleção</button></div>
           <p class="legenda">Três ideias curtas, uma para cada momento. É o que o time consegue levar para dentro de campo. O que você escrever fica salvo na hora.</p>
           <div class="fld"><label for="ptCom">Com a bola</label><textarea id="ptCom" data-pt="com" rows="2" maxlength="140"></textarea></div>
           <div class="fld"><label for="ptSem">Sem a bola</label><textarea id="ptSem" data-pt="sem" rows="2" maxlength="140"></textarea></div>
@@ -918,15 +956,15 @@ body.cine-aberto { overflow: hidden; }
               <div class="sb-tempo" id="clockTarget" aria-live="polite"></div>
               <button id="faseBtn" class="fase-bt" type="button"></button>
               <div class="sb-clock">
-                <button id="clkStartBtn" class="btn-green" type="button">▶ Continuar</button>
-                <button id="clkPauseBtn" type="button">⏸ Pausar</button>
+                <button id="clkStartBtn" class="btn-green" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Continuar</button>
+                <button id="clkPauseBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-pausa"/></svg> Pausar</button>
                 <button id="faseDesfaz" type="button" hidden>Foi engano, voltar</button>
               </div>
               <button id="sugAviso" class="sug-aviso" type="button" hidden></button>
               <div class="sb-lances" role="group" aria-label="Lances rápidos">
-                <button id="lanceAmarelo" type="button">🟨 Amarelo</button>
-                <button id="lanceVermelho" type="button">🟥 Vermelho</button>
-                <button id="lanceTroca" type="button">⇄ Troca</button>
+                <button id="lanceAmarelo" type="button"><svg class="ic amar" aria-hidden="true"><use href="#i-cartao"/></svg> Amarelo</button>
+                <button id="lanceVermelho" type="button"><svg class="ic verm" aria-hidden="true"><use href="#i-cartao"/></svg> Vermelho</button>
+                <button id="lanceTroca" type="button"><svg class="ic" aria-hidden="true"><use href="#i-troca"/></svg> Troca</button>
               </div>
             </div>
             <div class="sb-time">
@@ -955,7 +993,7 @@ body.cine-aberto { overflow: hidden; }
                 <div class="fld"><label for="evType">Lance</label><select id="evType"><option value="Gol">Gol</option><option value="Amarelo">Cartão amarelo</option><option value="Vermelho">Cartão vermelho</option></select></div>
                 <div class="fld"><label for="evAssist">Assistência (opcional)</label><select id="evAssist"></select></div>
               </div>
-              <button id="addEventBtn" class="btn-gold" type="button">Registrar</button>
+              <button id="addEventBtn" class="btn-green" type="button">Registrar</button>
             </details>
             <details class="dobra"><summary>Ajustar relógio e tempos</summary>
               <div class="linha-bt"><button id="clkMenosBtn" type="button">− 1 min</button><button id="clkPlusBtn" type="button">+ 1 min</button><button id="clkResetBtn" type="button">Zerar relógio</button></div>
@@ -1007,7 +1045,7 @@ body.cine-aberto { overflow: hidden; }
       <div class="card" style="margin-top:10px" data-sub="historico">
         <div class="card-h">
           <h2 class="card-t">Partidas salvas</h2>
-          <button id="saveMatchBtn" class="btn-gold" type="button">Encerrar e salvar partida</button>
+          <button id="saveMatchBtn" class="btn-green" type="button">Encerrar e salvar partida</button>
         </div>
         <div class="g2" style="margin-bottom:8px">
           <div class="fld"><label>Torneio desta partida</label><select id="matchTourn"></select></div>
@@ -1047,7 +1085,7 @@ body.cine-aberto { overflow: hidden; }
           </div>
           <textarea id="waText" rows="16" readonly style="font-family:ui-monospace,monospace;font-size:var(--fs-xs);width:100%"></textarea>
           <div style="display:flex;gap:6px;margin-top:8px">
-            <button id="shareWaBtn" class="btn-gold" type="button">Enviar texto</button>
+            <button id="shareWaBtn" class="btn-green" type="button">Enviar texto</button>
             <button id="copyWaBtn" type="button">Copiar texto</button>
           </div>
         </div>
@@ -1059,7 +1097,7 @@ body.cine-aberto { overflow: hidden; }
           </div>
           <div class="fld" id="czJogoBox" hidden><label for="czJogo">Partida</label><select id="czJogo"></select></div>
           <canvas id="pngPreview" role="img" aria-label="Prévia da imagem"></canvas>
-          <div class="linha-bt" style="margin-top:10px"><button id="sharePngBtn" class="btn-gold" type="button">Enviar imagem</button><button id="genPngBtn" type="button">Baixar</button></div>
+          <div class="linha-bt" style="margin-top:10px"><button id="sharePngBtn" class="btn-green" type="button">Enviar imagem</button><button id="genPngBtn" type="button">Baixar</button></div>
         </div>
       </div>
 
@@ -1068,7 +1106,7 @@ body.cine-aberto { overflow: hidden; }
         <div class="card" id="syncCard">
           <h2 class="card-t">Nuvem</h2>
           <p class="nv-frase" id="nvFrase" role="status"></p><p class="legenda" id="nvDet"></p>
-          <div class="linha-bt"><button id="syncStatus" class="btn-gold" type="button">Entrar com Google</button><button id="syncConferir" type="button">Conferir agora</button><button id="syncSair" type="button">Sair da conta</button></div>
+          <div class="linha-bt"><button id="syncStatus" class="btn-green" type="button">Entrar com Google</button><button id="syncConferir" type="button">Conferir agora</button><button id="syncSair" type="button">Sair da conta</button></div>
         </div>
         <div class="card">
           <h2 class="card-t">Cópias guardadas neste aparelho</h2>
@@ -1116,7 +1154,7 @@ body.cine-aberto { overflow: hidden; }
       <div class="fld"><label>Observação</label><textarea id="pmNote" rows="2"></textarea></div>
       <div class="m-act">
         <div style="display:flex;gap:5px">
-          <button id="pmPromote" type="button" class="btn-gold" style="display:none">★ Efetivar no Elenco</button>
+          <button id="pmPromote" type="button" class="btn-gold" style="display:none">Efetivar no elenco</button>
           <button id="pmDel" type="button" class="btn-red" style="display:none">Remover</button>
         </div>
         <div style="display:flex;gap:5px;margin-left:auto">
@@ -1192,7 +1230,7 @@ body.cine-aberto { overflow: hidden; }
       <div class="fld"><label>Descrição / Objetivo</label><textarea id="spDesc" rows="2"></textarea></div>
       <div class="m-act" style="justify-content:flex-end">
         <button type="button" onclick="closeModal('savePlayModal')">Cancelar</button>
-        <button type="submit" class="btn-red">Salvar no Playbook</button>
+        <button type="submit" class="btn-green">Salvar jogada</button>
       </div>
     </form>
   </div></div>
@@ -1201,7 +1239,7 @@ body.cine-aberto { overflow: hidden; }
   <!-- TELA DA JOGADA -->
   <div id="cine" class="cine" role="dialog" aria-modal="true" aria-labelledby="cineNome" hidden>
     <header class="cine-topo">
-      <button id="cineFechar" type="button" aria-label="Fechar a jogada">✕</button>
+      <button id="cineFechar" type="button" aria-label="Fechar a jogada"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
       <div><strong id="cineNome"></strong><span id="cineCat"></span></div>
       <button id="cineLista" type="button">Jogadas</button>
     </header>
@@ -1221,7 +1259,7 @@ body.cine-aberto { overflow: hidden; }
 
   <!-- PRELEÇÃO EM TELAS -->
   <div id="prelecao" class="prelecao" role="dialog" aria-modal="true" aria-label="Preleção">
-    <header class="pr-topo"><button id="prClose" type="button" aria-label="Fechar a preleção">✕</button><span id="prConta"></span><span id="prTempo" aria-label="Tempo de preleção"></span></header>
+    <header class="pr-topo"><button id="prClose" type="button" aria-label="Fechar a preleção"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button><span id="prConta"></span><span id="prTempo" aria-label="Tempo de preleção"></span></header>
     <main id="prPalco" class="pr-palco"></main>
     <footer class="pr-pe"><button id="prAnt" type="button" aria-label="Tela anterior">‹</button><button id="prProx" type="button">Próxima</button></footer>
   </div>
@@ -2113,6 +2151,7 @@ body.cine-aberto { overflow: hidden; }
       catch { try { localStorage.setItem(KEY, antes); } catch {} travado = false; return false; }
       location.reload(); return true;
     }
+    const ic = (n, c) => `<svg class="ic${c ? " " + c : ""}" aria-hidden="true"><use href="#i-${n}"/></svg>`; // um conjunto só de ícones, desenhado no mesmo traço
     function toast(m) {
       const el = $("toast"); el.textContent = m; el.classList.add("show");
       clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2300);
@@ -2130,7 +2169,7 @@ body.cine-aberto { overflow: hidden; }
       updateUndoUi();
     }
     function updateUndoUi() {
-      $("undoCnt").textContent = undoStack.length;
+      $("undoCnt").textContent = undoStack.length; document.querySelectorAll('[data-mn="undo"],[data-mn="redo"]').forEach(b => b.disabled = !(b.dataset.mn === "undo" ? undoStack : redoStack).length);
       $("redoCnt").textContent = redoStack.length;
       $("undoBtn").disabled = !undoStack.length;
       $("redoBtn").disabled = !redoStack.length;
@@ -2184,18 +2223,15 @@ body.cine-aberto { overflow: hidden; }
       const dups = findDupNumbers();
       const html = dups.map(([num, arr]) => `
         <div class="alert danger" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px">
-          <span>⚠️ Camisa duplicada <strong>#${esc(num)}</strong>: ${arr.map(x => esc(x.name)).join(", ")}</span>
-          <button class="btn-red" type="button" data-faz="_fixDup" data-com="${esc(num)}">Corrigir Camisa</button>
+          <span>Camisa repetida <strong>#${esc(num)}</strong>: ${arr.map(x => esc(x.name)).join(", ")}</span>
+          <button class="btn-red" type="button" data-faz="_fixDup" data-com="${esc(num)}">Corrigir camisa</button>
         </div>`).join("");
       $("dupAlertTop").innerHTML = html;
       // Dados sujos visíveis no Elenco: sem camisa e sem foto (o que não está certo aparece, não some)
       const semNum = elencoAtual().filter(p => numTxt(p) === "s/nº");
       const semFoto = elencoAtual().filter(p => !fotoDe(p));
-      const aviso = (semNum.length || semFoto.length) ? `
-        <div class="alert" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px">
-          <span>🧹 Dados a conferir:${semNum.length ? ` <strong>${semNum.length} sem camisa</strong> (${semNum.map(x => esc(x.name)).join(", ")})` : ""}${semNum.length && semFoto.length ? " •" : ""}${semFoto.length ? ` <strong>${semFoto.length} sem foto</strong>` : ""}</span>
-          ${semNum.length ? `<button class="btn-gold" type="button" data-faz="_editP" data-com="${esc(semNum[0].id)}">Corrigir ${esc(semNum[0].name)}</button>` : ""}
-        </div>` : "";
+      const faltam = [semNum.length && `${semNum.length} sem camisa`, semFoto.length && `${semFoto.length} sem foto`].filter(Boolean).join(" e ");
+      const aviso = faltam ? `<details class="dobra falta-dado"><summary>${faltam}</summary><div class="linha-bt">${[...new Set([...semNum, ...semFoto])].map(p => `<button type="button" data-faz="_editP" data-com="${esc(p.id)}">${esc(p.name)}</button>`).join("")}</div></details>` : "";
       $("dupAlertElenco").innerHTML = html + aviso;
     }
 
@@ -2329,7 +2365,7 @@ body.cine-aberto { overflow: hidden; }
         if (jogoComecou()) novoLance({ type: "Sub", text:`Saiu ${esc(getP(idB)?.name)} → Entrou ${esc(getP(idA)?.name)}` });
       }
       save(); renderAll();
-      toast(`⇄ ${esc(getP(idA)?.name)} ↔ ${esc(getP(idB)?.name)}`);
+      toast(`${getP(idA)?.name} e ${getP(idB)?.name}: troca feita`);
     }
 
     function clickSelect(pid) {
@@ -2504,7 +2540,7 @@ body.cine-aberto { overflow: hidden; }
         return `<div class="row ${p.isGuest?'avulso':''} ${pid===selId?'sel':''}" data-faz="_sel" data-com="${esc(pid)}">
           <span class="rpos">${slots[i].l}</span>
           <div class="rname">${esc(numTxt(p))} ${esc(p.name)} ${badgesHtml(p)}</div>
-          <button type="button" style="padding:2px 6px" data-faz="_editP" data-com="${esc(pid)}">✎</button>
+          <button type="button" data-faz="_editP" data-com="${esc(pid)}" aria-label="Editar">${ic("edita")}</button>
         </div>`;
       }).join("");
       $("benchList").innerHTML = bench.map(pid => {
@@ -2513,7 +2549,7 @@ body.cine-aberto { overflow: hidden; }
           <span class="rpos">${esc(p.pos)}</span>
           ${fotoDe(p)?`<img alt="" src="${esc(fotoDe(p))}" style="width:38px;height:38px;border-radius:8px;object-fit:cover;flex:0 0 auto" />`:`<span style="width:38px;height:38px;border-radius:8px;background:#123;display:flex;align-items:center;justify-content:center;font-weight:800;flex:0 0 auto">${esc(p.num||"?")}</span>`}
           <div class="rname">${esc(numTxt(p))} ${esc(p.name)} ${badgesHtml(p)}</div>
-          <button type="button" style="padding:2px 6px" data-faz="_editP" data-com="${esc(pid)}">✎</button>
+          <button type="button" data-faz="_editP" data-com="${esc(pid)}" aria-label="Editar">${ic("edita")}</button>
         </div>`;
       }).join("");
 
@@ -2883,13 +2919,6 @@ rotulo = [x, a, b]; } }
 
     // MODO CAMPO CHEIO
     $("focusMenuBtn").addEventListener("click", () => document.body.classList.remove("focus"));
-    const focusBtn = document.createElement("button");
-    focusBtn.type = "button"; focusBtn.className = "tool"; focusBtn.id = "campoCheioBtn";
-    focusBtn.innerHTML = '<span class="ti" aria-hidden="true">⛶</span><span class="tt">Campo cheio</span>';
-    focusBtn.addEventListener("click", () => { document.body.classList.add("focus"); window.scrollTo(0,0); });
-    document.querySelector(".hdr-tools").prepend(focusBtn); // primeira ferramenta do grupo
-
-
 
     // FOTO DO ATLETA: arrastar e aproximar até ficar no enquadramento das fotos do grupo (rosto no centro, ombros aparecendo)
     const corte = { img: null, z: 1, x: .5, y: .42 }; let _pmPhotoData = "", _pmTirar = false;
@@ -2923,8 +2952,8 @@ rotulo = [x, a, b]; } }
       else if (!fechou) history.back();
     });
     new MutationObserver(ms => { if (ms.some(m => m.target.classList.contains("open"))) armarVoltar(); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["class"] });
-    function openDrawer(title, html, alto) {
-      armarVoltar();
+    function openDrawer(title, html, alto, icone) {
+      armarVoltar(); $("focusDrawerIco").innerHTML = icone ? ic(icone, "ic-" + icone + (icone === "cartao" && /vermelho/.test(title) ? " verm" : "")) : "";
       $("focusDrawer").style.maxHeight = alto || "46dvh";
       $("focusDrawerTitle").textContent = title;
       $("focusDrawerBody").innerHTML = html;
@@ -3005,7 +3034,7 @@ rotulo = [x, a, b]; } }
 
     // ELENCO
     const LINHAS = [["Goleiros", ["GOL"]], ["Defesa", ["ZAG", "LD", "LE", "FIXO"]], ["Meio", ["VOL", "MEI", "ALA"]], ["Ataque", ["ATA", "PIVÔ"]], ["Posição a definir", null]];
-    const PRES = [["Confirmado", "✓", "vai"], ["Dúvida", "?", "em dúvida"], ["Ausente", "✕", "fora"]];
+    const PRES = [["Confirmado", ic("ok"), "vai"], ["Dúvida", "?", "em dúvida"], ["Ausente", ic("x"), "fora"]];
     const avatarHtml = (p, tam) => fotoDe(p) ? `<img class="avatar" alt="" src="${esc(fotoDe(p))}" width="${tam}" height="${tam}">` : `<span class="avatar avatar-sem" style="width:${tam}px;height:${tam}px">${esc(iniciais(p.name))}</span>`;
     function renderElenco() {
       const stSet = new Set(curM().starterIds), c = contagens(), todos = elencoFilter === "Cadastro", base = todos ? state.players : elencoAtual(), qt = k => base.filter(p => p.pres === k).length, t = torneioAtivo();
@@ -3120,10 +3149,10 @@ rotulo = [x, a, b]; } }
             if(!hs.length) return `<div style="font-size:var(--fs-xs);color:var(--muted);margin-bottom:8px">Sem confrontos registrados ainda.</div>`;
             const v=hs.filter(m=>m.scoreH>m.scoreA).length, e=hs.filter(m=>m.scoreH===m.scoreA).length, d=hs.length-v-e;
             return `<div style="font-size:var(--fs-xs);margin-bottom:8px"><strong>Confrontos: ${hs.length} • ${v}V ${e}E ${d}D</strong>
-              ${hs.slice(0,3).map(m=>`<div style="color:var(--muted)">${m.scoreH>m.scoreA?"🟢":m.scoreH===m.scoreA?"⚪":"🔴"} ${esc(m.date)} — Atlético ${esc(m.scoreH)}×${esc(m.scoreA)}${m.tournament?` • ${esc(m.tournament)}`:""}</div>`).join("")}</div>`; })()}
+              ${hs.slice(0,3).map(m=>`<div style="color:var(--muted)"><b class="res-${m.scoreH>m.scoreA?"v":m.scoreH===m.scoreA?"e":"d"}">${m.scoreH>m.scoreA?"V":m.scoreH===m.scoreA?"E":"D"}</b> ${esc(m.date)}, Atlético ${esc(m.scoreH)}×${esc(m.scoreA)}${m.tournament?` • ${esc(m.tournament)}`:""}</div>`).join("")}</div>`; })()}
           <div style="display:flex;gap:5px;flex-wrap:wrap">
-            <button class="btn-gold" type="button" data-faz="_selOpp" data-com="${esc(o.id)}">${o.id===state.activeOppId?'✓ Ativo':'Selecionar'}</button>
-            <button type="button" data-faz="_editOpp" data-com="${esc(o.id)}">✎ Editar</button>
+            <button class="btn-gold" type="button" data-faz="_selOpp" data-com="${esc(o.id)}">${o.id===state.activeOppId?'Próximo jogo':'Selecionar'}</button>
+            <button type="button" data-faz="_editOpp" data-com="${esc(o.id)}">Editar</button>
           </div>
         </div>`).join("");
     }
@@ -3132,17 +3161,17 @@ rotulo = [x, a, b]; } }
       $("tournList").innerHTML = ts.map(t => {
         const hs = (state.history||[]).filter(m => m.tournamentId === t.id);
         const v = hs.filter(m=>m.scoreH>m.scoreA).length, e = hs.filter(m=>m.scoreH===m.scoreA).length, d = hs.length-v-e;
-        return `<div class="row"><span class="rpos">🏆</span>
+        return `<div class="row"><span class="rpos">${ic("taca")}</span>
           <div class="rname"><strong>${esc(t.name)}</strong> <span style="color:var(--muted);font-size:var(--fs-xs)">${esc(t.year||"")} • ${MODES[t.mod]?.label||""}</span>
           <div style="font-size:var(--fs-xs);color:var(--muted)">${hs.length} ${hs.length===1?"jogo":"jogos"}${hs.length?` • ${v}V ${e}E ${d}D`:""}</div></div>
-          <button type="button" data-faz="_squadTourn" data-com="${esc(t.id)}">👥 Elenco (${(t.squadIds||[]).length})</button>
-          <button type="button" data-faz="_editTourn" data-com="${esc(t.id)}">✎</button>
-          <button type="button" data-faz="_delTourn" data-com="${esc(t.id)}">🗑</button></div>`;
+          <button type="button" data-faz="_squadTourn" data-com="${esc(t.id)}">Elenco (${(t.squadIds||[]).length})</button>
+          <button type="button" data-faz="_editTourn" data-com="${esc(t.id)}" aria-label="Editar ${esc(t.name)}">${ic("edita")}</button>
+          <button type="button" data-faz="_delTourn" data-com="${esc(t.id)}" aria-label="Apagar ${esc(t.name)}">${ic("lixo")}</button></div>`;
       }).join("") || `<div style="font-size:var(--fs-xs);color:var(--muted)">Nenhum torneio cadastrado.</div>`;
       const sel = $("matchTourn");
       if (sel) { sel.innerHTML = ts.map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join(""); sel.value = state.activeTournamentId || (ts[0]&&ts[0].id) || ""; }
       const f = $("histFilter");
-      if (f) { const cur = f.value; f.innerHTML = `<option value="">Todos os jogos</option>` + ts.map(t=>`<option value="t:${esc(t.id)}">🏆 ${esc(t.name)}</option>`).join("") + (state.opps||[]).map(o=>`<option value="o:${esc(o.id)}">🎯 vs ${esc(o.name)}</option>`).join(""); f.value = cur; }
+      if (f) { const cur = f.value; f.innerHTML = `<option value="">Todos os jogos</option>` + ts.map(t=>`<option value="t:${esc(t.id)}">${esc(t.name)}</option>`).join("") + (state.opps||[]).map(o=>`<option value="o:${esc(o.id)}">Contra ${esc(o.name)}</option>`).join(""); f.value = cur; }
     }
     window._editTourn = id => {
       const t = (state.tournaments||[]).find(x=>x.id===id);
@@ -3222,7 +3251,7 @@ rotulo = [x, a, b]; } }
     function renderPlan() {
       const pt = pontos(); document.querySelectorAll("[data-pt]").forEach(t => { if (document.activeElement !== t) t.value = pt[t.dataset.pt]; });
       const jg = jogadasPrelecao();
-      $("planoJogadas").innerHTML = jg.map(p => `<div class="pj-item"><img src="${miniDe(p)}" alt="" width="42" height="52"><div><strong>${esc(p.name)}</strong><small>${esc(catDe(p))}</small></div><button type="button" data-tiraj="${esc(p.id)}" aria-label="Tirar ${esc(p.name)} da preleção">✕</button></div>`).join("") + `<div class="linha-bt" style="margin-top:8px"><button type="button" id="escolherJogadas">${jg.length ? "+ Outra jogada" : "Escolher jogadas"}</button></div>` + (jg.length > 3 ? `<p class="legenda" style="margin-top:6px">Mais de três jogadas numa preleção costuma não fixar.</p>` : "");
+      $("planoJogadas").innerHTML = jg.map(p => `<div class="pj-item"><img src="${miniDe(p)}" alt="" width="42" height="52"><div><strong>${esc(p.name)}</strong><small>${esc(catDe(p))}</small></div><button type="button" data-tiraj="${esc(p.id)}" aria-label="Tirar ${esc(p.name)} da preleção">${ic("x")}</button></div>`).join("") + `<div class="linha-bt" style="margin-top:8px"><button type="button" id="escolherJogadas">${jg.length ? "+ Outra jogada" : "Escolher jogadas"}</button></div>` + (jg.length > 3 ? `<p class="legenda" style="margin-top:6px">Mais de três jogadas numa preleção costuma não fixar.</p>` : "");
       const stSet = new Set(curM().starterIds), alerts = [];
       $("takersGrid").innerHTML = COBR.map(([k, lbl]) => {
         const cur = state.plan.takers[k], cp = getP(cur);
@@ -3264,15 +3293,15 @@ rotulo = [x, a, b]; } }
     const botoesJog = (lista, acao) => `<div class="lc-grid">${lista.map(x => `<button type="button" data-lance="${acao}" data-id="${esc(x.p.id)}"><small>${esc(x.slot || x.p.pos)}</small><b>${esc(numTxt(x.p))}</b> ${esc(x.p.name)}${x.p.pres !== "Confirmado" ? ` <small>${esc(x.p.pres)}</small>` : ""}${jogoComecou() ? ` <small class="lc-min">${minDe(jogou(x.p.id))} min</small>` : ""}</button>`).join("")}</div>`;
     function abrirLance(tipo) {
       lance = { tipo, idSai: "", evId: "" };
-      if (tipo === "gol") openDrawer("⚽ Gol do Atlético: quem fez?", botoesJog(emCampo(), "autor") + `<div class="lc-extra"><button type="button" data-lance="semautor">Sem autor</button><button type="button" data-lance="fechar">Cancelar</button></div>`, "64dvh");
-      else if (tipo === "troca") openDrawer("⇄ Troca: quem sai?", botoesJog(emCampo(), "sai") + `<div class="lc-extra"><button type="button" data-lance="fechar">Cancelar</button></div>`, "64dvh");
-      else openDrawer(tipo === "amarelo" ? "🟨 Cartão amarelo: quem recebeu?" : "🟥 Cartão vermelho: quem recebeu?", botoesJog(emCampo(), "cartao") + `<div class="lc-extra"><button type="button" data-lance="fechar">Cancelar</button></div>`, "64dvh");
+      if (tipo === "gol") openDrawer("Gol do Atlético: quem fez?", botoesJog(emCampo(), "autor") + `<div class="lc-extra"><button type="button" data-lance="semautor">Sem autor</button><button type="button" data-lance="fechar">Cancelar</button></div>`, "64dvh", "gol");
+      else if (tipo === "troca") openDrawer("Troca: quem sai?", botoesJog(emCampo(), "sai") + `<div class="lc-extra"><button type="button" data-lance="fechar">Cancelar</button></div>`, "64dvh", "troca");
+      else openDrawer(tipo === "amarelo" ? "Cartão amarelo: quem recebeu?" : "Cartão vermelho: quem recebeu?", botoesJog(emCampo(), "cartao") + `<div class="lc-extra"><button type="button" data-lance="fechar">Cancelar</button></div>`, "64dvh", "cartao");
     }
     // Banco para escolher quem entra: primeiro os confirmados da mesma posição, depois os outros confirmados
     function quemEntra(p, titulo, sair) {
       lance = { tipo: "troca", idSai: p.id, evId: "" }; const l = (curForm().slots[curM().starterIds.indexOf(p.id)] || {}).l, nota = x => (x.pres === "Confirmado" ? 0 : x.pres === "Dúvida" ? 2 : 4) + (x.pos === l ? 0 : 1);
       const banco = getBenchIds().map(getP).filter(Boolean).sort((a, b) => nota(a) - nota(b));
-      openDrawer(titulo, banco.length ? botoesJog(banco.map(x => ({ p: x, slot: x.pos })), "entra") + `<div class="lc-extra"><button type="button" data-lance="fechar">${sair}</button></div>` : `<p style="color:#fff">Banco vazio.</p>`, "64dvh");
+      openDrawer(titulo, banco.length ? botoesJog(banco.map(x => ({ p: x, slot: x.pos })), "entra") + `<div class="lc-extra"><button type="button" data-lance="fechar">${sair}</button></div>` : `<p>Banco vazio.</p>`, "64dvh", "troca");
     }
     function registrarGol(p) {
       novoLance({ type: "Gol", player: p ? p.name : "", assist: "", text: p ? `Gol: ${esc(numTxt(p))} ${esc(p.name)}` : "Gol (sem autor)" });
@@ -3287,7 +3316,7 @@ rotulo = [x, a, b]; } }
       if (k === "autor" && p) {
         registrarGol(p);
         const outros = emCampo().filter(x => x.p.id !== p.id);
-        openDrawer(`⚽ Gol de ${p.name}! Teve assistência?`, botoesJog(outros, "assist") + `<div class="lc-extra"><button type="button" class="btn-gold" data-lance="fechar">Sem assistência</button><button type="button" class="btn-red" data-lance="desfazer">↶ Desfazer gol</button></div>`, "64dvh");
+        openDrawer(`Gol de ${p.name}! Teve assistência?`, botoesJog(outros, "assist") + `<div class="lc-extra"><button type="button" class="btn-gold" data-lance="fechar">Sem assistência</button><button type="button" class="btn-red" data-lance="desfazer">Desfazer gol</button></div>`, "64dvh", "gol");
         return;
       }
       if (k === "semautor") { registrarGol(null); closeDrawer(); toast("Gol registrado"); return; }
@@ -3306,7 +3335,7 @@ rotulo = [x, a, b]; } }
         novoLance({ type: t, player: p.name, assist: "", text: `${t}: ${esc(numTxt(p))} ${esc(p.name)}` });
         save(); renderDay(); closeDrawer(); toast(`Cartão ${t.toLowerCase()} para ${p.name}`); return;
       }
-      if (k === "sai" && p) { quemEntra(p, `⇄ Sai ${p.name}: quem entra?`, "Cancelar"); return; }
+      if (k === "sai" && p) { quemEntra(p, `Sai ${p.name}: quem entra?`, "Cancelar"); return; }
       if (k === "entra" && p && lance.idSai) { swapIds(lance.idSai, p.id); closeDrawer(); }
     });
     $("lanceAmarelo").addEventListener("click", () => abrirLance("amarelo"));
@@ -3352,7 +3381,7 @@ rotulo = [x, a, b]; } }
       if (!jogoComecou()) return `2 tempos de ${tempoMin()} min`;
       return `${NOME_PER[d.period]}, ${ac >= 0 ? "acréscimo de " + fmtClock(ac) : "faltam " + Math.ceil(-ac / 60) + " min"}${rel.rodando ? "" : ", parado"}`;
     }
-    const botaoFase = () => { const p = state.day.period; return p === "Fim" ? "Salvar partida e ver resumo" : p === "Intervalo" ? "▶ Começar o 2º tempo" : !jogoComecou() ? "▶ Começar o jogo" : p === "1ºT" ? "Encerrar o 1º tempo" : "Encerrar o jogo"; };
+    const botaoFase = () => { const p = state.day.period; return p === "Fim" ? "Salvar partida e ver resumo" : p === "Intervalo" ? "Começar o 2º tempo" : !jogoComecou() ? "Começar o jogo" : p === "1ºT" ? "Encerrar o 1º tempo" : "Encerrar o jogo"; };
     const faseUrgente = () => !emJogo() || !jogoComecou() ? "vai" : state.day.sec >= fimPer() ? "acabou" : "";
     function pintarRelogio() {
       const el = $("clockDisplay"); el.textContent = fmtClock(state.day.sec); el.classList.toggle("rodando", rel.rodando);
@@ -3364,7 +3393,16 @@ rotulo = [x, a, b]; } }
     $("faseBtn").addEventListener("click", avancarFase);
     $("faseDesfaz").addEventListener("click", voltarFase);
     // Mini-placar da tela cheia: placar e relógio sempre à vista, sem sair do campo
+    // O topo mostra o que vale agora: antes do jogo, o campeonato e quem vai; com a bola rolando, placar e relógio em todas as abas
+    function pintaAgora() {
+      const l = elencoAtual(), vao = l.filter(p => p.pres === "Confirmado").length, t = torneioAtivo(), d = state.day, h = jogoComecou()
+        ? `<span class="ag-n">ATL <b>${esc(d.scoreH)}</b><i>×</i><b>${esc(d.scoreA)}</b> ${esc((getOpp()?.name || "ADV").slice(0, 3).toUpperCase())}</span><b class="ag-r${rel.rodando ? " rodando" : ""}">${fmtClock(d.sec)}</b>`
+        : `<strong>${esc(t ? t.name : MODES[state.mode].label)}</strong><small>${l.length} atletas, ${vao} ${vao === 1 ? "vai" : "vão"}</small>`;
+      const b = $("hdrAgora"); if (b.dataset.h !== h) { b.dataset.h = h; b.innerHTML = h; b.setAttribute("aria-label", jogoComecou() ? "Jogo em andamento. Abrir gol, falta, troca e relógio" : "Abrir o elenco"); }
+    }
+    $("hdrAgora").addEventListener("click", () => jogoComecou() ? abrirPainelJogo() : abrirAba("elenco"));
     function pintarPlacarFoco() {
+      pintaAgora();
       $("fpH").textContent = state.day.scoreH; $("fpA").textContent = state.day.scoreA;
       $("fpOpp").textContent = (getOpp()?.name || "ADV").slice(0, 3).toUpperCase();
       const c = $("fpClock"); c.textContent = fmtClock(state.day.sec); c.classList.toggle("rodando", rel.rodando);
@@ -3375,13 +3413,13 @@ rotulo = [x, a, b]; } }
     function abrirPainelJogo() {
       const d = state.day, opp = esc(getOpp()?.name || "Adversário");
       const bloco = (nome, n, mais, menos, cls) => `<div class="pj-bloco"><span>${nome}</span><b>${esc(n)}</b><div class="pj-bt"><button type="button" data-pj="${menos}" aria-label="Tirar ${mais[0]==="f"?"falta":"gol"}">−</button><button type="button" class="${cls}" data-pj="${mais}">+ ${mais[0]==="f"?"Falta":"Gol"}</button></div></div>`;
-      openDrawer("⏱ Jogo", `<div class="pj-grid">
+      openDrawer("Jogo", `<div class="pj-grid">
           ${bloco("Atlético", d.scoreH, "gh+", "gh-", "btn-green")}${bloco(opp, d.scoreA, "ga+", "ga-", "btn-red")}
           ${bloco("Faltas Atlético", d.foulsH, "fh+", "fh-", "")}${bloco("Faltas " + opp, d.foulsA, "fa+", "fa-", "")}
         </div>
-        <div class="pj-relogio"><b id="pjClock">${fmtClock(d.sec)}</b><span id="pjTexto">${esc(textoFase())}</span>${emJogo() && jogoComecou() ? `<button type="button" data-pj="rel">${rel.rodando ? "⏸ Pausar" : "▶ Continuar"}</button>` : ""}</div>
+        <div class="pj-relogio"><b id="pjClock">${fmtClock(d.sec)}</b><span id="pjTexto">${esc(textoFase())}</span>${emJogo() && jogoComecou() ? `<button type="button" data-pj="rel">${rel.rodando ? ic("pausa") + " Pausar" : ic("play") + " Continuar"}</button>` : ""}</div>
         <button id="pjFase" class="fase-bt" type="button" data-pj="fase" data-u="${faseUrgente()}">${botaoFase()}</button>${podeVoltar() ? `<div class="pj-lances"><button type="button" data-pj="volta">Foi engano, voltar</button></div>` : ""}
-        <div class="pj-lances"><button type="button" data-pj="l-troca">⇄ Troca</button><button type="button" data-pj="l-amarelo">🟨 Amarelo</button><button type="button" data-pj="l-vermelho">🟥 Vermelho</button></div>`, "78dvh");
+        <div class="pj-lances"><button type="button" data-pj="l-troca">${ic("troca")} Troca</button><button type="button" data-pj="l-amarelo">${ic("cartao", "amar")} Amarelo</button><button type="button" data-pj="l-vermelho">${ic("cartao", "verm")} Vermelho</button></div>`, "78dvh", "jogo");
     }
     $("focusPlacarBtn").addEventListener("click", abrirPainelJogo);
     $("focusDrawerBody").addEventListener("click", e => {
@@ -3493,12 +3531,12 @@ rotulo = [x, a, b]; } }
         <div class="kpi"><b>${esc(gf)}×${esc(ga)}</b><span>Gols pró × contra</span></div>`;
       $("historyList").innerHTML = hist.map(m => `
         <div class="row">
-          <span class="rpos">${m.scoreH > m.scoreA ? "🟢" : m.scoreH === m.scoreA ? "⚪" : "🔴"}</span>
+          <span class="rpos res-${m.scoreH > m.scoreA ? "v" : m.scoreH === m.scoreA ? "e" : "d"}">${m.scoreH > m.scoreA ? "V" : m.scoreH === m.scoreA ? "E" : "D"}</span>
           <div class="rname"><strong>Atlético ${esc(m.scoreH)}×${esc(m.scoreA)} ${esc(m.opp)}</strong>
-            <div style="font-size:var(--fs-xs);color:var(--muted)">${esc(m.date)} • ${esc(m.modeLabel)}${m.tournament?` • 🏆 ${esc(m.tournament)}`:""}${m.events && m.events.length ? " • " + m.events.slice(0,4).map(ev => esc(decodificar(ev.text))).join(" · ") : ""}</div>
+            <div style="font-size:var(--fs-xs);color:var(--muted)">${esc(m.date)} • ${esc(m.modeLabel)}${m.tournament?` • ${esc(m.tournament)}`:""}${m.events && m.events.length ? " • " + m.events.slice(0,4).map(ev => esc(decodificar(ev.text))).join(" · ") : ""}</div>
           </div>
-          <button type="button" title="Resumo para o WhatsApp" aria-label="Resumo para o WhatsApp" data-faz="_resumoMatch" data-com="${esc(m.id)}">📤</button>
-          <button type="button" title="Apagar do histórico" aria-label="Apagar do histórico" data-faz="_delMatch" data-com="${esc(m.id)}">🗑</button>
+          <button type="button" title="Resumo para o WhatsApp" aria-label="Resumo para o WhatsApp" data-faz="_resumoMatch" data-com="${esc(m.id)}">${ic("envia")}</button>
+          <button type="button" title="Apagar do histórico" aria-label="Apagar do histórico" data-faz="_delMatch" data-com="${esc(m.id)}">${ic("lixo")}</button>
         </div>`).join("") || `<div style="font-size:var(--fs-xs);color:var(--muted)">Nenhuma partida salva ainda. No fim do jogo, toque em Encerrar o jogo e depois em Salvar partida.</div>`;
       renderStats(hist);
     }
@@ -3527,9 +3565,9 @@ rotulo = [x, a, b]; } }
         <div class="row">
           <span class="rpos">${i+1}º</span>
           <div class="rname"><strong>${esc(r.name)}</strong>
-            <div style="font-size:var(--fs-xs);color:var(--muted)">${r.games} jogo${r.games===1?"":"s"} • ${r.minutes} min${r.yellow?` • 🟨 ${r.yellow}`:""}${r.red?` • 🟥 ${r.red}`:""}</div>
+            <div style="font-size:var(--fs-xs);color:var(--muted)">${r.games} jogo${r.games===1?"":"s"} • ${r.minutes} min${r.yellow?` ${ic("cartao", "amar")} ${r.yellow}`:""}${r.red?` ${ic("cartao", "verm")} ${r.red}`:""}</div>
           </div>
-          <span style="font-size:var(--fs-xs);white-space:nowrap">⚽ <strong>${r.goals}</strong> &nbsp;🎯 <strong>${r.assists}</strong></span>
+          <span style="font-size:var(--fs-xs);white-space:nowrap"><strong>${r.goals}</strong> ${r.goals === 1 ? "gol" : "gols"}, <strong>${r.assists}</strong> assist.</span>
         </div>`).join("") || `<div style="font-size:var(--fs-xs);color:var(--muted)">Nenhuma partida salva ainda. Salva uma partida no histórico que a estatística aparece aqui.</div>`;
     }
     window._delMatch = id => {
@@ -3560,7 +3598,7 @@ rotulo = [x, a, b]; } }
     function mostrarResumo(m) {
       if (!m) return;
       resumoAtual = resumoPartida(m); resumoJogo = m;
-      openDrawer("🏁 Resumo da partida", `<textarea id="resumoTxt" readonly rows="9" style="width:100%;font-size:var(--fs-sm)">${esc(resumoAtual)}</textarea>
+      openDrawer("Resumo da partida", `<textarea id="resumoTxt" readonly rows="9" style="width:100%;font-size:var(--fs-sm)">${esc(resumoAtual)}</textarea>
         <div class="lc-extra"><button type="button" class="btn-green" data-res="img">Enviar imagem</button><button type="button" data-res="share">Enviar texto</button><button type="button" data-res="fechar">Fechar</button></div>`, "72dvh");
     }
     window._resumoMatch = id => mostrarResumo((state.history || []).find(x => x.id === id));
@@ -3595,7 +3633,7 @@ rotulo = [x, a, b]; } }
       state.day.scoreH = 0; state.day.scoreA = 0; state.day.foulsH = 0; state.day.foulsA = 0;
       Object.assign(state.day, { sec: 0, period: "1ºT", events: [], antes: "", ini2: null, ini3: null, faltas1: null });
       state.day.timePlayed = {}; state.day.timeBench = {};
-      save(); renderDay(); toast("Partida salva no histórico! 🏁");
+      save(); renderDay(); toast("Partida salva no histórico");
       mostrarResumo(state.history[0]);
     });
 
@@ -3608,12 +3646,12 @@ rotulo = [x, a, b]; } }
       $("matchPeriod").value = state.day.period; $("tempoMin").value = tempoMin();
       const lim = MODES[state.mode].foulLimit;
       const maxF = Math.max(state.day.foulsH, state.day.foulsA);
-      $("foulBanner").innerHTML = state.mode==="futsal" && maxF >= 6 ? `<div class="alert danger pulse-red">🚨 <strong>TIRO LIVRE 10m!</strong> (${state.day.foulsH}×${state.day.foulsA} faltas)</div>`
-        : state.mode==="futsal" && maxF === 5 ? `<div class="alert">⚠️ <strong>NO LIMITE (5ª falta)!</strong> Próxima falta gera tiro livre direto de 10m.</div>` : "";
+      $("foulBanner").innerHTML = state.mode==="futsal" && maxF >= 6 ? `<div class="alert danger pulse-red"><strong>Tiro livre de 10 m!</strong> (${state.day.foulsH}×${state.day.foulsA} faltas)</div>`
+        : state.mode==="futsal" && maxF === 5 ? `<div class="alert"><strong>No limite (5ª falta).</strong> A próxima vira tiro livre direto de 10 m.</div>` : "";
 
       const opts = elencoAtual().map(p => `<option value="${esc(p.id)}">${esc(numTxt(p))} ${esc(p.name)}</option>`).join("");
       $("evPlayer").innerHTML = opts; $("evAssist").innerHTML = `<option value="">— Nenhuma —</option>` + opts;
-      $("eventsLog").innerHTML = state.day.events.map((ev, i) => `<div class="ev"><b>${esc(minutoLance(ev))}</b><span>${{ Gol: "⚽", GolAdv: "⚽", Amarelo: "🟨", Vermelho: "🟥", Sub: "⇄" }[ev.type] || ""}</span><div>${esc(decodificar(ev.text))}</div><button type="button" data-evdel="${i}" aria-label="Apagar este lance">✕</button></div>`).join("") || `<p class="legenda">Os lances aparecem aqui: gols, cartões e trocas.</p>`;
+      $("eventsLog").innerHTML = state.day.events.map((ev, i) => `<div class="ev"><b>${esc(minutoLance(ev))}</b><span>${{ Gol: ic("gol", "verde"), GolAdv: ic("gol", "verm"), Amarelo: ic("cartao", "amar"), Vermelho: ic("cartao", "verm"), Sub: ic("troca") }[ev.type] || ""}</span><div>${esc(decodificar(ev.text))}</div><button type="button" data-evdel="${i}" aria-label="Apagar este lance">${ic("x")}</button></div>`).join("") || `<p class="legenda">Os lances aparecem aqui: gols, cartões e trocas.</p>`;
 
       const r = state.day.rateio;
       $("rtInsc").value=r.insc; $("rtTransp").value=r.transp; $("rtCampo").value=r.campo; $("rtOutros").value=r.outros; $("rtMode").value=r.mode; $("rtManual").value=r.manual;
@@ -3646,7 +3684,7 @@ rotulo = [x, a, b]; } }
     let _rodHtml = "";
     function renderRodizio() {
       const sug = sugestoes(), av = $("sugAviso"), total = Math.max(60, ...state.players.map(p => jogou(p.id)), state.day.sec);
-      av.hidden = !sug.length; av.textContent = sug.length === 1 ? "⇄ 1 troca sugerida" : `⇄ ${sug.length} trocas sugeridas`;
+      av.hidden = !sug.length; av.textContent = sug.length === 1 ? "1 troca sugerida" : `${sug.length} trocas sugeridas`;
       const col = (tit, ids) => `<section><h3 class="el-grupo">${tit}</h3>${ids.map(getP).filter(Boolean).map(p => `<div class="rod"><span>${esc(p.name)}</span><i><b style="width:${Math.min(100, jogou(p.id) / total * 100).toFixed(0)}%"></b></i><em>${minDe(jogou(p.id))} min</em></div>`).join("")}</section>`;
       const html = (sug.length ? sugHtml(sug) : "") + (jogoComecou() ? "" : `<p class="legenda">Os minutos contam sozinhos quando o jogo começa. Quem passar de ${esc(state.day.rotLimit)} min no banco aparece aqui com a troca pronta.</p>`) +
         `<div class="rod-cols">${col("Jogou menos: no banco", getBenchIds().filter(id => (getP(id) || {}).pres !== "Ausente").sort((a, b) => jogou(a) - jogou(b)))}${col("Em campo", [...curM().starterIds].sort((a, b) => jogou(b) - jogou(a)))}</div>`;
@@ -3946,14 +3984,6 @@ rotulo = [x, a, b]; } }
     });
     document.body.dataset.aba = "campo";
     document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => abrirAba(b.dataset.tab)));
-    // Cabeçalho recolhível (celular): começa recolhido; a escolha fica guardada
-    (function () {
-      const tb = document.querySelector(".topbar"), bt = $("hdrToggle");
-      let aberto = false; try { aberto = localStorage.getItem(KEY+"_hdr") === "1"; } catch {}
-      const aplicar = () => { tb.classList.toggle("recolhido", !aberto); bt.setAttribute("aria-expanded", aberto ? "true" : "false"); bt.querySelector(".tt").textContent = aberto ? "Fechar" : "Menu"; };
-      bt.addEventListener("click", () => { aberto = !aberto; try { localStorage.setItem(KEY+"_hdr", aberto ? "1" : "0"); } catch {} aplicar(); });
-      aplicar();
-    })();
     document.querySelector(".tabs").addEventListener("keydown", e => {
       if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
       const abas = [...document.querySelectorAll(".tab-btn")];
