@@ -2006,7 +2006,7 @@ body.focus .players-layer, body.focus .pitch-svg, body.focus .zones-svg, body.fo
     // Mudanças do Eduardo na Seletiva em 27/12/2026: sai Jonatas, entram sete, e Daniel Araújo é o Daniel atacante (não o Daniel Negão).
     // A marca fica nos dados, não no aparelho: se a nuvem trouxer uma versão antiga, o ajuste vale de novo.
     function atualizarSeletiva() {
-      const t = (state.tournaments||[]).find(x => x.id === "t_seletiva2027"), m = state.modes.campo11; if (!t || state.seletivaVer >= 2) return;
+      const t = (state.tournaments||[]).find(x => x.id === "t_seletiva2027"), m = state.modes.campo11; if (!t || state.seletivaVer >= 2 || rel.rodando) return; // com o jogo rolando, fica para a próxima abertura
       const por = n => state.players.find(p => p.name === n), sai = ["Jonatas","Daniel Negão"].map(por).filter(Boolean).map(p => p.id);
       t.squadIds = (t.squadIds||[]).filter(id => !sai.includes(id));
       [["Daniel","ATA"],["Lukas Honorato","ATA"],["Vitor Dantas","ATA"],["Henrique","MEI","Meia armador"],["Enrique","MEI","Meia armador"],["Waldin","MEI","Meia armador"],["Guilherme (Baia)","VOL","Volante"],["Negrete","LD","Lateral-direito"],["Cosmo B.","ZAG","Zagueiro"]].forEach(([n, pos, role]) => {
@@ -2014,10 +2014,11 @@ body.focus .players-layer, body.focus .pitch-svg, body.focus .zones-svg, body.fo
         p.pos = pos; p.posQ = false; if (role || p.role === "Posição a definir") p.role = role || "Atacante"; if (!t.squadIds.includes(p.id)) t.squadIds.push(p.id);
       });
       const jorge = por("Jorge Isidio"); if (jorge && jorge.pos === "A DEF") { jorge.pos = "MEI"; jorge.posQ = false; } // em conta nova ele nasce depois do ajuste antigo
-      // quem saiu e era titular dá a vaga a um reserva da seletiva, de preferência da mesma posição
-      const vagas = MODES.campo11.forms[m.form].slots;
-      if (state.activeTournamentId === t.id) sai.forEach(id => { const i = m.starterIds.indexOf(id); if (i < 0) return;
-        const livres = t.squadIds.map(getP).filter(p => p && !m.starterIds.includes(p.id) && p.pres !== "Ausente"), novo = livres.find(p => p.pos === vagas[i].l) || livres.find(p => p.pos === getP(id).pos) || livres[0]; if (novo) m.starterIds[i] = novo.id; });
+      // Titulares do Eduardo (27/12/2026): cada um vai para a vaga mais perto do seu lugar, em qualquer formação
+      const vagas = MODES.campo11.forms[m.form].slots, onze = [["Eugênio",50,90],["Carequinha",84,70],["Bruno",35,76],["Dioney",65,76],["Eduardo Siqueira",16,70],["Riquelme",48,58],["Guilherme (Baia)",68,50],["Biel",28,45],["Enrique",50,33],["Jó",36,16],["Daniel",64,16]].map(([n, x, y]) => ({ p: por(n), x, y }));
+      if (onze.every(o => o.p)) { const custo = (o, v) => (v.x - o.x) ** 2 + (v.y - o.y) ** 2 + (v.l === o.p.pos ? 0 : (v.l === "GOL") !== (o.p.pos === "GOL") ? 1e6 : 150);
+        for (let v = 0, mexeu = true; mexeu && v < 20; v++) { mexeu = false; for (let a = 0; a < 11; a++) for (let b = a + 1; b < 11; b++) if (custo(onze[a], vagas[b]) + custo(onze[b], vagas[a]) < custo(onze[a], vagas[a]) + custo(onze[b], vagas[b]) - .01) { [onze[a], onze[b]] = [onze[b], onze[a]]; mexeu = true; } }
+        m.starterIds = onze.map(o => o.p.id); }
       state.seletivaVer = 2; save();
     }
 
