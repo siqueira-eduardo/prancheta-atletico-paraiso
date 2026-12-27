@@ -32,6 +32,9 @@ roda(
     const par = (await p.locator("[data-sug]").first().getAttribute("data-sug")).split("|");
     await p.locator("[data-sug]").first().click();
     await p.clock.runFor(300);
+    chk("a troca abre a placa para o árbitro", (await p.isVisible("#placa")) && /\S/.test(await T("#plSai")) && /\S/.test(await T("#plEntra")), [await T("#plSai"), await T("#plEntra")]);
+    await p.click("#placaOk");
+    await p.clock.runFor(100);
     const st = await p.evaluate(() => JSON.parse(localStorage.getItem("ap2027_prancheta_v7")));
     chk(
       "troca sugerida aplicada e na súmula",
@@ -66,7 +69,7 @@ roda(
     const jt = await D();
     const soma = Object.values(jt.timePlayed).reduce((a, x) => a + x, 0);
     chk("intervalo não conta minuto jogado", Math.abs(soma / 11 - (46 + 20 / 60 + 10 + 1) * 60) < 100, soma / 11 / 60);
-    await p.locator("[data-evdel]").first().click();
+    await p.locator("#eventsLog [data-evdel]").first().click();
     await p.clock.runFor(200);
     chk("apagar lance também desce o placar", (await D()).scoreA === 1);
     await p.evaluate(() => document.querySelector('[data-sub="rodizio"]').click());

@@ -16,13 +16,14 @@ function espia() {
 async function percorre() {
   const tenta = f => { try { return f(); } catch { } }, toca = s => tenta(() => document.querySelector(s).click()), espera = ms => new Promise(r => setTimeout(r, ms));
   const s = tenta(() => JSON.parse(localStorage.getItem("ap2027_prancheta_v7"))) || {};
-  for (const b of ["#focusPlayersBtn", "#focusPlaysBtn", "#focusMenuBtn", "#focusPlacarBtn"]) { toca(b); await espera(5); toca("#focusDrawerClose"); }
+  for (const b of ["#focusPlayersBtn", "#focusFormBtn", "#focusMenuBtn", "#focusPlacarBtn"]) { toca(b); await espera(5); toca("#focusDrawerClose"); }
   document.body.classList.remove("focus");
   for (const t of ["diajogo", "elenco", "adversarios", "taticas", "mais", "campo"]) { toca(`.tab-btn[data-tab="${t}"]`); document.querySelectorAll(`#pane-${t} .subnav [data-sub], #pane-${t} .chip`).forEach(x => tenta(() => x.click())); }
   const um = l => (l || []).slice(-1)[0]?.id;
   for (const [f, id] of [["_editP", um(s.players)], ["_sel", um(s.players)], ["_editOpp", um(s.opps)], ["_selOpp", um(s.opps)], ["_squadTourn", um(s.tournaments)], ["_editTourn", um(s.tournaments)], ["_resumoMatch", um(s.history)], ["_togPay", um(s.players)]]) tenta(() => window[f](id));
   document.querySelectorAll(".modal.open").forEach(m => m.classList.remove("open"));
   for (const b of ["#toggleOppBtn", "#trocarJogadaBtn", "#verJogadaBtn", "#openAvulsoBtn", "#addEventBtn", "#shareWaBtn"]) { toca(b); await espera(5); }
+  toca(".pino:not(.opp)"); toca('[data-sb="troca"]'); toca('[data-lance="entra"]'); toca("#placaOk"); // atleta tocado e placa da troca
   tenta(() => window._score("h", 1)); toca("#focusDrawerClose");
   toca("#prelecaoBtn"); for (let i = 0; i < 9; i++) { document.querySelectorAll("button").forEach(b => /^(Próxima)$/.test(b.textContent.trim()) && tenta(() => b.click())); await espera(5); }
   return window.__furos;
