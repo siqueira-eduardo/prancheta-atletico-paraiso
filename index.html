@@ -2028,6 +2028,24 @@ body.cine-aberto { overflow: hidden; }
       save();
     }
 
+    // Mudanças do Eduardo na Seletiva em 27/12/2026: sai Jonatas, entram sete, e Daniel Araújo é o Daniel atacante (não o Daniel Negão).
+    // A marca fica nos dados, não no aparelho: se a nuvem trouxer uma versão antiga, o ajuste vale de novo.
+    function atualizarSeletiva() {
+      const t = (state.tournaments||[]).find(x => x.id === "t_seletiva2027"), m = state.modes.campo11; if (!t || state.seletivaVer >= 2) return;
+      const por = n => state.players.find(p => p.name === n), sai = ["Jonatas","Daniel Negão"].map(por).filter(Boolean).map(p => p.id);
+      t.squadIds = (t.squadIds||[]).filter(id => !sai.includes(id));
+      [["Daniel","ATA"],["Lukas Honorato","ATA"],["Vitor Dantas","ATA"],["Henrique","MEI","Meia armador"],["Enrique","MEI","Meia armador"],["Waldin","MEI","Meia armador"],["Guilherme (Baia)","VOL","Volante"],["Negrete","LD","Lateral-direito"],["Cosmo B.","ZAG","Zagueiro"]].forEach(([n, pos, role]) => {
+        let p = por(n); if (!p) { p = { id:"p_sel_"+n.toLowerCase().replace(/[^a-z]/g,""), name:n, num:"", alt:"", foot:"?", pres:"Confirmado", isGuest:false, isNew:true, note:"" }; state.players.push(p); }
+        p.pos = pos; p.posQ = false; if (role || p.role === "Posição a definir") p.role = role || "Atacante"; if (!t.squadIds.includes(p.id)) t.squadIds.push(p.id);
+      });
+      const jorge = por("Jorge Isidio"); if (jorge && jorge.pos === "A DEF") { jorge.pos = "MEI"; jorge.posQ = false; } // em conta nova ele nasce depois do ajuste antigo
+      // quem saiu e era titular dá a vaga a um reserva da seletiva, de preferência da mesma posição
+      const vagas = MODES.campo11.forms[m.form].slots;
+      if (state.activeTournamentId === t.id) sai.forEach(id => { const i = m.starterIds.indexOf(id); if (i < 0) return;
+        const livres = t.squadIds.map(getP).filter(p => p && !m.starterIds.includes(p.id) && p.pres !== "Ausente"), novo = livres.find(p => p.pos === vagas[i].l) || livres.find(p => p.pos === getP(id).pos) || livres[0]; if (novo) m.starterIds[i] = novo.id; });
+      state.seletivaVer = 2; save();
+    }
+
     function loadWithMigration() {
       try {
         const v7 = localStorage.getItem(KEY);
@@ -2268,7 +2286,7 @@ body.cine-aberto { overflow: hidden; }
 
     // Camisa: "#10" ou "s/nº" (nunca "#" solto); iniciais para quem ainda não tem foto (o número não repete)
     function numTxt(p) { const n = String(p.num == null ? "" : p.num).trim(); return n && n !== "?" ? "#" + n : "s/nº"; }
-    function iniciais(nome) { const w = String(nome || "?").trim().split(/\s+/).filter(Boolean); return ((w[0] || "?")[0] + (w.length > 1 ? w[w.length-1][0] : "")).toUpperCase(); }
+    function iniciais(nome) { const w = String(nome || "?").replace(/[^\p{L}\p{N}\s]/gu, "").trim().split(/\s+/).filter(Boolean); return ((w[0] || "?")[0] + (w.length > 1 ? w[w.length-1][0] : "")).toUpperCase(); }
     function badgesHtml(p) {
       let h = "";
       if (p.isGuest) h += `<span class="bdg b-av">AV</span>`;
@@ -3991,6 +4009,7 @@ rotulo = [x, a, b]; } }
     if (!localStorage.getItem(KEY+"_mig_seletiva_sem_repetido")) { const t = (state.tournaments||[]).find(x => x.id === "t_seletiva2027"); if (t) { const unicos = [...new Set(t.squadIds||[])]; if (unicos.length !== (t.squadIds||[]).length) { t.squadIds = unicos; save(); } } localStorage.setItem(KEY+"_mig_seletiva_sem_repetido","1"); }
     // Encaixa os titulares pela posição cadastrada UMA vez. Rodar em toda abertura desfazia as trocas feitas à mão.
     if (!localStorage.getItem(KEY+"_mig_escala_pos")) { assignByPosition(); save(); localStorage.setItem(KEY+"_mig_escala_pos","1"); }
+    atualizarSeletiva(); // depois do encaixe: a vaga de quem saiu já está na posição certa
     renderAll();
     // Se o app foi fechado com o jogo rodando, o relógio volta rodando e já com o tempo que passou
     if (rel.rodando && segReal() - state.day.sec > 7200) { rel = { rodando: false, inicio: 0, base: state.day.sec }; guardarRel(); setTimeout(() => toast(`O relógio tinha ficado ligado. Parei em ${fmtClock(state.day.sec)}`), 600); }
