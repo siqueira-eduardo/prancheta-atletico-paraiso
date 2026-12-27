@@ -15,7 +15,7 @@ Aplicado na prancheta: bloco inteiro desloca com a bola (sobe no ataque/contra-a
 desce defendendo, bascula pro lado), linhas compactadas nas jogadas.
 
 ## Setores e ficha
-As 67 jogadas estão em oito setores: Simples, Saída de jogo, Triangulações, Ataque, Contra-ataque, Pressão, Defesa e Bola parada.
+As 73 jogadas estão em oito setores: Simples, Saída de jogo, Triangulações, Ataque, Contra-ataque, Pressão, Defesa e Bola parada.
 Dentro do setor, a ordem vai da mais fácil para a mais difícil. `FICHAS`, no `index.html`, guarda de cada uma:
 `[setor, nível de 1 a 3, técnico ou vazio, quando usar, grito, erro comum, como treinar]`.
 O nome do técnico marca de onde veio o princípio. Os desenhos são nossos, para o nosso losango; nenhum é cópia de jogada dele.

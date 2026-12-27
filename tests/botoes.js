@@ -14,9 +14,9 @@ roda(async ({ p, chk, S }) => {
   await aba("campo");
   const seta = await p.evaluate(() => { const l = document.querySelector("#teleLayer line"), c = document.querySelector("#teleLayer polyline"); return [l.getAttribute("stroke"), l.getAttribute("x2"), l.getAttribute("marker-end"), c.getAttribute("points"), c.getAttribute("stroke")].join("|"); });
   chk("desenhos do campo iguais", seta === "#dc2626|30.5|url(#mk-dc2626)|1,1 5,5|#22d3ee", seta);
-  const linha = await toca("_sel"); chk("tocar na linha seleciona o atleta", await p.evaluate(id => document.querySelector(`.row.sel[data-com="${id}"]`) !== null, linha), linha); await toca("_sel", linha);
-  const antes = await p.evaluate(() => document.querySelectorAll(".row.sel").length), ed = await toca("_editP");
-  chk("o lápis abre o atleta certo e não seleciona a linha", await aberto("playerModal") && await p.inputValue("#pmId") === ed && await p.evaluate(() => document.querySelectorAll(".row.sel").length) === antes); await fecha("playerModal");
+  const linha = await toca("_sel"); chk("tocar no banco seleciona o atleta", await p.evaluate(id => document.querySelector(`[data-faz="_sel"][aria-pressed="true"]`)?.dataset.com === id && !document.getElementById("selBar").hidden, linha), linha); await toca("_sel", linha);
+  await aba("elenco"); const ed = await toca("_editP");
+  chk("editar abre o atleta certo", await aberto("playerModal") && await p.inputValue("#pmId") === ed); await fecha("playerModal"); await aba("campo");
   await toca("_fixDup"); chk("corrige camisa repetida", (await S()).players.filter(x => x.num === "77").length === 1);
 
   await aba("adversarios"); const ops = (await S()).opps;
