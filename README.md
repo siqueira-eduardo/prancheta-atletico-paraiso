@@ -20,6 +20,7 @@ No ar: https://siqueira-eduardo.github.io/prancheta-atletico-paraiso/
 | --- | --- |
 | `index.html` | O app inteiro |
 | `sw.js` | Uso sem internet |
+| [LICENCA-FONTE.txt](LICENCA-FONTE.txt) | Licença aberta (OFL) da letra do placar, um recorte da Saira Extra Condensed com outro nome, como a licença pede |
 | `tests/` | Testes. `node tests/todos.js` roda tudo em menos de 1 min |
 | [TATICAS.md](TATICAS.md) | Princípios das jogadas e as regras que o validador cobra |
 | [SINCRONIZACAO.md](SINCRONIZACAO.md) | Como a nuvem funciona |

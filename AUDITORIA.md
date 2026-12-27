@@ -1,11 +1,13 @@
 # O que é testado
 
-`node tests/todos.js` roda as doze baterias ao mesmo tempo, no perfil de um celular Android (Pixel 7) e de um tablet (Galaxy Tab S4), em Chromium de verdade. `TUDO=1 node tests/todos.js` mostra cada conferência.
+`node tests/todos.js` roda as treze baterias ao mesmo tempo, no perfil de um celular Android (Pixel 7) e de um tablet (Galaxy Tab S4), em Chromium de verdade. `TUDO=1 node tests/todos.js` mostra cada conferência.
 
 | Bateria | O que garante |
 | --- | --- |
-| `jogadas` | As 67 jogadas cumprem as regras do [TATICAS.md](TATICAS.md) e todas têm ficha completa |
-| `tela-jogada` | Jogadas gravadas antigas continuam iguais, GIF, botão voltar do aparelho, outra formação, setores e ficha |
+| `jogadas` | As 73 jogadas cumprem as regras do [TATICAS.md](TATICAS.md) e todas têm ficha completa |
+| `tela-jogada` | Em cada etapa das 73 jogadas a ação cabe na tela e nenhum rival some embaixo de um pino nosso. Jogadas gravadas antigas continuam iguais, GIF, botão voltar do aparelho, outra formação, setores e ficha |
+| `campo` | Tela do campo: arrastar, desenhar e desfazer, banco, formação, menu, gol, cartão, troca com a placa, gravador |
+| `seletiva` | Lista dos 23 da Seletiva, posições, nomes e troca de campeonato sem apagar ninguém |
 | `elenco` | Chamada, quem entra, foto que não some, importar backup e guardar a versão anterior |
 | `jogo` | Tempos, acréscimo, trocas, rodízio, faltas do futsal, relógio que segue certo ao fechar e reabrir |
 | `plano` | Plano salvo na hora e preleção em que cada tela cabe sem rolar |
