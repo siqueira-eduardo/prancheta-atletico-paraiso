@@ -20,10 +20,16 @@ roda(
       await p.evaluate(() => {
         const s = JSON.parse(localStorage.getItem("ap2027_prancheta_v7"));
         const q = [...document.querySelectorAll("#elencoContas b")].map((e) => +e.textContent);
-        return q.reduce((a, b) => a + b, 0) === s.players.length;
+        const t = s.tournaments.find((x) => x.id === s.activeTournamentId);
+        return q.reduce((a, b) => a + b, 0) === t.squadIds.length;
       }),
     );
-    chk("todos na lista", (await p.locator(".el-linha").count()) === s0.players.length);
+    const inscritos = s0.tournaments.find((x) => x.id === s0.activeTournamentId).squadIds;
+    const nomes = await p.locator(".el-linha strong").allTextContents();
+    chk("lista só quem está no campeonato", nomes.length === inscritos.length && !nomes.some((x) => ["Daniel Negão", "Ialisson", "Ronielson", "Jonatas"].includes(x)), nomes);
+    await p.click('[data-ef="Cadastro"]');
+    chk("o cadastro completo está a um toque", (await p.locator(".el-linha").count()) === s0.players.length);
+    await p.click('[data-ef="Todos"]');
     chk("sem rolagem lateral", await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     const alvo = await p.evaluate(() => {
       let m = 99;
@@ -60,7 +66,7 @@ roda(
     await p.waitForTimeout(300);
     chk(
       "nova chamada zera",
-      (await S()).players.every((x) => x.pres === "Dúvida"),
+      (await S()).players.filter((x) => inscritos.includes(x.id)).every((x) => x.pres === "Dúvida"),
     );
     // foto com enquadramento, inclusive de quem tem foto do grupo
     await p.locator(".el-linha", { hasText: "Enrique" }).first().locator(".el-abre").click();

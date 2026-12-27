@@ -838,7 +838,7 @@ body.cine-aberto { overflow: hidden; }
           <button class="chip" data-ef="Titulares" type="button">Titulares</button>
           <button class="chip" data-ef="Reservas" type="button">Banco</button>
           <button class="chip" data-ef="Avulsos" type="button">Avulsos</button>
-          <button class="chip" data-ef="Torneio" type="button">Do torneio ativo</button>
+          <button class="chip" data-ef="Cadastro" type="button">Todo o cadastro</button>
         </div>
         <div id="elencoBody"></div>
       </div>
@@ -2093,7 +2093,10 @@ body.cine-aberto { overflow: hidden; }
     // Jogada ativa: a escolhida, se for desta modalidade; senão a primeira da modalidade
     const getPlay = () => allPlays().find(p => p.id === state.activePlayId && p.mod === state.mode) || allPlays().find(p => p.mod === state.mode) || BASE_PLAYS[0];
     const getOpp = () => state.opps.find(o => o.id === state.activeOppId) || state.opps[0];
-    const getBenchIds = () => state.players.map(p => p.id).filter(id => !curM().starterIds.includes(id));
+    // ELENCO EM USO: com campeonato ativo na modalidade, o app inteiro mostra só os inscritos (e os avulsos do dia). Sem inscritos, vale o cadastro todo.
+    const torneioAtivo = () => (state.tournaments || []).find(t => t.id === state.activeTournamentId && (t.mod || "campo11") === state.mode && (t.squadIds || []).length);
+    function elencoAtual() { const t = torneioAtivo(); if (!t) return state.players; const vale = new Set([...t.squadIds, ...curM().starterIds]); return state.players.filter(p => p.isGuest || vale.has(p.id)); }
+    const getBenchIds = () => elencoAtual().map(p => p.id).filter(id => !curM().starterIds.includes(id));
 
     let travado = false; // ligado enquanto os dados são trocados: nada pode gravar por cima
     function gravar() { if (travado) return false; try { localStorage.setItem(KEY, JSON.stringify(state)); return true; } catch { if (Date.now() - (gravar.aviso || 0) > 20000) { gravar.aviso = Date.now(); toast("Sem espaço neste aparelho: a última mudança não foi salva. Exporte um backup em Mais"); } return false; } }
@@ -2186,8 +2189,8 @@ body.cine-aberto { overflow: hidden; }
         </div>`).join("");
       $("dupAlertTop").innerHTML = html;
       // Dados sujos visíveis no Elenco: sem camisa e sem foto (o que não está certo aparece, não some)
-      const semNum = state.players.filter(p => numTxt(p) === "s/nº");
-      const semFoto = state.players.filter(p => !fotoDe(p));
+      const semNum = elencoAtual().filter(p => numTxt(p) === "s/nº");
+      const semFoto = elencoAtual().filter(p => !fotoDe(p));
       const aviso = (semNum.length || semFoto.length) ? `
         <div class="alert" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px">
           <span>🧹 Dados a conferir:${semNum.length ? ` <strong>${semNum.length} sem camisa</strong> (${semNum.map(x => esc(x.name)).join(", ")})` : ""}${semNum.length && semFoto.length ? " •" : ""}${semFoto.length ? ` <strong>${semFoto.length} sem foto</strong>` : ""}</span>
@@ -2305,7 +2308,7 @@ body.cine-aberto { overflow: hidden; }
     // Tira atletas da escalação sem deslocar os outros: entra alguém da mesma posição, ou o primeiro do banco
     function tirarDaEscalacao(ids, mods, so) {
       Object.entries(state.modes).forEach(([mod, m]) => { if (mods && !mods.includes(mod)) return;
-        const slots = MODES[mod].forms[m.form].slots, livres = state.players.filter(p => !m.starterIds.includes(p.id) && !ids.includes(p.id) && (!so || so.includes(p.id)));
+        const slots = MODES[mod].forms[m.form].slots, base = mod === state.mode ? elencoAtual() : state.players, livres = base.filter(p => !m.starterIds.includes(p.id) && !ids.includes(p.id) && (!so || so.includes(p.id)));
         const tira = teste => { const k = livres.findIndex(teste); return k < 0 ? null : livres.splice(k, 1)[0]; };
         m.starterIds = m.starterIds.map((id, i) => { if (!ids.includes(id)) return id; const l = (slots[i] || {}).l, vai = p => p.pres !== "Ausente";
           const quem = tira(p => p.pos === l && vai(p)) || tira(vai) || tira(() => true); return quem ? quem.id : id; });
@@ -2489,9 +2492,9 @@ body.cine-aberto { overflow: hidden; }
     // LATERAL TITULARES / BANCO
     // Uma só conta para o app inteiro: topo, Elenco e banco usam os mesmos números
     function contagens() {
-      const fixos = state.players.filter(p => !p.isGuest).length, avs = state.players.length - fixos;
+      const l = elencoAtual(), fixos = l.filter(p => !p.isGuest).length, avs = l.length - fixos;
       const tit = curM().starterIds.length;
-      return { fixos, avs, total: state.players.length, tit, banco: getBenchIds().length };
+      return { fixos, avs, total: l.length, tit, banco: getBenchIds().length };
     }
     function renderSide() {
       const m = curM(), slots = curForm().slots, bench = getBenchIds();
@@ -3005,12 +3008,12 @@ rotulo = [x, a, b]; } }
     const PRES = [["Confirmado", "✓", "vai"], ["Dúvida", "?", "em dúvida"], ["Ausente", "✕", "fora"]];
     const avatarHtml = (p, tam) => fotoDe(p) ? `<img class="avatar" alt="" src="${esc(fotoDe(p))}" width="${tam}" height="${tam}">` : `<span class="avatar avatar-sem" style="width:${tam}px;height:${tam}px">${esc(iniciais(p.name))}</span>`;
     function renderElenco() {
-      const stSet = new Set(curM().starterIds), c = contagens(), qt = k => state.players.filter(p => p.pres === k).length;
-      $("elencoMeta").textContent = `${c.total} atletas: ${c.fixos} fixos${c.avs ? ` + ${c.avs} avulso(s)` : ""}, ${c.tit} titulares, ${c.banco} no banco`;
+      const stSet = new Set(curM().starterIds), c = contagens(), todos = elencoFilter === "Cadastro", base = todos ? state.players : elencoAtual(), qt = k => base.filter(p => p.pres === k).length, t = torneioAtivo();
+      $("elencoMeta").textContent = todos ? `Cadastro completo: ${state.players.length} atletas` : `${t ? t.name + ", " : ""}${c.total} atletas${c.avs ? ` (${c.avs} avulso${c.avs > 1 ? "s" : ""})` : ""}, ${c.tit} titulares e ${c.banco} no banco`;
       $("elencoContas").innerHTML = PRES.map(([k, , t]) => `<button type="button" data-ef="${k}" class="conta-${k === "Confirmado" ? "sim" : k === "Dúvida" ? "talvez" : "nao"}" aria-pressed="${elencoFilter === k}"><b>${qt(k)}</b> ${t === "vai" ? (qt(k) === 1 ? "vai" : "vão") : t}</button>`).join("");
-      document.querySelectorAll("#elencoChips .chip").forEach(x => { x.classList.toggle("active", x.dataset.ef === elencoFilter); if (x.dataset.ef === "Avulsos") x.hidden = !c.avs; });
-      const torneio = (state.tournaments || []).find(x => x.id === state.activeTournamentId), vale = { Todos: () => true, Titulares: p => stSet.has(p.id), Reservas: p => !stSet.has(p.id), Avulsos: p => p.isGuest, Torneio: p => torneio && (torneio.squadIds || []).includes(p.id) };
-      const list = state.players.filter(vale[elencoFilter] || (p => p.pres === elencoFilter)), usados = new Set();
+      document.querySelectorAll("#elencoChips .chip").forEach(x => { x.classList.toggle("active", x.dataset.ef === elencoFilter); if (x.dataset.ef === "Avulsos") x.hidden = !c.avs; if (x.dataset.ef === "Cadastro") x.hidden = !t || state.players.length === c.total; });
+      const vale = { Todos: () => true, Titulares: p => stSet.has(p.id), Reservas: p => !stSet.has(p.id), Avulsos: p => p.isGuest, Cadastro: () => true };
+      const list = base.filter(vale[elencoFilter] || (p => p.pres === elencoFilter)), usados = new Set();
       $("elencoBody").innerHTML = LINHAS.map(([nome, pos]) => { const l = list.filter(p => pos ? pos.includes(p.pos) : !usados.has(p.id)); l.forEach(p => usados.add(p.id)); if (!l.length) return "";
         return `<h3 class="el-grupo">${nome} <span>${l.filter(p => p.pres === "Confirmado").length} de ${l.length}</span></h3><div class="el-lista">` + l.map(p => `<div class="el-linha pres-${p.pres === "Ausente" ? "nao" : p.pres === "Dúvida" ? "talvez" : "sim"}" data-id="${esc(p.id)}">
           <button type="button" class="el-abre" aria-label="Abrir a ficha de ${esc(p.name)}">${avatarHtml(p, 46)}<span><strong>${esc(p.name)}</strong><small>${esc(numTxt(p))}, ${esc(p.pos === "A DEF" ? "posição a definir" : p.pos)}${stSet.has(p.id) ? ", titular" : ""}${p.isGuest ? ", avulso" : ""}</small></span></button>
@@ -3027,12 +3030,12 @@ rotulo = [x, a, b]; } }
     });
     // CHAMADA PARA O GRUPO: a lista numerada que todo time usa
     function textoChamada() {
-      const o = getOpp(), l = (t, k) => { const v = state.players.filter(p => p.pres === k); return v.length ? ["", `${t} (${v.length})*`, ...v.map((p, i) => `${i + 1}. ${p.name}${p.isGuest ? " (avulso)" : ""}`)] : []; };
+      const o = getOpp(), l = (t, k) => { const v = elencoAtual().filter(p => p.pres === k); return v.length ? ["", `${t} (${v.length})*`, ...v.map((p, i) => `${i + 1}. ${p.name}${p.isGuest ? " (avulso)" : ""}`)] : []; };
       return [`*CHAMADA: ATLÉTICO PARAÍSO${o ? " × " + o.name.toUpperCase() : ""}*`, ...(o && (o.date || o.loc) ? [[o.date && "📅 " + o.date, o.loc && "📍 " + o.loc].filter(Boolean).join("  ")] : []), ...l("✅ *Vão", "Confirmado"), ...l("❓ *Em dúvida", "Dúvida"), ...l("❌ *Fora", "Ausente")].join("\n");
     }
     async function enviarTexto(txt, msg) { if (navigator.share) { try { await navigator.share({ text: txt }); return; } catch (err) { if (err && err.name === "AbortError") return; } } copyStr(txt, msg); }
     $("enviarChamadaBtn").addEventListener("click", () => enviarTexto(textoChamada(), "Chamada copiada! Cole no WhatsApp"));
-    $("novaChamadaBtn").addEventListener("click", () => { if (!confirm("Começar uma chamada nova? Todo mundo volta para \"em dúvida\".")) return; state.players.forEach(p => { p.pres = "Dúvida"; }); elencoFilter = "Todos"; save(); renderAll(); toast("Chamada nova: marque quem confirmar"); });
+    $("novaChamadaBtn").addEventListener("click", () => { if (!confirm("Começar uma chamada nova? Todo mundo volta para \"em dúvida\".")) return; elencoAtual().forEach(p => { p.pres = "Dúvida"; }); elencoFilter = "Todos"; save(); renderAll(); toast("Chamada nova: marque quem confirmar"); });
 
     // MODAL EDITAR / NOVO / AVULSO
     window._editP = pid => {
@@ -3451,9 +3454,9 @@ rotulo = [x, a, b]; } }
     function calcRateio() {
       const r = state.day.rateio;
       const total = (Number(r.insc)||0) + (Number(r.transp)||0) + (Number(r.campo)||0) + (Number(r.outros)||0);
-      const list = r.mode==="conf" ? state.players.filter(p=>p.pres==="Confirmado")
-                 : r.mode==="conf_duv" ? state.players.filter(p=>p.pres!=="Ausente")
-                 : state.players.slice(0, Math.max(1, Number(r.manual)||1));
+      const list = r.mode==="conf" ? elencoAtual().filter(p=>p.pres==="Confirmado")
+                 : r.mode==="conf_duv" ? elencoAtual().filter(p=>p.pres!=="Ausente")
+                 : elencoAtual().slice(0, Math.max(1, Number(r.manual)||1));
       const div = r.mode==="manual" ? Math.max(1, Number(r.manual)||1) : Math.max(1, list.length);
       const cota = total / div;
       const pagos = list.filter(p => r.paid[p.id]).length;
@@ -3535,7 +3538,7 @@ rotulo = [x, a, b]; } }
       save(); renderHistory(); toast("Partida apagada do histórico");
     };
     $("histFilter").addEventListener("change", renderHistory);
-    $("matchTourn").addEventListener("change", e => { state.activeTournamentId = e.target.value; save(); });
+    $("matchTourn").addEventListener("change", e => { state.activeTournamentId = e.target.value; save(); renderAll(); });
     // RESUMO DA PARTIDA PARA O WHATSAPP: placar, gols com autor/assistência e minuto, cartões, trocas e minutos jogados
     const decodificar = t => String(t || "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
     function resumoPartida(m) {
@@ -3608,7 +3611,7 @@ rotulo = [x, a, b]; } }
       $("foulBanner").innerHTML = state.mode==="futsal" && maxF >= 6 ? `<div class="alert danger pulse-red">🚨 <strong>TIRO LIVRE 10m!</strong> (${state.day.foulsH}×${state.day.foulsA} faltas)</div>`
         : state.mode==="futsal" && maxF === 5 ? `<div class="alert">⚠️ <strong>NO LIMITE (5ª falta)!</strong> Próxima falta gera tiro livre direto de 10m.</div>` : "";
 
-      const opts = state.players.map(p => `<option value="${esc(p.id)}">${esc(numTxt(p))} ${esc(p.name)}</option>`).join("");
+      const opts = elencoAtual().map(p => `<option value="${esc(p.id)}">${esc(numTxt(p))} ${esc(p.name)}</option>`).join("");
       $("evPlayer").innerHTML = opts; $("evAssist").innerHTML = `<option value="">— Nenhuma —</option>` + opts;
       $("eventsLog").innerHTML = state.day.events.map((ev, i) => `<div class="ev"><b>${esc(minutoLance(ev))}</b><span>${{ Gol: "⚽", GolAdv: "⚽", Amarelo: "🟨", Vermelho: "🟥", Sub: "⇄" }[ev.type] || ""}</span><div>${esc(decodificar(ev.text))}</div><button type="button" data-evdel="${i}" aria-label="Apagar este lance">✕</button></div>`).join("") || `<p class="legenda">Os lances aparecem aqui: gols, cartões e trocas.</p>`;
 
@@ -3672,7 +3675,7 @@ rotulo = [x, a, b]; } }
       const bench = getBenchIds().map(getP).filter(Boolean);
       if (on("ban")) { lines.push(``, `*RESERVAS:*`); bench.filter(p=>!p.isGuest).forEach(p => lines.push(`• ${esc(numTxt(p))} ${esc(p.name)} (${esc(p.pos)})`)); }
       if (on("av") && bench.some(p=>p.isGuest)) { lines.push(``, `*AVULSOS:*`); bench.filter(p=>p.isGuest).forEach(p => lines.push(`• ${esc(numTxt(p))} ${esc(p.name)} (${esc(p.pos)}) [AV]`)); }
-      if (on("duv")) { const d = state.players.filter(p=>p.pres!=="Confirmado"); if (d.length) { lines.push(``, `*DÚVIDAS / AUSENTES:*`); d.forEach(p => lines.push(`• ${esc(p.name)} — ${esc(p.pres)}`)); } }
+      if (on("duv")) { const d = elencoAtual().filter(p=>p.pres!=="Confirmado"); if (d.length) { lines.push(``, `*DÚVIDAS / AUSENTES:*`); d.forEach(p => lines.push(`• ${esc(p.name)} — ${esc(p.pres)}`)); } }
       if (on("cob")) { const tk = state.plan.takers; lines.push(``, `*COBRADORES:* Cap: ${getP(tk.captain)?.name||'-'} | Pên: ${getP(tk.penalty)?.name||'-'} | EscD: ${getP(tk.cornerR)?.name||'-'} | EscE: ${getP(tk.cornerL)?.name||'-'}`); }
       if (on("rat")) { const {total,cota}=calcRateio(); lines.push(``, `*RATEIO:* Total R$ ${reais(total)} | R$ ${reais(cota)}/atleta`); }
       if (on("sum") && state.day.events.length) { lines.push(``, `*SÚMULA (${state.day.scoreH}×${state.day.scoreA}):*`); state.day.events.slice(0,8).forEach(e => lines.push(`• ${e.min} ${decodificar(e.text)}`)); }
