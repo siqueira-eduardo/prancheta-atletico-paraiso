@@ -682,6 +682,14 @@ body.focus .players-layer, body.focus .pitch-svg, body.focus .zones-svg, body.fo
 .cine #cineTocar { background: #22c55e; border-color: #22c55e; color: #052e16; } .cine button { background: #0f2d61; border-color: transparent; } .cine .seg { border-color: transparent; } .cine .cine-topo button { background: none; } .cine .cine-topo #cineLista { background: #0f2d61; } #cineFixa { display: none; }
 .ficha dl > div { border-color: var(--border); } .ficha dt { color: var(--muted); }
 @media (orientation: landscape) and (min-width: 821px) and (min-height: 560px) { .cine { grid-template-columns: minmax(0, 1fr) clamp(380px, 100vw - 96dvh, 470px); } .cine { grid-template-areas: "campo topo" "campo lado"; grid-template-rows: auto minmax(0, 1fr); } .cine-lado { padding: 4px 14px 14px; } .cine-topo { border-left: 4px solid #c5020a; } .cine-lado { border-left: 4px solid #c5020a; } #cineFixa { display: block; margin-top: 8px; } #cineFixa .ficha { color: #fff; } #cineFixa .ficha dt { color: #b9c9e6; } #cineFixa .ficha dl > div { border-color: #23447d; } .cine #cineFicha { display: none; } body.cine-aberto #focusDrawer { inset: 0 0 0 auto; width: clamp(380px, 100vw - 96dvh, 470px); max-height: none !important; border-radius: 0; border-top: 0; border-left: 4px solid #c5020a; margin: 0; } body.cine-aberto #focusVeu { background: none; } }
+
+/* ABA JOGO: relógio e placar legíveis de braço esticado; no tablet a súmula fica ao lado */
+.jogo-duas { display: grid; gap: 12px; margin-bottom: 10px; } .sb-card { text-align: center; } .sb-card .clock-num { font: 800 var(--pl-3)/1 var(--placar); color: var(--muted); } .sb-card .clock-num.rodando { color: var(--vai); } .sb-tempo { font-weight: 700; margin: 4px 0 6px; } .sb-card .sb-centro { border: 0 !important; padding: 0 !important; }
+.scoreboard { grid-template-columns: 1fr 1fr !important; gap: 14px; padding: 0; background: none; border: 0; align-items: start; } .pl-time { display: grid; gap: 8px; justify-items: stretch; min-width: 0; } .pl-nome { font-size: var(--fs-md); font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .score-num { font: 800 var(--pl-4)/.86 var(--placar); }
+#pane-diajogo .pl-time .btn-gol { min-height: 60px; font-size: var(--fs-lg); font-weight: 800; } #pane-diajogo .btn-red.btn-gol { background: transparent; border: 2px solid var(--contra); color: var(--sai-tx); } #pane-diajogo .pl-time .btn-menos { background: none; border-color: transparent; color: var(--muted); font-size: var(--fs-sm); font-weight: 600; }
+.pl-faltas { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; font-size: var(--fs-sm); color: var(--muted); } .pl-faltas strong { font: 800 var(--pl-1)/1 var(--placar); color: var(--text); } #pane-diajogo .pl-faltas button { min-height: 48px; padding: 0; font-size: var(--fs-lg); }
+.sb-card .fase-bt { min-height: 60px; margin-top: 16px; font-size: var(--fs-lg); } .fase-bt[data-u="vai"] { background: var(--vai); border-color: var(--vai); color: var(--vai-tx); } .sb-lances { display: grid; grid-template-columns: repeat(3, 1fr); } #pane-diajogo .sb-lances button { min-height: 54px; padding: 4px; } .sug-aviso { background: var(--ambar) !important; border-color: var(--ambar); color: #1a1300 !important; } body.sun .sug-aviso { color: #fff !important; }
+#pane-diajogo .jogo-duas > [data-sub] { max-width: 640px; } @media (min-width: 821px) { #pane-diajogo .jogo-duas:has(> .sb-card:not([hidden])) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } #pane-diajogo .jogo-duas > [data-sub] { max-width: none; } #pane-diajogo > .subnav { justify-content: center; } }
 </style>
 </head>
 <body class="focus">
@@ -857,63 +865,38 @@ body.focus .players-layer, body.focus .pitch-svg, body.focus .zones-svg, body.fo
         <button class="chip" type="button" role="tab" data-sub="historico">Histórico</button>
         <button class="chip" type="button" role="tab" data-sub="estatisticas">Estatísticas</button>
       </div>
-      <div class="g2" style="margin-bottom:10px">
+      <div class="jogo-duas">
         <!-- PLACAR / CRONÔMETRO / FALTAS -->
         <div class="card sb-card" data-sub="placar">
-          <div class="card-h">
-            <h2 class="card-t">Placar</h2>
-          </div>
           <div id="foulBanner"></div>
+          <div class="sb-centro">
+            <div class="clock-num" id="clockDisplay">00:00</div>
+            <div class="sb-tempo" id="clockTarget" aria-live="polite"></div>
+          </div>
           <div class="scoreboard">
-            <div class="sb-time">
-              <div class="sb-nome" style="color:var(--gold)">ATLÉTICO PARAÍSO</div>
+            <div class="pl-time">
+              <div class="pl-nome">Atlético</div>
               <div class="score-num" id="scoreHome">0</div>
-              <div class="sb-acoes">
-                <button class="btn-menos" type="button" aria-label="Tirar gol do Atlético" onclick="window._score('h',-1)">−</button>
-                <button class="btn-green btn-gol" type="button" aria-label="Gol do Atlético" onclick="window._score('h',1)">+Gol</button>
-              </div>
-              <div class="sb-rotulo">Faltas</div>
-              <div class="sb-faltas">
-                <button type="button" aria-label="Tirar falta do Atlético" onclick="window._foul('h',-1)">−</button>
-                <strong id="foulsHome">0</strong>
-                <button type="button" aria-label="Falta do Atlético" onclick="window._foul('h',1)">+</button>
-              </div>
+              <button class="btn-green btn-gol" type="button" aria-label="Gol do Atlético" onclick="window._score('h',1)">Gol</button>
+              <button class="btn-menos" type="button" aria-label="Tirar gol do Atlético" onclick="window._score('h',-1)">Tirar gol</button>
+              <div class="pl-faltas"><button type="button" aria-label="Tirar falta do Atlético" onclick="window._foul('h',-1)">−</button><span><strong id="foulsHome">0</strong> faltas</span><button type="button" aria-label="Falta do Atlético" onclick="window._foul('h',1)">+</button></div>
             </div>
-            <div class="sb-centro">
-              <div class="clock-num" id="clockDisplay">00:00</div>
-              <div class="sb-tempo" id="clockTarget" aria-live="polite"></div>
-              <button id="faseBtn" class="fase-bt" type="button"></button>
-              <div class="sb-clock">
-                <button id="clkStartBtn" class="btn-green" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Continuar</button>
-                <button id="clkPauseBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-pausa"/></svg> Pausar</button>
-                <button id="faseDesfaz" type="button" hidden>Foi engano, voltar</button>
-              </div>
-              <button id="sugAviso" class="sug-aviso" type="button" hidden></button>
-              <div class="sb-lances" role="group" aria-label="Lances rápidos">
-                <button id="lanceAmarelo" type="button"><svg class="ic amar" aria-hidden="true"><use href="#i-cartao"/></svg> Amarelo</button>
-                <button id="lanceVermelho" type="button"><svg class="ic verm" aria-hidden="true"><use href="#i-cartao"/></svg> Vermelho</button>
-                <button id="lanceTroca" type="button"><svg class="ic" aria-hidden="true"><use href="#i-troca"/></svg> Troca</button>
-              </div>
-            </div>
-            <div class="sb-time">
-              <div class="sb-nome" style="color:var(--muted)" id="scoreAwayName">ADVERSÁRIO</div>
+            <div class="pl-time">
+              <div class="pl-nome" id="scoreAwayName">Adversário</div>
               <div class="score-num" id="scoreAway">0</div>
-              <div class="sb-acoes">
-                <button class="btn-menos" type="button" aria-label="Tirar gol do adversário" onclick="window._score('a',-1)">−</button>
-                <button class="btn-red btn-gol" type="button" aria-label="Gol do adversário" onclick="window._score('a',1)">+Gol</button>
-              </div>
-              <div class="sb-rotulo">Faltas</div>
-              <div class="sb-faltas">
-                <button type="button" aria-label="Tirar falta do adversário" onclick="window._foul('a',-1)">−</button>
-                <strong id="foulsAway">0</strong>
-                <button type="button" aria-label="Falta do adversário" onclick="window._foul('a',1)">+</button>
-              </div>
+              <button class="btn-red btn-gol" type="button" aria-label="Gol do adversário" onclick="window._score('a',1)">Gol</button>
+              <button class="btn-menos" type="button" aria-label="Tirar gol do adversário" onclick="window._score('a',-1)">Tirar gol</button>
+              <div class="pl-faltas"><button type="button" aria-label="Tirar falta do adversário" onclick="window._foul('a',-1)">−</button><span><strong id="foulsAway">0</strong> faltas</span><button type="button" aria-label="Falta do adversário" onclick="window._foul('a',1)">+</button></div>
             </div>
           </div>
-
-          <!-- Súmula rápida -->
-          <div style="margin-top:10px">
-            <h3 class="card-t" style="margin-bottom:6px">Súmula</h3>
+          <button id="faseBtn" class="fase-bt" type="button"></button>
+          <div class="sb-clock"><button id="clkStartBtn" class="btn-green" type="button"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Continuar</button><button id="clkPauseBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-pausa"/></svg> Pausar</button><button id="faseDesfaz" type="button" hidden>Foi engano, voltar</button></div>
+          <button id="sugAviso" class="sug-aviso" type="button" hidden></button>
+          <div class="sb-lances" role="group" aria-label="Lances rápidos"><button id="lanceTroca" type="button"><svg class="ic" aria-hidden="true"><use href="#i-troca"/></svg> Troca</button><button id="lanceAmarelo" type="button"><svg class="ic amar" aria-hidden="true"><use href="#i-cartao"/></svg> Amarelo</button><button id="lanceVermelho" type="button"><svg class="ic verm" aria-hidden="true"><use href="#i-cartao"/></svg> Vermelho</button></div>
+        </div>
+        <div class="card" data-sub="placar">
+          <div>
+            <h2 class="card-t">Súmula</h2>
             <div id="eventsLog" class="ev-lista"></div>
             <details class="dobra"><summary>Lançar na mão</summary>
               <div class="g2">
@@ -2678,7 +2661,7 @@ rotulo = [x, a, b]; } }
         const ordem = s.n.map((_, i) => i).sort((a, b) => (prot.has(a) || a === foco ? 1 : 0) - (prot.has(b) || b === foco ? 1 : 0));
         ordem.forEach(i => { const m = P(s.n[i]); pino(cx, m[0], m[1], tam(i), gente[i], foco != null ? i === foco : prot.has(i), foco != null && i !== foco); });
         const postos = []; cx.font = "700 14px system-ui,sans-serif"; // nome só de quem participa da etapa
-        (foco != null ? [foco] : [...prot]).forEach(i => { const m = P(s.n[i]), tr = tam(i), nome = nomeCurto(gente[i]), w = cx.measureText(nome).width + 12, x = Motor.lim(m[0], w / 2 + 2, v.W - w / 2 - 2);
+        (foco != null ? [foco] : [...prot]).forEach(i => { const m = P(s.n[i]), tr = tam(i); if (m[0] < -tr / 2 || m[0] > v.W + tr / 2 || m[1] < -tr / 2 || m[1] > v.H + tr / 2) return; const nome = nomeCurto(gente[i]), w = cx.measureText(nome).width + 12, x = Motor.lim(m[0], w / 2 + 2, v.W - w / 2 - 2);
           const bate = y => postos.some(k => Math.abs(k[0] - x) < (k[2] + w) / 2 && Math.abs(k[1] - y) < 21) || s.n.some((p, k) => { if (k === i) return false; const z = P(p), u = tam(k); return Math.abs(z[0] - x) < w / 2 + u - 3 && Math.abs(z[1] - y) < u + 8; });
           let y = m[1] + tr + 13; if ((bate(y) || y > v.H - 11) && !bate(m[1] - tr - 13) && m[1] - tr - 13 > 11) y = m[1] - tr - 13; y = Motor.lim(y, 12, v.H - 12);
           if (postos.some(k => Math.abs(k[0] - x) < (k[2] + w) / 2 && Math.abs(k[1] - y) < 20)) return; postos.push([x, y, w]);
@@ -3574,7 +3557,7 @@ rotulo = [x, a, b]; } }
       renderHistory();
       $("scoreHome").textContent = state.day.scoreH; $("scoreAway").textContent = state.day.scoreA;
       $("foulsHome").textContent = state.day.foulsH; $("foulsAway").textContent = state.day.foulsA;
-      $("scoreAwayName").textContent = getOpp()?.name.toUpperCase() || "ADVERSÁRIO";
+      $("scoreAwayName").textContent = getOpp()?.name || "Adversário";
       pintarRelogio();
       $("matchPeriod").value = state.day.period; $("tempoMin").value = tempoMin();
       const lim = MODES[state.mode].foulLimit;
