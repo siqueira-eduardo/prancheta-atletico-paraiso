@@ -498,7 +498,7 @@ body:not([data-aba="campo"]) .hdr-tools { display: none; }
 .cine-lado { padding: 8px 10px 10px; display: grid; gap: 8px; }
 #cineFicha { float: right; margin: 0 0 4px 10px; padding: 0 16px; font-weight: 700; } #cineFala { min-height: 82px; } #cineFala h3 { margin: 0 0 2px; font-size: var(--fs-lg); line-height: 1.15; } #cineFala p { margin: 0; font-size: var(--fs-md); line-height: 1.4; color: #c9d6ee; } #cineFala b { color: #fff; }
 .cine .cine-ir { min-height: 40px; margin: 4px 6px 0 0; padding: 6px 10px; }
-#cineTempo { display: flex; gap: 3px; } .cine #cineTempo button { flex: 1; min-width: 0; min-height: 28px; padding: 10px 0; background: none; border: 0; border-radius: 0; background-clip: content-box; background-color: #23447d; } #cineTempo i { display: block; height: 8px; background: #fff; transform: scaleX(0); transform-origin: left; }
+#cineTempo { display: flex; gap: 3px; } .cine #cineTempo button { flex: 1; min-width: 0; min-height: 44px; margin: -8px 0; padding: 18px 0; background: none; border: 0; border-radius: 0; background-clip: content-box; background-color: #23447d; } #cineTempo i { display: block; height: 8px; background: #fff; transform: scaleX(0); transform-origin: left; }
 .cine-toque { display: grid; grid-template-columns: 64px 1fr 64px; gap: 8px; } .cine .cine-toque button { min-height: 52px; font-size: var(--fs-lg); } .cine #cineTocar { background: #c5020a; border-color: #c5020a; font-size: var(--fs-md); font-weight: 800; }
 .cine-opc { display: flex; flex-wrap: wrap; gap: 6px; } .cine-opc > button { flex: 1 1 auto; }
 .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid #23447d; border-radius: 10px; overflow: hidden; flex: 2 1 150px; } .cine .seg button { border: 0; border-radius: 0; padding: 7px 8px; min-height: 42px; }
@@ -690,6 +690,7 @@ body.focus .players-layer, body.focus .pitch-svg, body.focus .zones-svg, body.fo
 .pl-faltas { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; font-size: var(--fs-sm); color: var(--muted); } .pl-faltas strong { font: 800 var(--pl-1)/1 var(--placar); color: var(--text); } #pane-diajogo .pl-faltas button { min-height: 48px; padding: 0; font-size: var(--fs-lg); }
 .sb-card .fase-bt { min-height: 60px; margin-top: 16px; font-size: var(--fs-lg); } .fase-bt[data-u="vai"] { background: var(--vai); border-color: var(--vai); color: var(--vai-tx); } .sb-lances { display: grid; grid-template-columns: repeat(3, 1fr); } #pane-diajogo .sb-lances button { min-height: 54px; padding: 4px; } .sug-aviso { background: var(--ambar) !important; border-color: var(--ambar); color: #1a1300 !important; } body.sun .sug-aviso { color: #fff !important; }
 #pane-diajogo .jogo-duas > [data-sub] { max-width: 640px; } @media (min-width: 821px) { #pane-diajogo .jogo-duas:has(> .sb-card:not([hidden])) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } #pane-diajogo .jogo-duas > [data-sub] { max-width: none; } #pane-diajogo > .subnav { justify-content: center; } }
+.cine #cineRitmo button { min-height: 46px; } .cine #cineRitmo { height: auto; }
 </style>
 </head>
 <body class="focus">
@@ -703,7 +704,7 @@ body.focus .players-layer, body.focus .pitch-svg, body.focus .zones-svg, body.fo
     <button id="hdrAgora" type="button"></button>
     <div class="hdr-quick">
       <button id="sunBtn" class="tool" type="button" aria-pressed="false" title="Modo sol: mais contraste ao ar livre"><svg class="ic" aria-hidden="true"><use href="#i-sol"/></svg><span class="tt">Sol</span></button>
-      <button id="hdrToggle" class="tool" type="button" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span class="tt">Menu</span></button>
+      <button id="hdrToggle" class="tool" type="button" aria-label="Menu" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg><span class="tt">Menu</span></button>
     </div>
   </header>
   <!-- Comandos que o Menu aciona -->
@@ -719,7 +720,7 @@ body.focus .players-layer, body.focus .pitch-svg, body.focus .zones-svg, body.fo
     <button class="tab-btn active" data-tab="campo" type="button" role="tab" aria-selected="true" aria-controls="pane-campo"><svg class="ic" aria-hidden="true"><use href="#i-campo"/></svg><span class="tl">Campo</span></button>
     <button class="tab-btn" data-tab="diajogo" type="button" role="tab" title="Dia de Jogo" aria-label="Dia de Jogo" aria-selected="false" aria-controls="pane-diajogo"><svg class="ic" aria-hidden="true"><use href="#i-jogo"/></svg><span class="tl">Jogo</span></button>
     <button class="tab-btn" data-tab="elenco" type="button" role="tab" aria-selected="false" aria-controls="pane-elenco"><svg class="ic" aria-hidden="true"><use href="#i-elenco"/></svg><span class="tl">Elenco</span></button>
-    <button class="tab-btn" data-tab="adversarios" type="button" role="tab" title="Adversários" aria-label="Adversários" aria-selected="false" aria-controls="pane-adversarios"><svg class="ic" aria-hidden="true"><use href="#i-rivais"/></svg><span class="tl">Rivais</span></button>
+    <button class="tab-btn" data-tab="adversarios" type="button" role="tab" title="Rivais" aria-selected="false" aria-controls="pane-adversarios"><svg class="ic" aria-hidden="true"><use href="#i-rivais"/></svg><span class="tl">Rivais</span></button>
     <button class="tab-btn" data-tab="taticas" type="button" role="tab" aria-selected="false" aria-controls="pane-taticas"><svg class="ic" aria-hidden="true"><use href="#i-plano"/></svg><span class="tl">Plano</span></button>
     <button class="tab-btn" data-tab="mais" type="button" role="tab" aria-selected="false" aria-controls="pane-mais"><svg class="ic" aria-hidden="true"><use href="#i-mais"/></svg><span class="tl">Mais</span></button>
   </nav>
@@ -730,7 +731,7 @@ body.focus .players-layer, body.focus .pitch-svg, body.focus .zones-svg, body.fo
     <div id="focusBar">
       <button id="focusMenuBtn" type="button" aria-label="Menu" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
       <button id="fbNome" type="button" title="Banco e elenco do campeonato"></button>
-      <button id="focusPlacarBtn" type="button" aria-label="Placar e relógio. Toque para abrir o painel do jogo"><span class="fp-t">ATL</span><b id="fpH">0</b><span class="fp-x" aria-hidden="true">×</span><b id="fpA">0</b><span class="fp-t" id="fpOpp">ADV</span><span class="fp-rel"><b class="fp-clock" id="fpClock">00:00</b><small id="fpPer"></small></span></button>
+      <button id="focusPlacarBtn" type="button" title="Abrir o painel do jogo"><span class="fp-t">ATL</span><b id="fpH">0</b><span class="fp-x" aria-hidden="true">×</span><b id="fpA">0</b><span class="fp-t" id="fpOpp">ADV</span><span class="fp-rel"><b class="fp-clock" id="fpClock">00:00</b><small id="fpPer"></small></span></button>
       <button id="focusSolBtn" type="button" aria-label="Modo sol" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-sol"/></svg></button>
     </div>
     <div id="mesa">
@@ -923,23 +924,23 @@ body.focus .players-layer, body.focus .pitch-svg, body.focus .zones-svg, body.fo
             <button id="copyRateioBtn" class="btn-gold" type="button">Copiar cobrança</button>
           </div>
           <div class="g2">
-            <div class="fld"><label>Inscrição (R$)</label><input id="rtInsc" type="number" min="0" step="1" /></div>
-            <div class="fld"><label>Transporte (R$)</label><input id="rtTransp" type="number" min="0" step="1" /></div>
-            <div class="fld"><label>Campo / Arbitragem (R$)</label><input id="rtCampo" type="number" min="0" step="1" /></div>
-            <div class="fld"><label>Outros (R$)</label><input id="rtOutros" type="number" min="0" step="1" /></div>
+            <div class="fld"><label for="rtInsc">Inscrição (R$)</label><input id="rtInsc" type="number" min="0" step="1" /></div>
+            <div class="fld"><label for="rtTransp">Transporte (R$)</label><input id="rtTransp" type="number" min="0" step="1" /></div>
+            <div class="fld"><label for="rtCampo">Campo / Arbitragem (R$)</label><input id="rtCampo" type="number" min="0" step="1" /></div>
+            <div class="fld"><label for="rtOutros">Outros (R$)</label><input id="rtOutros" type="number" min="0" step="1" /></div>
           </div>
           <div class="g2">
-            <div class="fld"><label>Dividir entre</label>
+            <div class="fld"><label for="rtMode">Dividir entre</label>
               <select id="rtMode">
                 <option value="conf">Só Confirmados</option>
                 <option value="conf_duv">Confirmados + Dúvidas</option>
                 <option value="manual">Quantidade manual</option>
               </select>
             </div>
-            <div class="fld"><label>Qtd. manual</label><input id="rtManual" type="number" min="1" value="15" /></div>
+            <div class="fld"><label for="rtManual">Qtd. manual</label><input id="rtManual" type="number" min="1" value="15" /></div>
           </div>
           <div id="rateioKpis" class="kpis"></div>
-          <div id="rateioList" class="list" style="max-height:195px"></div>
+          <div id="rateioList" class="list" style="max-height:195px" tabindex="0" role="region" aria-label="Valor de cada atleta"></div>
         </div>
       </div>
 
@@ -959,8 +960,8 @@ body.focus .players-layer, body.focus .pitch-svg, body.focus .zones-svg, body.fo
           <button id="saveMatchBtn" class="btn-green" type="button">Encerrar e salvar partida</button>
         </div>
         <div class="g2" style="margin-bottom:8px">
-          <div class="fld"><label>Torneio desta partida</label><select id="matchTourn"></select></div>
-          <div class="fld"><label>Filtrar histórico</label><select id="histFilter"><option value="">Todos os jogos</option></select></div>
+          <div class="fld"><label for="matchTourn">Torneio desta partida</label><select id="matchTourn"></select></div>
+          <div class="fld"><label for="histFilter">Filtrar histórico</label><select id="histFilter"><option value="">Todos os jogos</option></select></div>
         </div>
         <div id="historyKpis" class="kpis"></div>
         <div id="historyList" class="list" style="max-height:320px"></div>
@@ -994,7 +995,7 @@ body.focus .players-layer, body.focus .pitch-svg, body.focus .zones-svg, body.fo
             <label class="chip"><input type="checkbox" data-wa="rat" style="width:auto" /> Rateio</label>
             <label class="chip"><input type="checkbox" data-wa="sum" style="width:auto" /> Súmula</label>
           </div>
-          <textarea id="waText" rows="16" readonly style="font-family:ui-monospace,monospace;font-size:var(--fs-xs);width:100%"></textarea>
+          <textarea id="waText" aria-label="Texto para o WhatsApp" rows="16" readonly style="font-family:ui-monospace,monospace;font-size:var(--fs-xs);width:100%"></textarea>
           <div style="display:flex;gap:6px;margin-top:8px">
             <button id="shareWaBtn" class="btn-green" type="button">Enviar texto</button>
             <button id="copyWaBtn" type="button">Copiar texto</button>
@@ -1050,19 +1051,19 @@ body.focus .players-layer, body.focus .pitch-svg, body.focus .zones-svg, body.fo
     <form id="playerForm">
       <input type="hidden" id="pmId" />
       <div class="g2">
-        <div class="fld"><label>Nome *</label><input id="pmName" required /></div>
+        <div class="fld"><label for="pmName">Nome *</label><input id="pmName" required /></div>
         <div class="fld pm-foto"><span class="rot">Foto</span>
           <div class="pm-quadro"><canvas id="pmCorte" width="256" height="256" hidden aria-label="Arraste a foto para enquadrar"></canvas><img id="pmPhotoPrev" alt="" hidden><i class="pm-guia" hidden></i></div>
           <div><label class="bt-arq">Escolher foto<input id="pmPhoto" type="file" accept="image/*"></label><button id="pmTiraFoto" type="button">Tirar foto</button>
           <label id="pmZoomBox" hidden>Aproximar<input id="pmZoom" type="range" min="1" max="4" step="0.01" value="1"></label><p id="pmFotoDica" class="legenda" hidden>Arraste para deixar o rosto dentro do círculo, com os ombros aparecendo.</p></div></div>
-        <div class="fld"><label>Camisa</label><input id="pmNum" maxlength="4" /></div>
-        <div class="fld"><label>Posição principal</label><select id="pmPos"><option>GOL</option><option>ZAG</option><option>LD</option><option>LE</option><option>VOL</option><option>MEI</option><option>ATA</option><option>FIXO</option><option>ALA</option><option>PIVÔ</option><option>A DEF</option></select></div>
-        <div class="fld"><label>Posição alternativa</label><input id="pmAlt" placeholder="Ex: MEI, RES" /></div>
-        <div class="fld"><label>Pé dominante</label><select id="pmFoot"><option>Destro</option><option>Canhoto</option><option>Ambidestro</option><option>?</option></select></div>
-        <div class="fld"><label>Presença</label><select id="pmPres"><option>Confirmado</option><option>Dúvida</option><option>Ausente</option></select></div>
+        <div class="fld"><label for="pmNum">Camisa</label><input id="pmNum" maxlength="4" /></div>
+        <div class="fld"><label for="pmPos">Posição principal</label><select id="pmPos"><option>GOL</option><option>ZAG</option><option>LD</option><option>LE</option><option>VOL</option><option>MEI</option><option>ATA</option><option>FIXO</option><option>ALA</option><option>PIVÔ</option><option>A DEF</option></select></div>
+        <div class="fld"><label for="pmAlt">Posição alternativa</label><input id="pmAlt" placeholder="Ex: MEI, RES" /></div>
+        <div class="fld"><label for="pmFoot">Pé dominante</label><select id="pmFoot"><option>Destro</option><option>Canhoto</option><option>Ambidestro</option><option>?</option></select></div>
+        <div class="fld"><label for="pmPres">Presença</label><select id="pmPres"><option>Confirmado</option><option>Dúvida</option><option>Ausente</option></select></div>
       </div>
-      <div class="fld"><label>Função em campo</label><input id="pmRole" /></div>
-      <div class="fld"><label>Observação</label><textarea id="pmNote" rows="2"></textarea></div>
+      <div class="fld"><label for="pmRole">Função em campo</label><input id="pmRole" /></div>
+      <div class="fld"><label for="pmNote">Observação</label><textarea id="pmNote" rows="2"></textarea></div>
       <div class="m-act">
         <div style="display:flex;gap:5px">
           <button id="pmPromote" type="button" class="btn-gold" style="display:none">Efetivar no elenco</button>
@@ -1081,11 +1082,11 @@ body.focus .players-layer, body.focus .pitch-svg, body.focus .zones-svg, body.fo
     <h3 style="color:var(--av-text)">+ Jogador Avulso (Amistoso)</h3>
     <form id="avForm">
       <div class="g2">
-        <div class="fld"><label>Nome *</label><input id="avName" required /></div>
-        <div class="fld"><label>Camisa</label><input id="avNum" value="AV" maxlength="4" /></div>
-        <div class="fld"><label>Posição</label><select id="avPos"><option>A DEF</option><option>GOL</option><option>ZAG</option><option>LD</option><option>LE</option><option>VOL</option><option>MEI</option><option>ATA</option><option>FIXO</option><option>ALA</option><option>PIVÔ</option></select></div>
-        <div class="fld"><label>Pé dominante</label><select id="avFoot"><option>Destro</option><option>Canhoto</option><option>Ambidestro</option><option>?</option></select></div>
-        <div class="fld"><label>Presença</label><select id="avPres"><option>Confirmado</option><option>Dúvida</option><option>Ausente</option></select></div>
+        <div class="fld"><label for="avName">Nome *</label><input id="avName" required /></div>
+        <div class="fld"><label for="avNum">Camisa</label><input id="avNum" value="AV" maxlength="4" /></div>
+        <div class="fld"><label for="avPos">Posição</label><select id="avPos"><option>A DEF</option><option>GOL</option><option>ZAG</option><option>LD</option><option>LE</option><option>VOL</option><option>MEI</option><option>ATA</option><option>FIXO</option><option>ALA</option><option>PIVÔ</option></select></div>
+        <div class="fld"><label for="avFoot">Pé dominante</label><select id="avFoot"><option>Destro</option><option>Canhoto</option><option>Ambidestro</option><option>?</option></select></div>
+        <div class="fld"><label for="avPres">Presença</label><select id="avPres"><option>Confirmado</option><option>Dúvida</option><option>Ausente</option></select></div>
       </div>
       <div class="m-act" style="justify-content:flex-end">
         <button type="button" onclick="closeModal('avulsoModal')">Cancelar</button>
@@ -1111,17 +1112,17 @@ body.focus .players-layer, body.focus .pitch-svg, body.focus .zones-svg, body.fo
     <form id="oppForm">
       <input type="hidden" id="omId" />
       <div class="g2">
-        <div class="fld"><label>Nome *</label><input id="omName" required /></div>
-        <div class="fld"><label>Modalidade</label><select id="omMod"><option value="campo11">Campo 11</option><option value="fut7">Fut7</option><option value="futsal">Futsal 5</option></select></div>
-        <div class="fld"><label>Competição</label><input id="omComp" /></div>
-        <div class="fld"><label>Data</label><input id="omDate" placeholder="09/01/2027" /></div>
-        <div class="fld"><label>Local</label><input id="omLoc" /></div>
-        <div class="fld"><label>Formação base</label><input id="omForm" placeholder="4-4-2 / 3-1" /></div>
-        <div class="fld"><label>Cor principal</label><input id="omCol1" type="color" value="#1d4ed8" /></div>
-        <div class="fld"><label>Cor secundária</label><input id="omCol2" type="color" value="#ffffff" /></div>
+        <div class="fld"><label for="omName">Nome *</label><input id="omName" required /></div>
+        <div class="fld"><label for="omMod">Modalidade</label><select id="omMod"><option value="campo11">Campo 11</option><option value="fut7">Fut7</option><option value="futsal">Futsal 5</option></select></div>
+        <div class="fld"><label for="omComp">Competição</label><input id="omComp" /></div>
+        <div class="fld"><label for="omDate">Data</label><input id="omDate" placeholder="09/01/2027" /></div>
+        <div class="fld"><label for="omLoc">Local</label><input id="omLoc" /></div>
+        <div class="fld"><label for="omForm">Formação base</label><input id="omForm" placeholder="4-4-2 / 3-1" /></div>
+        <div class="fld"><label for="omCol1">Cor principal</label><input id="omCol1" type="color" value="#1d4ed8" /></div>
+        <div class="fld"><label for="omCol2">Cor secundária</label><input id="omCol2" type="color" value="#ffffff" /></div>
       </div>
-      <div class="fld"><label>Destaque individual</label><input id="omStar" /></div>
-      <div class="fld"><label>Lado vulnerável / Scout</label><textarea id="omNotes" rows="2"></textarea></div>
+      <div class="fld"><label for="omStar">Destaque individual</label><input id="omStar" /></div>
+      <div class="fld"><label for="omNotes">Lado vulnerável / Scout</label><textarea id="omNotes" rows="2"></textarea></div>
       <div class="m-act">
         <button id="omDel" type="button" class="btn-red" style="display:none">Excluir</button>
         <div style="display:flex;gap:5px;margin-left:auto">
@@ -1136,9 +1137,9 @@ body.focus .players-layer, body.focus .pitch-svg, body.focus .zones-svg, body.fo
   <div id="savePlayModal" class="modal-bg"><div class="modal">
     <h3>Salvar jogada gravada</h3>
     <form id="savePlayForm">
-      <div class="fld"><label>Nome da Jogada *</label><input id="spName" required /></div>
-      <div class="fld"><label>Categoria</label><select id="spCat"><option>Saída de Jogo</option><option>Ataque Organizado</option><option>Transição & Gegenpress</option><option>Defesa & Compactação</option><option>Bolas Paradas</option></select></div>
-      <div class="fld"><label>Descrição / Objetivo</label><textarea id="spDesc" rows="2"></textarea></div>
+      <div class="fld"><label for="spName">Nome da Jogada *</label><input id="spName" required /></div>
+      <div class="fld"><label for="spCat">Categoria</label><select id="spCat"><option>Saída de Jogo</option><option>Ataque Organizado</option><option>Transição & Gegenpress</option><option>Defesa & Compactação</option><option>Bolas Paradas</option></select></div>
+      <div class="fld"><label for="spDesc">Descrição / Objetivo</label><textarea id="spDesc" rows="2"></textarea></div>
       <div class="m-act" style="justify-content:flex-end">
         <button type="button" onclick="closeModal('savePlayModal')">Cancelar</button>
         <button type="submit" class="btn-green">Salvar jogada</button>
@@ -3000,7 +3001,7 @@ rotulo = [x, a, b]; } }
       const list = base.filter(vale[elencoFilter] || (p => p.pres === elencoFilter)), usados = new Set();
       $("elencoBody").innerHTML = LINHAS.map(([nome, pos]) => { const l = list.filter(p => pos ? pos.includes(p.pos) : !usados.has(p.id)); l.forEach(p => usados.add(p.id)); if (!l.length) return "";
         return `<h3 class="el-grupo">${nome} <span>${l.filter(p => p.pres === "Confirmado").length} de ${l.length}</span></h3><div class="el-lista">` + l.map(p => `<div class="el-linha pres-${p.pres === "Ausente" ? "nao" : p.pres === "Dúvida" ? "talvez" : "sim"}" data-id="${esc(p.id)}">
-          <button type="button" class="el-abre" aria-label="Abrir a ficha de ${esc(p.name)}">${avatarHtml(p, 46)}<span><strong>${esc(p.name)}</strong><small>${esc(numTxt(p))}, ${esc(p.pos === "A DEF" ? "posição a definir" : p.pos)}${stSet.has(p.id) ? ", titular" : ""}${p.isGuest ? ", avulso" : ""}</small></span></button>
+          <button type="button" class="el-abre" title="Abrir a ficha de ${esc(p.name)}">${avatarHtml(p, 46)}<span><strong>${esc(p.name)}</strong><small>${esc(numTxt(p))}, ${esc(p.pos === "A DEF" ? "posição a definir" : p.pos)}${stSet.has(p.id) ? ", titular" : ""}${p.isGuest ? ", avulso" : ""}</small></span></button>
           <div class="el-pres" role="group" aria-label="Presença de ${esc(p.name)}">${PRES.map(([k, ic, t]) => `<button type="button" data-pres="${k}" aria-pressed="${p.pres === k}" aria-label="${t}">${ic}</button>`).join("")}</div></div>`).join("") + `</div>`; }).join("") || `<p class="legenda">Ninguém neste filtro.</p>`;
     }
     $("elencoChips").addEventListener("click", e => { const b = e.target.closest("[data-ef]"); if (b) { elencoFilter = b.dataset.ef; renderElenco(); } });
@@ -3352,7 +3353,7 @@ rotulo = [x, a, b]; } }
       const l = elencoAtual(), vao = l.filter(p => p.pres === "Confirmado").length, t = torneioAtivo(), d = state.day, h = jogoComecou()
         ? `<span class="ag-n">ATL <b>${esc(d.scoreH)}</b><i>×</i><b>${esc(d.scoreA)}</b> ${esc((getOpp()?.name || "ADV").slice(0, 3).toUpperCase())}</span><b class="ag-r${rel.rodando ? " rodando" : ""}">${fmtClock(d.sec)}</b>`
         : `<strong>${esc(t ? t.name : MODES[state.mode].label)}</strong><small>${l.length} atletas, ${vao} ${vao === 1 ? "vai" : "vão"}</small>`;
-      const b = $("hdrAgora"); if (b.dataset.h !== h) { b.dataset.h = h; b.innerHTML = h; b.setAttribute("aria-label", jogoComecou() ? "Jogo em andamento. Abrir gol, falta, troca e relógio" : "Abrir o elenco"); }
+      const b = $("hdrAgora"); if (b.dataset.h !== h) { b.dataset.h = h; b.innerHTML = h; b.setAttribute("title", jogoComecou() ? "Jogo em andamento. Abrir gol, falta, troca e relógio" : "Abrir o elenco"); }
     }
     $("hdrAgora").addEventListener("click", () => jogoComecou() ? abrirPainelJogo() : abrirAba("elenco"));
     function pintarPlacarFoco() {
