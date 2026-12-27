@@ -93,12 +93,12 @@
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 8px; padding: 9px 12px; background: var(--card); border-bottom: 1px solid var(--border);
     }
-    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
-    .brand h1 { margin: 0; font-size: var(--fs-sm); font-weight: 900; letter-spacing: .2px; }
-    .brand-meta { font-size: var(--fs-xs); color: var(--muted); display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+
+
+
     .sig { color: var(--gold); font-weight: 900; }
-    .top-controls { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
-    .mod-switch { display: inline-flex; background: var(--card2); border: 1px solid var(--border); border-radius: 999px; padding: 2px; gap: 2px; }
+
+
     .mod-btn { border: 0; border-radius: 999px; padding: 5px 10px; font-size: var(--fs-xs); background: transparent; color: var(--muted); }
     .mod-btn.active { background: var(--red); color: #fff; }
 
@@ -140,22 +140,14 @@
       gap: 7px; margin-bottom: 9px;
     }
     .card-t { margin: 0; font-size: var(--fs-sm); font-weight: 900; }
-
     /* LAYOUT CAMPO */
-    .campo-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, .95fr); gap: 11px; }
-    @media (max-width: 980px) { .campo-layout { grid-template-columns: minmax(0, 1fr); } }
+    
 
-    .toolbar { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-bottom: 8px; }
     .tool-btn.active { background: var(--gold); color: #0b0f14; border-color: var(--gold); }
     .cdot { width: 40px; height: 40px; min-height: 0; padding: 0; border-radius: 50%; border: 3px solid var(--border); }
     .cdot.active { border-color: #fff; box-shadow: 0 0 0 1px #000; transform: scale(1.1); }
 
-    .swap-banner {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
-      font-size: var(--fs-xs); padding: 7px 9px; border-radius: 10px;
-      background: var(--card2); border: 1px solid var(--border); margin-bottom: 8px;
-    }
-    .swap-banner.on { border-color: var(--gold); background: var(--gold-soft); }
+
 
     /* PITCH / COURT */
     .pitch-wrap {
@@ -211,7 +203,7 @@
     .pbarra { width:56px; margin:0 auto; background:rgba(0,0,0,.82); color:#fff; display:flex; justify-content:space-between; padding:1px 5px; font-size:var(--fs-xs); font-weight:900; border-radius:0 0 4px 4px; }
     .pbarra .ppos { color:#4ade80; }
     .pname { color:#fff; text-shadow:0 1px 3px #000,0 0 6px rgba(0,0,0,.8); font-size:var(--fs-xs); margin-top:1px; max-width:72px; }
-    .ptop,.pnum { display:none; }
+
     /* PINOS (V3): tamanho proporcional à tela, nome inteiro em até 2 linhas, selos sem empilhar.
        Só pinos do Atlético; foto continua quadrada (enquadramento padrão Enrique preservado). */
     #pitchWrap { container-type: inline-size; }
@@ -301,13 +293,9 @@
     .alert.danger { border-color: var(--red); background: var(--red-soft); }
     .pulse-red { animation: pRed 1s infinite; }
     @keyframes pRed { 0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.55)} 50%{box-shadow:0 0 0 8px rgba(220,38,38,0)} }
-
     /* PLAYBOOK */
-    .play-item {
-      padding: 8px 10px; border-radius: 10px; background: var(--card2);
-      border: 1px solid var(--border); cursor: pointer; margin-bottom: 6px;
-    }
-    .play-item.active { border-color: var(--gold); background: var(--gold-soft); }
+    
+
 
     /* SCOREBOARD */
     .scoreboard {
@@ -320,14 +308,14 @@
     /* DIA DE JOGO: alvos de toque grandes para uso no campo, sob sol (V1) */
     #pane-diajogo button { min-height: 44px; font-size: var(--fs-sm); }
     .sb-card { container-type: inline-size; }
-    .sb-nome { font-size: var(--fs-xs); font-weight: 900; }
-    .sb-rotulo { font-size: var(--fs-xs); color: var(--muted); margin-top: 8px; }
-    .sb-acoes { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 8px; }
-    #pane-diajogo .sb-acoes .btn-gol { min-height: 48px; min-width: 76px; font-size: var(--fs-md); padding: 8px 14px; }
-    #pane-diajogo .sb-acoes .btn-menos { min-width: 44px; padding: 6px 0; font-size: var(--fs-lg); opacity: .8; }
-    .sb-faltas { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 4px; }
-    #pane-diajogo .sb-faltas button { min-width: 44px; padding: 6px 0; font-size: var(--fs-lg); }
-    .sb-faltas strong { min-width: 24px; font-size: var(--fs-lg); }
+
+
+
+
+
+
+
+
     .sb-clock { display: flex; gap: 8px; justify-content: center; margin-top: 8px; flex-wrap: wrap; } .sb-clock [hidden], .sug-aviso[hidden] { display: none; }
     .sb-tempo { font-size: var(--fs-md); font-weight: 600; margin: 2px 0 10px; }
     .fase-bt { width: 100%; min-height: 56px; font-size: var(--fs-md); font-weight: 800; } .fase-bt[data-u="vai"] { background: #15803d; border-color: #15803d; color: #fff; } .fase-bt[data-u="acabou"] { background: #c5020a; border-color: #c5020a; color: #fff; }
@@ -338,7 +326,7 @@
     .rod-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0 28px; } .rod { display: grid; grid-template-columns: minmax(0, 1.2fr) 1fr 58px; gap: 10px; align-items: center; min-height: 36px; font-size: var(--fs-md); border-bottom: 1px solid var(--border); } .rod span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .rod i { height: 8px; background: var(--card2); display: block; border-radius: 4px; } .rod i b { display: block; height: 100%; background: var(--text); border-radius: 4px; } .rod em { font-style: normal; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
     .sug-lista { display: grid; gap: 8px; margin-bottom: 10px; } .sug { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: center; background: var(--card2); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; } .sug-par { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px; align-items: center; } .sug small { display: block; color: var(--muted); font-size: var(--fs-xs); } .sug strong { font-size: var(--fs-md); line-height: 1.15; overflow-wrap: anywhere; } .sug button { min-height: 48px; padding: 8px 14px; font-size: var(--fs-md); font-weight: 800; }
     #focusDrawer .sug { background: #0f2d61; border-color: #23447d; color: #fff; } #focusDrawer .sug small { color: #b9c9e6; } @media (max-width: 480px) { .sug { grid-template-columns: 1fr 1fr; } .sug button { grid-column: 1 / -1; } }
-    .lc-min { margin-left: auto; color: #b9c9e6 !important; } #focusDrawerBody .fase-bt { margin-top: 10px; min-height: 56px; font-size: var(--fs-md); } .pj-relogio span { flex: 1; font-size: var(--fs-sm); line-height: 1.25; }
+ #focusDrawerBody .fase-bt { margin-top: 10px; min-height: 56px; font-size: var(--fs-md); } .pj-relogio span { flex: 1; font-size: var(--fs-sm); line-height: 1.25; }
     #pane-diajogo .sb-clock button { min-height: 48px; min-width: 48px; font-size: var(--fs-md); }
     /* Card estreito (celular): times lado a lado, cronômetro numa linha própria embaixo */
     @container (max-width: 560px) {
@@ -385,45 +373,44 @@
 
     footer { text-align: center; padding: 14px; font-size: var(--fs-xs); color: var(--muted); border-top: 1px solid var(--border); }
 
-      @media (max-width: 820px) { .tabs { display:flex; } .tab-btn { flex:1 1 0; min-width:0; font-size: var(--fs-xs); padding: 8px 2px; white-space:nowrap; overflow:hidden; } table { font-size: var(--fs-xs); } .tw { overflow-x: auto; } }
+      @media (max-width: 820px) { .tabs { display:flex; } .tab-btn { flex:1 1 0; min-width:0; font-size: var(--fs-xs); padding: 8px 2px; white-space:nowrap; overflow:hidden; } table { font-size: var(--fs-xs); } }
 
 
 /* Pacote completo 20/12 */
 .pin{z-index:2}
-
 /* CABEÇALHO, MENUS E ABAS (V4)
    Três grupos fixos: Modalidade | Desfazer/Refazer | Ferramentas. Um só jeito de mostrar
    "selecionado" (preenchimento claro, igual à aba ativa); vermelho fica para gravar/alertas. */
-.brand-txt { min-width: 0; }
-.brand-meta { gap: 4px 12px; }
-.top-controls { gap: 8px; }
-.hdr-grp { display: flex; gap: 6px; align-items: center; }
+
+
+
+
 .mod-btn { min-height: 44px; }
 .mod-btn.active { background: var(--gold); color: #0b0f14; }
-.hdr-hist button { min-width: 48px; min-height: 44px; padding: 6px 10px; font-size: var(--fs-sm); }
+
 .tool {
   display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 12px;
   background: var(--card2); border: 1px solid var(--border); color: var(--text); font-size: var(--fs-sm);
 }
-.tool .ti { font-size: var(--fs-md); line-height: 1; }
+
 body.sun #sunBtn { background: var(--gold); border-color: var(--gold); color: #fff; }
 @media (max-width: 1280px) {
   /* Tablet: título curto e sem a linha de detalhes, para o cabeçalho caber numa linha só */
-  .h1-extra, .brand-meta { display: none; }
-  .brand h1 { font-size: var(--fs-md); }
+  
+
 }
 
 @media (max-width: 640px) {
   /* Celular: 2 linhas, rola com a página (não fica preso ocupando a tela) */
   .topbar { position: static; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; padding: 8px 10px; }
-  .top-controls { display: contents; }
-  .brand-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .mod-switch { grid-column: 2; display: flex; min-width: 0; }
+
+
+
   .mod-btn { flex: 1 1 0; min-width: 0; padding: 8px 4px; font-size: var(--fs-sm); }
-  .hdr-hist { grid-column: 3; }
-  .hdr-tools { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+
+
   .tool { flex-direction: column; justify-content: center; gap: 2px; min-height: 52px; padding: 6px 4px; font-size: var(--fs-xs); }
-  .tool .ti { font-size: var(--fs-lg); }
+
 }
 
 @media (max-width: 820px) {
@@ -464,24 +451,23 @@ body.sun .chip.active, body.sun .tab-btn.active, body.sun .mod-btn.active, body.
 /* Item 2: cabeçalho recolhível no celular; ferramentas do campo (desfazer, tela cheia, preleção, avulso) só na aba Campo */
 .hdr-quick { display: flex; gap: 6px; align-items: center; }
 .hdr-quick #hdrToggle { display: none; }
-body:not([data-aba="campo"]) .hdr-hist,
-body:not([data-aba="campo"]) .hdr-tools { display: none; }
+
 @media (max-width: 640px) {
   .topbar { grid-template-columns: 1fr auto; }
-  .brand { grid-column: 1; order: 1; }
+
   .hdr-quick { grid-column: 2; order: 2; }
-  .mod-switch { grid-column: 1; order: 3; }
-  .hdr-hist { grid-column: 2; order: 4; }
-  .hdr-tools { order: 5; grid-template-columns: repeat(3, 1fr); }
-  body:not([data-aba="campo"]) .mod-switch { grid-column: 1 / -1; }
-  .brand-txt { position: static; width: auto; height: auto; overflow: hidden; clip: auto; white-space: normal; }
-  .brand h1 { font-size: var(--fs-md); line-height: 1.15; }
-  .h1-extra, .brand-meta .sig, #hdrModeForm { display: none; }
-  .brand-meta { display: flex; font-size: var(--fs-xs); gap: 2px 8px; }
+
+
+
+
+
+
+   #hdrModeForm { display: none; }
+
   .hdr-quick .tool { flex-direction: column; justify-content: center; gap: 2px; min-height: 52px; min-width: 56px; padding: 4px 6px; font-size: var(--fs-xs); }
-  .hdr-quick .tool .ti { font-size: var(--fs-lg); }
+
   .hdr-quick #hdrToggle { display: inline-flex; }
-  .topbar.recolhido .top-controls { display: none; }
+
 }
 
 /* TELA DA JOGADA */
@@ -539,23 +525,16 @@ body.cine-aberto { overflow: hidden; }
 .ball-layer .ball { pointer-events: auto; border-color: #fff; }
 #playersLayer.compacto .pino:not(.opp) .pbarra { display: none; }
 #playersLayer.compacto .pino:not(.opp) .pname { -webkit-line-clamp: 1; }
-
 /* Itens 6, 7, 8 */
 /* 6: Desfazer/Refazer com rótulo e contador */
-.hdr-hist button { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; }
-.hdr-hist .cnt { min-width: 22px; padding: 0 6px; border-radius: 999px; background: rgba(255,255,255,.14); font-size: var(--fs-xs); font-weight: 800; text-align: center; }
-@media (max-width: 640px) {
-  .mod-switch { grid-column: 1 / -1 !important; }
-  .hdr-hist { grid-column: 1 / -1 !important; display: grid; grid-template-columns: 1fr 1fr; order: 4; }
-  .hdr-hist button { justify-content: center; }
-}
+
+
 /* 7: subnavegação (chips) no Dia de Jogo e em Mais */
 [data-sub][hidden] { display: none !important; }
 .subnav { flex-wrap: wrap; gap: 6px; margin-bottom: 10px; } /* quebra em 2 linhas: nenhuma seção fica escondida fora da tela */
 .subnav .chip { flex: 0 0 auto; min-height: 44px; padding: 8px 16px; font-size: var(--fs-sm); font-weight: 700; white-space: nowrap; }
 #pane-diajogo > .g2 { grid-template-columns: minmax(0, 1fr); }
-#pane-diajogo [data-sub]:not(button) { width: 100%; max-width: 860px; margin-left: auto; margin-right: auto; box-sizing: border-box; }
-@media (min-width: 641px) and (max-width: 1280px) { .brand-txt { display: none; } } /* tablet: só o escudo, para tudo caber em uma linha com rótulos */
+#pane-diajogo [data-sub]:not(button) { width: 100%; max-width: 860px; margin-left: auto; margin-right: auto; box-sizing: border-box; } /* tablet: só o escudo, para tudo caber em uma linha com rótulos */
 
 /* J1: relógio — verde enquanto roda, âmbar quando parado */
 .clock-num.rodando { color: var(--green); }
@@ -599,7 +578,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 /* Topo: listra do clube, o que vale agora, sol e menu; no tablet as abas entram na mesma linha */
 .topo { position: sticky; top: 0; z-index: 60; background: var(--card); border-bottom: 1px solid var(--border); }
 .topo::before { content: ""; display: block; height: 5px; background: repeating-linear-gradient(90deg, #c5020a 0 26px, #fff 26px 52px); } body.focus .topo { display: none; }
-.topbar, .topbar.recolhido { position: static; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 6px 10px; border: 0; background: none; }
+.topbar{ position: static; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 6px 10px; border: 0; background: none; }
 #hdrAgora { min-height: 48px; padding: 0; border: 0; background: none; text-align: left; font-weight: 400; } #hdrAgora strong { display: block; font-size: var(--fs-md); line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #hdrAgora small { font-size: var(--fs-sm); color: var(--muted); }
 .ag-n, .ag-r { font: 800 var(--pl-1)/1 var(--placar); } .ag-n b { font-size: var(--pl-2); } .ag-n i { font-style: normal; opacity: .6; margin: 0 5px; } .ag-r { margin-left: 14px; font-size: var(--pl-2); color: var(--ambar); } .ag-r.rodando { color: var(--vai); }
 .topbar .tool, .hdr-quick .tool { flex-direction: row; min-width: 48px; min-height: 48px; padding: 0 12px; justify-content: center; font-size: var(--fs-sm); } .hdr-quick #hdrToggle { display: inline-flex; } body.sun #sunBtn { background: var(--text); color: #fff; }
